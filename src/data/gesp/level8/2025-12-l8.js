@@ -789,21 +789,21 @@ n=1、2、3 时两者恰好相等，但从 n=4 起不再相等（14 vs 15，n=5 
         {
             id: 23,
             type: "judge",
-            question: `快速排序在最坏情况下的时间复杂度为 $O(N^2)$，可以通过随机化选择基准值（pivot）的方法完全避免退化。`,
+            question: "快速排序在最坏情况下的时间复杂度为 $O(n\\log n)$，可以通过随机化选择基准值（pivot）的方法完全避免退化。",
             options: [
                 "正确",
                 "错误",
             ],
             answer: 1,
             score: 2,
-            explanation: `**答案：错误**
-
-**解析：** 快速排序最坏情况确为 O(N²)；随机化选取 pivot 能把退化的概率降到极低，但并不能"完全避免"——理论上仍存在以极小概率退化到 O(N²) 的可能。题干"完全避免退化"表述错误。
-
-**考点**：随机化快速排序的局限（最坏复杂度无法被绝对消除）。`,
+            explanation: "**答案：错误。** 快速排序最坏情况下，每次划分只确定一个元素的位置，运行时间为 $\\Theta(n^2)$。随机选取基准值可使期望运行时间为 $\\Theta(n\\log n)$，但仍可能连续选到极端基准，无法完全避免退化。题干的两处说法都不成立。",
             tags: [
                 "排列组合",
             ],
+            "reviewedBy": "AI · Codex 原卷争议复核",
+            "reviewedAt": "2026-11-29",
+            "sourcePage": 5,
+            "reviewedFields": ["explanation","reviewedBy","reviewedAt","question","sourcePage"],
         },
         {
             id: 24,

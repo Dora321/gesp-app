@@ -2,7 +2,7 @@
 //
 //   sourceIntegrity : 'ok' | 'official-source-defect' | （历史值：answer-key-conflict 等）
 //                     —— 这题是否忠实原卷、有没有已知缺陷
-//   defectKind      : 'out-of-scope' | 'multi-answer' | 'ub' | 'non-compilable' | 'self-contradictory'
+//   defectKind      : 见 DEFECT_KINDS
 //                     —— 缺陷类型，决定讲评与展示方式
 //   examScoring     : 'counted' | 'excluded'
 //                     —— 是否参与得分统计（得分率、错题本、交卷成绩）
@@ -12,7 +12,10 @@
 // （defectKind = out-of-scope）可以 sourceIntegrity=official-source-defect + examScoring=counted。
 
 export const SOURCE_INTEGRITY_OK = 'ok';
-export const DEFECT_KINDS = ['out-of-scope', 'multi-answer', 'ub', 'non-compilable', 'self-contradictory'];
+export const DEFECT_KINDS = [
+    'out-of-scope', 'multi-answer', 'ub', 'non-compilable', 'self-contradictory',
+    'answer-key-conflict', 'ambiguous-statement',
+];
 export const EXAM_SCORING_VALUES = ['counted', 'excluded'];
 
 /** 这题是否带有「已知问题」标记（'ok' 等同于没有标记）。 */
@@ -65,10 +68,12 @@ export function scoringSummary(question) {
             : '本题正常计分';
     }
     switch (question?.defectKind) {
-        case 'multi-answer': return '原卷多解：除官方答案外另有选项同样成立，本题不计分';
+        case 'multi-answer': return '原卷多解：有多个选项符合设问，本题不计分';
         case 'ub': return '原卷代码依赖未定义行为，本题不计分';
         case 'non-compilable': return '原卷代码无法编译，本题不计分';
         case 'self-contradictory': return '原卷题面与数据或示例自相矛盾，本题不计分';
+        case 'answer-key-conflict': return '原卷答案与题面或选项存在冲突，本题不计分';
+        case 'ambiguous-statement': return '原卷未明确作答所需的条件或口径，本题不计分';
         default: return '本题不计分';
     }
 }

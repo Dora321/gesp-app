@@ -306,10 +306,10 @@ void sortA(int lstA[], int n)
         {
             id: 5,
             verificationNote: `AI-Codex依据题面及已有代码核验推演并重写解析。`,
-            reviewedAt: `2026-11-06`,
-            reviewedBy: `AI-Codex`,
-            integrityNote: `原卷命中尾结点时直接解引用p->next，可能空指针访问。保留填空答案B并注明原程序边界缺陷。`,
-            sourceIntegrity: `official-source-defect`,
+            reviewedAt: "2026-11-29",
+            reviewedBy: "AI · Codex 原卷争议复核",
+            integrityNote: "填空处应选 B。前面摘除旧尾结点的代码可能解引用空指针。",
+            sourceIntegrity: "official-source-defect",
             type: "single",
             question: `下面的 C++ 代码用于将字符串保存到双向链表中，横线处应填入代码是（ ）。`,
             options: [
@@ -320,24 +320,11 @@ void sortA(int lstA[], int n)
             ],
             answer: 1,
             score: 2,
-            explanation: `**答案：B（在插入链头时，需先判断首个数据节点是否存在，避免空指针解引用）**
-
-**核心解析：**
-1. **明确链表结构**：题干说明该双向链表「带头节点（Dummy Head）」。头节点 \`pHead\` 本身不存放实际数据，其地址始终存在（\`pHead != nullptr\`）。链表中真正的第一个数据节点是 \`pHead->next\`。当链表为空时，\`pHead->next\` 的值为 \`nullptr\`。
-2. **头插法的指针维护**：将节点 \`p\` 插入到头节点之后（即作为新的第一个数据节点）需要完成两对双向指针的建立：
-   - 建立 \`p\` 与后继节点的双向关系：若原链表中已有数据节点，则需要将 \`p->next\` 指向原首节点（\`pHead->next\`），并将原首节点的 \`prev\` 指针指向 \`p\`（即 \`pHead->next->prev = p\`）。
-   - 建立 \`p\` 与头节点 \`pHead\` 的双向关系：将 \`pHead->next\` 指向 \`p\`，并将 \`p->prev\` 指向 \`pHead\`。
-3. **空指针安全防范**：当链表此前没有任何数据节点时，\`pHead->next\` 为 \`nullptr\`。如果直接执行 \`pHead->next->prev = p\`，等价于对空指针解引用（\`nullptr->prev\`），这会导致程序发生段错误（运行时崩溃）。因此，在访问 \`pHead->next->prev\` 之前，必须先使用 \`if (pHead->next)\` 判断原首个数据节点是否存在。
-
-**选项逐项分析：**
-- **A \`if (pHead) { p->next = pHead->next; pHead->next->prev = p; }\`**：❌ 错误。带头节点的链表中，\`pHead\` 恒为有效指针，\`if (pHead)\` 永远为真，起不到保护作用。当链表为空时，\`pHead->next\` 为空，执行内部语句依然会解引用空指针。
-- **B \`if (pHead->next) { p->next = pHead->next; pHead->next->prev = p; }\`**：✅ 正确。准确判断了首个数据节点是否存在。只有当链表中已有数据节点时，才安全地将新节点接入原首节点的前驱，避免了空指针崩溃。
-- **C \`p->next = pHead->next; pHead->next->prev = p;\`**：❌ 错误。完全没有判空处理。当链表首次插入节点时，\`pHead->next\` 为空指针，直接执行 \`pHead->next->prev = p\` 会导致程序崩溃。
-- **D \`触发异常，不能对空指针进行操作。\`**：❌ 错误。C++ 中解引用空指针属于未定义行为（通常直接崩溃），且只要通过 B 选项的 \`if (pHead->next)\` 分支防御即可安全规避，题目要求填入有效逻辑代码而非放弃操作。
-
-**易错提醒：**
-- **头节点与首元节点的区别**：\`pHead\` 只是辅助性质的哨兵头节点，\`pHead->next\` 才是存放有效数据的首元节点。判断链表是否有数据应看 \`pHead->next\` 是否非空，而非看 \`pHead\`。`,
+            explanation: "**答案：B。** 哨兵头结点存在，首结点却可能不存在。B 先检查 `pHead->next`，有旧首结点时才更新它的 `prev`。后续语句再将 `p` 接到头结点之后。A 只检查哨兵本身，C 直接解引用，空链表时都会出错。D 忽略了 B 的保护。\n\n原卷另有一个边界缺陷：前面的摘链代码匹配到尾结点时，`p->next` 为空。实际实现还须在执行 `p->next->prev = p->prev` 之前检查 `p->next`。",
             tags: ["客观题", "单选题", "GESP5级", "双向链表", "链表", "指针"],
+            "examScoring": "counted",
+            "defectKind": "out-of-scope",
+            "reviewedFields": ["explanation","reviewedBy","reviewedAt","sourceIntegrity","examScoring","defectKind","integrityNote"],
         },
         {
             id: 6,
@@ -369,12 +356,16 @@ void sortA(int lstA[], int n)
             ],
             answer: 2,
             score: 2,
-            explanation: "**答案：C（官方口径；四个选项作为代码均不能真正完成排序）**\n\n**核心解析：**\n`qSort` 取 `lst[0]` 为基准 `pivot`，把其余元素分入 `less`（≤ pivot）与 `greater`（> pivot），递归排好两段后拼回。按快速排序语义，正确拼装顺序是「排好的 less + 基准 pivot + 排好的 greater」，基准必须夹在中间。\n\n**选项逐项分析（结合实测）：**\n- **A `qSort(less)+qSort(greater)+(vector<int>)pivot`**：❌ 基准放到末尾，破坏「左小右大」的合并顺序。\n- **B `(vector<int>)pivot+(qSort(less)+qSort(greater))`**：❌ 基准放到最前，同样破坏合并顺序。\n- **C `(qSort(less)+(vector<int>)pivot+qSort(greater))`**：❌ 本题官方选定的错误说法。骨架虽是左—中—右，但 `(vector<int>)pivot` 是 C 风格强转，按 `vector<int>(pivot)` 的尺寸构造语义生成 pivot 个 0（实测 pivot=3 得 {0,0,0}，pivot=0 得空向量），并不会把基准值本身插入中间；叠加 `operator+` 从下标 1 开始复制（丢弃每个实参首元素）后，实测输入 3,1,2 输出 `0` 而非有序的 `1 2 3`。\n- **D `qSort(less)+pivot+qSort(greater)`**：顺序虽然正确，但实测（Apple clang 21，-std=c++98/11/17 结果一致）无法编译：`vector<int> + int` 不能匹配本题只接受两个 `vector<int>` 的 `operator+`，且 `vector` 的尺寸构造函数是 explicit，`int` 无法隐式转换为 `vector<int>`。官方在四个选项中取 C 为「错误说法」，站点按官方保留答案 C。\n\n**原卷缺陷（保留记录）：** ① `operator+` 两个循环都从下标 1 开始复制，丢弃每个实参的首元素；② 原卷第 19–24 行是两段完全相同的收集循环，元素被重复放入 less/greater（本次已按原卷补回第二段）；③ 实测原卷形态在「剩余元素与基准同值」时无限递归（对向量 [1,1] 递归深度超 60 仍不收敛，进程 SIGSEGV 崩溃）；④ 叠加后四个选项没有一个能真正完成排序。官方答案 C 是选项层面的判定，站点按官方保留、不擅改答案。\n\n**考点：** 快速排序的划分与递归拼接、类型转换与运算符重载。",
+            explanation: "**原卷答案：C。按题目「错误的是」的问法，四项均存在问题。**\n\nA 把基准放在末尾，B 放在开头。正确顺序应是「排好的小段、基准、排好的大段」。C 的 `(vector<int>)pivot` 调用尺寸构造函数，例如 `pivot = 3` 得到三个 0。D 试图把 `int` 直接传给仅接受两个 `vector<int>` 的加法运算符，无法编译。\n\n原程序还重复划分两遍，并从下标 1 开始拼接，既可能递归不收敛，也会丢失元素。实现时应只划分一次，保留两段的全部元素，并用 `vector<int>{pivot}` 表示只含基准的向量。",
             tags: ["客观题", "单选题", "GESP5级", "快速排序", "分治", "递归"],
       "code": "vector<int> operator +(vector<int> lA, vector<int> lB)\n{\n    vector<int> lst;\n    for (int i = 1; i < lA.size(); i++)\n        lst.push_back(lA[i]);\n    for (int i = 1; i < lB.size(); i++)\n        lst.push_back(lB[i]);\n    return lst;\n}\n\nvector<int> qSort(vector<int> lst)\n{\n    if (lst.size() < 2) return lst;\n    int pivot = lst[0];\n    vector<int> less, greater;\n    for (int i = 1; i < lst.size(); i++)\n        if (lst[i] <= pivot) less.push_back(lst[i]);\n        else greater.push_back(lst[i]);\n    for (int i = 1; i < lst.size(); i++)\n        if (lst[i] <= pivot) less.push_back(lst[i]);\n        else greater.push_back(lst[i]);\n\n    return __________________________________________;\n}",
-      "reviewedBy": "AI · DeepSeek V4.1 Flash 初核 / GLM 5.3 Flash 独立复核",
-      "reviewedAt": "2026-11-07",
-      "reviewedFields": ["code","explanation","reviewedBy","reviewedAt"],
+            "reviewedBy": "AI · Codex 原卷争议复核",
+            "reviewedAt": "2026-11-29",
+            "reviewedFields": ["code","explanation","reviewedBy","reviewedAt","sourceIntegrity","examScoring","defectKind","integrityNote"],
+            "sourceIntegrity": "official-source-defect",
+            "examScoring": "excluded",
+            "defectKind": "multi-answer",
+            "integrityNote": "原卷给出 C，但四个选项都无法让原程序正确排序。",
         },
         {
             id: 8,

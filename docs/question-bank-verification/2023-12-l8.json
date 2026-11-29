@@ -944,7 +944,25 @@
       ],
       "sourceNotes": [
         "原卷第 6 页判 ×。找到根节点时只用一次比较，紧确量级为 Θ(1)，按考试惯例判 ×；如果将 O(log N) 只作宽松上界，Θ(1) 也满足它。保留两种口径并暂停计分。"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "ambiguous-statement",
+        "sourcePages": [
+          6
+        ],
+        "note": "答案表判错。查找最好为 Θ(1)，而 O(log N) 也可以作为宽松上界。"
+      }
     },
     {
       "id": 25,

@@ -37,6 +37,15 @@ test('revealed wrong answer is rose, including when the user answered option 0',
   });
 });
 
+test('revealed source defects excluded from scoring never show a correctness verdict', () => {
+  const q = { ...objective(0), sourceIntegrity: 'official-source-defect', examScoring: 'excluded' };
+  for (const answer of [0, 3]) {
+    const result = getQuestionNavStatus({ q, answer, revealed: true, isCurrent: false, questionNumber: 5 });
+    assert.equal(result.status, 'answered');
+    assert.equal(result.ariaLabel, '第 5 题，已作答');
+  }
+});
+
 test('answered but unrevealed keeps the old indigo tint and never leaks correctness', () => {
   const correctLooking = getQuestionNavStatus({
     q: objective(0),

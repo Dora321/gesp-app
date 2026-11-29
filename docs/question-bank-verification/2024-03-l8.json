@@ -839,7 +839,25 @@
       ],
       "sourceNotes": [
         "原卷第 5 页判 ×。矩阵 Prim 常见紧确界为 Θ(V²)，邻接表堆实现有其对应边数界；在连通图 E≥V−1 时，O(VE) 也可以是宽松上界。原卷未指定实现方式和上界口径，保留争议。"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "ambiguous-statement",
+        "sourcePages": [
+          5
+        ],
+        "note": "答案表判错；Prim 的复杂度取决于实现，逐轮扫描全部边可达 Θ(VE)。"
+      }
     },
     {
       "id": 22,

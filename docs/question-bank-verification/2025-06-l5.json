@@ -410,7 +410,27 @@
       ],
       "unresolved": [
         "保留原有争议/待审标记，模型结论不能自动解除"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "options",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 3,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          5
+        ],
+        "note": "本站展示存档版，答案为 D；后续官方版改写 C 并把答案改为 C，仍与题意冲突。"
+      }
     },
     {
       "id": 11,

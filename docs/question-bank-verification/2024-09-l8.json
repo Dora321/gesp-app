@@ -710,7 +710,24 @@
       "sourceNotes": [
         "原卷第 8 页把 B 的指数底数写成 (√5−1)/2，小于 1，无法描述调用次数的增长。正确底数为 (1+√5)/2。保留官方答案 B，登记选项公式与答案的冲突。"
       ],
-      "integrationNote": "原卷第 8 页把 B 的指数底数写成 (√5−1)/2，小于 1，无法描述调用次数的增长。正确底数为 (1+√5)/2。保留官方答案 B，登记选项公式与答案的冲突。"
+      "integrationNote": "原卷第 8 页把 B 的指数底数写成 (√5−1)/2，小于 1，无法描述调用次数的增长。正确底数为 (1+√5)/2。保留官方答案 B，登记选项公式与答案的冲突。",
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          8
+        ],
+        "note": "原卷选 B，但指数底数印反；四项按原文都不能给出正确的上界。"
+      }
     },
     {
       "id": 16,

@@ -220,18 +220,20 @@ test('restored official questions keep their source-backed content', async () =>
   }
 });
 
-test('official answer-key conflicts stay visible and excluded from scoring', async () => {
+test('official answer-key conflicts retain both source keys and are excluded from scoring', async () => {
   const paper = await getPaper('2025-06-l5');
   const question = paper.questions.find(item => item.id === 10);
 
   assert.equal(question.answer, 3);
   assert.equal(question.sourceIntegrity, 'answer-key-conflict');
-  assert.match(question.integrityNote, /CCF.*C.*存档版.*D/);
+  assert.equal(question.defectKind, 'answer-key-conflict');
+  assert.equal(question.examScoring, 'excluded');
+  assert.match(question.integrityNote, /CCF.*C.*D.*存档版/);
   assert.deepEqual(question.answerDispute, {
     currentOfficialKey: 2,
     archivedOfficialKey: 3,
     siteAnswer: 3,
-    status: 'unresolved',
+    status: 'editorial-adjudicated',
   });
 });
 

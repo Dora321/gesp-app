@@ -536,12 +536,16 @@ int main() {
             options: ["$O(n)$","$O(\\varphi^n),\\varphi=\\frac{\\sqrt5-1}{2}$","$O(2^n)$","无法正常结束。"],
             answer: 1,
             score: 2,
-            explanation: "**答案：按官方答案表为 B。**\n\n`fib_rcd` 只判断 `fib_rcd[n] > 0`，计算后没有写回数组，因此记忆化失效；调用次数满足 $T(n)=T(n-1)+T(n-2)$，增长阶为 $\\varphi^n$，其中 $\\varphi=(1+\\sqrt5)/2\\approx1.618$。\n\n但原卷选项 B 印成 $\\varphi=(\\sqrt5-1)/2\\approx0.618$，以小于 1 的底做指数会递减，与递归增长矛盾。该选项疑为符号笔误；答案字母 B 与选项内容存在冲突，需人工确认。",
+            explanation: "**原卷答案：B，公式有印刷错误。** 对从零初始化的缓存，程序只读缓存而没有写回，递归调用次数满足 $T(n)=T(n-1)+T(n-2)+\\Theta(1)$。紧确量级是 $\\Theta(\\varphi^n)$，其中 $\\varphi=(1+\\sqrt5)/2>1$。原卷 B 的底数 $(\\sqrt5-1)/2$ 小于 1。C 的 $O(2^n)$ 是一个较宽松的上界。",
             tags: ['复杂度分析', '递归'],
-      "reviewedBy": "AI · DeepSeek V4.1 Flash 初核 / GLM 5.3 Flash 独立复核",
-      "reviewedAt": "2026-11-07",
-      "sourcePage": 4,
-      "reviewedFields": ["options","explanation","question","reviewedBy","reviewedAt","sourcePage"]
+            "reviewedBy": "AI · Codex 原卷争议复核",
+            "reviewedAt": "2026-11-29",
+            "sourcePage": 4,
+            "reviewedFields": ["options","explanation","question","reviewedBy","reviewedAt","sourcePage","sourceIntegrity","examScoring","defectKind","integrityNote"],
+            "sourceIntegrity": "official-source-defect",
+            "examScoring": "excluded",
+            "defectKind": "answer-key-conflict",
+            "integrityNote": "原卷选 B，但把黄金比印成了它的倒数。C 只能给出宽松上界。"
         },
         {
             id: 15,

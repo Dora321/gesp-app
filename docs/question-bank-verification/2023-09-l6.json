@@ -204,7 +204,27 @@
       ],
       "unresolved": [
         "保留原有争议/待审标记，模型结论不能自动解除"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "options",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 0,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          2
+        ],
+        "note": "答案表印 A；按 C++ 的运算符重载与访问控制规则，应选 D。"
+      }
     },
     {
       "id": 6,

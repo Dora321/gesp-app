@@ -87,8 +87,8 @@ test('published progress distinguishes completed reviews from remaining source d
   const completed = resolveVerification(paperMeta['2026-03-l8']);
   assert.equal(completed.dimensions.explanation, 'verified');
   assert.equal(completed.status, 'verified');
-  const disputed = resolveVerification(paperMeta['2025-12-l8']);
-  assert.equal(disputed.dimensions.statement, 'partial');
+  const disputed = resolveVerification(paperMeta['2024-09-l8']);
+  assert.equal(disputed.dimensions.answer, 'partial');
   assert.equal(disputed.dimensions.referenceCode, 'verified');
   assert.equal(disputed.status, 'partial');
 });

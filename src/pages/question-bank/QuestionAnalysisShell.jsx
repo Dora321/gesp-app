@@ -14,7 +14,7 @@ import { resolveQuestionIndex } from '../../utils/examScoring';
 import { isProgrammingQuestion } from '../../utils/questionHelpers';
 import { getQuestionNavStatus } from '../../utils/questionNavStatus';
 import { buildQuestionContent, formatOptionDisplay, stripLeadingNumber } from '../../utils/questionTextFormatting';
-import { integrityNoticeTiming } from '../../utils/sourceIntegrity';
+import { integrityNoticeTiming, isScoringExcluded } from '../../utils/sourceIntegrity';
 import AnalysisTrustNotice from './AnalysisTrustNotice';
 import { AskQuestionButton, RelatedLessonLinks } from './QuestionStudyActions';
 
@@ -145,12 +145,13 @@ function QuestionSourceNotice({ question, revealed }) {
 }
 
 function ObjectiveChoices({ question, selected, revealed, onSelect, onReveal }) {
+    const showVerdict = revealed && !isScoringExcluded(question);
     return (
         <div className="space-y-3">
             {(question.options || []).map((option, index) => {
                 const picked = selected === index;
-                const correct = revealed && index === question.answer;
-                const wrong = revealed && picked && !correct;
+                const correct = showVerdict && index === question.answer;
+                const wrong = showVerdict && picked && !correct;
                 let tone = 'border-[var(--mw-rule)] hover:border-[var(--mw-ink)]';
                 if (correct) tone = 'border-[var(--mw-ok)] bg-[var(--mw-ok-tint)] text-[var(--mw-ok)]';
                 else if (wrong) tone = 'border-[var(--mw-err)] bg-[var(--mw-err-tint)] text-[var(--mw-err)]';
@@ -339,7 +340,7 @@ export default function QuestionAnalysisShell({
     let wrong = 0;
     if (subtitle) {
         for (const item of questions) {
-            if (isProgrammingQuestion(item) || !revealed[item.id]) continue;
+            if (isProgrammingQuestion(item) || isScoringExcluded(item) || !revealed[item.id]) continue;
             if (answers[item.id] === item.answer) correct += 1;
             else wrong += 1;
         }

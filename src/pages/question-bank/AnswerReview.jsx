@@ -3,6 +3,7 @@ import { CheckCircle2 } from 'lucide-react';
 import MarkdownRenderer from '../../components/MarkdownRenderer';
 import { resolveTopicTags } from '../../data/gesp/topics';
 import { formatOptionDisplay } from '../../utils/questionTextFormatting';
+import { isScoringExcluded } from '../../utils/sourceIntegrity';
 import { buildQuestionInsight, selectAnalysisView } from './analysisEngine';
 import AnalysisTrustNotice from './AnalysisTrustNotice';
 import { AskQuestionButton, RelatedLessonLinks } from './QuestionStudyActions';
@@ -31,7 +32,11 @@ export default function AnswerReview({
     const displayedAnalysis = analysisView.analysis;
     const hasAnswer = Number.isInteger(q.answer) && q.options?.[q.answer] !== undefined;
     const answered = given !== undefined && given !== null;
-    const isWrong = showGiven && answered && given !== q.answer;
+    const excluded = isScoringExcluded(q);
+    const isWrong = !excluded && showGiven && answered && given !== q.answer;
+    const verifiedLabel = answerVerified ? '已核验答案' : '题库答案（尚未完成核验）';
+    const recordedLabel = q.examScoring === 'excluded' ? '原卷答案表（不计分）' : '题库记录答案（不计分）';
+    const answerTone = excluded ? 'border-slate-200 bg-slate-50 text-slate-700' : 'border-green-200 bg-green-50 text-green-800';
 
     return (
         <div className="space-y-3" data-testid="answer-review">
@@ -46,9 +51,9 @@ export default function AnswerReview({
             {/* 答案速览 */}
             {hasAnswer && (
                 <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-green-200 bg-green-50 px-3 py-1.5 text-base font-bold text-green-800">
-                        <CheckCircle2 size={18} className="text-green-600" aria-hidden="true" />
-                        {answerVerified ? '已核验答案' : '题库答案（尚未完成核验）'}：{optionLetter(q.answer)}
+                    <span className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-base font-bold ${answerTone}`}>
+                        {!excluded && <CheckCircle2 size={18} className="text-green-600" aria-hidden="true" />}
+                        {excluded ? recordedLabel : verifiedLabel}：{optionLetter(q.answer)}
                     </span>
                     <MarkdownRenderer content={formatOptionDisplay(q.options[q.answer])} inline={true} className="text-base text-slate-700" />
                     {isWrong && (
