@@ -285,7 +285,7 @@ export const getIntegrityFieldErrors = (question, questionId = question?.id || '
   if (q.defectKind === 'out-of-scope' && q.examScoring !== 'counted') {
     errors.push(`[INTEGRITY] Q${questionId}: defectKind='out-of-scope' 必须搭配 examScoring='counted'`);
   }
-  if (['multi-answer', 'ub', 'non-compilable', 'self-contradictory'].includes(q.defectKind) && q.examScoring !== 'excluded') {
+  if (DEFECT_KINDS.includes(q.defectKind) && q.defectKind !== 'out-of-scope' && q.examScoring !== 'excluded') {
     errors.push(`[INTEGRITY] Q${questionId}: defectKind='${q.defectKind}' 必须搭配 examScoring='excluded'`);
   }
   if (q.sourceIntegrity === 'official-source-defect' && hasExplicitScoring(q) && !hasDefectKind) {

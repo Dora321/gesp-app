@@ -871,12 +871,11 @@
       "id": 23,
       "resolved": true,
       "dimensions": [
+        "statement",
         "answer",
         "explanation"
       ],
-      "blockedDimensions": [
-        "statement"
-      ],
+      "blockedDimensions": [],
       "official": 1,
       "sourcePages": [
         5
@@ -900,13 +899,11 @@
           "review": "解析指出随机化只能把退化概率降到极低、理论上仍可能 O(N²)，据此判定“完全避免退化”错误；与两种题面版本均自洽。"
         }
       },
-      "unresolved": [
-        "statement 尚无一致、完整的原卷核验结论",
-        "原卷第 5 页印为最坏 O(n log n)，现有题面为 O(N^2)。后半句的“完全避免退化”在两种版本中都不成立，两版判断均为错误。保留既有题面、答案与原卷差异待裁定。"
-      ],
+      "unresolved": [],
       "sourceNotes": [
-        "原卷第 5 页印为最坏 O(n log n)，现有题面为 O(N^2)。后半句的“完全避免退化”在两种版本中都不成立，两版判断均为错误。保留既有题面、答案与原卷差异待裁定。"
-      ]
+        "恢复第 5 页原题文字，答案仍为错误。原题两处错误正是判断考点。"
+      ],
+      "integrationNote": "2026-11-29 核对页图后恢复原卷题面，并补充最坏与期望时间复杂度的区别。保留上面的审校记录以便追溯改前差异。"
     },
     {
       "id": 24,
@@ -1075,18 +1072,7 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "id": 23,
-      "dimensions": [
-        "statement"
-      ],
-      "reasons": [
-        "statement 尚无一致、完整的原卷核验结论",
-        "原卷第 5 页印为最坏 O(n log n)，现有题面为 O(N^2)。后半句的“完全避免退化”在两种版本中都不成立，两版判断均为错误。保留既有题面、答案与原卷差异待裁定。"
-      ]
-    }
-  ],
+  "unresolved": [],
   "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2025-12-l8.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2025-12-l8.integration.json"

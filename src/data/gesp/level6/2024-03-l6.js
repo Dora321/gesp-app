@@ -959,11 +959,11 @@ Dog 自动拥有 eat()，实现代码复用，体现 is-a 关系。
             sourceUrl: `https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B43%E6%9C%88-C%2B%2B6%E7%BA%A7.pdf`,
             sourcePage: 5,
             sourcePages: [5],
-            reviewedAt: `2026-11-06`,
-            reviewedBy: `AI-Codex`,
+            reviewedAt: "2026-11-29",
+            reviewedBy: "AI · Codex 原卷争议复核",
             sourceVerified: true,
-            integrityNote: `ANSWER-DOUBT：原卷第5页题面为O(N)，答案表为×。未指定平均或最坏情形，而退化二叉搜索树最坏查找确为O(N)。保留原有answer=1，等待明确口径。`,
-            sourceIntegrity: `answer-key-conflict`,
+            integrityNote: "答案表判错。原题没有说明树形和所问的复杂度情形。",
+            sourceIntegrity: "official-source-defect",
             type: "judge",
             question: `二叉搜索树的查找操作的时间复杂度是 O(N)。`,
             options: [
@@ -972,12 +972,11 @@ Dog 自动拥有 eat()，实现代码复用，体现 is-a 关系。
             ],
             answer: 1,
             score: 2,
-            explanation: `**官方答案为错误。**
-
-原卷题面写的是O(N)，答案表标为×，这里保留这一答案并记录ANSWER-DOUBT。普通二叉搜索树的查找耗时由树高决定，平衡时为O(log N)，退化为链时最坏达到O(N)。
-
-因此不能把最坏O(N)本身说成错误，也不能将原卷的N擅自改成log N来配合答案。题目未说明平均、最坏或紧确量级口径，需保留这一疑问。`,
+            explanation: "**原卷答案：错误。** 二叉搜索树查找每次沿一个子结点继续，最坏耗时与树高同阶。平衡树的最坏查找为 $\\Theta(\\log N)$，普通二叉搜索树退化成链时可达 $\\Theta(N)$。原题未指定树形，也未说明是否讨论最坏情况或要求紧确界，因此仅据题干无法唯一判定。",
             tags: ['树与二叉树', '复杂度分析'],
+            "examScoring": "excluded",
+            "defectKind": "ambiguous-statement",
+            "reviewedFields": ["explanation","reviewedBy","reviewedAt","sourceIntegrity","examScoring","defectKind","integrityNote"],
         },
         {
             id: 24,

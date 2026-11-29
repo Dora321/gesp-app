@@ -613,7 +613,24 @@
       "integrationNote": "按第 4 页和一致转录补回 fib_rcd 代码。答案表和公式符号冲突留在逐题记录。",
       "sourceNotes": [
         "原卷第 4 页 B 项把 φ 印为 (√5−1)/2；递归增长率用到 (1+√5)/2，官方答案表仍为 B，保留原卷并登记答案维度争议。"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          4
+        ],
+        "note": "原卷选 B，但把黄金比印成了它的倒数；C 只能给出宽松上界。"
+      }
     },
     {
       "id": 15,

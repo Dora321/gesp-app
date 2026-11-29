@@ -116,9 +116,26 @@ function openIssueList(evidence) {
     return [...issues.values()];
 }
 
+export function editorialRulingFor(question) {
+    const ruling = question?.editorialRuling;
+    if (ruling?.status !== 'editorial-adjudicated' || ruling.decidedBy !== 'assistant'
+        || ruling.countsAsPassed !== false || !Array.isArray(ruling.dimensions)
+        || !Array.isArray(question.blockedDimensions) || ruling.dimensions.length === 0
+        || ruling.dimensions.some(dimension => typeof dimension !== 'string' || !dimension || !question.blockedDimensions.includes(dimension))) {
+        return undefined;
+    }
+    return ruling;
+}
+
 function uncoveredIssueDetails(id, evidence, rulings) {
     if (!evidence) return [];
-    const index = rulingIndex(rulings);
+    const editorialRulings = evidence.paperId === id && Array.isArray(evidence.questions)
+        ? evidence.questions.flatMap(question => {
+            const ruling = editorialRulingFor(question);
+            return ruling ? [{ ...ruling, paperId: id, questionId: question.id }] : [];
+        })
+        : [];
+    const index = rulingIndex([...(rulings || []), ...editorialRulings]);
     return openIssueList(evidence).map(issue => {
         const ruling = issue.synthetic ? undefined : index.get(rulingKey(id, issue.id));
         const covered = new Set(ruling?.dimensions || []);
@@ -180,7 +197,7 @@ export function inspectPaper(id, { entry = {}, evidence, rulings } = {}) {
     const disputes = evidenceComplete
         ? openIssueList(evidence).map(issue => ({ id: issue.id, dimensions: [...issue.dimensions] }))
         : [];
-    // 原卷争议经用户逐题逐维度裁定后，仅收束所在等级，不改写题目通过状态。
+    // 原卷争议逐题逐维度裁定后，仅收束所在等级，不改写题目通过状态。
     // 必须至少有一条匹配的裁定；没有未决项或仅有合成 issue 时不得凭空收束。
     if (recordedStatus === 'reviewed-with-open-issues' && evidenceComplete
         && uncovered.length === 0 && disputes.length > 0) {
@@ -195,15 +212,14 @@ export function inspectPaper(id, { entry = {}, evidence, rulings } = {}) {
         const reason = statusReason(recordedStatus);
         if (reason) problems.push(reason);
     }
-    if (recordedStatus === 'reviewed-with-open-issues' && evidenceComplete
-        && Array.isArray(rulings) && rulings.length > 0 && uncovered.length > 0) {
+    if (recordedStatus === 'reviewed-with-open-issues' && evidenceComplete) {
         for (const issue of uncovered) {
             if (issue.synthetic) {
-                problems.push('正式证据存在无题号的未决项，无法由用户裁定覆盖');
+                problems.push('正式证据存在无题号的未决项，无法由逐题裁定覆盖');
                 continue;
             }
             const dimensions = issue.uncoveredDimensions.length ? issue.uncoveredDimensions : issue.dimensions;
-            problems.push(`第${issue.id}题未决维度 ${dimensions.join('、') || '未标注'} 未被用户裁定覆盖`);
+            problems.push(`第${issue.id}题未决维度 ${dimensions.join('、') || '未标注'} 未被裁定覆盖`);
         }
     }
     problems.push(...evidenceProblems(id, evidence));

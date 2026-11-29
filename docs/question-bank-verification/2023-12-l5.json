@@ -220,7 +220,27 @@
       ],
       "unresolved": [
         "保留原有争议/待审标记，模型结论不能自动解除"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "options",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "counted",
+        "defectKind": "out-of-scope",
+        "sourcePages": [
+          1,
+          3
+        ],
+        "note": "填空处应选 B；前面摘除旧尾结点的代码可能解引用空指针。"
+      }
     },
     {
       "id": 6,
@@ -320,7 +340,25 @@
       "integrationNote": "按原卷恢复两段重复的收集循环，解析说明 C 的尺寸构造和 D 的重载失败。继续保留官方答案。",
       "sourceNotes": [
         "官方答案表为 C；原题按字面询问错误选项，而实际存在不止一个不成立的选项。原卷收集循环重复，且四种组合都无法使给出的代码成为正确排序实现。"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 2,
+        "examScoring": "excluded",
+        "defectKind": "multi-answer",
+        "sourcePages": [
+          1,
+          3,
+          4
+        ],
+        "note": "原卷给出 C，但四个选项都无法让原程序正确排序。"
+      }
     },
     {
       "id": 8,

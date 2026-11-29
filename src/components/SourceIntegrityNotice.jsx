@@ -19,6 +19,8 @@ const EXCLUDED_TITLES = {
     'ub': '原卷代码依赖未定义行为（不计分）',
     'non-compilable': '原卷代码无法编译（不计分）',
     'self-contradictory': '原卷题面自相矛盾（不计分）',
+    'answer-key-conflict': '原卷答案存在冲突（不计分）',
+    'ambiguous-statement': '原卷题意存在歧义（不计分）',
 };
 
 /**
@@ -55,9 +57,6 @@ export default function SourceIntegrityNotice({ status, note, defectKind, examSc
                 <div>
                     <div className="font-semibold">{EXCLUDED_TITLES[defectKind] || '本题原卷题面存在缺陷（不计分）'}</div>
                     {note && <div className="mt-0.5 text-xs leading-5 text-orange-900">{note}</div>}
-                    <div className="mt-1 text-xs text-orange-800">
-                        本题不计分，请以官方原卷为准。
-                    </div>
                 </div>
             </div>
         );

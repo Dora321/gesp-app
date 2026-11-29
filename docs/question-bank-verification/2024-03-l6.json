@@ -869,7 +869,25 @@
       ],
       "unresolved": [
         "保留原有争议/待审标记，模型结论不能自动解除"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "ambiguous-statement",
+        "sourcePages": [
+          5
+        ],
+        "note": "答案表判错；原题没有说明树形和所问的复杂度情形。"
+      }
     },
     {
       "id": 24,

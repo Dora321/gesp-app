@@ -347,10 +347,10 @@ C++ 类在定义成员变量时有严格的类型限制，不能包含「任意�
         {
             id: 5,
             verificationNote: `AI-Codex依据题面及已有代码核验推演并重写解析。`,
-            reviewedAt: `2026-11-06`,
-            reviewedBy: `AI-Codex`,
-            integrityNote: `ANSWER-DOUBT：原卷表为A，但A描述的编译错误确实存在，D对private成员的访问才是不成立的说法。保留原answer=0并停止计分。`,
-            sourceIntegrity: `answer-key-conflict`,
+            reviewedAt: "2026-11-29",
+            reviewedBy: "AI · Codex 原卷争议复核",
+            integrityNote: "答案表印 A。按 C++ 的运算符重载与访问控制规则，应选 D。",
+            sourceIntegrity: "answer-key-conflict",
             type: "single",
             question: `有关下面C++代码的说法，错误的是（ ）。\n\n\`\`\`cpp\n#include <iostream>\n#include <string>\nusing namespace std;\n\nclass MyStr {\n    string data;\npublic:\n    MyStr(string _data): data(_data) {}\n};\n\nint main() {\n    MyStr st("ABC");\n    cout << st << endl;\n    return 0;\n}\n\`\`\``,
             options: [
@@ -361,38 +361,11 @@ C++ 类在定义成员变量时有严格的类型限制，不能包含「任意�
             ],
             answer: 0,
             score: 2,
-            explanation: `**答案：不正确的是 A（官方答案判定为错误说法）**
-
-**核心解析：**
-本题考查 C++ 中类的定义、成员变量的访问控制、构造函数的调用以及流运算符重载等核心面向对象知识。
-
-题干中定义了一个类 \`MyStr\`，包含一个成员变量 \`data\`，以及一个带参数的公有构造函数 \`MyStr(string _data)\`。在 \`main\` 函数中，使用字符串字面量 \`"ABC"\` 实例化了对象 \`st\`，随后尝试通过 \`cout\` 输出对象 \`st\`。
-
-本题为反向选择题，要求选出“说法错误”的一项。按照 GESP 官方公布的标准答案，本题选 **A**。但需要特别指出的是，本题在实际 C++ 语法规则与考题官方口径之间存在一定出入：
-1. 在标准 C++ 中，由于 \`MyStr\` 类没有重载流插入运算符 \`operator<<\`，直接使用 \`cout << st\` 确实会引发编译错误（提示找不到匹配的 \`operator<<\` 运算符）；
-2. 成员变量 \`data\` 声明在 \`class MyStr\` 且位于 \`public:\` 之前，在 C++ 类中未加修饰符默认是 \`private\`（私有）成员，外部直接通过 \`st.data\` 访问同样会触发编译错误。
-官方答案将 A 认定为“错误说法”。备考时考生应以官方答案作为应试依据，同时务必理解各选项背后真正的 C++ 语法规则。
-
-**选项逐项分析：**
-- **A 代码 cout << st << endl; 会报错，因为没有为 MyStr 类重载 << 运算符。**：❌（官方答案判定为错误说法，即本题所选项）。官方答案将此项判定为错误描述。但在标准 C++ 实际编译环境下，自定义类对象若未重载 \`<<\`，直接通过 \`cout << st\` 输出确实会报错。本题严格遵循官方答案 A 计分。
-- **B 第 6 行代码的 data 是 MyStr 类的成员变量。**：✅ 说法符合事实。第 6 行定义的 \`string data;\` 声明在类体内部，属于 \`MyStr\` 类的成员变量（存储每个对象的数据）。
-- **C 代码 MyStr st("ABC"); 不会报错，将执行构造函数。**：✅ 说法符合事实。类中在 \`public\` 区域定义了带参构造函数 \`MyStr(string _data): data(_data) {}\`。语句 \`MyStr st("ABC");\` 创建对象时，字符串 \`"ABC"\` 隐式转换为 \`std::string\` 并成功调用该构造函数，完成对象初始化。
-- **D 代码 cout << st.data << endl; 可输出 ABC。**：✅（官方认定为正确说法）。官方答案将此项视作能正常获取并打印出类内数据的正确表述。在实际语法中，因 \`data\` 为私有成员，直接在类外通过 \`st.data\` 访问会报权限错误，但本题按官方判卷标准将其视作正确说法。
-
-**易错提醒：**
-- **类的默认访问权限**：C++ 中 \`class\` 内未显式指定修饰符的成员默认为 \`private\`（私有），类外无法通过对象直接用点运算符（\`.\`）访问；而 \`struct\` 的成员默认访问权限为 \`public\`（公有）。
-- **流运算符重载要求**：如果要让自定义类的对象能够直接使用 \`cout << obj\` 进行输出，通常需要在类外定义或在类内声明为友元函数（\`friend\`），提供 \`ostream& operator<<(ostream& os, const MyStr& obj)\` 的重载实现。
-
-**知识延伸：**
-若要让 \`cout << st\` 在 C++ 中合法输出，标准的重载方式为在类内声明友元重载函数：
-\`\`\`cpp
-friend ostream& operator<<(ostream& os, const MyStr& s) {
-    os << s.data;
-    return os;
-}
-\`\`\`
-通过重载流插入运算符，既可以在函数内部直接访问私有成员 \`s.data\`，又能够支持连续链式输出。`,
+            explanation: "**原卷答案：A。按代码判断，错误的是 D。**\n\nA 的说法成立：类没有为 `cout << st` 提供可用的输出运算符，因此代码不能编译。B 的 `data` 确为成员变量，C 的构造调用合法。D 想从 `main` 访问 `st.data`，但 `data` 位于 `class` 的默认私有区，不能直接访问。",
             tags: ['类', '运算符重载'],
+            "examScoring": "excluded",
+            "defectKind": "answer-key-conflict",
+            "reviewedFields": ["explanation", "reviewedBy", "reviewedAt", "examScoring", "defectKind", "integrityNote"],
         },
         {
             id: 6,

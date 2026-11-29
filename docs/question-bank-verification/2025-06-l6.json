@@ -449,7 +449,27 @@
       ],
       "unresolved": [
         "保留原有争议/待审标记，模型结论不能自动解除"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "options",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 0,
+        "examScoring": "excluded",
+        "defectKind": "non-compilable",
+        "sourcePages": [
+          1,
+          4
+        ],
+        "note": "原卷选 A，但四个选项的递归调用都没有传入必需的 result 参数。"
+      }
     },
     {
       "id": 12,

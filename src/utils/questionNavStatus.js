@@ -1,5 +1,6 @@
 // 仅用于答案已公开的解析模式导航，勿用于考试未交卷（避免提前泄题）。
 import { isProgrammingQuestion } from './questionHelpers.js';
+import { isScoringExcluded } from './sourceIntegrity.js';
 
 const UNANSWERED_CLASS = 'bg-white text-slate-600 border-slate-200';
 const ANSWERED_UNREVEALED_CLASS = 'bg-indigo-50 text-indigo-700 border-indigo-200';
@@ -48,7 +49,7 @@ export function getQuestionNavStatus({ q, answer, revealed, isCurrent, questionN
       status = 'unanswered';
       className = UNANSWERED_CLASS;
     }
-  } else if (revealed && hasAnswer) {
+  } else if (revealed && hasAnswer && !isScoringExcluded(q)) {
     if (answer === q?.answer) {
       status = 'correct';
       className = CORRECT_CLASS;
@@ -57,7 +58,7 @@ export function getQuestionNavStatus({ q, answer, revealed, isCurrent, questionN
       className = WRONG_CLASS;
     }
   } else if (hasAnswer) {
-    // 已作答但未揭晓答案：保留旧 indigo 浅色，不泄露对错。
+    // 尚未揭晓或不计分的题只标记为已作答。
     status = 'answered';
     className = ANSWERED_UNREVEALED_CLASS;
   } else {

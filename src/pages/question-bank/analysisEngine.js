@@ -1,3 +1,5 @@
+import { isScoringExcluded } from '../../utils/sourceIntegrity.js';
+
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export const getQuestionContent = (q) => {
@@ -380,7 +382,7 @@ export const buildRichAnalysis = (q, level) => {
  * - 'structured': the authored explanation parses into per-option reasons
  *   (or is a judge question), so buildRichAnalysis renders it.
  * - 'authored': an authored explanation exists but some option lines are
- *   missing; show the explanation verbatim instead of inventing reasons.
+ *   missing or the question is excluded from scoring; show the explanation verbatim.
  * - 'generic': no authored explanation at all; only then fall back to the
  *   topic-template study hint.
  *
@@ -389,6 +391,9 @@ export const buildRichAnalysis = (q, level) => {
  */
 export const selectAnalysisView = (q, level) => {
     const explanation = q?.explanation?.trim() || '';
+    if (explanation && isScoringExcluded(q)) {
+        return { mode: 'authored', analysis: null, explanation };
+    }
     const richAnalysis = buildRichAnalysis(q, level);
     if (!explanation || !richAnalysis) {
         return { mode: 'generic', analysis: buildGenericStudyHint(q, level), explanation };

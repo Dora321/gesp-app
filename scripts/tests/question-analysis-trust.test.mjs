@@ -4,6 +4,17 @@ import assert from 'node:assert/strict';
 import { getPaper } from '../../src/data/gesp/index.js';
 import { buildGenericStudyHint, buildRichAnalysis, selectAnalysisView } from '../../src/pages/question-bank/analysisEngine.js';
 
+test('an excluded judgment question uses its original explanation without grading by the source key', async () => {
+  const paper = await getPaper('2024-03-l8');
+  const question = paper.questions.find(item => item.id === 21);
+  assert.equal(question.examScoring, 'excluded');
+  assert.deepEqual(selectAnalysisView(question, 8), {
+    mode: 'authored',
+    analysis: null,
+    explanation: question.explanation,
+  });
+});
+
 test('getPaper exposes generated verification metadata to question pages', async () => {
   const verified = await getPaper('2024-03-l1');
   const partial = await getPaper('2026-03-l1');

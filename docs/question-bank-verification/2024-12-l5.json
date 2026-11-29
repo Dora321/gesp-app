@@ -732,7 +732,25 @@
           ],
           "sourcePage": 7
         }
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "multi-answer",
+        "sourcePages": [
+          1,
+          7,
+          8
+        ],
+        "note": "原卷选 B；C 给出的时间上界也成立。"
+      }
     },
     {
       "id": 16,

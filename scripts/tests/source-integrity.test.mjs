@@ -16,6 +16,8 @@ import {
     scoringSummary,
 } from '../../src/utils/sourceIntegrity.js';
 import { loadLevelTopics } from '../../src/data/gesp/topics.js';
+import { getPaper } from '../../src/data/gesp/index.js';
+import { resolveVerification } from '../../src/data/gesp/verificationModel.js';
 import { barrierForPaper, inspectPaper, isPaperPassed, loadUserRulings } from '../../scripts/lib/level-barrier.mjs';
 import os from 'node:os';
 
@@ -295,6 +297,55 @@ test('real user rulings close every open L1 and L2 paper and release L3, without
     const l3Barrier = barrierForPaper('2023-06-l3', { inventory: ids.map((id) => ({ id })).concat([{ id: '2023-06-l3' }]), papers, evidenceFor: evidence, rulings });
     assert.equal(l3Barrier.ready, true);
     assert.deepEqual(l3Barrier.blocked, []);
+});
+
+test('L5–L8 editorial decisions match live questions and close the remaining disputes', async () => {
+    let excludedCount = 0;
+    let countedCount = 0;
+    for (const file of fs.readdirSync(docs).filter(name => /-l[5-8]\.json$/.test(name))) {
+        const evidence = JSON.parse(fs.readFileSync(path.join(docs, file), 'utf8'));
+        const decided = evidence.questions?.filter(question => question.editorialRuling) || [];
+        if (decided.length === 0) continue;
+        const { paperId } = evidence;
+        const paper = await getPaper(paperId);
+        const entry = { status: 'reviewed-with-open-issues' };
+        assert.equal(inspectPaper(paperId, { entry, evidence }).closedByRuling, true, paperId);
+        assert.equal(isPaperPassed(entry, evidence), false, paperId);
+        const questions = decided.map(question => paper.questions.find(item => item.id === question.id));
+        const answers = {};
+        let expectedScore = 0;
+        for (const [index, record] of decided.entries()) {
+            const q = questions[index];
+            const ruling = record.editorialRuling;
+            const label = `${paperId} Q${record.id}`;
+            assert.equal(q.answer, ruling.officialAnswer, label);
+            assert.equal(q.examScoring, ruling.examScoring, label);
+            assert.equal(q.defectKind, ruling.defectKind, label);
+            assert.equal(hasSourceDefect(q), true, label);
+            assert.deepEqual(ruling.dimensions, record.blockedDimensions, label);
+            assert.equal(ruling.countsAsPassed, false, label);
+            const excluded = ruling.examScoring === 'excluded';
+            assert.equal(isHiddenFromMockExam(q), excluded, label);
+            answers[q.id] = q.answer;
+            if (excluded) excludedCount++;
+            else {
+                expectedScore += q.score;
+                countedCount++;
+            }
+        }
+        const result = scoreExam(questions, answers);
+        assert.equal(result.objectiveScoreTotal, expectedScore, paperId);
+        assert.equal(result.objectiveScore, expectedScore, paperId);
+    }
+    assert.equal(excludedCount, 13);
+    assert.equal(countedCount, 1);
+
+    const restored = await getPaper('2025-12-l8');
+    const quicksort = restored.questions.find(question => question.id === 23);
+    assert.match(quicksort.question, /O\(n\\log n\)/);
+    assert.equal(quicksort.answer, 1);
+    assert.equal(isScoringExcluded(quicksort), false);
+    assert.equal(resolveVerification(restored).status, 'verified');
 });
 
 test('loadUserRulings accepts user-adjudicated and rejects unknown statuses', () => {

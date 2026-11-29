@@ -468,11 +468,11 @@ A是父亲位置的计算式，C则是从1起编号时的左孩子公式。B的i
             sourceUrl: `https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B46%E6%9C%88-C%2B%2B6%E7%BA%A7.pdf`,
             sourcePage: 4,
             sourcePages: [4],
-            reviewedAt: `2026-11-06`,
-            reviewedBy: `AI-Codex`,
+            reviewedAt: "2026-11-29",
+            reviewedBy: "AI · Codex 原卷争议复核",
             sourceVerified: true,
-            integrityNote: `原卷函数有root与result两个形参，但四个选项中的递归调用都漏传result。保留官方答案A和原选项，解析说明预期遍历意图及编译缺陷。`,
-            sourceIntegrity: `official-source-defect`,
+            integrityNote: "原卷选 A，但四个选项的递归调用都没有传入必需的 result 参数。",
+            sourceIntegrity: "official-source-defect",
             type: "single",
 
 
@@ -485,12 +485,11 @@ A是父亲位置的计算式，C则是从1起编号时的左孩子公式。B的i
             ],
             answer: 0,
             score: 2,
-            explanation: `**官方答案为A。**
-
-按遍历意图，先记录root->val，再递归左、右子树，是根、左、右的先序DFS。B、C、D直接访问孩子的值，跳过当前根，而且孩子为空时会产生非法访问。
-
-原卷存在代码缺陷。dfs声明了root和result两个参数，但选项中的dfs(root->left)与dfs(root->right)均只给出一个参数，直接填入不能编译。完整实现应为dfs(root->left,result)与dfs(root->right,result)。这里保留原选项并注明缺陷。`,
+            explanation: "**原卷答案：A。** 按命题意图，先记录当前节点，再递归左子树和右子树，即先序遍历。原卷四项都漏传了 `result`，填入后均不能编译。A 中两次递归应分别写成 `dfs(root->left, result);` 和 `dfs(root->right, result);`。",
             tags: ['深度优先搜索', '树与二叉树'],
+            "examScoring": "excluded",
+            "defectKind": "non-compilable",
+            "reviewedFields": ["explanation","reviewedBy","reviewedAt","sourceIntegrity","examScoring","defectKind","integrityNote"],
         },
         {
             id: 12,

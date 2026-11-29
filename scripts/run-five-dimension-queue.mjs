@@ -237,7 +237,7 @@ if (!paused()) {
         if (barrier.ready) continue;
         const entry = state.papers[id] ||= {};
         if (!/blocked/.test(entry.status || '')) entry.status = 'waiting-coordinator';
-        entry.waitingReason = `L${barrier.level} 需要更低等级全部 verified 或经用户裁定收束`;
+        entry.waitingReason = `L${barrier.level} 需要更低等级全部 verified 或完成逐题裁定`;
         entry.waitingFor = barrier.blocked.map(item => ({ id: item.id, level: item.level, status: item.status, problems: item.problems }));
         entry.waitingAt = new Date().toISOString();
         waiting.push({ id, blockedBy: entry.waitingFor.map(item => item.id) });

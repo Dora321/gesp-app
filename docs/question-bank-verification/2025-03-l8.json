@@ -921,7 +921,26 @@
       ],
       "sourceNotes": [
         "原卷第 7 页答案表判 ×，第 8 页题干写「平衡二叉树」。若含二叉搜索树有序性，最坏查找可为 Θ(log N)；若只保证树高平衡而不保证键有序，最坏需 Θ(N)。保留术语歧义。"
-      ]
+      ],
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-11-29",
+        "countsAsPassed": false,
+        "dimensions": [
+          "statement",
+          "answer",
+          "explanation"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "ambiguous-statement",
+        "sourcePages": [
+          7,
+          8
+        ],
+        "note": "答案表判错；平衡二叉树是否也具有搜索树的键有序性，会改变最坏查找复杂度。"
+      }
     },
     {
       "id": 23,
