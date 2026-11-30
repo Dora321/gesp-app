@@ -28,7 +28,7 @@ try {
     await page.goto(`${base}/level${level}`);
     const roadmap = page.getByRole('region', { name: '上机与备考路线', exact: true });
     await roadmap.waitFor();
-    assert.equal(await roadmap.getByRole('link').count(), level <= 3 ? 16 : 4);
+    assert.equal(await roadmap.getByRole('link').count(), cppProgrammingExercises.filter(item => item.level === level).length);
     await roadmap.getByRole('link').first().click();
     await page.getByRole('region', { name: '本课上机练习', exact: true }).waitFor();
   }
