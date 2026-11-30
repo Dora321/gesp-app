@@ -233,7 +233,7 @@ export default function CppL3Lesson8() {
     return (
         <CppLessonShell
             lessonNumber={8}
-            lessonTitle="字符串进阶操作"
+            lessonTitle="字符串查找、截取与替换 (find/substr)"
             lessonSubtitle="统计、转换、查找、截取、替换与分割"
             accent="rose"
             levelTitle="C++ 高阶"

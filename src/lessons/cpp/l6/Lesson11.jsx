@@ -125,7 +125,7 @@ export default function CppL6Lesson11() {
     return (
         <CppLessonShell
             lessonNumber={11}
-            lessonTitle="记忆的魔法 (DP 基础)"
+            lessonTitle="一维动态规划基础：状态定义与转移"
             lessonSubtitle="把递归思路整理成表格"
             accent="blue"
             levelTitle="C++ 大师"

@@ -290,7 +290,7 @@ export default function Lesson15() {
     return (
         <CppLessonShell
             lessonNumber={15}
-            lessonTitle="易错题诊疗室"
+            lessonTitle="八级高频易错点与图论/组合计数辨析"
             lessonSubtitle="八级最常见的不是「不会算法」，是「没看出该用哪个模型」"
             accent="red"
             levelTitle="C++ 提高"

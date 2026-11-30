@@ -169,7 +169,7 @@ export default function CppL3Lesson10() {
     return (
         <CppLessonShell
             lessonNumber={10}
-            lessonTitle="系统枚举 (枚举法)"
+            lessonTitle="枚举算法与搜索空间降维"
             lessonSubtitle="系统地试完所有可能"
             accent="rose"
             levelTitle="C++ 高阶"

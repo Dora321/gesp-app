@@ -188,7 +188,7 @@ const buildCppL4LessonSupport = createSequentialCourseSupport(cppL4Course, {
   nextReasons: nextReasonByLesson,
   practiceLinksById: practiceByLesson,
   reviewTasksById: reviewTasksByLesson,
-  entry: ({ current }) => ({ title: '第 16 课：全真模拟与避坑', path: '/lesson/3/16', reason: previousReasonByLesson[current.id] }),
+  entry: ({ current }) => ({ title: '第 16 课：三级全真模拟与综合复盘', path: '/lesson/3/16', reason: previousReasonByLesson[current.id] }),
   exit: ({ current }) => ({ title: 'GESP C++ 四级总览', path: '/level4', reason: nextReasonByLesson[current.id] }),
 });
 

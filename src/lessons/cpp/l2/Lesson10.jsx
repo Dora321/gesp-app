@@ -187,7 +187,7 @@ export default function CppL2Lesson10() {
     return (
         <CppLessonShell
             lessonNumber={10}
-            lessonTitle="数字拆拆看 (数位)"
+            lessonTitle="多位数位拆解与回文数构造"
             lessonSubtitle="用取余和整除把一个数一位位拆开"
             accent="emerald"
             sections={sections}

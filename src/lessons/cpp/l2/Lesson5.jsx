@@ -183,7 +183,7 @@ export default function CppL2Lesson5() {
     return (
         <CppLessonShell
             lessonNumber={5}
-            lessonTitle="嵌套循环基础"
+            lessonTitle="多层嵌套循环与执行次数分析"
             lessonSubtitle="L2 核心能力：把二维过程拆成行与列"
             accent="indigo"
             sections={sections}

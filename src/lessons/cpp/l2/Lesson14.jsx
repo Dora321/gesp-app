@@ -131,7 +131,7 @@ export default function CppL2Lesson14() {
         <CppLessonShell
             prerequisites={['已完成模拟算法实战 1', '会用嵌套循环处理二维过程', '会在模拟中及时打印中间结果排错']}
             lessonNumber={14}
-            lessonTitle="模拟算法实战 2"
+            lessonTitle="过程模拟实战（二）：周期与边界"
             lessonSubtitle="多个变量一起变化时，先稳住顺序"
             accent="emerald"
             sections={sections}

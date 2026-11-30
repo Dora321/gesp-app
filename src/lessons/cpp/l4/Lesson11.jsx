@@ -146,7 +146,7 @@ export default function CppL4Lesson11() {
     return (
         <CppLessonShell
             lessonNumber={11}
-            lessonTitle="挑选最小的：选择排序"
+            lessonTitle="选择排序与三种基础排序对比"
             lessonSubtitle="每轮挑出目标元素放到固定位置"
             accent="indigo"
             levelTitle="C++ 资深"

@@ -202,7 +202,7 @@ export default function CppL2Lesson4() {
     return (
         <CppLessonShell
             lessonNumber={4}
-            lessonTitle="神奇的开关 (Switch)"
+            lessonTitle="switch-case 分支与穿透控制"
             lessonSubtitle="case / break / default 三件套"
             accent="indigo"
             sections={sections}

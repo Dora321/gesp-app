@@ -1,154 +1,116 @@
-import {
-    cppL1Lessons, cppL2Lessons, cppL3Lessons, cppL4Lessons,
-    cppL5Lessons, cppL6Lessons, cppL7Lessons, cppL8Lessons,
-} from './cppLessonTitles.js';
+import { getCppLesson } from './cppLessonIndex.js';
+import { getRelatedTagsForLesson, topicLessonMap } from './gesp/topicLessonMap.js';
+import { normalizeTopicTags } from './gesp/topicTaxonomy.js';
 
-// 按级别和课次排列。课名取自目录，考点按互动课实际讲解内容匹配。
-const courses = [
-    [cppL1Lessons, {
-        1: ['计算机基础', '操作系统', '编程环境', '开发环境', '基础语法'],
-        2: ['变量与标识符', '变量初始化'],
-        3: ['算术运算', '运算符', '表达式', '奇偶判断'],
-        4: ['数据类型', '类型转换', '浮点数', '浮点运算', 'sizeof'],
-        5: ['赋值'],
-        6: ['输入输出'],
-        7: ['比较运算', '逻辑运算', '逻辑判断', '数学逻辑'],
-        8: ['条件判断'],
-        10: ['循环'],
-        13: ['数位处理'],
-        15: ['质数判定', '因数', '约数'],
-        16: ['C++综合'],
-    }],
-    [cppL2Lessons, {
-        1: ['计算机基础', '网络基础'],
-        2: ['字符与ASCII', '编码'],
-        3: ['类型转换', '算术运算', '表达式', '浮点运算'],
-        4: ['条件判断'],
-        5: ['嵌套循环', '循环'],
-        6: ['图形绘制'],
-        7: ['流程图', '等价变换'],
-        8: ['数学函数', '浮点数'],
-        9: ['质数判定'],
-        10: ['数位处理', '回文数'],
-        11: ['因数', '约数'],
-        12: ['数组', '顺序查找'],
-        13: ['模拟', '变量追踪'],
-        15: ['边界分析', '程序分析'],
-    }],
-    [cppL3Lessons, {
-        1: ['进制转换', '二进制'],
-        2: ['补码', '编码'],
-        3: ['位运算', '按位取反', '异或'],
-        5: ['数组'],
-        6: ['前缀和'],
-        7: ['字符串'],
-        8: ['substr'],
-        9: ['字符数组'],
-        10: ['枚举', '算法思维'],
-        11: ['模拟'],
-        13: ['图形绘制', '嵌套循环'],
-    }],
-    [cppL4Lessons, {
-        1: ['函数', '默认参数'],
-        2: ['参数传递', '作用域'],
-        3: ['数组内存'],
-        4: ['递归', '递归树'],
-        5: ['指针'],
-        7: ['结构体'],
-        8: ['二维数组'],
-        9: ['冒泡排序'],
-        10: ['插入排序'],
-        11: ['选择排序', '排序算法'],
-        12: ['递推', '斐波那契'],
-        13: ['文件操作'],
-        14: ['异常处理', '复杂度分析'],
-    }],
-    [cppL5Lessons, {
-        1: ['筛法', '线性筛', '质数判定'],
-        2: ['数论', '最大公约数', '最小公倍数', 'GCD', 'LCM'],
-        3: ['高精度', '高精度加法', '高精度减法'],
-        4: ['高精度乘法', '高精度除法'],
-        5: ['质因数分解', '唯一分解定理'],
-        6: ['链表', '线性表', '内存管理'],
-        8: ['双向链表', '循环链表'],
-        9: ['约瑟夫环', '模拟'],
-        10: ['二分查找', '二分答案'],
-        11: ['分治', '排序算法', '归并排序', '双指针'],
-        12: ['贪心'],
-        13: ['递归', '记忆化搜索'],
-        14: ['复杂度分析', '递归树'],
-        15: ['边界分析'],
-    }],
-    [cppL6Lessons, {
-        1: ['树与二叉树'],
-        2: ['二叉树遍历', '遍历'],
-        3: ['哈夫曼编码', '哈夫曼树', '堆', '编码'],
-        4: ['广度优先搜索', 'BFS', '队列'],
-        5: ['深度优先搜索', 'DFS', '泛洪', '回溯'],
-        6: ['面向对象', '类', '构造函数', '封装'],
-        7: ['继承', '访问控制'],
-        8: ['虚函数', '多态'],
-        9: ['格雷编码', '格雷码', '递推'],
-        10: ['栈', '队列'],
-        11: ['动态规划', '线性DP'],
-        12: ['背包', '0/1 背包', '滚动数组'],
-        13: ['完全背包'],
-        14: ['网格路径 DP'],
-        15: ['边界分析'],
-    }],
-    [cppL7Lessons, {
-        1: ['复杂度分析', '递归树'],
-        2: ['树与二叉树', '二叉树遍历', '遍历', '栈'],
-        3: ['二叉搜索树', '二叉排序树'],
-        4: ['哈希表', 'STL容器'],
-        5: ['图论'],
-        6: ['图的遍历', '深度优先搜索', 'DFS'],
-        7: ['广度优先搜索', 'BFS', '最短路'],
-        9: ['动态规划', '线性DP', '最长公共子序列'],
-        10: ['背包', '多重背包', '分组背包'],
-        11: ['面向对象', '类', '静态成员', '内存管理', '析构函数'],
-        12: ['虚函数', '继承', '多态'],
-        13: ['命名空间'],
-        14: ['排序算法', '稳定性', '快速排序'],
-    }],
-    [cppL8Lessons, {
-        1: ['排列组合', '组合数学'],
-        2: ['杨辉三角'],
-        3: ['概率与期望'],
-        4: ['面向对象', '类', '内存管理'],
-        5: ['运算符重载'],
-        6: ['图论'],
-        7: ['最短路'],
-        8: ['最小生成树'],
-        9: ['动态规划', '区间DP', '树形DP'],
-        10: ['数论', '质数判定', '筛法', '线性筛', '最大公约数', 'GCD', '快速幂', '质因数分解', '唯一分解定理'],
-        11: ['进制转换', '二进制', '位运算'],
-        12: ['复杂度分析'],
-        13: ['分治', '递归', '逆序对', '归并排序', '快速排序'],
-        14: ['指针', '异常处理', 'C++综合'],
-    }],
-];
+export { getRelatedTagsForLesson };
+
+// 考点 → 课次的权威数据源是 src/data/gesp/topicLessonMap.js（与课号目录一起维护），
+// 这里不再重复一份「课号 → 考点」表，避免双份课号表各自漂移。
+// 本文件只补充权威表未覆盖到的细粒度子考点 / 同义别名，格式：考点 → [[级别, 课号], ...]。
+const EXTRA_TOPIC_LESSONS = {
+    // 一级
+    '操作系统': [[1, 1]],
+    'sizeof': [[1, 4]],
+    '数学逻辑': [[1, 7]],
+    '因数': [[1, 15], [2, 11]],
+    '约数': [[1, 15], [2, 11]],
+    // 二级
+    '表达式': [[2, 3]],
+    '浮点运算': [[2, 3]],
+    '等价变换': [[2, 7]],
+    '浮点数': [[2, 8]],
+    // 三级
+    '前缀和': [[3, 6]],
+    // 五级
+    '最大公约数': [[5, 2], [8, 10]],
+    '最小公倍数': [[5, 2]],
+    'GCD': [[5, 2], [8, 10]],
+    'LCM': [[5, 2]],
+    '高精度加法': [[5, 3]],
+    '高精度减法': [[5, 3]],
+    '高精度乘法': [[5, 4]],
+    '高精度除法': [[5, 4]],
+    '质因数分解': [[5, 5], [8, 10]],
+    '唯一分解定理': [[5, 5], [8, 10]],
+    '循环链表': [[5, 8]],
+    '约瑟夫环': [[5, 9]],
+    '二分答案': [[5, 10]],
+    '双指针': [[5, 11]],
+    '记忆化搜索': [[5, 13]],
+    // 六级
+    '二叉树遍历': [[6, 2], [7, 2]],
+    '哈夫曼树': [[6, 3]],
+    'BFS': [[6, 4], [7, 7]],
+    'DFS': [[6, 5], [7, 6]],
+    '回溯': [[6, 5]],
+    '构造函数': [[6, 6]],
+    '封装': [[6, 6]],
+    '继承': [[6, 7]],
+    '访问控制': [[6, 7]],
+    '虚函数': [[6, 8]],
+    '多态': [[6, 8]],
+    '格雷码': [[6, 9]],
+    '线性DP': [[6, 11], [7, 9]],
+    '背包': [[6, 12], [7, 10]],
+    '0/1 背包': [[6, 12]],
+    '滚动数组': [[6, 12]],
+    '完全背包': [[6, 13]],
+    '网格路径 DP': [[6, 14]],
+    // 七级
+    '二叉排序树': [[7, 3]],
+    '最短路': [[7, 7]],
+    '最长公共子序列': [[7, 9]],
+    '多重背包': [[7, 10]],
+    '分组背包': [[7, 10]],
+    '析构函数': [[7, 11]],
+    // 七、八级
+    '内存管理': [[7, 11]],
+    '快速排序': [[7, 14], [8, 13]],
+    '归并排序': [[8, 13]],
+    '逆序对': [[8, 13]],
+    'C++综合': [[8, 14]],
+    // 八级
+    '区间DP': [[8, 9]],
+    '树形DP': [[8, 9]],
+    '筛法': [[8, 10]],
+    '线性筛': [[8, 10]],
+};
 
 const lessonsByTopic = new Map();
 
-for (const [index, [lessons, topicsByLesson]] of courses.entries()) {
-    const level = index + 1;
-    for (const { id: lessonId, title } of lessons) {
-        const tags = topicsByLesson[lessonId];
-        if (!tags) continue;
-        const target = { level, lessonId, title, path: `/lesson/${level}/${lessonId}` };
+const register = (tag, lesson) => {
+    if (!lessonsByTopic.has(tag)) lessonsByTopic.set(tag, new Map());
+    const matches = lessonsByTopic.get(tag);
+    if (!matches.has(lesson.level)) matches.set(lesson.level, lesson);
+};
 
-        for (const tag of tags) {
-            if (!lessonsByTopic.has(tag)) lessonsByTopic.set(tag, new Map());
-            const matches = lessonsByTopic.get(tag);
-            if (!matches.has(level)) matches.set(level, target);
-        }
+// 权威表：src/data/gesp/topicLessonMap.js 里与课号目录一起维护的规范考点。
+for (const [tag, lessons] of topicLessonMap) {
+    for (const lesson of lessons) register(tag, lesson);
+}
+
+// 细粒度别名：权威表没有的子考点，按旧目录登记；同级别冲突时以权威表为准。
+for (const [tag, targets] of Object.entries(EXTRA_TOPIC_LESSONS)) {
+    for (const [level, lessonId] of targets) {
+        const found = getCppLesson(level, lessonId);
+        if (found) register(tag, { level: found.level, lessonId: found.id, title: found.title, path: found.path });
     }
 }
 
+// 兜底：先把标签归一化成规范考点，再查一次（包含权威表与别名表）。
+const findMatches = (tag) => {
+    const exact = lessonsByTopic.get(tag);
+    if (exact) return exact;
+    for (const normalized of normalizeTopicTags([tag])) {
+        const matches = lessonsByTopic.get(normalized);
+        if (matches) return matches;
+    }
+    return null;
+};
+
 export function resolveLessonForTopic(level, tag) {
     if (typeof tag !== 'string') return null;
-    const matches = lessonsByTopic.get(tag.trim());
+    const matches = findMatches(tag.trim());
     // 各级按顺序登记，首项就是该考点最早开设的课次。
     return matches?.get(Number(level)) ?? matches?.values().next().value ?? null;
 }

@@ -126,7 +126,7 @@ export default function CppL6Lesson6() {
     return (
         <CppLessonShell
             lessonNumber={6}
-            lessonTitle="类的蓝图 (封装/构造)"
+            lessonTitle="面向对象基础：类封装与构造/析构函数"
             lessonSubtitle="把数据和操作放在一起"
             accent="teal"
             levelTitle="C++ 大师"

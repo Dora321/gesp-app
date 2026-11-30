@@ -99,7 +99,7 @@ export default function CppL5Lesson15() {
         <CppLessonShell
             prerequisites={['会用链表、递归和排序解题', '会读懂题目给出的数据范围', '会把大问题拆成小函数']}
             lessonNumber={15}
-            lessonTitle="编程题专项训练"
+            lessonTitle="五级高频易错点与高精/二分边界辨析"
             lessonSubtitle="从题面信号到算法选择"
             accent="emerald"
             levelTitle="C++ 专家"

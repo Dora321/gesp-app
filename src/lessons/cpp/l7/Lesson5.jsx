@@ -189,7 +189,7 @@ export default function Lesson5() {
     return (
         <CppLessonShell
             lessonNumber={5}
-            lessonTitle="图的存储：邻接表与邻接矩阵"
+            lessonTitle="图的建模：邻接矩阵、邻接表与度数性质"
             lessonSubtitle="稀疏用表、稠密用矩阵——先看数据范围再决定"
             accent="blue"
             levelTitle="C++ 冲刺"

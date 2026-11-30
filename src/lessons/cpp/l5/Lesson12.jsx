@@ -141,7 +141,7 @@ export default function CppL5Lesson12() {
     return (
         <CppLessonShell
             lessonNumber={12}
-            lessonTitle="眼下的最优 (贪心策略)"
+            lessonTitle="贪心策略与区间调度/排序证明"
             lessonSubtitle="每一步选择当前最优，但要能说明为什么"
             accent="amber"
             levelTitle="C++ 专家"

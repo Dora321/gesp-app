@@ -141,7 +141,7 @@ export default function CppL6Lesson12() {
     return (
         <CppLessonShell
             lessonNumber={12}
-            lessonTitle="背包问题 (0/1 背包)"
+            lessonTitle="0/1 背包模型与滚动数组降维"
             lessonSubtitle="每件物品选或不选"
             accent="amber"
             levelTitle="C++ 大师"

@@ -93,7 +93,7 @@ export default function CppL3Lesson15() {
         <CppLessonShell
             prerequisites={['会用数组存一批数据', '会组合循环、分支和函数解题', '会用样例验证自己的思路']}
             lessonNumber={15}
-            lessonTitle="综合逻辑挑战"
+            lessonTitle="三级高频易错点与位运算/下标辨析"
             lessonSubtitle="把三级工具组合成完整解法"
             accent="rose"
             levelTitle="C++ 高阶"

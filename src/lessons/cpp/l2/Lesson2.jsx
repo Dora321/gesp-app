@@ -776,7 +776,7 @@ export default function App() {
         <LegacyCppLessonShell
             prerequisites={['知道 char 保存单个字符，能读入并输出英文字母', '会用 int 做加减法', '能区分单引号字符与双引号字符串']}
             lessonNumber={2}
-            lessonTitle="字符的密码 (ASCII)"
+            lessonTitle="字符类型与 ASCII 编码运算"
             levelLabel="二级趣味课堂"
             accent="bluePurple"
             sections={sections}

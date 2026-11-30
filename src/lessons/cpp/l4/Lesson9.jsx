@@ -232,7 +232,7 @@ export default function CppL4Lesson9() {
         <CppLessonShell
             prerequisites={['会用数组存储并遍历一批数据', '会写嵌套循环', '会交换两个变量的值']}
             lessonNumber={9}
-            lessonTitle="排队的智慧：冒泡排序"
+            lessonTitle="冒泡排序原理、实现与交换计数"
             lessonSubtitle="用相邻交换把最大值一轮轮送到队尾"
             accent="indigo"
             levelTitle="C++ 资深"

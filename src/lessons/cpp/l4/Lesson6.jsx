@@ -118,7 +118,7 @@ export default function CppL4Lesson6() {
     return (
         <CppLessonShell
             lessonNumber={6}
-            lessonTitle="指针与数组的纠葛"
+            lessonTitle="指针运算与数组内存布局"
             lessonSubtitle="理解数组名、地址偏移和函数参数"
             accent="indigo"
             levelTitle="C++ 资深"

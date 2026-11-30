@@ -10,10 +10,10 @@ const LEVEL_FOCUS = {
   2: '循环嵌套、数学判断与过程模拟',
   3: '数组、字符串与基础算法',
   4: '指针、结构体、函数与排序递推',
-  5: '链表、递归、素数筛与复杂度分析',
-  6: '树与二叉树、栈队列、动态规划与图的遍历',
-  7: '高级数据结构、图论算法与复杂度推导',
-  8: '综合算法、面向对象与竞赛级问题建模',
+  5: '初等数论、素数筛法、高精度运算、链表与二分分治贪心',
+  6: '树与二叉树、哈夫曼编码、BFS/DFS 搜索、面向对象与一维动态规划',
+  7: '图论存储与遍历、搜索剪枝、二维动态规划、二叉搜索树与哈希表',
+  8: '计数原理与杨辉三角、Dijkstra/Floyd 最短路、最小生成树、区间/树形 DP 与快速幂',
 };
 
 // GitHub Pages 的静态 shell 是「路由/index.html」，所以 /question-bank 会被 301 到
@@ -89,6 +89,27 @@ export const lessonRouteMeta = (level, lessonId, lesson) => (lesson ? {
   title: `${lesson.title} · GESP C++ ${level}级第${lessonId}课`,
   description: `GESP C++ ${level}级第 ${lessonId} 课「${lesson.title}」互动讲解：预测验证、动手练习与离开前的掌握自查。`,
 } : null);
+
+// Python 基础与项目实战课逐节给独立标题，避免几十条 /python/* 路由共用同一句元信息。
+// 课程目录由调用方传入（构建期静态 import、浏览器里按需动态 import），
+// 和 lessonRouteMeta 一样不把目录压进首屏入口包。
+export const pythonRouteMeta = (pathname, { pythonFoundationLessons = [], pythonProjects = [] } = {}) => {
+  const foundation = pythonFoundationLessons.find((item) => item.path === pathname);
+  if (foundation) {
+    return {
+      title: `Python 基础 · ${foundation.title}`,
+      description: `Python 基础互动课程「${foundation.title}」（${foundation.roleLabel || '基础篇'}）：可视化讲解、代码追踪与课内上机练习。`,
+    };
+  }
+  const project = pythonProjects.find((item) => item.path === pathname);
+  if (project) {
+    return {
+      title: `Python 项目实战 · ${project.title}`,
+      description: `Python 进阶实战项目「${project.title}」（${project.track || '项目篇'}）：从需求拆解到完整可运行作品。`,
+    };
+  }
+  return null;
+};
 
 export const withSiteMeta = (meta, pathname) => ({
   ...meta,

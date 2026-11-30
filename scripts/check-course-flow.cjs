@@ -41,7 +41,7 @@ function assert(condition, message) {
 function extractCppCatalogLessonIds(sectionId, level) {
   const catalog = read('src/components/LessonCatalog.jsx');
   const sectionMatch = catalog.match(
-    new RegExp(`id: '${sectionId}',[\\s\\S]*?lessons: toCppLessons\\(${level}, \\[([\\s\\S]*?)\\]\\)`)
+    new RegExp(`id: '${sectionId}',[\\s\\S]*?lessons: toCppLessons\\(${level}, cppL${level}Lessons\\)`)
   );
 
   if (!sectionMatch) {
@@ -49,8 +49,13 @@ function extractCppCatalogLessonIds(sectionId, level) {
     return [];
   }
 
-  const lessonCount = [...sectionMatch[1].matchAll(/'[^']+'/g)].length;
-  return Array.from({ length: lessonCount }, (_, index) => index + 1);
+  const titles = read('src/data/cppLessonTitles.js');
+  const listMatch = titles.match(new RegExp(`export const cppL${level}Lessons = \\[([\\s\\S]*?)\\n\\];`));
+  if (!listMatch) {
+    fail(`cppLessonTitles.js is missing cppL${level}Lessons.`);
+    return [];
+  }
+  return [...listMatch[1].matchAll(/\{ id: (\d+),/g)].map((match) => Number(match[1]));
 }
 
 function extractUnavailableLessonIds(sectionId) {
@@ -352,12 +357,12 @@ function assertCatalogSubjectCopy() {
     'LessonCatalog should track only unavailable lesson exceptions.'
   );
   assert(
-    /function toCppLessons\(level, titles\)/.test(catalog),
-    'LessonCatalog should generate C++ lesson ids and paths from level and title lists.'
+    /function toCppLessons\(level, lessons\)/.test(catalog) && catalog.includes("from '../data/cppLessonTitles'"),
+    'LessonCatalog should generate C++ lesson ids and paths from the shared cppLessonTitles lists.'
   );
-  for (let level = 1; level <= 6; level += 1) {
+  for (let level = 1; level <= 8; level += 1) {
     assert(
-      catalog.includes(`lessons: toCppLessons(${level}, [`),
+      catalog.includes(`lessons: toCppLessons(${level}, cppL${level}Lessons)`),
       `LessonCatalog should generate C++ level ${level} lessons with toCppLessons.`
     );
   }

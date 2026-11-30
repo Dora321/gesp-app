@@ -211,7 +211,7 @@ export default function CppL2Lesson9() {
     return (
         <CppLessonShell
             lessonNumber={9}
-            lessonTitle="质数侦探 (Prime)"
+            lessonTitle="质数判定优化与枚举范围剪枝"
             lessonSubtitle="用因数视角判断一个数是否孤独"
             accent="blue"
             sections={sections}

@@ -122,7 +122,7 @@ export default function CppL4Lesson1() {
     return (
         <CppLessonShell
             lessonNumber={1}
-            lessonTitle="代码的积木：自定义函数"
+            lessonTitle="自定义函数声明、定义与调用"
             lessonSubtitle="把复杂程序拆成可复用的小模块"
             accent="indigo"
             levelTitle="C++ 资深"

@@ -128,7 +128,7 @@ export default function CppL4Lesson4() {
     return (
         <CppLessonShell
             lessonNumber={4}
-            lessonTitle="递归初探 (函数调用自己)"
+            lessonTitle="递归函数基础与调用栈追踪"
             lessonSubtitle="把大问题拆成同类小问题"
             accent="indigo"
             levelTitle="C++ 资深"

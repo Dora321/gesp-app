@@ -139,7 +139,7 @@ export default function CppL5Lesson1() {
     return (
         <CppLessonShell
             lessonNumber={1}
-            lessonTitle="素数大筛选 (埃氏/线性)"
+            lessonTitle="素数筛法：埃氏筛与欧拉线性筛"
             lessonSubtitle="从一个个试除升级到批量预处理"
             accent="amber"
             levelTitle="C++ 专家"

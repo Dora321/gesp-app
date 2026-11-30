@@ -145,7 +145,7 @@ export default function CppL4Lesson10() {
     return (
         <CppLessonShell
             lessonNumber={10}
-            lessonTitle="打扑克牌：插入排序"
+            lessonTitle="插入排序原理与有序区维护"
             lessonSubtitle="像整理手牌一样维护左侧有序区"
             accent="indigo"
             levelTitle="C++ 资深"

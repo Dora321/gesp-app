@@ -144,7 +144,7 @@ export default function CppL6Lesson2() {
     return (
         <CppLessonShell
             lessonNumber={2}
-            lessonTitle="树的遍历 (前/中/后序)"
+            lessonTitle="二叉树的前序、中序与后序遍历"
             lessonSubtitle="根节点访问时机决定遍历名称"
             accent="indigo"
             levelTitle="C++ 大师"

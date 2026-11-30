@@ -180,7 +180,7 @@ export default function Lesson4() {
     return (
         <CppLessonShell
             lessonNumber={4}
-            lessonTitle="哈希表与冲突处理"
+            lessonTitle="哈希表原理与开放定址/链地址冲突处理"
             lessonSubtitle="用下标直接定位，代价是必须处理撞车"
             accent="amber"
             levelTitle="C++ 冲刺"

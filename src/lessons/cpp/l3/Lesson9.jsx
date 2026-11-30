@@ -182,7 +182,7 @@ export default function CppL3Lesson9() {
     return (
         <CppLessonShell
             lessonNumber={9}
-            lessonTitle="数组与字符串综合"
+            lessonTitle="字符数组与 string 综合处理"
             lessonSubtitle="用数组保存字符串处理的中间结果"
             accent="rose"
             levelTitle="C++ 高阶"

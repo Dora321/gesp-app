@@ -142,7 +142,7 @@ export default function Lesson3() {
     return (
         <CppLessonShell
             lessonNumber={3}
-            lessonTitle="二叉排序树与平衡"
+            lessonTitle="二叉搜索树 (BST) 的查找、插入与退化"
             lessonSubtitle="查找是 O(h) 不是 O(log n)——这两个字母的差别就是这一课"
             accent="emerald"
             levelTitle="C++ 冲刺"

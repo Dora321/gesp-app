@@ -132,7 +132,7 @@ export default function CppL5Lesson8() {
     return (
         <CppLessonShell
             lessonNumber={8}
-            lessonTitle="复杂的链表 (双向/循环)"
+            lessonTitle="双向链表与循环链表建模"
             lessonSubtitle="理解 prev 指针和尾接头结构"
             accent="amber"
             levelTitle="C++ 专家"

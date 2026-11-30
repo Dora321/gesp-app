@@ -107,7 +107,7 @@ export default function CppL4Lesson16() {
         <CppLessonShell
             prerequisites={['已完成四级综合编程实战 (1)', '熟悉 GESP 四级的题型分布', '会在限定时间内分配做题顺序']}
             lessonNumber={16}
-            lessonTitle="全真模拟与避坑 (2)"
+            lessonTitle="四级全真模拟与综合复盘"
             lessonSubtitle="把四级知识点整理成考试执行流程"
             accent="indigo"
             levelTitle="C++ 资深"

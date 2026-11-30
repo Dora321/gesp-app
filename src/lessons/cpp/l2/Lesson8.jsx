@@ -151,7 +151,7 @@ export default function CppL2Lesson8() {
     return (
         <CppLessonShell
             lessonNumber={8}
-            lessonTitle="数学工具箱 (cmath)"
+            lessonTitle="常用数学函数库 (cmath) 与精度控制"
             lessonSubtitle="用标准库函数减少重复造轮子"
             accent="amber"
             sections={sections}

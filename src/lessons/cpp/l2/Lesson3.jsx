@@ -181,7 +181,7 @@ export default function CppL2Lesson3() {
     return (
         <CppLessonShell
             lessonNumber={3}
-            lessonTitle="数据变形记 (类型转换)"
+            lessonTitle="混合运算与显式类型转换"
             lessonSubtitle="int、double、char 的转换规则"
             accent="blue"
             sections={sections}

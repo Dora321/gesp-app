@@ -187,7 +187,7 @@ export default function CppL3Lesson6() {
     return (
         <CppLessonShell
             lessonNumber={6}
-            lessonTitle="数组操作实战"
+            lessonTitle="数组元素移位、逆序与尺取操作"
             lessonSubtitle="求和、最值、计数和前缀和"
             accent="rose"
             levelTitle="C++ 高阶"

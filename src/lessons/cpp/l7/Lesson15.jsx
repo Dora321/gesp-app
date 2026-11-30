@@ -289,7 +289,7 @@ export default function Lesson15() {
     return (
         <CppLessonShell
             lessonNumber={15}
-            lessonTitle="易错题诊疗室"
+            lessonTitle="七级高频易错点与图论/DP 状态辨析"
             lessonSubtitle="分清「不会」和「会但做错」，两者的补救方式完全不同"
             accent="red"
             levelTitle="C++ 冲刺"

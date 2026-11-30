@@ -132,7 +132,7 @@ export default function CppL2Lesson13() {
         <CppLessonShell
             prerequisites={['会用循环和分支组合解题', '会按题意逐步模拟过程', '会用变量记录状态的变化']}
             lessonNumber={13}
-            lessonTitle="模拟算法实战 1"
+            lessonTitle="过程模拟实战（一）：状态追踪"
             lessonSubtitle="把题目描述翻译成一步步状态变化"
             accent="indigo"
             sections={sections}

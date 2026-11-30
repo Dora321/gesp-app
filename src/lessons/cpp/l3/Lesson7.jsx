@@ -209,7 +209,7 @@ export default function CppL3Lesson7() {
     return (
         <CppLessonShell
             lessonNumber={7}
-            lessonTitle="字符串魔法 (string)"
+            lessonTitle="string 字符串基础与整行读入"
             lessonSubtitle="把文本当作可以遍历的一串字符"
             accent="rose"
             levelTitle="C++ 高阶"

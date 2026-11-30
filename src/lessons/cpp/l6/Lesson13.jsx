@@ -140,7 +140,7 @@ export default function CppL6Lesson13() {
     return (
         <CppLessonShell
             lessonNumber={13}
-            lessonTitle="完全背包与简单 DP"
+            lessonTitle="完全背包与线性 DP 经典模型"
             lessonSubtitle="从只能选一次，到可以重复选"
             accent="emerald"
             levelTitle="C++ 大师"

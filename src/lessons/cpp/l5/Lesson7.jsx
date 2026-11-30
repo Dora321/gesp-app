@@ -134,7 +134,7 @@ export default function CppL5Lesson7() {
     return (
         <CppLessonShell
             lessonNumber={7}
-            lessonTitle="链表的增删改 (先连后断)"
+            lessonTitle="链表的插入、删除与指针维护"
             lessonSubtitle="掌握插入和删除节点的指针顺序"
             accent="amber"
             levelTitle="C++ 专家"

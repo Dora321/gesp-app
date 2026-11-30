@@ -131,7 +131,7 @@ export default function CppL4Lesson2() {
     return (
         <CppLessonShell
             lessonNumber={2}
-            lessonTitle="数据的替身：传值与传参"
+            lessonTitle="值传递、引用传递与变量作用域"
             lessonSubtitle="弄清函数拿到的是副本还是原变量"
             accent="indigo"
             levelTitle="C++ 资深"

@@ -158,7 +158,7 @@ export default function CppL6Lesson4() {
     return (
         <CppLessonShell
             lessonNumber={4}
-            lessonTitle="地毯式搜索 (BFS)"
+            lessonTitle="网格与状态空间广度优先搜索 (BFS)"
             lessonSubtitle="用队列一层层找最短路"
             accent="blue"
             levelTitle="C++ 大师"

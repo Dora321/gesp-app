@@ -130,7 +130,7 @@ export default function CppL6Lesson9() {
     return (
         <CppLessonShell
             lessonNumber={9}
-            lessonTitle="特殊的编码 (格雷码)"
+            lessonTitle="格雷码构造与位编码递推"
             lessonSubtitle="相邻状态只改变一位"
             accent="slate"
             levelTitle="C++ 大师"

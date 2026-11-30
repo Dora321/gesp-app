@@ -172,7 +172,7 @@ export default function CppL2Lesson11() {
     return (
         <CppLessonShell
             lessonNumber={11}
-            lessonTitle="因数与倍数"
+            lessonTitle="因数、倍数与约数统计实战"
             lessonSubtitle="把整除关系变成可判断、可统计的代码"
             accent="blue"
             sections={sections}

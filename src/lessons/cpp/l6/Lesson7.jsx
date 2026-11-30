@@ -129,7 +129,7 @@ export default function CppL6Lesson7() {
     return (
         <CppLessonShell
             lessonNumber={7}
-            lessonTitle="家族传承 (继承/保护)"
+            lessonTitle="类的继承机制与访问权限控制"
             lessonSubtitle="把共同特征抽到父类"
             accent="emerald"
             levelTitle="C++ 大师"

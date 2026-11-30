@@ -199,7 +199,7 @@ export default function CppL3Lesson11() {
     return (
         <CppLessonShell
             lessonNumber={11}
-            lessonTitle="按部就班 (模拟法)"
+            lessonTitle="多规则模拟算法与状态表设计"
             lessonSubtitle="把题目规则翻译成状态变化"
             accent="rose"
             levelTitle="C++ 高阶"

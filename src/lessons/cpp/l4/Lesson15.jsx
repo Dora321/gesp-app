@@ -105,7 +105,7 @@ export default function CppL4Lesson15() {
         <CppLessonShell
             prerequisites={['会用函数、数组和结构体组织代码', '会写基础排序与查找', '会用样例检验程序输出']}
             lessonNumber={15}
-            lessonTitle="综合编程实战 (1)"
+            lessonTitle="四级高频易错点与指针/排序实战"
             lessonSubtitle="用结构体、函数和排序解决成绩排行题"
             accent="indigo"
             levelTitle="C++ 资深"

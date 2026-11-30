@@ -1,6 +1,7 @@
 import { getPythonFoundationSupport } from '../data/pythonFoundationFlow';
 import LessonNextSteps from './LessonNextSteps';
 import LessonQualityBar, { LessonStartCard } from './LessonQualityBar';
+import PythonProgrammingPractice from './PythonProgrammingPractice';
 
 const accents = {
   indigo: { border: 'border-indigo-100', eyebrow: 'text-indigo-700', line: 'bg-indigo-500' },
@@ -31,6 +32,7 @@ export default function PythonFoundationSupport({ lessonId, placement = 'top' })
   if (placement === 'bottom') {
     return (
       <>
+        <div className="mb-6"><PythonProgrammingPractice lessonId={lessonId} /></div>
         <FoundationReview support={support} />
         <LessonNextSteps
           previous={support.previous}

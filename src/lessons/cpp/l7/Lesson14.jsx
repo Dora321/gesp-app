@@ -218,7 +218,7 @@ export default function Lesson14() {
     return (
         <CppLessonShell
             lessonNumber={14}
-            lessonTitle="排序算法的稳定性与选择"
+            lessonTitle="各类排序算法的稳定性、最坏复杂度与选型"
             lessonSubtitle="排对了不等于排好了——同键值的顺序也是信息"
             accent="yellow"
             levelTitle="C++ 冲刺"

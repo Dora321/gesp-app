@@ -188,7 +188,7 @@ const buildCppL3LessonSupport = createSequentialCourseSupport(cppL3Course, {
   nextReasons: nextReasonByLesson,
   practiceLinksById: practiceByLesson,
   reviewTasksById: reviewTasksByLesson,
-  entry: ({ current }) => ({ title: '第 16 课：全真模拟考试', path: '/lesson/2/16', reason: previousReasonByLesson[current.id] }),
+  entry: ({ current }) => ({ title: '第 16 课：二级全真模拟与综合复盘', path: '/lesson/2/16', reason: previousReasonByLesson[current.id] }),
   exit: ({ current }) => ({ title: 'C++ 三级课程总览', path: '/level3', reason: nextReasonByLesson[current.id] }),
 });
 

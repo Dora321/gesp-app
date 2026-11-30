@@ -131,7 +131,7 @@ export default function CppL5Lesson9() {
     return (
         <CppLessonShell
             lessonNumber={9}
-            lessonTitle="链表综合应用 (约瑟夫环)"
+            lessonTitle="链表与环形模拟实战（约瑟夫问题）"
             lessonSubtitle="用循环结构模拟报数淘汰"
             accent="amber"
             levelTitle="C++ 专家"

@@ -143,7 +143,7 @@ export default function CppL6Lesson3() {
     return (
         <CppLessonShell
             lessonNumber={3}
-            lessonTitle="最优二叉树 (哈夫曼)"
+            lessonTitle="哈夫曼树构造与最优前缀编码"
             lessonSubtitle="高频走短路，低频走长路"
             accent="amber"
             levelTitle="C++ 大师"

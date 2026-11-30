@@ -112,7 +112,7 @@ export default function CppL4Lesson7() {
     return (
         <CppLessonShell
             lessonNumber={7}
-            lessonTitle="超级档案袋：结构体 (Struct)"
+            lessonTitle="结构体 (struct) 建模与自定义排序"
             lessonSubtitle="用多个字段描述一个完整对象"
             accent="indigo"
             levelTitle="C++ 资深"

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getRouteSeo, lessonRouteMeta, withSiteMeta } from '../seo/routeMeta';
+import { getRouteSeo, lessonRouteMeta, pythonRouteMeta, withSiteMeta } from '../seo/routeMeta';
 
 const setMeta = (selector, attribute, value) => {
   let element = document.head.querySelector(selector);
@@ -47,6 +47,14 @@ export default function RouteSeo() {
         if (cancelled) return;
         const [, level, lessonId] = lessonMatch;
         const refined = lessonRouteMeta(level, lessonId, getCppLesson(level, lessonId));
+        if (refined) applySeo(withSiteMeta(refined, pathname));
+      }).catch(() => { /* 标题精修失败不该影响页面 */ });
+    }
+
+    if (pathname.startsWith('/python/')) {
+      import('../data/pythonCourseCatalog.js').then((catalog) => {
+        if (cancelled) return;
+        const refined = pythonRouteMeta(pathname, catalog);
         if (refined) applySeo(withSiteMeta(refined, pathname));
       }).catch(() => { /* 标题精修失败不该影响页面 */ });
     }

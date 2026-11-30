@@ -148,7 +148,7 @@ export default function Lesson16() {
     return (
         <CppLessonShell
             lessonNumber={16}
-            lessonTitle="全真模拟与应试策略"
+            lessonTitle="七级全真模拟与应试策略"
             lessonSubtitle="编程题占一半分值，客观题别磨"
             accent="slate"
             levelTitle="C++ 冲刺"

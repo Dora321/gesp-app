@@ -19,6 +19,7 @@ import {
     Users
 } from 'lucide-react';
 import { getCppLevelCatalogItem } from '../data/cppLevelCatalog';
+import { cppL1Lessons, cppL2Lessons, cppL3Lessons, cppL4Lessons, cppL5Lessons, cppL6Lessons, cppL7Lessons, cppL8Lessons } from '../data/cppLessonTitles';
 import { pythonFoundationLessons, pythonProjects } from '../data/pythonCourseCatalog';
 import { getLessonStatus, LESSON_STATUS_META, readLessonProgress } from '../utils/lessonProgress';
 
@@ -38,11 +39,12 @@ function toCatalogLessons(items) {
     }));
 }
 
-function toCppLessons(level, titles) {
-    return titles.map((title, index) => ({
-        id: index + 1,
-        title,
-        path: `/lesson/${level}/${index + 1}`,
+// 课名唯一来源是 cppLessonTitles.js；目录卡片不显示“第 N 课：”前缀。
+function toCppLessons(level, lessons) {
+    return lessons.map(({ id, title }) => ({
+        id,
+        title: title.replace(/^第 \d+ 课：/, ''),
+        path: `/lesson/${level}/${id}`,
     }));
 }
 
@@ -124,24 +126,7 @@ const lessonSections = [
         bridge: '完成后适合进入 GESP 一级冲刺与基础真题',
         checkpoints: ['会读懂顺序/分支/循环程序', '能处理倍数、闰年、统计类题', '能独立完成一轮基础模拟卷'],
         examPath: getCppLevelCatalogItem(1).path,
-        lessons: toCppLessons(1, [
-            '计算机与第一个程序',
-            '变量与数据',
-            '整除、取余与优先级',
-            '数据类型与类型转换',
-            '赋值与自增自减',
-            '格式化输入输出',
-            '关系与逻辑运算',
-            'if 与 if-else',
-            '多分支与 switch',
-            'for 循环',
-            'while 与 do-while',
-            'break 与 continue',
-            '数位分离',
-            '循环读入与统计',
-            '因数、质数与平方数',
-            '一级综合复盘',
-        ])
+        lessons: toCppLessons(1, cppL1Lessons)
     },
     {
         id: 'advanced',
@@ -156,24 +141,7 @@ const lessonSections = [
         bridge: '完成后建议刷二级近年真题，重点复盘循环边界',
         checkpoints: ['能拆解数位和因数倍数问题', '能用数组保存和统计数据', '能画出嵌套循环执行过程'],
         examPath: getCppLevelCatalogItem(2).path,
-        lessons: toCppLessons(2, [
-            '计算机存储与网络基础 (RAM/ROM/IP)',
-            '字符类型与 ASCII 编码运算',
-            '混合运算与显式类型转换',
-            'switch-case 分支与穿透控制',
-            '多层嵌套循环与执行次数分析',
-            '字符图形打印与行列公式推导',
-            '流程图识别与代码等价转换',
-            '常用数学函数库 (cmath) 与精度控制',
-            '质数判定优化与枚举范围剪枝',
-            '多位数位拆解与回文数构造',
-            '因数、倍数与约数统计实战',
-            '一维数组基础与批量数据存储',
-            '过程模拟实战（一）：状态追踪',
-            '过程模拟实战（二）：周期与边界',
-            '二级高频易错点与循环边界辨析',
-            '二级全真模拟与综合复盘',
-        ])
+        lessons: toCppLessons(2, cppL2Lessons)
     },
     {
         id: 'expert',
@@ -188,24 +156,7 @@ const lessonSections = [
         bridge: '完成后适合做三级综合卷，重点看程序阅读和边界样例',
         checkpoints: ['能解释进制、补码和位运算结果', '能处理字符串与数组综合题', '能用枚举和模拟解决中等逻辑题'],
         examPath: getCppLevelCatalogItem(3).path,
-        lessons: toCppLessons(3, [
-            '二进制、八进制与十六进制转换',
-            '原码、反码与补码表示法',
-            '按位与、或、异或、取反运算',
-            '移位运算与位掩码技巧',
-            '一维数组遍历、极值与频次统计',
-            '数组元素移位、逆序与尺取操作',
-            'string 字符串基础与整行读入',
-            '字符串查找、截取与替换 (find/substr)',
-            '字符数组与 string 综合处理',
-            '枚举算法与搜索空间降维',
-            '多规则模拟算法与状态表设计',
-            '凯撒密码与字符替换加解密',
-            '复杂对称图形打印与坐标建模',
-            '任意进制转换编程专场',
-            '三级高频易错点与位运算/下标辨析',
-            '三级全真模拟与综合复盘',
-        ])
+        lessons: toCppLessons(3, cppL3Lessons)
     },
     {
         id: 'senior',
@@ -220,24 +171,7 @@ const lessonSections = [
         bridge: '完成后建议做四级编程题专项，再进入排序与递推复盘',
         checkpoints: ['能设计函数并传入数组参数', '能使用结构体组织多字段数据', '能手写基础排序和二维数组遍历'],
         examPath: getCppLevelCatalogItem(4).path,
-        lessons: toCppLessons(4, [
-            '自定义函数声明、定义与调用',
-            '值传递、引用传递与变量作用域',
-            '数组作为函数参数与退化机制',
-            '递归函数基础与调用栈追踪',
-            '指针基础：取地址与解引用',
-            '指针运算与数组内存布局',
-            '结构体 (struct) 建模与自定义排序',
-            '二维数组与矩阵遍历变换',
-            '冒泡排序原理、实现与交换计数',
-            '插入排序原理与有序区维护',
-            '选择排序与三种基础排序对比',
-            '线性递推与二维递推模型',
-            '文件重定向 (freopen) 与流读写',
-            '异常处理 (try-catch) 与时间复杂度初探',
-            '四级高频易错点与指针/排序实战',
-            '四级全真模拟与综合复盘',
-        ])
+        lessons: toCppLessons(4, cppL4Lessons)
     },
     {
         id: 'expert5',
@@ -252,24 +186,7 @@ const lessonSections = [
         bridge: '完成后建议刷五级编程题，错题按“算法选择”分类',
         checkpoints: ['能判断何时使用二分或贪心', '能处理大整数与链表基础题', '能估算复杂度并避开超时写法'],
         examPath: getCppLevelCatalogItem(5).path,
-        lessons: toCppLessons(5, [
-            '素数筛法：埃氏筛与欧拉线性筛',
-            '最大公约数、最小公倍数与辗转相除法',
-            '高精度加法与高精度减法',
-            '高精度乘法与高精度除以低精度',
-            '唯一分解定理与质因数分解实战',
-            '单向链表结构与动态节点创建',
-            '链表的插入、删除与指针维护',
-            '双向链表与循环链表建模',
-            '链表与环形模拟实战（约瑟夫问题）',
-            '二分查找与二分答案模型',
-            '分治算法与归并排序/快速排序',
-            '贪心策略与区间调度/排序证明',
-            '递归进阶与记忆化搜索防重',
-            '时间复杂度与空间复杂度递推估算',
-            '五级高频易错点与高精/二分边界辨析',
-            '五级全真模拟与综合复盘',
-        ])
+        lessons: toCppLessons(5, cppL5Lessons)
     },
     {
         id: 'master',
@@ -284,24 +201,7 @@ const lessonSections = [
         bridge: '完成后适合进入六级整卷训练，并开始准备 L7/L8 专题',
         checkpoints: ['能区分 BFS、DFS 和树遍历场景', '能写基础类与对象代码', '能建立背包和路径类 DP 状态'],
         examPath: getCppLevelCatalogItem(6).path,
-        lessons: toCppLessons(6, [
-            '树与二叉树的性质及顺序/链式存储',
-            '二叉树的前序、中序与后序遍历',
-            '哈夫曼树构造与最优前缀编码',
-            '网格与状态空间广度优先搜索 (BFS)',
-            '回溯与连通块深度优先搜索 (DFS)',
-            '面向对象基础：类封装与构造/析构函数',
-            '类的继承机制与访问权限控制',
-            '虚函数、运行期多态与抽象类基础',
-            '格雷码构造与位编码递推',
-            '栈与队列容器及表达式求值实战',
-            '一维动态规划基础：状态定义与转移',
-            '0/1 背包模型与滚动数组降维',
-            '完全背包与线性 DP 经典模型',
-            '网格路径 DP 与树上基础递推',
-            '六级高频易错点与搜索/DP 边界辨析',
-            '六级全真模拟与综合复盘',
-        ])
+        lessons: toCppLessons(6, cppL6Lessons)
     },
     {
         id: 'sprint',
@@ -316,24 +216,7 @@ const lessonSections = [
         bridge: '完成后适合进入七级整卷训练，并衔接八级的综合建模',
         checkpoints: ['能根据数据范围反推该用什么复杂度的算法', '能写出 DFS/BFS 与判重剪枝', '能独立设计线性 DP 与背包状态'],
         examPath: getCppLevelCatalogItem(7).path,
-        lessons: toCppLessons(7, [
-            '渐进复杂度分析与主定理估算实战',
-            '由遍历序列还原二叉树与非递归遍历',
-            '二叉搜索树 (BST) 的查找、插入与退化',
-            '哈希表原理与开放定址/链地址冲突处理',
-            '图的建模：邻接矩阵、邻接表与度数性质',
-            '图上 DFS：连通分量、环检测与二分图判定',
-            '图上 BFS：单源等权最短路与多源扩散',
-            '搜索优化：可行性剪枝、最优性剪枝与状态判重',
-            '二维线性 DP：LIS、LCS 与编辑距离',
-            '多重背包、分组背包与方案数统计',
-            '对象生命周期、深浅拷贝与静态成员',
-            '虚函数表机制与多重继承辨析',
-            'STL 关联容器 (map/set) 与命名空间作用域',
-            '各类排序算法的稳定性、最坏复杂度与选型',
-            '七级高频易错点与图论/DP 状态辨析',
-            '七级全真模拟与应试策略',
-        ])
+        lessons: toCppLessons(7, cppL7Lessons)
     },
     {
         id: 'summit',
@@ -348,24 +231,7 @@ const lessonSections = [
         bridge: '完成后可直接进入八级整卷训练与竞赛方向',
         checkpoints: ['能用计数原理拆解带限制的问题', '能选择并实现最短路与最小生成树', '能严格分析递归与均摊复杂度'],
         examPath: getCppLevelCatalogItem(8).path,
-        lessons: toCppLessons(8, [
-            '计数原理与排列组合',
-            '组合数与杨辉三角',
-            '概率与期望初步',
-            '面向对象进阶：拷贝与资源管理',
-            '运算符重载与模板',
-            '图论基础回顾与建模',
-            '最短路：Dijkstra 与 Floyd',
-            '最小生成树：Prim 与 Kruskal',
-            '动态规划：区间与树形',
-            '数论：质数、gcd 与快速幂',
-            '进制转换与位运算技巧',
-            '复杂度的严格分析',
-            '分治与递归优化',
-            'C++ 综合：指针、内存与异常',
-            '八级高频易错点与图论/组合计数辨析',
-            '全真模拟与应试策略',
-        ])
+        lessons: toCppLessons(8, cppL8Lessons)
     },
     {
         id: 'python-basic',

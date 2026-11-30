@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Rocket, ListChecks, Repeat, FileCode2, Flag, Sparkles } from 'lucide-react';
+import PythonProgrammingPractice from '../../../components/PythonProgrammingPractice';
 import PythonLessonShell, { MasteryCheck, SlideHeader, CodeBlock, TransferCheck } from '../shell/PythonLessonShell';
 
 const skillMap = [
@@ -191,6 +192,7 @@ const WrapSlide = () => (
             accent="violet"
             items={bridgeMasteryItems}
         />
+        <PythonProgrammingPractice lessonId="bridge" />
     </div>
 );
 

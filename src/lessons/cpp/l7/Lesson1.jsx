@@ -117,7 +117,7 @@ export default function Lesson1() {
     return (
         <CppLessonShell
             lessonNumber={1}
-            lessonTitle="复杂度分析实战"
+            lessonTitle="渐进复杂度分析与主定理估算实战"
             lessonSubtitle="先把循环次数数清楚，复杂度自然就出来了"
             accent="indigo"
             levelTitle="C++ 冲刺"

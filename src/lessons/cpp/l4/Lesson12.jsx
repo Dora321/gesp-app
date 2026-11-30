@@ -131,7 +131,7 @@ export default function CppL4Lesson12() {
     return (
         <CppLessonShell
             lessonNumber={12}
-            lessonTitle="找规律高手：递推算法"
+            lessonTitle="线性递推与二维递推模型"
             lessonSubtitle="从已知起点一步步推出后续答案"
             accent="indigo"
             levelTitle="C++ 资深"

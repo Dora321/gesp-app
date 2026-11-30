@@ -109,7 +109,7 @@ export default function CppL4Lesson5() {
     return (
         <CppLessonShell
             lessonNumber={5}
-            lessonTitle="神秘的门牌号：指针入门"
+            lessonTitle="指针基础：取地址与解引用"
             lessonSubtitle="理解变量地址和指针保存的内容"
             accent="indigo"
             levelTitle="C++ 资深"

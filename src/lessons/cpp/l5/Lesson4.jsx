@@ -150,7 +150,7 @@ export default function CppL5Lesson4() {
     return (
         <CppLessonShell
             lessonNumber={4}
-            lessonTitle="超级计算器 (高精乘除)"
+            lessonTitle="高精度乘法与高精度除以低精度"
             lessonSubtitle="处理大整数乘低精和除低精"
             accent="amber"
             levelTitle="C++ 专家"

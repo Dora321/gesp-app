@@ -122,7 +122,7 @@ export default function CppL3Lesson4() {
     return (
         <CppLessonShell
             lessonNumber={4}
-            lessonTitle="位运算大冒险 (下)"
+            lessonTitle="移位运算与位掩码技巧"
             lessonSubtitle="移位、掩码和常见位操作模板"
             accent="indigo"
             levelTitle="C++ 高阶"

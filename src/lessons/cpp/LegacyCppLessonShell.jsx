@@ -3,7 +3,7 @@ import useLessonPracticeAnchor from '../../hooks/useLessonPracticeAnchor';
 import useLessonSectionUrl, { getRequestedLessonSection } from '../../hooks/useLessonSectionUrl';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Home } from 'lucide-react';
 import { recordLessonVisit } from '../../utils/lessonProgress';
 import LessonMobileHeader from '../../components/LessonMobileHeader';
 import { Prerequisites } from './CppLessonComponents';
@@ -62,7 +62,7 @@ export default function LegacyCppLessonShell({
   prerequisites,
   children,
   accent = 'blue',
-  levelLabel = '一级趣味课堂',
+  levelLabel = 'GESP C++ 备考课堂',
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -75,6 +75,10 @@ export default function LegacyCppLessonShell({
   const activeSectionMeta = sections[currentIndex] || sections[0];
   const isFirst = currentIndex <= 0;
   const isLast = currentIndex === sections.length - 1;
+  const rawLevelLabel = String(levelLabel || '').trim();
+  const displayLevelLabel = rawLevelLabel.includes('趣味课堂')
+    ? `GESP C++ ${rawLevelLabel.replace('趣味课堂', '').replace(/^C\+\+\s*/i, '').trim()}`.trim()
+    : rawLevelLabel || 'GESP C++ 备考课堂';
   const theme = {
     ...(accentClasses[accent] || accentClasses.blue),
     progress: 'bg-[var(--mw-line)]',
@@ -138,7 +142,7 @@ export default function LegacyCppLessonShell({
       `}</style>
 
       <LessonMobileHeader
-        label={`C++ · ${levelLabel}`}
+        label={`${displayLevelLabel} · 第 ${lessonNumber} 课`}
         open={isMobileMenuOpen}
         onToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
       />
@@ -157,16 +161,13 @@ export default function LegacyCppLessonShell({
           isMobileMenuOpen ? 'visible translate-x-0' : 'invisible -translate-x-full md:visible'
         }`}
       >
-        <div className="p-6 border-b border-slate-100 bg-gradient-to-br from-blue-50/50 to-white/50 backdrop-blur-sm">
-          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity group">
-            <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center overflow-hidden border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
-              <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="Logo" className="w-full h-full object-cover" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold text-slate-800 leading-tight">C++ 趣味课堂</h1>
-              <p className="text-xs text-blue-500 font-medium">第 {lessonNumber} 课：{lessonTitle}</p>
-            </div>
+        <div className="border-b border-slate-100 p-6">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm font-black text-blue-600 transition-colors hover:text-blue-700">
+            <Home size={16} />
+            返回首页
           </Link>
+          <h2 className="mt-3 text-sm font-black leading-snug text-slate-900">{displayLevelLabel}</h2>
+          <p className="mt-1 text-xs font-bold leading-snug text-slate-500">第 {lessonNumber} 课：{lessonTitle}</p>
         </div>
 
         <div className="flex-1 overflow-y-auto w-full py-4 custom-scrollbar">
@@ -188,7 +189,7 @@ export default function LegacyCppLessonShell({
                     aria-pressed={isActive}
                     className={`min-h-11 w-full text-left px-3 py-2.5 rounded-lg transition-all duration-200 flex items-center gap-3 group relative mb-1 ${
                       isActive
-                        ? 'bg-blue-50 text-blue-700 font-medium shadow-sm ring-1 ring-blue-100'
+                        ? 'bg-blue-50 text-blue-700 font-bold shadow-sm ring-1 ring-blue-100'
                         : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
@@ -214,17 +215,23 @@ export default function LegacyCppLessonShell({
         <div className={`mw-retired-decoration absolute top-0 right-0 w-96 h-96 ${theme.topBlob} rounded-full blur-3xl pointer-events-none`} />
         <div className={`mw-retired-decoration absolute bottom-0 left-0 w-96 h-96 ${theme.bottomBlob} rounded-full blur-3xl pointer-events-none`} />
 
-        <header className="mw-chrome h-16 bg-white/90 backdrop-blur-md border-b border-gray-200 flex items-center justify-between px-8 shadow-sm z-10">
-          <h2 className="flex min-w-0 items-center gap-2 text-lg font-bold text-gray-800">
-            <span className="shrink-0 rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">Section {activeSection}</span>
-            <span className="hidden min-w-0 truncate sm:inline">{activeSectionMeta?.title}</span>
-          </h2>
-          <div className="flex gap-2 text-sm text-gray-500">
-            <div className="w-32 h-2 bg-gray-100 rounded-full overflow-hidden mt-2">
+        <header className="mw-chrome z-10 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-6">
+          <div className="min-w-0">
+            <h2 className="truncate text-lg font-black text-slate-950">第 {lessonNumber} 课：{lessonTitle}</h2>
+            <p className="truncate text-xs font-bold text-slate-500">
+              {activeSectionMeta?.category ? `${activeSectionMeta.category} / ` : ''}
+              {activeSectionMeta?.title}
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden h-2 w-32 overflow-hidden rounded-full bg-slate-100 sm:block">
               <div
                 className={`h-full ${theme.progress} transition-all duration-500 ease-out`}
                 style={{ width: `${((currentIndex + 1) / sections.length) * 100}%` }}
               />
+            </div>
+            <div className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-blue-700">
+              {currentIndex + 1}/{sections.length}
             </div>
           </div>
         </header>
@@ -245,28 +252,32 @@ export default function LegacyCppLessonShell({
           </div>
         </main>
 
-        <footer className="mw-chrome h-20 bg-white border-t border-gray-200 flex items-center justify-between px-8 z-20">
+        <footer className="mw-chrome z-20 flex h-20 items-center justify-between border-t border-slate-200 bg-white px-6">
           <button
             type="button"
             onClick={prevSection}
             disabled={isFirst}
-            className={`px-5 py-2.5 rounded-lg flex items-center gap-2 font-bold transition-all ${
-              isFirst ? 'text-gray-300 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 hover:shadow-sm'
+            className={`rounded-lg px-4 py-2 text-sm font-black transition ${
+              isFirst
+                ? 'cursor-not-allowed text-slate-300'
+                : 'text-slate-500 hover:bg-slate-100 hover:text-blue-700'
             }`}
           >
-            <ArrowRight className="rotate-180" size={18} /> 上一步
+            <span className="inline-flex items-center gap-2">
+              <ArrowRight className="rotate-180" size={16} /> 上一节
+            </span>
           </button>
 
           <button
             type="button"
             onClick={nextSection}
-            className={`px-6 py-2.5 rounded-lg flex items-center gap-2 font-bold transition-all shadow-sm ${
+            className={`inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-black text-white shadow-lg transition hover:brightness-110 ${
               isLast
-                ? 'bg-green-600 text-white hover:bg-green-700 shadow-sm'
+                ? 'bg-green-600 text-white hover:bg-green-700'
                 : theme.next
             }`}
           >
-            {isLast ? '下一课' : '下一步'} <ArrowRight size={18} color="white" />
+            {isLast ? '进入下一课' : '下一节'} <ArrowRight size={16} color="white" />
           </button>
         </footer>
       </div>

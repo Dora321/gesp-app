@@ -119,7 +119,7 @@ export default function CppL4Lesson8() {
     return (
         <CppLessonShell
             lessonNumber={8}
-            lessonTitle="二维数组与矩阵"
+            lessonTitle="二维数组与矩阵遍历变换"
             lessonSubtitle="用行和列保存表格数据"
             accent="indigo"
             levelTitle="C++ 资深"

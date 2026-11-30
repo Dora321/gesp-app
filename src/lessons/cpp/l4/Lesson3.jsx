@@ -128,7 +128,7 @@ export default function CppL4Lesson3() {
     return (
         <CppLessonShell
             lessonNumber={3}
-            lessonTitle="特殊的参数：数组进函数"
+            lessonTitle="数组作为函数参数与退化机制"
             lessonSubtitle="把数组处理封装成函数模板"
             accent="indigo"
             levelTitle="C++ 资深"

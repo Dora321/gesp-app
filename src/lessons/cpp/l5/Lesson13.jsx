@@ -137,7 +137,7 @@ export default function CppL5Lesson13() {
     return (
         <CppLessonShell
             lessonNumber={13}
-            lessonTitle="递归的进阶 (记忆化)"
+            lessonTitle="递归进阶与记忆化搜索防重"
             lessonSubtitle="把算过的子问题存起来"
             accent="purple"
             levelTitle="C++ 专家"

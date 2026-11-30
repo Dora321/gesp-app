@@ -140,7 +140,7 @@ export default function CppL6Lesson5() {
     return (
         <CppLessonShell
             lessonNumber={5}
-            lessonTitle="不撞南墙不回头 (DFS)"
+            lessonTitle="回溯与连通块深度优先搜索 (DFS)"
             lessonSubtitle="一条路走到底，再回头换路"
             accent="purple"
             levelTitle="C++ 大师"

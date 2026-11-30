@@ -176,7 +176,7 @@ export default function CppL3Lesson5() {
     return (
         <CppLessonShell
             lessonNumber={5}
-            lessonTitle="一维数组的奥秘"
+            lessonTitle="一维数组遍历、极值与频次统计"
             lessonSubtitle="用一排格子保存一组同类型数据"
             accent="rose"
             levelTitle="C++ 高阶"

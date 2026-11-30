@@ -122,7 +122,7 @@ export default function CppL6Lesson8() {
     return (
         <CppLessonShell
             lessonNumber={8}
-            lessonTitle="千变万化 (多态/虚函数)"
+            lessonTitle="虚函数、运行期多态与抽象类基础"
             lessonSubtitle="同一个接口，不同对象有不同表现"
             accent="rose"
             levelTitle="C++ 大师"

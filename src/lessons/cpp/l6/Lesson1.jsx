@@ -138,7 +138,7 @@ export default function CppL6Lesson1() {
     return (
         <CppLessonShell
             lessonNumber={1}
-            lessonTitle="树的初相识 (性质/存储)"
+            lessonTitle="树与二叉树的性质及顺序/链式存储"
             lessonSubtitle="从线性结构走向分层结构"
             accent="teal"
             levelTitle="C++ 大师"

@@ -141,7 +141,7 @@ export default function CppL6Lesson14() {
     return (
         <CppLessonShell
             lessonNumber={14}
-            lessonTitle="编程实战：矩阵与路径"
+            lessonTitle="网格路径 DP 与树上基础递推"
             lessonSubtitle="把二维状态放进网格"
             accent="blue"
             levelTitle="C++ 大师"

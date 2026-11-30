@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { getPythonProjectSupport } from '../data/pythonProjectFlow';
 import LessonNextSteps from './LessonNextSteps';
 import LessonQualityBar, { LessonStartCard } from './LessonQualityBar';
+import PythonProgrammingPractice from './PythonProgrammingPractice';
 
 const themeStyles = {
   light: {
@@ -99,6 +100,7 @@ export default function PythonProjectSupport({ projectId, placement = 'top', the
   if (placement === 'bottom') {
     return (
       <>
+        <div className="mb-6"><PythonProgrammingPractice lessonId={projectId} theme={theme} /></div>
         <div className="mb-6">
           <ProjectBrief support={support} theme={theme} />
           <LessonQualityBar {...support.quality} phase="review" />

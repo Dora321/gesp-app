@@ -131,7 +131,7 @@ export default function CppL5Lesson2() {
     return (
         <CppLessonShell
             lessonNumber={2}
-            lessonTitle="公约数与公倍数 (GCD)"
+            lessonTitle="最大公约数、最小公倍数与辗转相除法"
             lessonSubtitle="用欧几里得算法快速处理整除关系"
             accent="amber"
             levelTitle="C++ 专家"

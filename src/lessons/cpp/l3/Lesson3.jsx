@@ -128,7 +128,7 @@ export default function CppL3Lesson3() {
     return (
         <CppLessonShell
             lessonNumber={3}
-            lessonTitle="位运算大冒险 (上)"
+            lessonTitle="按位与、或、异或、取反运算"
             lessonSubtitle="把整数拆成一排二进制开关来操作"
             accent="teal"
             levelTitle="C++ 高阶"

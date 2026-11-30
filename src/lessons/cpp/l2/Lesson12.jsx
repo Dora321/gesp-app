@@ -205,7 +205,7 @@ export default function CppL2Lesson12() {
     return (
         <CppLessonShell
             lessonNumber={12}
-            lessonTitle="一维数组初探"
+            lessonTitle="一维数组基础与批量数据存储"
             lessonSubtitle="三级数组前瞻：从单个变量到一排变量"
             accent="indigo"
             sections={sections}

@@ -124,7 +124,7 @@ export default function CppL5Lesson6() {
     return (
         <CppLessonShell
             lessonNumber={6}
-            lessonTitle="链表的诞生 (节点/指针)"
+            lessonTitle="单向链表结构与动态节点创建"
             lessonSubtitle="用节点和 next 指针连接离散数据"
             accent="amber"
             levelTitle="C++ 专家"

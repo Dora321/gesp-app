@@ -126,7 +126,7 @@ export default function CppL5Lesson11() {
     return (
         <CppLessonShell
             lessonNumber={11}
-            lessonTitle="分而治之 (分治思想)"
+            lessonTitle="分治算法与归并排序/快速排序"
             lessonSubtitle="把大问题拆成小问题，再合并答案"
             accent="amber"
             levelTitle="C++ 专家"

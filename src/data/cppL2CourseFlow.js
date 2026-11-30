@@ -187,7 +187,7 @@ const buildCppL2LessonSupport = createSequentialCourseSupport(cppL2Course, {
   nextReasons: nextReasonByLesson,
   practiceLinksById: practiceByLesson,
   reviewTasksById: reviewTasksByLesson,
-  entry: { title: '第 16 课：一级考前冲刺', path: '/lesson/1/16', reason: '二级课程默认已经掌握一级的变量、分支和循环基础，卡住时先回 L1-16 做总复盘。' },
+  entry: { title: '第 16 课：一级综合复盘', path: '/lesson/1/16', reason: '二级课程默认已经掌握一级的变量、分支和循环基础，卡住时先回 L1-16 做总复盘。' },
   exit: ({ current }) => ({ title: 'GESP 二级真题复盘', path: '/question-bank', reason: nextReasonByLesson[current.id] }),
 });
 

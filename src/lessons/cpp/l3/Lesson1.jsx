@@ -146,7 +146,7 @@ export default function CppL3Lesson1() {
     return (
         <CppLessonShell
             lessonNumber={1}
-            lessonTitle="变身数字魔术师 (进制)"
+            lessonTitle="二进制、八进制与十六进制转换"
             lessonSubtitle="GESP 三级入口：理解同一个数量的不同写法"
             accent="rose"
             levelTitle="C++ 高阶"

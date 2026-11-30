@@ -139,7 +139,7 @@ export default function CppL5Lesson10() {
     return (
         <CppLessonShell
             lessonNumber={10}
-            lessonTitle="猜数字的艺术 (二分查找)"
+            lessonTitle="二分查找与二分答案模型"
             lessonSubtitle="用单调性每次排除一半答案"
             accent="amber"
             levelTitle="C++ 专家"

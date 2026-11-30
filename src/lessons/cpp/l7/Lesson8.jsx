@@ -101,7 +101,7 @@ export default function Lesson8() {
     return (
         <CppLessonShell
             lessonNumber={8}
-            lessonTitle="搜索的剪枝与状态判重"
+            lessonTitle="搜索优化：可行性剪枝、最优性剪枝与状态判重"
             lessonSubtitle="砍掉不可能的分支，认出重复的状态"
             accent="orange"
             levelTitle="C++ 冲刺"

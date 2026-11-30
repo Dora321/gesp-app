@@ -132,7 +132,7 @@ export default function CppL3Lesson2() {
     return (
         <CppLessonShell
             lessonNumber={2}
-            lessonTitle="负数的真面目 (补码)"
+            lessonTitle="原码、反码与补码表示法"
             lessonSubtitle="理解计算机如何用二进制保存负数"
             accent="purple"
             levelTitle="C++ 高阶"

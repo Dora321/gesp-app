@@ -135,7 +135,7 @@ export default function CppL5Lesson3() {
     return (
         <CppLessonShell
             lessonNumber={3}
-            lessonTitle="超级计算器 (高精加减)"
+            lessonTitle="高精度加法与高精度减法"
             lessonSubtitle="把大整数拆成一位一位处理"
             accent="amber"
             levelTitle="C++ 专家"
