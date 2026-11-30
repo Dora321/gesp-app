@@ -21,17 +21,14 @@ test('上机题有可访问的课次、明确的题面和样例，覆盖八级�
     }
     assert.equal(getCppProgrammingExercise(String(exercise.level), String(exercise.lesson)), exercise);
   }
-  for (let level = 1; level <= 3; level++) {
+  for (let level = 1; level <= 6; level++) {
     assert.equal(cppProgrammingExercises.filter(item => item.level === level).length, 16);
   }
-  for (let level = 4; level <= 6; level++) {
+  for (let level = 7; level <= 8; level++) {
     assert.equal(cppProgrammingExercises.filter(item => item.level === level).length, 10);
   }
-  for (let level = 7; level <= 8; level++) {
-    assert.equal(cppProgrammingExercises.filter(item => item.level === level).length, 4);
-  }
   assert.equal(getCppProgrammingExercise(9, 1), null);
-  assert.equal(getCppProgrammingExercise(4, 6), null);
+  assert.equal(getCppProgrammingExercise(7, 1), null);
 });
 
 test('考点标签与 C++ 互动课次映射返回合法课次路由', () => {

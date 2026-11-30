@@ -1,190 +1,138 @@
-import React, { useMemo, useState } from 'react';
-import { Binary, GitBranch, ListChecks, Repeat } from 'lucide-react';
+import React, { useState } from 'react';
+import { Binary } from 'lucide-react';
 import CppL7LessonSupport from '../../../components/CppL7LessonSupport';
 import CppLessonShell, { Callout, CodeBlock, CompareTable, MasteryCheck, MiniQuiz, PredictCheck, StepList, TransferCheck } from '../CppLessonShell';
 
 const sections = [
-    { id: 1, title: '课程导入', category: '树长什么样' },
-    { id: 2, title: '两种存储方式', category: '数组还是指针' },
-    { id: 3, title: '三种遍历', category: '根在什么位置' },
-    { id: 4, title: '由遍历还原树', category: '反向工程' },
-    { id: 5, title: '练习与作业', category: '复盘输出' },
+    { id: 1, title: '哪些序列能唯一还原', category: '根与中序分界' },
+    { id: 2, title: '从序列构造二叉树', category: '区间拆分' },
+    { id: 3, title: '显式栈遍历', category: '前序、中序、后序' },
+    { id: 4, title: '非递归遍历代码', category: '访问时机' },
+    { id: 5, title: '预测与练习', category: '边界验证' },
 ];
 
-// 贯穿全课的示例树。用一棵固定的树把三种遍历讲透，比每节换一棵树更省认知。
-//        A
-//      /   \
-//     B     C
-//    / \     \
-//   D   E     F
-const TREE = {
-    A: { value: 'A', left: 'B', right: 'C' },
-    B: { value: 'B', left: 'D', right: 'E' },
-    C: { value: 'C', left: null, right: 'F' },
-    D: { value: 'D', left: null, right: null },
-    E: { value: 'E', left: null, right: null },
-    F: { value: 'F', left: null, right: null },
+const INORDER = 'DBEACF';
+const SOURCE_ORDERS = {
+    pre: { label: '前序 + 中序', sequence: 'ABDECF' },
+    post: { label: '后序 + 中序', sequence: 'DEBFCA' },
+};
+const VISIT_ORDERS = {
+    pre: { label: '前序', order: ['visit', 'left', 'right'] },
+    in: { label: '中序', order: ['left', 'visit', 'right'] },
+    post: { label: '后序', order: ['left', 'right', 'visit'] },
 };
 
-const ORDERS = {
-    pre: {
-        label: '前序 preorder',
-        rule: '根 → 左 → 右',
-        note: '根最先被访问。所以前序序列的第一个元素一定是整棵树的根。',
-    },
-    in: {
-        label: '中序 inorder',
-        rule: '左 → 根 → 右',
-        note: '根在左右子树之间。对二叉排序树做中序遍历，结果一定是升序的。',
-    },
-    post: {
-        label: '后序 postorder',
-        rule: '左 → 右 → 根',
-        note: '根最后被访问。所以后序序列的最后一个元素一定是整棵树的根。',
-    },
-};
+function reconstruct(order) {
+    const trace = [];
+    const sequence = SOURCE_ORDERS[order].sequence;
 
-// 递归遍历，同时记下每个节点被访问的次序，用来驱动动画。
-function traverse(order, nodeKey, output = []) {
-    if (!nodeKey) return output;
-    const node = TREE[nodeKey];
-    if (order === 'pre') output.push(nodeKey);
-    traverse(order, node.left, output);
-    if (order === 'in') output.push(nodeKey);
-    traverse(order, node.right, output);
-    if (order === 'post') output.push(nodeKey);
-    return output;
+    function build(start, end, inStart, inEnd) {
+        if (start === end) return null;
+
+        const value = sequence[order === 'pre' ? start : end - 1];
+        const split = INORDER.indexOf(value);
+        const leftSize = split - inStart;
+        const childStart = order === 'pre' ? start + 1 : start;
+        const childEnd = order === 'pre' ? end : end - 1;
+        trace.push({
+            value,
+            source: sequence.slice(start, end),
+            left: INORDER.slice(inStart, split),
+            right: INORDER.slice(split + 1, inEnd),
+        });
+
+        return {
+            value,
+            left: build(childStart, childStart + leftSize, inStart, split),
+            right: build(childStart + leftSize, childEnd, split + 1, inEnd),
+        };
+    }
+
+    return { tree: build(0, sequence.length, 0, INORDER.length), trace };
 }
 
-// 节点在图上的坐标（百分比），手排的——六个节点不值得引进布局算法。
-const LAYOUT = {
-    A: { x: 50, y: 8 },
-    B: { x: 26, y: 40 },
-    C: { x: 74, y: 40 },
-    D: { x: 12, y: 74 },
-    E: { x: 40, y: 74 },
-    F: { x: 88, y: 74 },
-};
-
-const EDGES = [['A', 'B'], ['A', 'C'], ['B', 'D'], ['B', 'E'], ['C', 'F']];
-
-function TraversalLab() {
+function ReconstructionLab() {
     const [order, setOrder] = useState('pre');
-    const [step, setStep] = useState(6);
-    const sequence = useMemo(() => traverse(order, 'A'), [order]);
-    const visited = sequence.slice(0, step);
-    const currentKey = step > 0 ? sequence[step - 1] : null;
-
-    const changeOrder = (next) => {
-        setOrder(next);
-        setStep(6);
-    };
+    const [step, setStep] = useState(1);
+    const { trace } = reconstruct(order);
 
     return (
-        <div className="rounded-2xl border border-teal-100 bg-teal-50 p-6">
-            <div className="mb-5 flex items-center gap-2">
-                <GitBranch className="text-teal-700" aria-hidden="true" />
-                <h3 className="text-xl font-black text-slate-950">遍历顺序观察器</h3>
-            </div>
-            <p className="mb-5 text-sm font-semibold leading-6 text-slate-600">
-                三种遍历走的是同一棵树、同一条路线，区别只在<strong>什么时候把节点记下来</strong>。
-                拖动进度条，看访问次序怎么铺开。
-            </p>
+        <div className="space-y-4 rounded-2xl border border-teal-200 bg-teal-50 p-5">
+            <h3 className="text-xl font-black">逐步还原二叉树</h3>
+            <label className="block font-bold">
+                已知遍历
+                <select value={order} onChange={(event) => { setOrder(event.target.value); setStep(1); }} className="ml-2 rounded-lg border border-teal-200 bg-white p-2">
+                    {Object.entries(SOURCE_ORDERS).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}
+                </select>
+            </label>
+            <p>输入 <code>{SOURCE_ORDERS[order].sequence}</code> 与中序 <code>{INORDER}</code>。每一步从当前片段取根，再在中序里切开左右两棵子树。</p>
+            <label className="block font-bold">
+                已确定 {step} / {trace.length} 个根
+                <input type="range" min={1} max={trace.length} value={step} onChange={(event) => setStep(Number(event.target.value))} className="block w-full accent-teal-700" />
+            </label>
+            <CompareTable
+                headers={['当前片段', '取出的根', '左子树中序', '右子树中序']}
+                rows={trace.slice(0, step).map(({ value, source, left, right }) => [source, value, left || '空', right || '空'])}
+            />
+        </div>
+    );
+}
 
-            <div className="mb-5 flex flex-wrap gap-2">
-                {Object.entries(ORDERS).map(([key, item]) => (
-                    <button
-                        key={key}
-                        type="button"
-                        aria-pressed={order === key}
-                        onClick={() => changeOrder(key)}
-                        className={`min-h-11 rounded-lg px-4 py-2 text-sm font-black transition ${order === key
-                            ? 'bg-teal-700 text-white shadow'
-                            : 'bg-white text-slate-700 ring-1 ring-teal-200 hover:bg-teal-100'}`}
-                    >
-                        {item.label}
-                    </button>
-                ))}
-            </div>
+function traversalSteps(tree, order) {
+    const pending = tree ? [{ node: tree, visit: false }] : [];
+    const output = [];
+    const trace = [{
+        action: tree ? '把根节点的展开任务压栈' : '空树，无需压栈',
+        stack: tree ? ['展开 ' + tree.value] : [],
+        output: [],
+    }];
 
-            <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-                <div className="rounded-xl bg-white p-5 ring-1 ring-teal-100">
-                    <div className="relative h-56 w-full" role="img" aria-label={`二叉树结构图，当前${ORDERS[order].label}已访问 ${visited.join(' ') || '无'}`}>
-                        <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
-                            {EDGES.map(([from, to]) => (
-                                <line
-                                    key={`${from}-${to}`}
-                                    x1={`${LAYOUT[from].x}%`}
-                                    y1={`${LAYOUT[from].y + 5}%`}
-                                    x2={`${LAYOUT[to].x}%`}
-                                    y2={`${LAYOUT[to].y + 2}%`}
-                                    stroke="#99a1af"
-                                    strokeWidth="2"
-                                />
-                            ))}
-                        </svg>
-                        {Object.entries(LAYOUT).map(([key, pos]) => {
-                            const index = visited.indexOf(key);
-                            const isCurrent = key === currentKey;
-                            return (
-                                <div
-                                    key={key}
-                                    className="absolute flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full text-sm font-black transition-all duration-300"
-                                    style={{
-                                        left: `${pos.x}%`,
-                                        top: `${pos.y}%`,
-                                        backgroundColor: isCurrent ? '#00786f' : index >= 0 ? '#96f7e4' : '#f1f5f9',
-                                        color: isCurrent ? '#ffffff' : '#0f172a',
-                                        boxShadow: isCurrent ? '0 0 0 4px #96f7e4' : 'none',
-                                    }}
-                                >
-                                    {key}
-                                    {index >= 0 && (
-                                        <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 text-[10px] font-black text-white">
-                                            {index + 1}
-                                        </span>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
+    while (pending.length) {
+        const { node, visit } = pending.pop();
+        if (visit) {
+            output.push(node.value);
+        } else {
+            // 栈顶先执行，所以按目标遍历顺序的逆序压入任务。
+            for (const task of [...VISIT_ORDERS[order].order].reverse()) {
+                if (task === 'visit') pending.push({ node, visit: true });
+                else if (node[task]) pending.push({ node: node[task], visit: false });
+            }
+        }
+        trace.push({
+            action: (visit ? '访问 ' : '展开 ') + node.value,
+            stack: pending.map((task) => (task.visit ? '访问 ' : '展开 ') + task.node.value),
+            output: [...output],
+        });
+    }
 
-                    <label htmlFor="traversal-step" className="mt-4 block text-sm font-black text-slate-700">
-                        已访问 {step} / 6 个节点
-                    </label>
-                    <input
-                        id="traversal-step"
-                        type="range"
-                        min="0"
-                        max="6"
-                        value={step}
-                        onChange={(event) => setStep(Number(event.target.value))}
-                        className="mt-2 w-full"
-                    />
-                </div>
+    return trace;
+}
 
-                <div className="rounded-xl bg-slate-900 p-5">
-                    <div className="text-xs font-bold text-slate-400">访问规则</div>
-                    <div className="mt-1 text-2xl font-black text-amber-300">{ORDERS[order].rule}</div>
+function TraversalLab() {
+    const [order, setOrder] = useState('in');
+    const [step, setStep] = useState(0);
+    const { tree } = reconstruct('pre');
+    const trace = traversalSteps(tree, order);
+    const current = trace[step];
 
-                    <div className="mt-5 text-xs font-bold text-slate-400">遍历序列</div>
-                    <div className="mt-2 flex flex-wrap gap-1.5 font-mono">
-                        {sequence.map((key, index) => (
-                            <span
-                                key={key}
-                                className={`rounded px-2 py-1 text-sm font-black transition ${index < step
-                                    ? 'bg-emerald-400 text-slate-950'
-                                    : 'bg-slate-700 text-slate-500'}`}
-                            >
-                                {key}
-                            </span>
-                        ))}
-                    </div>
-
-                    <p className="mt-5 border-t border-slate-700 pt-4 text-sm font-semibold leading-6 text-slate-300">
-                        {ORDERS[order].note}
-                    </p>
-                </div>
+    return (
+        <div className="space-y-4 rounded-2xl border border-teal-200 bg-teal-50 p-5">
+            <h3 className="text-xl font-black">显式栈遍历实验台</h3>
+            <label className="block font-bold">
+                遍历顺序
+                <select value={order} onChange={(event) => { setOrder(event.target.value); setStep(0); }} className="ml-2 rounded-lg border border-teal-200 bg-white p-2">
+                    {Object.entries(VISIT_ORDERS).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}
+                </select>
+            </label>
+            <p>每步弹出一个任务。展开节点时，先压最后要做的事，让最先要做的事留在栈顶。</p>
+            <label className="block font-bold">
+                已执行 {step} / {trace.length - 1} 步
+                <input type="range" min={0} max={trace.length - 1} value={step} onChange={(event) => setStep(Number(event.target.value))} className="block w-full accent-teal-700" />
+            </label>
+            <div aria-live="polite" className="space-y-2 rounded-lg bg-white p-4">
+                <p>{current.action}</p>
+                <p>栈底 → 栈顶：<strong>{current.stack.join(' → ') || '空'}</strong></p>
+                <p>已访问：<strong className="font-mono">{current.output.join(' ') || '无'}</strong></p>
             </div>
         </div>
     );
@@ -194,231 +142,152 @@ export default function Lesson2() {
     return (
         <CppLessonShell
             lessonNumber={2}
-            lessonTitle="二叉树的存储与遍历"
-            lessonSubtitle="三种遍历走同一条路，区别只在什么时候记下节点"
+            lessonTitle="由遍历序列还原二叉树与非递归遍历"
+            lessonSubtitle="在中序序列里切分子树，用显式栈控制访问时机"
             accent="teal"
             levelTitle="C++ 冲刺"
             levelCode="L7"
             sections={sections}
             previousPath="/lesson/7/1"
             nextPath="/lesson/7/3"
-            prerequisites={['会写递归函数并理解调用栈', '知道结构体和指针的基本用法', '能读懂数组下标运算']}
+            prerequisites={['会写二叉树的前序、中序和后序递归遍历', '会使用栈', '能读懂左闭右开区间']}
             topSupport={<CppL7LessonSupport lessonId={2} />}
             bottomSupport={<CppL7LessonSupport lessonId={2} placement="bottom" />}
             hero={{
-                title: '一棵树，三种读法',
-                description: '本课把二叉树的两种存储方式和三种遍历顺序讲清楚，并解决考试最爱问的一题：给两种遍历序列，还原这棵树。',
+                title: '从两条遍历序列找回左右子树，再用栈走一遍',
+                description: '先用前序或后序定位根，再用中序确定左右子树的边界。构造完成后，用自己维护的栈完成前序、中序和后序遍历。',
             }}
-            goals={['能用数组和指针两种方式存储二叉树', '能写出前中后序的递归与迭代实现', '能由两种遍历序列还原二叉树']}
+            goals={['能从前序 + 中序或后序 + 中序还原二叉树', '能用单孩子反例说明前序 + 后序的局限', '能用显式栈控制三种遍历的访问时机']}
             childrenBySection={{
                 1: (
                     <>
-                        <Callout icon={Binary} title="七级为什么从二叉树开始" tone="blue">
-                            一级到六级处理的都是「一条线」上的数据——数组、字符串。二叉树是第一个
-                            <strong>分叉</strong>的结构。一旦分叉，「按什么顺序把所有节点走一遍」就不再只有一种答案，
-                            这正是三种遍历存在的原因。
-                        </Callout>
-                        <p className="mt-5 text-base leading-7 text-slate-700">
-                            二叉树的定义是递归的：一棵二叉树要么是空的，要么由一个根节点、一棵左子树和一棵右子树组成。
-                            注意左右子树本身也是二叉树——这个递归定义直接决定了遍历代码为什么天然是递归的。
-                        </p>
-                        <Callout icon={ListChecks} title="几个必须分清的名词" tone="amber">
-                            <strong>深度/高度</strong>：从根到最深叶子的边数（有些教材算节点数，做题时看题目定义）。
-                            <strong>满二叉树</strong>：每一层都填满。<strong>完全二叉树</strong>：除最后一层外都填满，
-                            且最后一层的节点靠左连续排列——这个性质是数组存储的前提。
-                        </Callout>
+                        <p className="leading-7 text-slate-700">本课假设节点标识互不相同，两条序列来自同一棵树。取出的根在中序中只有一个位置，左右子树的节点与数量因此都确定了。每棵子树继续应用同一规则，直到区间为空。</p>
+                        <CompareTable headers={['输入组合', '怎样定位根与左右子树', '能否唯一还原一般二叉树']} rows={[
+                            ['前序 + 中序', '前序首项是根，在中序中切分', '可以'],
+                            ['后序 + 中序', '后序末项是根，在中序中切分', '可以'],
+                            ['前序 + 后序', '能定位根，但单孩子在哪一侧无法确定', '一般不能'],
+                        ]} />
+                        <PredictCheck
+                            prompt="前序 AB、后序 BA。B 是 A 的哪个孩子？"
+                            options={['只能是左孩子', '只能是右孩子', '放在左侧或右侧都符合']}
+                            correctIndex={2}
+                            explanation="两种结构都先访问 A 再访问 B，也都先完成 B 再访问 A。中序 BA 对应左孩子，中序 AB 对应右孩子。"
+                            misconception="知道根是谁，还需要确定孩子在左侧还是右侧。"
+                        />
                     </>
                 ),
                 2: (
                     <>
-                        <h3 className="text-xl font-black text-slate-950">数组存储：靠下标算出亲属关系</h3>
-                        <p className="mt-3 text-base leading-7 text-slate-700">
-                            如果根放在下标 1，那么对任意节点 <code className="font-mono font-bold">i</code>：
-                            左孩子是 <code className="font-mono font-bold">2i</code>，右孩子是 <code className="font-mono font-bold">2i+1</code>，
-                            父亲是 <code className="font-mono font-bold">i/2</code>。不需要存任何指针。
-                        </p>
-                        <CodeBlock>{`int tree[105];      // 下标 1 是根，0 表示空节点
-// 访问节点 i 的孩子
-int leftChild  = 2 * i;
-int rightChild = 2 * i + 1;
-int parent     = i / 2;`}</CodeBlock>
-                        <Callout icon={Repeat} title="数组存储的代价" tone="rose">
-                            这套下标公式对任何二叉树都成立，但<strong>空间可能爆炸</strong>。
-                            存一棵退化成链的树（每个节点只有右孩子），深度 n 就需要 2<sup>n</sup> 大小的数组。
-                            所以数组存储只适合完全二叉树或接近完全的树（堆就是典型用法）。
-                        </Callout>
+                        <ReconstructionLab />
+                        <StepList title="同时缩小两个左闭右开区间" steps={[
+                            '用前序片段的首项或后序片段的末项找根。',
+                            '用中序的位置表查根位置 split。左子树有 split - inStart 个节点。',
+                            '从另一条遍历序列去掉根，剩余片段先是左子树，再是右子树。按左子树大小切开。',
+                            '递归构造两个区间。空区间返回空指针。',
+                        ]} />
+                        <CodeBlock>{`#include <array>
+#include <memory>
+#include <string>
 
-                        <h3 className="mt-8 text-xl font-black text-slate-950">指针存储：结构体里放两个指针</h3>
-                        <CodeBlock>{`struct Node {
-    int value;
-    Node* left;
-    Node* right;
+struct Node {
+    unsigned char key;
+    std::unique_ptr<Node> left, right;
 };
 
-// 新建一个节点，两个孩子先置空
-Node* newNode(int v) {
-    Node* p = new Node;
-    p->value = v;
-    p->left = nullptr;
-    p->right = nullptr;
-    return p;
+// 前置条件：两条序列合法、等长，且每个节点标识唯一。
+std::unique_ptr<Node> rebuild(const std::string& order,
+                              const std::string& inorder,
+                              bool usePreorder) {
+    std::array<int, 256> position{};
+    for (int i = 0; i < static_cast<int>(inorder.size()); ++i) {
+        position[static_cast<unsigned char>(inorder[i])] = i;
+    }
+
+    auto build = [&](auto&& self, int start, int end, int inStart,
+                     int inEnd) -> std::unique_ptr<Node> {
+        if (inStart == inEnd) return nullptr;
+
+        unsigned char key = order[usePreorder ? start : end - 1];
+        int split = position[key];
+        int firstChild = usePreorder ? start + 1 : start;
+        int lastChild = usePreorder ? end : end - 1;
+        int cut = firstChild + split - inStart;
+
+        auto root = std::make_unique<Node>();
+        root->key = key;
+        root->left = self(self, firstChild, cut, inStart, split);
+        root->right = self(self, cut, lastChild, split + 1, inEnd);
+        return root;
+    };
+    return build(build, 0, order.size(), 0, inorder.size());
 }`}</CodeBlock>
-                        <CompareTable
-                            headers={['对比项', '数组存储', '指针存储']}
-                            rows={[
-                                ['空间', '完全二叉树很省，退化树会爆炸', '与节点数成正比，永远不浪费'],
-                                ['找父亲', 'i/2，O(1)', '要么额外存 parent 指针，要么找不到'],
-                                ['插入删除', '要挪动一片下标', '改几个指针即可'],
-                                ['适用', '堆、完全二叉树、题目规模已知', '一般二叉树、BST'],
-                            ]}
-                        />
-                        <PredictCheck
-                            className="mt-6"
-                            prompt="用数组存一棵有 5 个节点、但退化成一条右斜链的二叉树（根→右→右→右→右），至少需要多大的数组？"
-                            options={['6', '11', '32', '10']}
-                            correctIndex={2}
-                            explanation="根在 1，右孩子链是 1 → 3 → 7 → 15 → 31。最深的节点下标是 31，所以数组至少要开到 32。只有 5 个节点却要 32 个格子——这就是数组存储在退化树上的代价。"
-                            misconception="按「节点数 + 1」估算会得到 6，但数组存储的下标由位置决定，不由节点个数决定。"
-                        />
+                        <p className="leading-7 text-slate-700">示例用单字节字符标识节点，位置表可常数时间查找。整棵树构造花费 O(n) 时间，递归栈使用 O(h) 空间，h 为树高。</p>
                     </>
                 ),
                 3: (
                     <>
                         <TraversalLab />
-                        <h3 className="mt-8 text-xl font-black text-slate-950">三种递归遍历的代码几乎一样</h3>
-                        <p className="mt-3 text-base leading-7 text-slate-700">
-                            对比下面三段：递归的结构完全相同，<strong>只有那一行输出的位置在动</strong>。
-                            这就是「前/中/后」三个字的含义——指的是根被访问的时机。
-                        </p>
-                        <CodeBlock>{`void preorder(Node* p) {          // 根 左 右
-    if (p == nullptr) return;
-    cout << p->value << ' ';      // ← 输出在最前
-    preorder(p->left);
-    preorder(p->right);
-}
-
-void inorder(Node* p) {           // 左 根 右
-    if (p == nullptr) return;
-    inorder(p->left);
-    cout << p->value << ' ';      // ← 输出在中间
-    inorder(p->right);
-}
-
-void postorder(Node* p) {         // 左 右 根
-    if (p == nullptr) return;
-    postorder(p->left);
-    postorder(p->right);
-    cout << p->value << ' ';      // ← 输出在最后
-}`}</CodeBlock>
-                        <Callout icon={ListChecks} title="那句 if (p == nullptr) return; 不能省" tone="rose">
-                            它同时处理了三件事：空树、叶子节点的两个空孩子、只有一个孩子的节点。
-                            考试里的边界错误几乎都出在这里——写成 <code className="font-mono">if (p-&gt;left != nullptr)</code>
-                            再递归，代码会长一倍还容易漏。
-                        </Callout>
-
-                        <h3 className="mt-8 text-xl font-black text-slate-950">用栈写非递归中序</h3>
-                        <p className="mt-3 text-base leading-7 text-slate-700">
-                            递归其实是编译器帮你用栈。手写一遍能看清「回到父节点」这件事是怎么发生的。
-                        </p>
-                        <CodeBlock>{`void inorderIterative(Node* root) {
-    stack<Node*> st;
-    Node* p = root;
-    while (p != nullptr || !st.empty()) {
-        while (p != nullptr) {    // 一路向左，边走边压栈
-            st.push(p);
-            p = p->left;
-        }
-        p = st.top(); st.pop();   // 左边走到头，弹出来访问
-        cout << p->value << ' ';
-        p = p->right;             // 转向右子树
-    }
-}`}</CodeBlock>
+                        <CompareTable headers={['遍历', '执行顺序', '展开时的压栈顺序']} rows={[
+                            ['前序', '访问根 → 展开左 → 展开右', '右、左、访问根'],
+                            ['中序', '展开左 → 访问根 → 展开右', '右、访问根、左'],
+                            ['后序', '展开左 → 展开右 → 访问根', '访问根、右、左'],
+                        ]} />
                     </>
                 ),
                 4: (
                     <>
-                        <h3 className="text-xl font-black text-slate-950">前序 + 中序 → 唯一确定一棵树</h3>
-                        <p className="mt-3 text-base leading-7 text-slate-700">
-                            这是七级的高频题型。方法只有两步，反复用：
-                        </p>
-                        <StepList
-                            title="还原步骤"
-                            steps={[
-                                '前序的第一个元素就是当前这棵（子）树的根。',
-                                '在中序里找到这个根，它左边的全是左子树的节点，右边的全是右子树的节点。',
-                                '数出左子树有几个节点，就能在前序里把剩下的部分也切成左右两段。',
-                                '对左右两段各自重复以上步骤，直到段长为 0。',
-                            ]}
-                        />
-                        <Callout icon={GitBranch} title="用本课的树验算一遍" tone="blue">
-                            前序 <code className="font-mono font-bold">A B D E C F</code>，
-                            中序 <code className="font-mono font-bold">D B E A C F</code>。
-                            前序首位 A 是根；中序里 A 左边是 <code className="font-mono">D B E</code>（3 个，左子树），
-                            右边是 <code className="font-mono">C F</code>（2 个，右子树）。
-                            于是前序里 A 后面的 3 个 <code className="font-mono">B D E</code> 属于左子树，
-                            剩下 <code className="font-mono">C F</code> 属于右子树。递归下去即可。
-                        </Callout>
+                        <p className="leading-7 text-slate-700">下面沿用前面定义的 <code>Node</code>。每个节点最多有一个展开任务和一个访问任务，总时间 O(n)。栈只保存当前路径尚待执行的任务，额外空间 O(h)，输出序列另占 O(n)。</p>
+                        <CodeBlock>{`#include <stack>
+#include <string>
 
-                        <h3 className="mt-8 text-xl font-black text-slate-950">为什么前序 + 后序不行</h3>
-                        <p className="mt-3 text-base leading-7 text-slate-700">
-                            前序给出根在最前，后序给出根在最后——两个都只能定位根，
-                            <strong>谁都没法告诉你左右子树的分界在哪</strong>。中序的价值恰恰在于根把序列一分为二。
-                        </p>
-                        <CompareTable
-                            headers={['已知组合', '能否唯一还原', '原因']}
-                            rows={[
-                                ['前序 + 中序', '能', '前序定根，中序切分左右'],
-                                ['后序 + 中序', '能', '后序末位定根，中序切分左右'],
-                                ['前序 + 后序', '不能', '两者都只能定根，缺少左右分界信息'],
-                                ['层序 + 中序', '能', '层序首位定根，中序切分左右'],
-                            ]}
-                        />
-                        <Callout icon={Repeat} title="一个具体的反例" tone="rose">
-                            前序 <code className="font-mono">A B</code>、后序 <code className="font-mono">B A</code>：
-                            B 既可以是 A 的左孩子，也可以是 A 的右孩子，两棵不同的树给出完全相同的序列对。
-                            这就是「不唯一」的证明——只要能举出一个反例即可。
+enum class Order { Pre, In, Post };
+
+std::string traverse(const Node* root, Order order) {
+    struct Task {
+        const Node* node;
+        bool visit;
+    };
+    std::stack<Task> pending;
+    if (root) pending.push({root, false});
+    std::string output;
+
+    while (!pending.empty()) {
+        auto [node, visit] = pending.top();
+        pending.pop();
+        if (visit) {
+            output += static_cast<char>(node->key);
+            continue;
+        }
+
+        if (order == Order::Post) pending.push({node, true});
+        if (node->right) pending.push({node->right.get(), false});
+        if (order == Order::In) pending.push({node, true});
+        if (node->left) pending.push({node->left.get(), false});
+        if (order == Order::Pre) pending.push({node, true});
+    }
+    return output;
+}`}</CodeBlock>
+                        <Callout icon={Binary} title="用原序列验算" tone="blue">
+                            用 <code>rebuild("DEBFCA", "DBEACF", false)</code> 构造树，再用 <code>traverse(root.get(), Order::Pre)</code> 得到前序 <code>ABDECF</code>。中序和后序也应与输入一致。
                         </Callout>
-                        <MiniQuiz items={[{
-                            question: '某二叉树的后序遍历是 D E B F C A，那么根节点是谁？',
-                            answer: 'A',
-                            reason: '后序是「左 右 根」，根最后被访问，所以序列的最后一个元素 A 就是整棵树的根。',
-                        }, {
-                            question: '对二叉排序树做中序遍历，结果有什么特点？',
-                            answer: '严格升序',
-                            reason: 'BST 的性质是左子树都比根小、右子树都比根大，而中序正好按「左 根 右」访问，于是从小到大输出。这是判断一棵树是否为合法 BST 的常用方法。',
-                        }, {
-                            question: '一棵二叉树只有 1 个节点，它的前序、中序、后序序列分别是？',
-                            answer: '三者相同',
-                            reason: '只有根、没有子树时，三种规则都只输出根本身。这个边界常被用来检查代码里的空指针判断是否正确。',
-                        }]} />
                     </>
                 ),
                 5: (
                     <>
-                        <StepList
-                            title="动手任务"
-                            steps={[
-                                '用本课的示例树，手写出三种遍历序列，再用上面的观察器逐步核对。',
-                                '用指针方式建出这棵树，实现三种递归遍历并跑通。',
-                                '把中序遍历改写成显式栈的非递归版本，对比输出是否一致。',
-                                '给定前序 A B D E C F 和中序 D B E A C F，在纸上把树画出来。',
-                            ]}
-                        />
+                        <MiniQuiz items={[
+                            { question: '后序 DEBFCA、中序 DBEACF，根和左右子树的中序是什么？', answer: '根 A，左 DBE，右 CF。', reason: '后序末项为根，中序中 A 的位置把序列切为两段。' },
+                            { question: '后序展开节点时，为什么最先压入“访问根”？', answer: '它要等左右子树的任务执行完才从栈顶弹出。', reason: '显式栈后进先出。' },
+                        ]} />
                         <TransferCheck
-                            className="mt-6"
-                            prompt="已知一棵二叉树的中序遍历是 D B E A F C，后序遍历是 D E B F C A。请还原这棵树，并写出它的前序遍历。"
-                            hint="后序的最后一个元素是根。在中序里定位它，左右两边分别是左右子树，然后对两段递归。"
-                            answer="根是 A（后序末位）。中序里 A 左边是 D B E（左子树），右边是 F C（右子树）。左子树的后序是 D E B，末位 B 为根，中序 D B E 说明 D 是左孩子、E 是右孩子。右子树的后序是 F C，末位 C 为根，中序 F C 说明 F 是 C 的左孩子。于是前序（根左右）是 A B D E C F。"
+                            prompt="中序 CBA、后序 CBA。还原这棵树，并写出非递归前序输出。"
+                            hint="从后序末尾取根，看看中序中根的右侧是否还有节点。"
+                            answer="A 的左孩子是 B，B 的左孩子是 C，两个右孩子都为空。前序输出 ABC。"
                         />
-                        <MasteryCheck
-                            className="mt-6"
-                            items={[
-                                '我能说出根节点在前序、中序、后序三种遍历中分别处在什么位置',
-                                '我能正确处理空子树和只有一个孩子的节点，知道那句 if (p == nullptr) return 管了哪些情况',
-                                '我能由前序加中序还原一棵树，也能说清为什么前序加后序做不到',
-                                '我能说明数组存储在退化树上为什么会浪费大量空间',
-                            ]}
-                        />
+                        <MasteryCheck items={[
+                            '我能根据中序分段算出另一条遍历序列的子树区间。',
+                            '我能画出前序与后序相同但孩子方向不同的两棵树。',
+                            '我能为前、中、后序排出正确的任务压栈顺序，并在空树上验证边界。',
+                        ]} />
                     </>
                 ),
             }}
