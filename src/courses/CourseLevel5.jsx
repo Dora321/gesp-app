@@ -18,19 +18,19 @@ const Button = (props) => <AccentButton accent="blue" {...props} />;
 // --- Modules ---
 
 // Overview Module
-const OverviewModule = ({ onStart }) => (
+const OverviewModule = () => (
   <div className="space-y-6 animate-fade-in">
     <div className="rounded-2xl border-t-4 border-[var(--mw-line)] bg-[var(--mw-night)] p-8 text-white">
       <h1 className="text-3xl font-bold mb-4">GESP C++ 五级冲刺指南</h1>
       <p className="text-lg mb-6 text-[var(--mw-on-night-2)]">
-        深入数论与二维世界。掌握素数筛法、矩阵运算与高级字符串处理。
+        从初等数论和高精度运算入门，练习链表操作，再用二分、分治和贪心解决问题。
       </p>
-      <button
-        onClick={() => onStart('math')}
-        className="flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--mw-on-night)] px-6 py-2 font-bold text-[var(--mw-night)] transition-colors hover:bg-white"
+      <Link
+        to={`/lesson/5/${cppL5Lessons[0].id}`}
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--mw-on-night)] px-6 py-2 font-bold text-[var(--mw-night)] transition-colors hover:bg-white"
       >
-        开始学习 <ArrowRight size={18} />
-      </button>
+        开始学习 <ArrowRight size={18} aria-hidden="true" />
+      </Link>
     </div>
 
     <div className="grid md:grid-cols-3 gap-6">
@@ -38,29 +38,29 @@ const OverviewModule = ({ onStart }) => (
         <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4">
           <Divide size={24} />
         </div>
-        <h3 className="text-lg font-bold text-slate-800 mb-2">数论专题</h3>
+        <h3 className="text-lg font-bold text-slate-800 mb-2">初等数论与筛法</h3>
         <p className="text-slate-600 text-sm">
-          埃氏筛法求素数、欧几里得算法(GCD/LCM)、质因数分解。
+          用埃氏筛和线性筛预处理素数，用辗转相除法求 GCD 和 LCM，理解唯一分解定理并做质因数分解。
         </p>
       </div>
 
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
         <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
-          <Grid size={24} />
+          <Layers size={24} />
         </div>
-        <h3 className="text-lg font-bold text-slate-800 mb-2">二维数组</h3>
+        <h3 className="text-lg font-bold text-slate-800 mb-2">高精度与链表结构</h3>
         <p className="text-slate-600 text-sm">
-          矩阵定义、行列遍历、杨辉三角、扫雷/图像处理基础。
+          实现高精度加减乘除，练习单链表、双向链表和循环链表的节点增删，用环形结构模拟约瑟夫问题。
         </p>
       </div>
 
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
         <div className="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mb-4">
-          <Hash size={24} />
+          <GitCommit size={24} />
         </div>
-        <h3 className="text-lg font-bold text-slate-800 mb-2">字符串进阶</h3>
+        <h3 className="text-lg font-bold text-slate-800 mb-2">二分、分治与贪心</h3>
         <p className="text-slate-600 text-sm">
-          string 成员函数 find/substr/insert/erase，stringstream 数据流处理。
+          区分二分查找与二分答案，理解归并排序和快速排序的分治过程，练习贪心区间调度与记忆化递归。
         </p>
       </div>
     </div>
@@ -71,7 +71,7 @@ const OverviewModule = ({ onStart }) => (
       </h3>
       <div className="flex gap-2 mb-4">
         {[
-          { name: "选择题", score: 30, color: "bg-blue-500", desc: "15题 数论/数学/语法" },
+          { name: "选择题", score: 30, color: "bg-blue-500", desc: "15题 概念与程序分析" },
           { name: "判断题", score: 20, color: "bg-green-500", desc: "10题 概念辨析" },
           { name: "编程题", score: 50, color: "bg-purple-500", desc: "2题 (25分 x 2)" },
         ].map((item, idx) => (
@@ -85,7 +85,7 @@ const OverviewModule = ({ onStart }) => (
       </div>
       <div className="bg-red-50 border border-red-200 rounded-lg p-4">
         <p className="text-red-800 text-sm">
-          <strong>💡 核心考点变化：</strong>五级开始引入<b>数学算法</b>（筛法、GCD）和<b>复杂数据处理</b>（矩阵、字符串），对<b>时间复杂度</b>有了更严格的要求（如不能用 O(N*sqrt(N)) 判断大量素数）。
+          <strong>💡 核心考点</strong>　根据数据范围选择筛法和高精度表示，写对链表改接与二分边界，能解释贪心选择的依据，并估算分治与递归的时间、空间复杂度。
         </p>
       </div>
     </div>
@@ -97,14 +97,14 @@ const OverviewModule = ({ onStart }) => (
       </h3>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          { skill: "埃氏筛法", icon: "🧹", hint: "O(N log log N)" },
-          { skill: "最大公约数", icon: "➗", hint: "__gcd(a,b)" },
-          { skill: "最小公倍数", icon: "✖️", hint: "a*b/gcd" },
-          { skill: "矩阵遍历", icon: "🔳", hint: "Nested Loops" },
-          { skill: "副对角线", icon: "📉", hint: "i+j == n-1" },
-          { skill: "substr", icon: "✂️", hint: "s.substr(pos, len)" },
-          { skill: "find", icon: "🔍", hint: "s.find() != npos" },
-          { skill: "stringstream", icon: "🌊", hint: "Split string" },
+          { skill: "埃氏/线性筛", icon: "🧹", hint: "倍数标记与最小质因子" },
+          { skill: "GCD / LCM", icon: "➗", hint: "辗转相除，先除后乘" },
+          { skill: "高精度加减乘除", icon: "🔢", hint: "进位、借位与余数" },
+          { skill: "质因数分解", icon: "🧩", hint: "试除并统计指数" },
+          { skill: "链表增删改", icon: "🔗", hint: "维护头节点与前后指针" },
+          { skill: "约瑟夫环", icon: "🔄", hint: "循环报数与删除节点" },
+          { skill: "二分查找/答案", icon: "🔍", hint: "单调性与区间边界" },
+          { skill: "分治与贪心", icon: "✂️", hint: "拆分子问题与贪心选择" },
         ].map((item, idx) => (
           <div
             key={idx}
@@ -866,7 +866,7 @@ export default function CourseLevel5() {
             {activeTab === 'overview' && (
               <div className="mb-6"><CppLessonDirectory level={5} lessons={cppL5Lessons} accent="emerald" /></div>
             )}
-            {activeTab === 'overview' && <OverviewModule onStart={setActiveTab} />}
+            {activeTab === 'overview' && <OverviewModule />}
             {activeTab === 'math' && <div className="animate-fade-in"><MathModule /></div>}
             {activeTab === 'array2d' && <div className="animate-fade-in"><Array2DModule /></div>}
             {activeTab === 'string' && <div className="animate-fade-in"><StringModule /></div>}
@@ -880,7 +880,7 @@ export default function CourseLevel5() {
             )}
           </div>
           <footer className="text-center text-slate-400 py-8 text-sm mt-8 border-t border-slate-100">
-            GESP C++ 五级备考互动课件 | 数论矩阵与高级字符串
+            GESP C++ 五级备考互动课件 | 数论、高精度、链表与算法
           </footer>
         </main>
       </div>

@@ -3,10 +3,18 @@
 现行课程以 `src/data/innovationCourseCatalog.js` 为唯一课时清单：
 
 - 初阶科创：`/innovation-foundation`，15 课，资源在 `public/courseware/innovation-foundation`。
-- ESP32 MicroPython 高阶科创：`/hardware/esp32-curriculum`，当前第 1–23 课及第 16.5 课，资源在 `public/courseware/innovation`。
+- ESP32 MicroPython 高阶科创：`/hardware/esp32-curriculum`，主线第 1–35 课 + 第 16.5 课联网预备包（共 36 节主线课）+ 竞赛延伸 C1–C7（7 节课），资源在 `public/courseware/innovation`。
 - Arduino UNO 零基础课程：`/hardware/arduino`，16 课，资源在 `public/courseware/arduino`。
 
-高阶原 35 课、学习地图和竞赛延伸页面已整体撤下。旧入口转到现行目录；已上线课号沿用 `/hardware/esp32/:num`。先前误分类产生的 `/innovation/:id` 也重定向到高阶课时。
+## 高阶科创 36 课主线台账
+
+- 第一阶段 · 硬件与系统设计（第 1–16 课）：LED 亮了 → 闪烁密码 → 谁按了按钮 → 小屏幕说话了 → AI 错了 → 好问题vs坏问题 → 温度播报员 → 光感小夜灯 → 彩虹灯带 → 需求文档大挑战 → 我的问题我的方案 → 系统设计 → 搭积木上 · 感知与显示 → 搭积木下 · 决策与组装 → 讲好你的故事 → 科创发布会。
+- 衔接加课（第 16.5 课）：联网预备包，作为阶段一进入阶段二前的联网知识衔接课。
+- 第二阶段 · 物联网与云端联调（第 17–27 课）：它能上网了 → 给云端发消息 → 远程看板 → 远程开关 → 会报警的系统 → 两块板对话 → 智能家居模块上 → 联调与上线下 → 断网了怎么办 → 安全与隐私 → 我的物联网作品发布会。
+- 第三阶段 · 边缘 AI 与视觉语音（第 28–35 课）：它听得懂话了 → 它睁开眼了 → 它认出来了 → 看见就行动 → 它认错了 → 它会看图说话 → 把AI装进去 → 智能发布会。
+- 竞赛延伸 C1–C7（7 节课）：选个好问题 → 像科学家做实验 → 让数据说话 → 说明书与展板 → 一分钟讲清楚 → 评委来了 → 赛前冲刺。
+
+旧的独立学习地图与竞赛延伸页面已撤下，旧入口转到现行目录；已上线课号沿用 `/hardware/esp32/:num`。先前误分类产生的 `/innovation/:id` 也重定向到高阶课时。
 
 ## 补充课件
 

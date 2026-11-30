@@ -40,6 +40,14 @@ export const innovationLessons = [
     title: file.replace(/^第[\d.]+课_/, '').replace(/\.html$/, '').replaceAll('_', ' · '),
     path: `/hardware/esp32/${id}`,
     file,
+    badge:
+        id === 16.5
+            ? '衔接加课'
+            : id <= 16
+                ? '第一阶段 · 硬件与系统设计'
+                : id >= 17 && id <= 27
+                    ? '第二阶段 · 物联网与云端联调'
+                    : '第三阶段 · 边缘 AI 与视觉语音',
 }));
 
 export const arduinoLessons = [

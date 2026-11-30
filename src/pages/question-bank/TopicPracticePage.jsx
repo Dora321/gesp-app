@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { ChevronLeft, Tags, BookOpen, ShieldCheck, TriangleAlert } from 'lucide-react';
 import LoadingBlocks from '../../components/LoadingBlocks';
+import { resolveLessonForTopic } from '../../data/cppTopicLessonMap';
 import { loadLevelTopics, buildTopicPaper } from '../../data/gesp/topics';
 import { TOPIC_GROUP_ORDER } from '../../data/gesp/topicTaxonomy';
 import { getRelatedTagsForLesson } from '../../data/gesp/topicLessonMap';
@@ -202,18 +203,33 @@ export default function TopicPracticePage() {
                                         {group}
                                     </h3>
                                     <div className="flex flex-wrap gap-2.5">
-                                        {items.map(({ tag, count }) => (
-                                            <button
-                                                key={tag}
-                                                onClick={() => openTopic(tag)}
-                                                className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700"
-                                            >
-                                                {tag}
-                                                <span className="rounded-full bg-white px-2 py-0.5 text-xs font-black text-slate-600 ring-1 ring-slate-200 group-hover:text-emerald-700 group-hover:ring-emerald-200">
-                                                    {count}
-                                                </span>
-                                            </button>
-                                        ))}
+                                        {items.map(({ tag, count }) => {
+                                            const lessonTarget = resolveLessonForTopic(level, tag);
+                                            return (
+                                                <div key={tag} className="inline-flex flex-wrap items-center gap-x-1">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openTopic(tag)}
+                                                        className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700"
+                                                    >
+                                                        {tag}
+                                                        <span className="rounded-full bg-white px-2 py-0.5 text-xs font-black text-slate-600 ring-1 ring-slate-200 group-hover:text-emerald-700 group-hover:ring-emerald-200">
+                                                            {count}
+                                                        </span>
+                                                    </button>
+                                                    {lessonTarget && (
+                                                        <Link
+                                                            to={lessonTarget.path}
+                                                            title={lessonTarget.title}
+                                                            aria-label={`课件 · ${tag}`}
+                                                            className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-50 hover:underline"
+                                                        >
+                                                            <BookOpen size={14} aria-hidden="true" /> 课件
+                                                        </Link>
+                                                    )}
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 </section>
                             ))}

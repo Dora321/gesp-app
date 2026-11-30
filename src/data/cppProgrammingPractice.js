@@ -7,7 +7,8 @@ const referenceCode = (code, helpers) => {
     ['iomanip', /setprecision/], ['string', /\bstring\b/], ['vector', /\bvector\b/],
     ['cstdio', /\b(printf|scanf)\b/], ['cstdlib', /\b(abs|rand|srand)\b/],
     ['algorithm', /\b(sort|stable_sort|reverse|max|min|max_element|count)\b/],
-    ['queue', /\bqueue\b/], ['functional', /\bfunction\b/], ['utility', /\b(pair|swap|make_pair)\b/],
+    ['queue', /\b(queue|priority_queue)\b/], ['stack', /\bstack\b/],
+    ['functional', /\b(function|greater)\b/], ['utility', /\b(pair|swap|make_pair)\b/],
   ]) {
     if (pattern.test(source)) headers.push(header);
   }
@@ -266,28 +267,178 @@ export const cppProgrammingExercises = [
     '第一行小写字符串 s（长度 1 到 1000）；第二行整数 k，0 ≤ k ≤ 100000。', '输出变换后的字符串。',
     [['xyz\n3', 'abc'], ['abc\n26', 'abc']], "把字母转为 0 到 25 的编号，加 k 后对 26 取模。", '移动 0 位与 26 位都应保持不变。',
     "    string s;\n    int k;\n    cin >> s >> k;\n    for (char &c : s) {\n        c = char('a' + (c - 'a' + k) % 26);\n    }\n    cout << s << \"\\n\";"),
+  exercise(4, 1, '镜像编号有几个', '函数声明、定义与调用',
+    '如果一个整数的十进制数字正着读和倒着读相同，就称它为回文数。统计闭区间 [L,R] 中的回文数个数，要求编写函数判断一个数是否为回文数。',
+    '一行两个整数 L、R，0 ≤ L ≤ R ≤ 100000。', '输出回文数的个数。',
+    [['8 22', '4'], ['12 20', '0'], ['0 0', '1']],
+    '先声明 isPalindrome 函数，在区间统计函数中调用它，再定义它的函数体。逆序数字前保存原值。',
+    '0 和一位数都是回文数；区间两个端点都要检查。',
+    String.raw`    int left, right;
+    cin >> left >> right;
+    cout << countPalindromes(left, right);`,
+    String.raw`bool isPalindrome(int value);
+
+int countPalindromes(int left, int right) {
+    int total = 0;
+    for (int value = left; value <= right; value++) {
+        if (isPalindrome(value)) {
+            total++;
+        }
+    }
+    return total;
+}
+
+bool isPalindrome(int value) {
+    int original = value;
+    int reversed = 0;
+    while (value > 0) {
+        reversed = reversed * 10 + value % 10;
+        value /= 10;
+    }
+    return reversed == original;
+}`),
+  exercise(4, 2, '维护温度记录', '引用参数与两个极值的更新',
+    '按顺序接收气温记录。编写一个返回 void 的函数，通过两个引用参数更新当前最低和最高气温，最后在主函数输出两个极值。',
+    '第一行一个整数 n（1 ≤ n ≤ 1000）；第二行 n 个整数气温，范围为 -100 到 100。',
+    '依次输出最低气温和最高气温，用一个空格分隔。',
+    [['5\n3 -8 4 -2 4', '-8 4'], ['3\n-7 -2 -9', '-9 -2'], ['1\n-5', '-5 -5']],
+    '用第一条记录初始化两个极值。每次将新气温按值传入，将两个极值变量按引用传入。',
+    '所有气温都是负数时，最高气温也可能为负数。只有一条记录时，两个极值相等。',
+    String.raw`    int n, lowest;
+    cin >> n >> lowest;
+    int highest = lowest;
+    for (int i = 1; i < n; i++) {
+        int reading;
+        cin >> reading;
+        updateExtremes(reading, lowest, highest);
+    }
+    cout << lowest << ' ' << highest;`,
+    String.raw`void updateExtremes(int reading, int &lowest, int &highest) {
+    if (reading < lowest) {
+        lowest = reading;
+    }
+    if (reading > highest) {
+        highest = reading;
+    }
+}`),
   exercise(4, 3, '数组交给函数', '数组参数与返回值',
     '编写求和函数，接收数组及长度，返回元素总和；主函数负责读入和输出。',
     '第一行 n（1 ≤ n ≤ 1000）；第二行 n 个整数，每个在 -1000 到 1000 之间。', '输出数组元素之和。',
     [['4\n1 -2 3 4', '6'], ['1\n-5', '-5']], '数组参数还需要长度，函数内部不要读取新输入。', '和可能为负数或 0。',
     "    int n, a[1000];\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n    cout << sum(a, n) << \"\\n\";",
     'int sum(const int a[], int n) {\n    int result = 0;\n    for (int i = 0; i < n; i++) {\n        result += a[i];\n    }\n    return result;\n}'),
+  exercise(4, 4, '拆开编号求和', '递归终止条件与数位分解',
+    '给定一个非负整数，编写递归函数求它的各位数字之和。',
+    '一个整数 n，0 ≤ n ≤ 1000000000000000000。', '输出各位数字之和。',
+    [['407205', '18'], ['0', '0'], ['999999999999999999', '162']],
+    '将个位 n % 10 与剩余数字 n / 10 的递归结果相加。',
+    'n 为 0 时直接返回 0；用 long long 读入原数。',
+    String.raw`    long long n;
+    cin >> n;
+    cout << digitSum(n);`,
+    String.raw`int digitSum(long long n) {
+    if (n == 0) {
+        return 0;
+    }
+    return static_cast<int>(n % 10) + digitSum(n / 10);
+}`),
+  exercise(4, 5, '给计分器选目标', '取地址、指针赋值与解引用',
+    '红队和蓝队各有一个计分变量。每次操作指定一支队伍并给出分数增量，要求先用指针指向对应变量，再通过解引用更新它。',
+    '第一行三个整数 r、b、q，初始分数 r、b 的绝对值不超过 100000，0 ≤ q ≤ 1000；接下来 q 行，每行一个队伍字母（R 或 B）和一个绝对值不超过 1000 的整数增量。',
+    '依次输出红队和蓝队的最终分数，用一个空格分隔。',
+    [['10 5 3\nR 4\nB -7\nR -3', '11 -2'], ['-2 7 0', '-2 7'], ['0 0 2\nB 6\nB -6', '0 0']],
+    '用 &red 或 &blue 取得目标地址，再用 *score += change 加减分。',
+    '允许扣分和零次操作；交替操作两队时，每轮都要重新选择指针目标。',
+    String.raw`    int red, blue, q;
+    cin >> red >> blue >> q;
+    for (int i = 0; i < q; i++) {
+        char team;
+        int change;
+        cin >> team >> change;
+        int *score = (team == 'R') ? &red : &blue;
+        *score += change;
+    }
+    cout << red << ' ' << blue;`),
   exercise(4, 8, '矩阵的两条对角线', '二维数组与重复位置',
     '求 n×n 矩阵主对角线与副对角线上的元素之和，两条对角线交点只加一次。',
     '第一行 n（1 ≤ n ≤ 100）；之后 n 行各 n 个整数，范围 -1000 到 1000。', '输出元素之和。',
     [['3\n1 2 3\n4 5 6\n7 8 9', '25'], ['1\n8', '8']], '下标从 0 开始时，条件为 i==j 或 i+j==n-1。', '奇数阶中心元素不要重复累加。',
     "    int n, a[100][100], s = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            cin >> a[i][j];\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (i == j || i + j == n - 1) {\n                s += a[i][j];\n            }\n        }\n    }\n    cout << s << \"\\n\";"),
+  exercise(4, 9, '排队时换了几次', '冒泡排序与相邻交换计数',
+    '对一列整数执行冒泡排序。每轮从左到右检查尚未归位的相邻元素，左边严格大于右边时交换。输出序列排成非递减顺序所需的交换总次数。',
+    '第一行一个整数 n（1 ≤ n ≤ 2000）；第二行 n 个整数，每个数的绝对值不超过 1000000。',
+    '输出交换总次数。',
+    [['5\n4 1 3 1 2', '6'], ['4\n-2 -2 0 6', '0'], ['4\n4 3 2 1', '6']],
+    '每次交换后将计数加 1。一轮结束后，可以缩短下一轮的比较范围。',
+    '相等的元素无需交换；已排好序和只有一个元素时，交换次数都为 0。',
+    String.raw`    int n;
+    cin >> n;
+    vector<int> a(n);
+    for (int &value : a) {
+        cin >> value;
+    }
+    int swaps = 0;
+    for (int end = n - 1; end > 0; end--) {
+        for (int i = 0; i < end; i++) {
+            if (a[i] > a[i + 1]) {
+                swap(a[i], a[i + 1]);
+                swaps++;
+            }
+        }
+    }
+    cout << swaps;`),
   exercise(4, 11, '选择排序成绩单', '选择排序与下标',
     '用选择排序把 n 个整数从小到大排列，不调用 sort。',
     '第一行 n（1 ≤ n ≤ 1000）；第二行 n 个整数，范围 -10000 到 10000。', '输出排序后的整数，用空格分隔。',
     [['5\n3 1 3 -2 0', '-2 0 1 3 3'], ['1\n7', '7']], '每轮在尚未排序的部分找最小值，与当前位置交换。', '保留重复元素，已经有序也要正确。',
     "    int n, a[1000];\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n    for (int i = 0; i < n; i++) {\n        int p = i;\n        for (int j = i + 1; j < n; j++) {\n            if (a[j] < a[p]) {\n                p = j;\n            }\n        }\n        swap(a[i], a[p]);\n    }\n    for (int i = 0; i < n; i++) {\n        cout << (i ? \" \" : \"\") << a[i];\n    }\n    cout << \"\\n\";"),
+  exercise(4, 12, '走到第 n 级台阶', '线性递推与初始状态',
+    '从第 0 级台阶出发，每次上 1 级或 2 级，恰好走到第 n 级。步长顺序不同的走法分别计数。',
+    '一个整数 n，0 ≤ n ≤ 91。', '输出走法总数。',
+    [['5', '8'], ['0', '1'], ['91', '7540113804746346429']],
+    '按最后一步的步长分类：走到第 i 级的方案来自第 i-1 级和第 i-2 级。',
+    '停在第 0 级算一种方案；第 1 级也只有一种方案。方案数用 long long 保存。',
+    String.raw`    int n;
+    cin >> n;
+    long long ways[92] = {1, 1};
+    for (int i = 2; i <= n; i++) {
+        ways[i] = ways[i - 1] + ways[i - 2];
+    }
+    cout << ways[n];`),
   exercise(4, 16, '成绩排名规则', '结构体与多关键字排序',
     '每个学生有编号和成绩，按成绩从高到低排序，同分按编号从小到大排序。',
     '第一行 n（1 ≤ n ≤ 1000）；接下来 n 行各有编号 id 和成绩 s，编号互不相同且在 1 到 10000 之间，0 ≤ s ≤ 100。',
     '按排名输出学生编号，每行一个。',
     [['3\n3 90\n1 90\n2 80', '1\n3\n2'], ['1\n8 0', '8']], '用结构体保存信息，比较成绩相等与不等两种情况。', '比较函数不要使用 >=，自己补一组全同分数据。',
     "    struct Student {\n        int id, s;\n    };\n    int n;\n    cin >> n;\n    vector<Student> a(n);\n    for (auto &x : a) {\n        cin >> x.id >> x.s;\n    }\n    sort(a.begin(), a.end(),\n         [](Student x, Student y) { return x.s != y.s ? x.s > y.s : x.id < y.id; });\n    for (auto x : a) {\n        cout << x.id << \"\\n\";\n    }"),
+  exercise(5, 1, '质数清单的第 k 项', '埃氏筛与按顺序统计质数',
+    '用筛法找出 [2,n] 内所有质数。输出质数总数和从小到大排列后的第 k 个质数，若不足 k 个则用 -1 表示。',
+    '一行两个整数 n、k，1 ≤ n,k ≤ 100000。', '输出两个整数，用一个空格分隔。',
+    [['20 5', '8 11'], ['10 5', '4 -1'], ['1 1', '0 -1']],
+    '用数组标记合数。枚举到尚未标记的 i 时，从 i² 开始，每隔 i 个位置标记一个合数。',
+    '从 2 开始统计；即使已找到第 k 个质数，也要继续统计总数。',
+    String.raw`    int n, k;
+    cin >> n >> k;
+    vector<bool> composite(n + 1, false);
+    for (int i = 2; i * i <= n; i++) {
+        if (composite[i]) {
+            continue;
+        }
+        for (int multiple = i * i; multiple <= n; multiple += i) {
+            composite[multiple] = true;
+        }
+    }
+    int total = 0, kth = -1;
+    for (int i = 2; i <= n; i++) {
+        if (composite[i]) {
+            continue;
+        }
+        total++;
+        if (total == k) {
+            kth = i;
+        }
+    }
+    cout << total << ' ' << kth;`),
   exercise(5, 2, '公约数和公倍数', '欧几里得算法与整数范围',
     '输入两个正整数，输出最大公约数和最小公倍数。', '一行两个整数 a、b，1 ≤ a,b ≤ 1000000000。', '输出最大公约数和最小公倍数，用空格分隔。',
     [['12 18', '6 36'], ['1 1000000000', '1 1000000000']], '反复用余数缩小问题，最小公倍数用 a/gcd*b。', '使用 long long，先除后乘。',
@@ -297,32 +448,312 @@ export const cppProgrammingExercises = [
     '两行，各一个最多 100 位的非负整数；除数字 0 外无前导零。', '输出两数之和，不含多余前导零。',
     [['99999999999999999999\n1', '100000000000000000000'], ['0\n0', '0']], '用字符串从末位相加，循环条件包含最后的进位。', '最高位产生进位时长度会增加。',
     "    string a, b, s;\n    cin >> a >> b;\n    int i = int(a.size()) - 1, j = int(b.size()) - 1, c = 0;\n    while (i >= 0 || j >= 0 || c) {\n        if (i >= 0) {\n            c += a[i--] - '0';\n        }\n        if (j >= 0) {\n            c += b[j--] - '0';\n        }\n        s += char('0' + c % 10);\n        c /= 10;\n    }\n    reverse(s.begin(), s.end());\n    cout << s << \"\\n\";"),
+  exercise(5, 4, '百位数乘法', '高精度乘低精度与逐位进位',
+    '计算一个最多 100 位的非负整数 a 与一个较小的非负整数 b 的乘积。',
+    '一行两个数 a、b。a 由 1 到 100 个十进制数字组成，允许前导零；b 是 0 到 10000 的整数。',
+    '输出十进制乘积；积为 0 时输出一个 0，其余结果无前导零。',
+    [['99999999999999999999 10000', '999999999999999999990000'], ['12345 0', '0'], ['0009 12', '108']],
+    '从低位到高位，用当前位乘 b 加上进位。将结果对 10 取余得到这一位，再除以 10 得到新进位。',
+    '最高输入位处理完后，进位可能还有多位。检查乘以 0 和输入带前导零的情况。',
+    String.raw`    string a, product;
+    int b;
+    cin >> a >> b;
+    int carry = 0;
+    for (int i = static_cast<int>(a.size()) - 1; i >= 0; i--) {
+        int current = (a[i] - '0') * b + carry;
+        product += static_cast<char>('0' + current % 10);
+        carry = current / 10;
+    }
+    while (carry > 0) {
+        product += static_cast<char>('0' + carry % 10);
+        carry /= 10;
+    }
+    while (product.size() > 1 && product.back() == '0') {
+        product.pop_back();
+    }
+    reverse(product.begin(), product.end());
+    cout << product;`),
+  exercise(5, 5, '拆出质因数清单', '试除、质因数重数与剩余质因数',
+    '把正整数 n 分解为质因数的乘积，按从小到大的顺序列出所有质因数，重复的质因数也逐个列出。',
+    '一个整数 n，1 ≤ n ≤ 1000000000000。', '输出质因数，用一个空格分隔；n 为 1 时输出 1。',
+    [['12', '2 2 3'], ['49', '7 7'], ['1', '1']],
+    '从 2 开始试除。只要当前因数还能整除剩余的 n，就继续除并记录这个因数。',
+    '试到 d² 大于当前剩余的 n 时，若 n 仍大于 1，它本身就是最后一个质因数。',
+    String.raw`    long long n;
+    cin >> n;
+    vector<long long> factors;
+    for (long long d = 2; d * d <= n; d++) {
+        while (n % d == 0) {
+            factors.push_back(d);
+            n /= d;
+        }
+    }
+    if (n > 1) {
+        factors.push_back(n);
+    }
+    if (factors.empty()) {
+        cout << 1;
+    }
+    for (size_t i = 0; i < factors.size(); i++) {
+        cout << (i > 0 ? " " : "") << factors[i];
+    }`),
+  exercise(5, 7, '编辑编号队列', '单链表插入、删除与前驱节点',
+    '从空序列开始，用单链表执行插入和删除。I p x 表示把 x 插到第 p 个位置，原来从该位置开始的元素后移。D p 表示删除第 p 个元素。位置均从 1 开始。',
+    '第一行一个整数 q（1 ≤ q ≤ 2000）；接下来 q 行各一条操作。当前长度为 s 时，插入满足 1 ≤ p ≤ s+1，删除满足 1 ≤ p ≤ s；|x| ≤ 1000000。',
+    '按顺序输出最终序列，元素用一个空格分隔；序列为空时输出 Empty。',
+    [['6\nI 1 5\nI 2 8\nI 2 7\nD 1\nI 1 4\nD 3', '4 7'], ['2\nI 1 -3\nD 1', 'Empty'], ['3\nI 1 2\nI 1 2\nI 3 0', '2 2 0']],
+    '设置一个哑头节点，每次先找到第 p 个位置的前驱，再修改前驱的 next 指针。',
+    '检查空表插入、表头删除和表尾插入。删除节点时先把后继接回链表，再释放节点。',
+    String.raw`    int q;
+    cin >> q;
+    Node head{0, nullptr};
+    for (int i = 0; i < q; i++) {
+        char operation;
+        int position;
+        cin >> operation >> position;
+        Node *previous = &head;
+        for (int step = 1; step < position; step++) {
+            previous = previous->next;
+        }
+        if (operation == 'I') {
+            int value;
+            cin >> value;
+            previous->next = new Node{value, previous->next};
+        } else {
+            Node *removed = previous->next;
+            previous->next = removed->next;
+            delete removed;
+        }
+    }
+    if (head.next == nullptr) {
+        cout << "Empty";
+    }
+    while (head.next != nullptr) {
+        Node *current = head.next;
+        cout << current->value;
+        head.next = current->next;
+        delete current;
+        if (head.next != nullptr) {
+            cout << ' ';
+        }
+    }`,
+    String.raw`struct Node {
+    int value;
+    Node *next;
+};`),
+  exercise(5, 9, '报数到点就出圈', '约瑟夫问题与循环链表模拟',
+    'n 个人按编号 1 到 n 围成一圈，从 1 号开始报 1。报到 m 的人出圈，从他的下一位重新报 1，直到所有人出圈。',
+    '一行两个整数 n、m，1 ≤ n ≤ 2000，1 ≤ m ≤ 1000000000。',
+    '按出圈顺序输出 n 个编号，用一个空格分隔。',
+    [['5 3', '3 1 5 2 4'], ['4 1', '1 2 3 4'], ['1 1000000000', '1']],
+    '用 next[i] 记录 i 的下一位。从本轮报 1 的人开始走 m-1 步，走完整圈的步数可以取模去掉。',
+    '删除后要从被删者的下一位重新报 1。m 为 1 时，本轮第一位直接出圈。',
+    String.raw`    int n, m;
+    cin >> n >> m;
+    vector<int> next(n + 1);
+    for (int i = 1; i < n; i++) {
+        next[i] = i + 1;
+    }
+    next[n] = 1;
+    int previous = n;
+    for (int remaining = n; remaining > 0; remaining--) {
+        int steps = (m - 1) % remaining;
+        for (int i = 0; i < steps; i++) {
+            previous = next[previous];
+        }
+        int removed = next[previous];
+        cout << (remaining < n ? " " : "") << removed;
+        next[previous] = next[removed];
+    }`),
   exercise(5, 10, '第一次出现的位置', '二分与边界收缩',
     '在非递减数组中查找 x 第一次出现的位置。位置从 1 开始，不存在输出 -1，要求 O(log n) 查询。',
     '第一行 n、x（1 ≤ n ≤ 100000，|x| ≤ 1000000000）；第二行 n 个非递减整数，绝对值不超过 1000000000。', '输出位置或 -1。',
     [['5 3\n1 3 3 3 8', '2'], ['1 2\n1', '-1']], '找第一个大于等于 x 的位置，然后检查是否等于 x。', '重复值、x 小于最小值、大于最大值都要测试。',
     "    int n, x;\n    cin >> n >> x;\n    vector<int> a(n);\n    for (int &v : a) {\n        cin >> v;\n    }\n    int l = 0, r = n;\n    while (l < r) {\n        int m = l + (r - l) / 2;\n        if (a[m] < x) {\n            l = m + 1;\n        } else {\n            r = m;\n        }\n    }\n    cout << ((l < n && a[l] == x) ? l + 1 : -1) << \"\\n\";"),
+  exercise(5, 11, '把两半各自排好', '分治、归并排序与辅助数组',
+    '用归并排序将 n 个整数排成非递减顺序。把序列分成两半，递归排好每一半，再将两半合并。',
+    '第一行一个整数 n（1 ≤ n ≤ 100000）；第二行 n 个整数，每个数的绝对值不超过 1000000000。',
+    '输出排序后的 n 个整数，用一个空格分隔。',
+    [['7\n8 -3 5 -3 2 9 0', '-3 -3 0 2 5 8 9'], ['1\n-8', '-8'], ['4\n4 3 2 1', '1 2 3 4']],
+    '用两个下标分别指向两半未取出的第一个元素。每次取较小项写入辅助数组，最后复制回原数组。',
+    '长度为 1 时结束递归。合并时如果一半先取完，要把另一半的剩余元素全部写入。',
+    String.raw`    int n;
+    cin >> n;
+    vector<int> values(n), buffer(n);
+    for (int &value : values) {
+        cin >> value;
+    }
+    mergeSort(values, buffer, 0, n);
+    for (int i = 0; i < n; i++) {
+        cout << (i > 0 ? " " : "") << values[i];
+    }`,
+    String.raw`void mergeSort(vector<int> &values, vector<int> &buffer, int left, int right) {
+    if (right - left <= 1) {
+        return;
+    }
+    int middle = left + (right - left) / 2;
+    mergeSort(values, buffer, left, middle);
+    mergeSort(values, buffer, middle, right);
+
+    int i = left, j = middle, position = left;
+    while (i < middle && j < right) {
+        if (values[i] <= values[j]) {
+            buffer[position++] = values[i++];
+        } else {
+            buffer[position++] = values[j++];
+        }
+    }
+    while (i < middle) {
+        buffer[position++] = values[i++];
+    }
+    while (j < right) {
+        buffer[position++] = values[j++];
+    }
+    for (int k = left; k < right; k++) {
+        values[k] = buffer[k];
+    }
+}`),
   exercise(5, 16, '最多参加几场活动', '贪心与区间选择',
     '每场活动占用半开区间 [s,e)，同一时刻只能参加一场。求最多能完整参加多少场。结束时刻等于下一场开始时刻允许衔接。',
     '第一行 n（1 ≤ n ≤ 100000）；接下来 n 行各有 s、e，0 ≤ s < e ≤ 1000000000。', '输出最多场数。',
     [['4\n1 3\n2 4\n3 5\n5 6', '3'], ['2\n0 5\n0 5', '1']], '按结束时间排序，再依次选择不冲突的活动。', '解释为什么选最早结束的，而不是最早开始的。',
     "    int n;\n    cin >> n;\n    vector<pair<int, int>> a(n);\n    for (auto &p : a) {\n        cin >> p.second >> p.first;\n    }\n    sort(a.begin(), a.end());\n    int last = -1, c = 0;\n    for (auto p : a) {\n        if (p.second >= last) {\n            c++;\n            last = p.first;\n        }\n    }\n    cout << c << \"\\n\";"),
+  exercise(6, 1, '查找树里的邻居', '完全二叉树编号与父子关系',
+    '一棵完全二叉树从根开始逐层编号，每层从左到右，编号依次为 1 到 n。给定节点 x，找出它的父节点、左孩子和右孩子。',
+    '一行两个整数 n、x，1 ≤ x ≤ n ≤ 1000000000。',
+    '依次输出父节点、左孩子和右孩子编号，用一个空格分隔。相应节点不存在时输出 0。',
+    [['6 3', '1 6 0'], ['7 1', '0 2 3'], ['1 1', '0 0 0']],
+    '父节点编号为 x / 2，左、右孩子的候选编号分别为 2×x 和 2×x+1。',
+    '根没有父节点。最后一层可能未填满，左右孩子要分别判断是否超出 n。',
+    String.raw`    long long n, x;
+    cin >> n >> x;
+    long long left = 2 * x;
+    long long right = left + 1;
+    cout << x / 2 << ' ' << (left <= n ? left : 0) << ' ' << (right <= n ? right : 0);`),
   exercise(6, 2, '二叉树前序输出', '树存储与递归遍历',
     '给定以 1 为根的二叉树，按根、左子树、右子树的顺序输出节点编号。',
     '第一行 n（1 ≤ n ≤ 1000）；接下来 n 行，第 i 行给出节点 i 的左、右孩子编号，0 表示空。保证构成一棵包含全部节点的合法树。',
     '输出前序遍历，以空格分隔。',
     [['3\n2 3\n0 0\n0 0', '1 2 3'], ['1\n0 0', '1']], '编号为 0 时立即返回；先处理当前节点，再递归左右孩子。', '只有一个孩子的树也要能遍历。',
     "    int n;\n    cin >> n;\n    vector<int> l(n + 1), r(n + 1);\n    for (int i = 1; i <= n; i++) {\n        cin >> l[i] >> r[i];\n    }\n    bool first = true;\n    function<void(int)> dfs = [&](int u) {\n        if (!u) {\n            return;\n        }\n        cout << (first ? \"\" : \" \") << u;\n        first = false;\n        dfs(l[u]);\n        dfs(r[u]);\n    };\n    dfs(1);\n    cout << \"\\n\";"),
+  exercise(6, 3, '果篮合并的代价', '哈夫曼合并、小根堆与累计代价',
+    '有 n 篮水果，每次可以任选两篮合并成一篮，代价是这两篮的重量之和。求全部合成一篮的最小总代价。',
+    '第一行一个整数 n（1 ≤ n ≤ 100000）；第二行 n 个整数表示各篮重量，每个重量在 1 到 1000000000 之间。',
+    '输出最小总代价。',
+    [['4\n8 2 4 6', '38'], ['1\n7', '0'], ['3\n1000000000 1000000000 1000000000', '5000000000']],
+    '用小根堆反复取出当前最轻的两篮，将它们的总重量计入代价，再把合并后的重量放回堆。',
+    '只剩一篮时停止；合并后的重量和总代价都要用 long long 保存。',
+    String.raw`    int n;
+    cin >> n;
+    priority_queue<long long, vector<long long>, greater<long long>> weights;
+    for (int i = 0; i < n; i++) {
+        long long weight;
+        cin >> weight;
+        weights.push(weight);
+    }
+    long long total = 0;
+    while (weights.size() > 1) {
+        long long merged = weights.top();
+        weights.pop();
+        merged += weights.top();
+        weights.pop();
+        total += merged;
+        weights.push(merged);
+    }
+    cout << total;`),
   exercise(6, 4, '迷宫最少步数', 'BFS 与入队判重',
     '从 n×m 网格左上角走到右下角，每步上下左右移动一格。0 可走，1 为墙；端点为墙或无法到达时输出 -1。',
     '第一行 n、m（1 ≤ n,m ≤ 50）；接下来 n 行，每行一个长度 m 的 01 字符串。', '输出最少移动步数，或 -1。',
     [['3 3\n000\n110\n000', '4'], ['1 1\n0', '0']], '用队列按距离扩展，入队时就记录访问状态。', '自行补测起点为墙和终点被包围。',
     "    int n, m;\n    cin >> n >> m;\n    vector<string> a(n);\n    for (auto &s : a) {\n        cin >> s;\n    }\n    vector<vector<int>> d(n, vector<int>(m, -1));\n    queue<pair<int, int>> q;\n    if (a[0][0] == '0') {\n        d[0][0] = 0;\n        q.push(make_pair(0, 0));\n    }\n    int dx[] = {1, -1, 0, 0}, dy[] = {0, 0, 1, -1};\n    while (!q.empty()) {\n        pair<int, int> cur = q.front();\n        int x = cur.first, y = cur.second;\n        q.pop();\n        for (int k = 0; k < 4; k++) {\n            int u = x + dx[k], v = y + dy[k];\n            if (u >= 0 && u < n && v >= 0 && v < m && a[u][v] == '0' &&\n                d[u][v] == -1) {\n                d[u][v] = d[x][y] + 1;\n                q.push(make_pair(u, v));\n            }\n        }\n    }\n    cout << d[n - 1][m - 1] << \"\\n\";"),
+  exercise(6, 5, '数出地图上的绿地', '网格 DFS、四连通与访问标记',
+    '地图中的 1 表示绿地，0 表示空地。两个绿地格子可以通过上下左右的绿地相互到达时，属于同一片绿地。用深度优先搜索统计有几片绿地。',
+    '第一行两个整数 n、m（1 ≤ n,m ≤ 50）；接下来 n 行，每行是长度为 m 的 01 字符串。',
+    '输出四连通的绿地块数。',
+    [['3 4\n1100\n0010\n1011', '3'], ['2 2\n00\n00', '0'], ['1 4\n1111', '1']],
+    '逐格扫描，每碰到一个未访问的 1 就将答案加 1，再用 DFS 把它所在的整块绿地标记掉。',
+    '斜着相邻的格子不能直接连通；递归扩展之前就要标记当前格，避免反复走回。',
+    String.raw`    int n, m;
+    cin >> n >> m;
+    vector<string> grid(n);
+    for (string &row : grid) {
+        cin >> row;
+    }
+    int components = 0;
+    for (int row = 0; row < n; row++) {
+        for (int col = 0; col < m; col++) {
+            if (grid[row][col] == '1') {
+                components++;
+                visit(grid, row, col, n, m);
+            }
+        }
+    }
+    cout << components;`,
+    String.raw`void visit(vector<string> &grid, int row, int col, int n, int m) {
+    if (row < 0 || row >= n || col < 0 || col >= m || grid[row][col] == '0') {
+        return;
+    }
+    grid[row][col] = '0';
+    visit(grid, row - 1, col, n, m);
+    visit(grid, row + 1, col, n, m);
+    visit(grid, row, col - 1, n, m);
+    visit(grid, row, col + 1, n, m);
+}`),
+  exercise(6, 9, '编号换成格雷码', '格雷码编码、右移与按位异或',
+    '给定非负整数 x，求它对应的格雷码。格雷码的最高位与原数相同，其余每位等于原数对应位与左边相邻位的异或。',
+    '一个十进制整数 x，0 ≤ x ≤ 1000000000000000000。', '把格雷码的位模式当作一个无符号数，以十进制输出。',
+    [['13', '11'], ['0', '0'], ['4294967296', '6442450944']],
+    '将 x 右移一位，再与 x 按位异或。以 13 为例，1101 与 0110 异或得到 1011。',
+    '用 unsigned long long 读入，避免较大的输入超出 32 位范围。',
+    String.raw`    unsigned long long x;
+    cin >> x;
+    cout << (x ^ (x >> 1));`),
+  exercise(6, 10, '检验括号配对', '栈、括号类型与嵌套顺序',
+    '给定只含圆括号和方括号的字符串，判断每个右括号是否都能关闭最近一个尚未闭合且类型相同的左括号，且最终所有左括号都已闭合。',
+    '一行长度为 1 到 100000 的字符串，只含 (、)、[、] 四种字符。',
+    '合法输出 Yes，否则输出 No。',
+    [['([])[]', 'Yes'], ['([)]', 'No'], ['(()', 'No']],
+    '遇到左括号就压栈，遇到右括号时先确认栈非空，再用栈顶判断是否同类型。',
+    '第一个字符可能就是右括号；扫完整行还要确认栈里没有未闭合的左括号。',
+    String.raw`    string brackets;
+    cin >> brackets;
+    stack<char> open;
+    for (char bracket : brackets) {
+        if (bracket == '(' || bracket == '[') {
+            open.push(bracket);
+        } else {
+            char expected = (bracket == ')') ? '(' : '[';
+            if (open.empty() || open.top() != expected) {
+                cout << "No";
+                return 0;
+            }
+            open.pop();
+        }
+    }
+    cout << (open.empty() ? "Yes" : "No");`),
   exercise(6, 12, '背包只选一次', '0/1 背包与更新顺序',
     '背包容量 W，有 n 件物品，每件最多选一次。总重量不超过 W，求最大价值。',
     '第一行 n、W（1 ≤ n ≤ 100，1 ≤ W ≤ 1000）；接下来 n 行各为重量 w 和价值 v，1 ≤ w ≤ 1000，1 ≤ v ≤ 10000。', '输出最大价值。',
     [['3 5\n2 3\n3 4\n4 5', '7'], ['1 4\n2 3', '3']], '一维 dp 的容量循环必须从大到小。', '第二组用于检验是否错误地重复使用同一物品。',
     "    int n, W;\n    cin >> n >> W;\n    vector<int> d(W + 1);\n    while (n--) {\n        int w, v;\n        cin >> w >> v;\n        for (int j = W; j >= w; j--) {\n            d[j] = max(d[j], d[j - w] + v);\n        }\n    }\n    cout << d[W] << \"\\n\";"),
+  exercise(6, 13, '补给包可以重复装', '完全背包与容量正序更新',
+    '有 n 种补给品，每种可以选任意件，也可以不选。背包容量为 W，总重量不能超过 W。求可获得的最大总价值。',
+    '第一行两个整数 n、W（1 ≤ n ≤ 100，0 ≤ W ≤ 10000）；接下来 n 行，每行两个整数 w、v，表示一种补给品的重量和价值，1 ≤ w,v ≤ 1000000。',
+    '输出最大总价值。',
+    [['2 7\n2 3\n3 5', '11'], ['1 4\n2 3', '6'], ['2 0\n1 7\n2 9', '0']],
+    '令 dp[c] 表示容量为 c 时的最大价值。处理某种物品时，从该物品重量开始正序枚举容量，让 dp[c-w] 可以包含同一种物品。',
+    '容量为 0 或所有物品都过重时答案为 0。总价值可能超过 int 范围。',
+    String.raw`    int n, capacity;
+    cin >> n >> capacity;
+    vector<long long> dp(capacity + 1, 0);
+    for (int item = 0; item < n; item++) {
+        int weight, value;
+        cin >> weight >> value;
+        for (int c = weight; c <= capacity; c++) {
+            dp[c] = max(dp[c], dp[c - weight] + value);
+        }
+    }
+    cout << dp[capacity];`),
   exercise(6, 16, '带障碍的路线', '网格 DP 与状态初始化',
     '从网格左上角到右下角，每次只能向右或向下。0 可走，1 为障碍，计算路线数量。',
     '第一行 n、m（1 ≤ n,m ≤ 20）；接下来 n 行，每行 m 个 01 字符，无空格。', '输出路线数，使用 64 位整数；端点为障碍则为 0。',

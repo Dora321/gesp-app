@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Code, Terminal, CheckCircle, AlertTriangle, Play, ChevronRight, Calculator, Cpu, Hash, Trophy, Eye, Lightbulb, Copy, Check, Unlock, ArrowRight, Grid, Info, ArrowRightLeft, RefreshCw, Clock, Target, XCircle, Layout, GitBranch, Share2, Search, Map, Network, Route, Database, Box, Menu, X } from 'lucide-react';
 import CppLevelSupport from '../components/CppLevelSupport';
+import CppLessonDirectory from '../components/CppLessonDirectory';
 import { CodeBlock } from '../components/CodeBlock';
+import { cppL8Lessons } from '../data/cppL8CourseFlow';
 import { Card, Button as AccentButton, PrintCheatSheetButton } from './CourseLevelUI';
 import { paperStats } from '../data/gesp/_stats';
 
@@ -38,7 +40,7 @@ const OverviewModule = ({ onStart }) => (
         </div>
         <h3 className="text-lg font-bold text-slate-800 mb-2">图论进阶</h3>
         <p className="text-slate-600 text-sm">
-          最短路径(Dijkstra/Floyd)、最小生成树(Prim/Kruskal)、拓扑排序。
+          最短路径(Dijkstra/Floyd)、最小生成树(Prim/Kruskal)、快速幂与数论。
         </p>
       </div>
 
@@ -98,7 +100,7 @@ const OverviewModule = ({ onStart }) => (
           { skill: "Dijkstra", icon: "🚀", hint: "Shortest Path" },
           { skill: "Floyd", icon: "🌐", hint: "All-Pairs Path" },
           { skill: "Union-Find", icon: "🤝", hint: "Disjoint Sets" },
-          { skill: "Topological Sort", icon: "📉", hint: "Dependency" },
+          { skill: "Fast Power", icon: "⚡", hint: "a^b % m" },
           { skill: "0/1 Knapsack", icon: "🎒", hint: "DP Basics" },
           { skill: "LCS/LIS", icon: "📏", hint: "Linear DP" },
           { skill: "Combinatorics", icon: "🎲", hint: "C(n,k)" },
@@ -763,6 +765,9 @@ export default function CourseLevel8() {
         <main className="flex-1 overflow-y-auto p-8 print:h-auto print:overflow-visible">
           <div className="max-w-5xl mx-auto">
             {activeTab === 'overview' && <CppLevelSupport level={8} />}
+            {activeTab === 'overview' && (
+              <div className="mb-6"><CppLessonDirectory level={8} lessons={cppL8Lessons} accent="indigo" /></div>
+            )}
             {activeTab === 'overview' && <OverviewModule onStart={setActiveTab} />}
             {activeTab === 'graph_alg' && <div className="animate-fade-in"><GraphAlgModule /></div>}
             {activeTab === 'dp' && <div className="animate-fade-in"><DPModule /></div>}

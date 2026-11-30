@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
     ChevronLeft, ChevronDown, NotebookPen, TrendingUp, TrendingDown, Minus,
-    Target, ListChecks, Trash2, ArrowRight, PencilLine, Printer,
+    Target, ListChecks, Trash2, ArrowRight, PencilLine, Printer, BookOpen,
 } from 'lucide-react';
 import LoadingBlocks from '../../components/LoadingBlocks';
 import MarkdownRenderer from '../../components/MarkdownRenderer';
@@ -28,6 +28,7 @@ import {
 } from '../../utils/questionTextFormatting';
 import LearningDataManager from '../../components/LearningDataManager';
 import { RelatedLessonLinks } from './QuestionStudyActions';
+import { resolveLessonForTopic } from '../../data/cppTopicLessonMap';
 // 错题点开才需要解析，按需加载。
 const AnswerReview = lazy(() => import('./AnswerReview'));
 const InteractiveAnalysisPage = lazy(() => import('./InteractiveAnalysisPage'));
@@ -462,8 +463,9 @@ export default function ReviewPage() {
                                 <ul className="flex flex-wrap gap-2.5">
                                     {weakTopics.slice(0, 24).map((topic) => {
                                         const level = paperMeta[topic.questions[0].paperId]?.level;
+                                        const lessonTarget = resolveLessonForTopic(level, topic.tag);
                                         return (
-                                            <li key={topic.tag}>
+                                            <li key={topic.tag} className="inline-flex flex-wrap items-center gap-x-1">
                                                 <Link
                                                     to={`/question-bank/topics/${level}?tag=${encodeURIComponent(topic.tag)}`}
                                                     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-bold text-orange-900 transition hover:border-orange-400 hover:bg-orange-100"
@@ -473,6 +475,16 @@ export default function ReviewPage() {
                                                         错 {topic.wrongCount}
                                                     </span>
                                                 </Link>
+                                                {lessonTarget && (
+                                                    <Link
+                                                        to={lessonTarget.path}
+                                                        title={lessonTarget.title}
+                                                        aria-label={`回看课件 · ${topic.tag}`}
+                                                        className="inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-orange-800 transition hover:bg-orange-50 hover:underline"
+                                                    >
+                                                        <BookOpen size={14} aria-hidden="true" /> 回看课件
+                                                    </Link>
+                                                )}
                                             </li>
                                         );
                                     })}
