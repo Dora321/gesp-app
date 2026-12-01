@@ -234,7 +234,7 @@ export const museumExhibitsPart1 = [
                     "你寄一整箱书，和把书分成很多小包裹寄，哪个更稳？"
                 </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-cyan-500">
-                    <li><strong>分组交换：</strong>把信息切成小包（数据包），每个包自己找路。</li>
+                    <li><strong>分组交换：</strong>把信息切成小包（数据包），每个包自己找路。这个想法在 1960 年代已经提出，1969 年阿帕网开始用它传送数据。</li>
                     <li><strong>鲁棒性：</strong>这条路堵了就换那条，一个包丢了就只重发那一个。</li>
                     <li><strong>结果：</strong>造就了今天强大、稳定、连接全球的互联网。</li>
                 </ul>

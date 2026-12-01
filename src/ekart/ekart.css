@@ -126,8 +126,11 @@
 .mw-lab-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 16px; }
 .mw-toolbox-summary { min-height: 44px; padding-block: 10px; color: var(--mw-brand-mustard); font-weight: 650; cursor: pointer; }
 .mw-toolbox-summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-.mw-toolbox-preview { overflow-x: auto; padding: 16px; border-radius: var(--mw-radius-s); background: #f8fafc; }
+.mw-toolbox-preview { overflow-x: auto; max-width: 100%; padding: 16px; border-radius: var(--mw-radius-s); background: #f8fafc; }
 .mw-toolbox-preview .markdown-body p { color: inherit; }
+.mw-toolbox-preview .markdown-body table { width: max-content; min-width: 100%; }
+.mw-toolbox-preview .markdown-body th,
+.mw-toolbox-preview .markdown-body td { white-space: nowrap; }
 .mw-lab-empty { padding-block: 32px; }
 .mw-lab-stages { list-style: none; padding: 0; }
 .mw-lab-step { display: block; color: var(--mw-brand-mustard); font-size: 13px; margin-bottom: 12px; }
