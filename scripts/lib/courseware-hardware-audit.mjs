@@ -183,7 +183,7 @@ export function classifyHardwareHit(hit) {
       return { klass: 'B', suggestion: '保留。杜邦线套在模块针或扩展板针上，并按 V/G/S 对位，不是直插裸元件引脚。' };
     }
     if (file.includes('/innovation/') && /捋|理线|乱七八糟/.test(excerpt)) {
-      return { klass: 'A', suggestion: 'ESP32 用 ESP32-EXP2，学生手上是 PH2.0 线。把「杜邦线」改成「PH2.0 线」。' };
+      return { klass: 'A', suggestion: '学生手上是 HelloSTEM 模块和 PH2.0 线。把「杜邦线」改成「PH2.0 线」。' };
     }
     if (handsOn && /引脚|灯脚|长脚|元件腿|灯珠/.test(excerpt)) {
       return { klass: 'A', suggestion: '不要把杜邦线直插元件引脚。改成模块插座：PH2.0 3P，G/V/S 对位。' };

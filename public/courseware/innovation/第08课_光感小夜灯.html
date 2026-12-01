@@ -60,12 +60,12 @@
 <p class="psub">三针 G / V / S，信号从 S 出来</p>
 <div class="pbody">
   <div class="hwgrid grow">
-    <div class="g3"><div class="blk g"><h4>S ＝ 信号</h4><p><b>今天接这个</b>。接到 GPIO34，读出 0~4095，能看出「有多亮」</p></div><div class="blk a"><h4>V 接 3V3，G 接 GND</h4><p>用 <b>PH2.0 3P 线</b>。模块上已经有电阻，不用再外接</p></div><div class="blk c"><h4>S 要接在 ADC 脚上</h4><p>ESP32 只有部分引脚能读模拟值，<b>GPIO34</b>（扩展板 P6）是其中一个</p></div></div>
+    <div class="g3"><div class="blk g"><h4>S ＝ 信号</h4><p><b>今天接这个</b>。接到 GPIO34，读出 0~4095，能看出「有多亮」</p></div><div class="blk a"><h4>V 接 3V3，G 接 GND</h4><p>用 <b>PH2.0 3P 线</b>。模块上已经有电阻，不用再外接</p></div><div class="blk c"><h4>S 要接在 ADC 脚上</h4><p>ESP32 只有部分引脚能读模拟值，<b>GPIO34</b> 是其中一个</p></div></div>
     <div class="blk a"><h4>接线速查卡（先拔 USB）</h4><p style="margin:3px 0">光敏模块 S → <b>GPIO34</b></p><p style="margin:3px 0">光敏模块 V → 3V3，G → GND</p><p style="margin:3px 0">LED 模块 S → GPIO2，V → 3V3，G → GND</p><p style="margin:3px 0">两块都用 PH2.0 3P 线</p></div>
   </div>
   <div style="margin-top:22px"><div class="strip g">数值一直是 0 或 4095？先查两样：<b>S 接的是不是 GPIO34</b>、代码里有没有设<b>量程</b></div></div>
 </div>
-<div class="notes"><p>今天的新硬件是<b>光敏模块</b>。拿起来看，它上面有个小圆片，那就是感光的地方。</p><p>这块模块只有三根针，丝印是 <b>G、V、S</b>。S 是信号，把亮度变成连续的数，从 0 到 4095——<b>今天接的就是 S</b>。</p><p>V 接 3V3，G 接 GND，用 PH2.0 的 3P 线，三针对齐就行。模块上已经有电阻，不用再外接。</p><p>第三点：模拟值不是随便哪个脚都能读的。ESP32 只有部分引脚有这个本事，我们把 S 接到 <b>GPIO34</b>，在扩展板 P6 那一组。</p><p>接线看右边。老规矩：<b>接线前先拔 USB</b>。</p><p>最后那条提醒：如果你的数值一直是 0 或者一直是 4095，查两样——S 是不是接在 GPIO34，还有代码里有没有那行<b>设量程</b>的。</p></div>
+<div class="notes"><p>今天的新硬件是<b>光敏模块</b>。拿起来看，它上面有个小圆片，那就是感光的地方。</p><p>这块模块只有三根针，丝印是 <b>G、V、S</b>。S 是信号，把亮度变成连续的数，从 0 到 4095——<b>今天接的就是 S</b>。</p><p>V 接 3V3，G 接 GND，用 PH2.0 的 3P 线，三针对齐就行。模块上已经有电阻，不用再外接。</p><p>第三点：模拟值不是随便哪个脚都能读的。ESP32 只有部分引脚有这个本事，我们把 S 接到 <b>GPIO34</b>。</p><p>接线看右边。老规矩：<b>接线前先拔 USB</b>。</p><p>最后那条提醒：如果你的数值一直是 0 或者一直是 4095，查两样——S 是不是接在 GPIO34，还有代码里有没有那行<b>设量程</b>的。</p></div>
 </section>
 
 <section class="slide lay-reqdoc" data-title="三步提问示范">
