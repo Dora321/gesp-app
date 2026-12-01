@@ -114,6 +114,8 @@ jobs:
             command: node scripts/with-preview.cjs scripts/check-ai-modes.cjs
           - name: AI availability across pages and fullscreen
             command: node scripts/with-preview.cjs scripts/check-ai-availability.cjs
+          - name: ESP32 courseware mobile read mode
+            command: npm run check:esp32-read
           - name: Visual and layout regression
             command: npm run visual
 

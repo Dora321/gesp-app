@@ -13,9 +13,13 @@
  *   A  cycle demo animation on current slide
  *   URL hash #/N  deep-link to slide N (1-based)
  *   Progress bar auto-managed
+ *   ?view=read    手机阅读模式：纵向长文流式排版（见 read-mode.css / read-mode.js）
  */
 (function () {
   'use strict';
+
+  /* 同步执行期取脚本地址，read-mode.* 与本文件放在同一目录 */
+  const ASSET_BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
 
   const ANIMS = ['fade-up','fade-down','fade-left','fade-right','rise-in','drop-in',
     'zoom-pop','blur-in','glitch-in','typewriter','neon-glow','shimmer-sweep',
@@ -45,6 +49,26 @@
 
     const previewOnlyIdx = getPreviewIdx();
     const isPreviewMode = previewOnlyIdx >= 0 && previewOnlyIdx < slides.length;
+
+    /* ===== 阅读模式（?view=read）：注入 read-mode.css，再加载 read-mode.js，不走幻灯片逻辑 ===== */
+    if (!isPreviewMode && /[?&]view=read(&|$)/.test(location.search || '')) {
+      const rootEl = document.documentElement;
+      const reveal = function () { rootEl.style.visibility = ''; };
+      rootEl.setAttribute('data-view', 'read');
+      rootEl.style.visibility = 'hidden'; /* 样式就绪前不闪出幻灯片 */
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = ASSET_BASE + 'read-mode.css';
+      css.onload = function () {
+        const js = document.createElement('script');
+        js.src = ASSET_BASE + 'read-mode.js';
+        js.onerror = reveal;
+        document.body.appendChild(js);
+      };
+      css.onerror = reveal;
+      document.head.appendChild(css);
+      return;
+    }
 
     /* ===== Preview-only mode: show one slide, hide everything else ===== */
     if (isPreviewMode) {

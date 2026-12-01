@@ -1,0 +1,214 @@
+/* read-mode.css —— 手机阅读模式（?view=read）
+ *
+ * 由 runtime.js 在 URL 带 ?view=read 时注入。把 1600×900 定宽舞台的幻灯片改成纵向长文：
+ * 宽度 100%、每页一张卡片、多栏全部变单栏、动画 / 分步揭示全部直接展开。
+ * 所有规则挂在 html[data-view="read"] 下，不影响幻灯片模式；
+ * 内联 style（grid-template-columns、pre 字号、deco 尺寸）只能靠 !important 压回。
+ * 正文 ≥ 16px，代码 / 标签 ≥ 14px。
+ */
+html[data-view="read"]{
+  --rd-pad:14px;
+  /* 手机阅读按 WCAG AA 加深：白字 / 深色字都要 ≥ 4.5:1（投影版色板的绿和珊瑚橙对不上） */
+  --green:#0E7556;--coral:#B23E1C;
+  width:auto;height:auto;overflow:visible;background:var(--cream,#FFF6E2);
+}
+html[data-view="read"] body{
+  width:auto;height:auto;overflow:visible;margin:0;background:var(--cream,#FFF6E2);
+  font-size:16px;line-height:1.65;letter-spacing:0;
+}
+
+/* ---------- 骨架：舞台 → 纵向长文 ---------- */
+html[data-view="read"] .deck{
+  position:static;left:auto;top:auto;transform:none!important;
+  width:auto;max-width:760px;height:auto;margin:0 auto;padding:12px 10px 28px;
+  overflow:visible;background:transparent;
+}
+html[data-view="read"] .slide{
+  position:relative;inset:auto;display:block;opacity:1!important;transform:none!important;
+  pointer-events:auto;transition:none;
+  min-width:0;max-width:100%;height:auto;margin:0 0 18px;padding:20px var(--rd-pad) 18px;
+  overflow:hidden;background:#fff;border:3px solid var(--ink,#141414);box-shadow:5px 5px 0 var(--ink,#141414);
+}
+html[data-view="read"] .slide::after{top:0;bottom:auto;height:7px}
+html[data-view="read"] .slide>*:not(.deco):not(.rd-head){position:relative}
+html[data-view="read"] .slide>*+*{margin-top:12px}
+html[data-view="read"] .deco,
+html[data-view="read"] .progress-bar,
+html[data-view="read"] .notes-overlay,
+html[data-view="read"] .overview,
+html[data-view="read"] .deck-footer,
+html[data-view="read"] .slide>.notes,
+html[data-view="read"] .slide>aside.notes,
+html[data-view="read"] .slide>.speaker-notes{display:none!important}
+html[data-view="read"] .slide *{max-width:100%;overflow-wrap:anywhere}
+html[data-view="read"] img,
+html[data-view="read"] svg,
+html[data-view="read"] video,
+html[data-view="read"] canvas{max-width:100%!important;height:auto}
+html[data-view="read"] .grow{flex:none;max-height:none!important;min-height:0}
+
+/* 卡片标题条（runtime 注入：页码 + data-title） */
+html[data-view="read"] .rd-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-width:0}
+html[data-view="read"] .rd-no{flex:none;background:var(--ink,#141414);color:var(--cream,#FFF6E2);font-weight:800;font-size:15px;line-height:1;padding:6px 10px}
+html[data-view="read"] .rd-title{font-size:15px;font-weight:800;color:#3E3E3E;line-height:1.3}
+
+/* ---------- 页眉 / 标题 ---------- */
+html[data-view="read"] .phead{flex-wrap:wrap;gap:8px 10px}
+html[data-view="read"] .phead .no{font-size:15px;padding:5px 11px}
+html[data-view="read"] .phead .kick{font-size:15px;padding:3px 12px;box-shadow:3px 3px 0 var(--ink,#141414)}
+html[data-view="read"] .tslot{font-size:14px;padding:3px 10px}
+html[data-view="read"] .ptitle{font-size:26px;line-height:1.25;margin:14px 0 0}
+html[data-view="read"] .psub,
+html[data-view="read"] .lay-stepcode .psub{display:block;font-size:17px;line-height:1.5;margin:8px 0 0}
+html[data-view="read"] .pbody{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;margin-top:14px;min-width:0}
+html[data-view="read"] .pbody>*{margin-top:0!important}
+html[data-view="read"] .pbody>div[style*="margin-top"]{margin-top:0!important}
+
+/* ---------- 通用构件 ---------- */
+html[data-view="read"] .blk{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding:14px 16px;border-width:3px;box-shadow:4px 4px 0 var(--ink,#141414)}
+html[data-view="read"] .blk.g{box-shadow:4px 4px 0 var(--green,#1D9E75)}
+html[data-view="read"] .blk.c{box-shadow:4px 4px 0 var(--coral,#D85A30)}
+html[data-view="read"] .blk.a{box-shadow:4px 4px 0 var(--amber,#F5A623)}
+html[data-view="read"] .blk h4{font-size:19px;line-height:1.35;margin:0 0 6px}
+html[data-view="read"] .blk p{font-size:16px;line-height:1.65}
+html[data-view="read"] .blk p[style*="margin"]{margin:4px 0!important}
+html[data-view="read"] .strip{font-size:16px;line-height:1.6;padding:12px 14px}
+html[data-view="read"] .askline{font-size:16px;line-height:1.6;padding:10px 14px;margin:0;box-shadow:4px 4px 0 var(--ink,#141414)}
+html[data-view="read"] .strip.a b,
+html[data-view="read"] .askline b,
+html[data-view="read"] .strip.a code.ic{color:var(--ink,#141414)}
+html[data-view="read"] .strip.g b{color:#FFF1C2}
+html[data-view="read"] .strip code.ic,
+html[data-view="read"] .askline code.ic{background:transparent}
+html[data-view="read"] .tag{font-size:14px;padding:3px 10px;border-width:2px}
+html[data-view="read"] .beads-cap,
+html[data-view="read"] .lay-stepcode .askline{font-size:16px;margin:0!important}
+html[data-view="read"] .num{width:38px;height:38px;font-size:18px;border-width:3px;box-shadow:3px 3px 0 var(--ink,#141414)}
+html[data-view="read"] code.ic{white-space:normal;font-size:.92em}
+
+/* ---------- 多栏 → 单栏 ---------- */
+html[data-view="read"] .g2,
+html[data-view="read"] .g3,
+html[data-view="read"] .vs3,
+html[data-view="read"] .hwgrid,
+html[data-view="read"] .hwgrid .g3,
+html[data-view="read"] .aegrid,
+html[data-view="read"] .rdgrid,
+html[data-view="read"] .scgrid,
+html[data-view="read"] .fiverow,
+html[data-view="read"] .fiverow.four{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:stretch;min-width:0;
+}
+html[data-view="read"] .aecol,
+html[data-view="read"] .scstack,
+html[data-view="read"] .chwrap{display:flex;flex-direction:column;gap:14px;min-width:0}
+html[data-view="read"] .aecol .blk{flex:none}
+html[data-view="read"] .vsmark{width:auto;height:auto;min-width:56px;padding:2px 14px;margin:0 auto;font-size:20px;border-width:3px;box-shadow:3px 3px 0 var(--ink,#141414);transform:none}
+
+/* 步骤 / 清单（steps3、rowlist） */
+html[data-view="read"] .rowlist{gap:10px;justify-content:flex-start}
+html[data-view="read"] .rowitem{gap:12px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink,#141414);border-width:3px}
+html[data-view="read"] .rowitem .tx{font-size:16px;line-height:1.6}
+html[data-view="read"] .step{gap:12px}
+html[data-view="read"] .step .body .t{font-size:17px;line-height:1.45}
+html[data-view="read"] .step .body .d{font-size:16px;line-height:1.6}
+
+/* 分层任务（tiers3） */
+html[data-view="read"] .tier .hd{margin:-14px -16px 12px;padding:8px 16px;font-size:17px;max-width:none}
+html[data-view="read"] .tier .task{font-size:16px;line-height:1.6}
+html[data-view="read"] .tier .fill{font-size:15px}
+
+/* 五要素 / 四要素（stepcode、reqdoc、第一阶段） */
+html[data-view="read"] .fvc{flex-direction:row;align-items:stretch;box-shadow:3px 3px 0 var(--ink,#141414)}
+html[data-view="read"] .fvc .fk,
+html[data-view="read"] .fk{flex:none;width:68px;font-size:15px;padding:6px 0;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+html[data-view="read"] .fvc .fw{font-size:16px;padding:8px 12px}
+html[data-view="read"] .fv{grid-template-columns:68px minmax(0,1fr);gap:10px}
+html[data-view="read"] .fw{font-size:16px;line-height:1.55}
+html[data-view="read"] .fq{font-size:16px}
+html[data-view="read"] .sq{grid-template-columns:36px minmax(0,1fr);gap:10px}
+html[data-view="read"] .sn{font-size:16px}
+html[data-view="read"] .st{font-size:16px;line-height:1.55}
+
+/* 左右对比（vstext） */
+html[data-view="read"] .vstx .q{font-size:17px;line-height:1.55}
+html[data-view="read"] .vstx .why{font-size:16px}
+
+/* 逐行翻译（translate）：代码在上、解释在下 */
+html[data-view="read"] .tr-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}
+html[data-view="read"] .tr-row .eq{display:none}
+html[data-view="read"] .tr-row .cd{font-size:14px;white-space:pre;overflow-x:auto;max-width:100%;padding:5px 10px}
+html[data-view="read"] .tr-row .pl{font-size:16px;line-height:1.6}
+html[data-view="read"] .tr-row .pl::before{content:"＝ ";color:var(--coral,#D85A30);font-weight:900}
+
+/* 灯珠（beads） */
+html[data-view="read"] .beads{flex-wrap:wrap;gap:8px}
+html[data-view="read"] .bead{width:40px;height:40px;font-size:18px;border-width:3px;box-shadow:3px 3px 0 var(--ink,#141414)}
+html[data-view="read"] .bead.on{transform:none;box-shadow:3px 3px 0 var(--ink,#141414)}
+html[data-view="read"] .beads-cap{text-align:left}
+
+/* 映射链（chain2）：一格一行，箭头朝下 */
+html[data-view="read"] .chain{padding:14px;box-shadow:4px 4px 0 var(--ink,#141414)}
+html[data-view="read"] .chain.g{box-shadow:4px 4px 0 var(--green,#1D9E75)}
+html[data-view="read"] .chain.c{box-shadow:4px 4px 0 var(--coral,#D85A30)}
+html[data-view="read"] .chainrow{flex-direction:column;align-items:stretch;gap:6px}
+html[data-view="read"] .cbx{font-size:16px;white-space:normal;padding:7px 12px}
+html[data-view="read"] .carr{font-size:20px;text-align:center;line-height:1.2}
+html[data-view="read"] .cres{font-size:16px}
+
+/* 流程（flow3）：三段竖排。theme 里没有 .fl 样式，这里给出阅读版 */
+html[data-view="read"] .flow{display:flex;flex-direction:column;gap:6px;min-width:0}
+html[data-view="read"] .fl{background:#fff;border:3px solid var(--ink,#141414);box-shadow:4px 4px 0 var(--ink,#141414);padding:12px 14px;min-width:0}
+html[data-view="read"] .fl.g{box-shadow:4px 4px 0 var(--green,#1D9E75)}
+html[data-view="read"] .fl.a{box-shadow:4px 4px 0 var(--amber,#F5A623)}
+html[data-view="read"] .fl.c{box-shadow:4px 4px 0 var(--coral,#D85A30)}
+html[data-view="read"] .fl-k{display:inline-block;background:var(--ink,#141414);color:var(--cream,#FFF6E2);font-size:14px;font-weight:800;padding:2px 10px}
+html[data-view="read"] .fl-t{font-size:17px;font-weight:800;margin:8px 0 4px}
+html[data-view="read"] .fl-b{font-size:16px;line-height:1.6;margin:0}
+html[data-view="read"] .fl-arr{font-size:22px;font-weight:900;text-align:center;line-height:1.2}
+
+/* 表格（table）：runtime 已把单元格按行分组，每行折成「列头：内容」卡片。theme 里没有 .tbl 样式 */
+html[data-view="read"] .tbl{display:block!important;grid-template-columns:none!important;background:#fff;border:3px solid var(--ink,#141414);box-shadow:4px 4px 0 var(--ink,#141414)}
+html[data-view="read"] .tbl>.th{display:none}
+html[data-view="read"] .rd-row{display:block;padding:10px 14px 12px}
+html[data-view="read"] .rd-row+.rd-row{border-top:3px solid var(--ink,#141414)}
+html[data-view="read"] .tbl .td{display:block;font-size:16px;line-height:1.6;padding:3px 0;border:0}
+html[data-view="read"] .tbl .td[data-label]:not([data-label=""])::before{content:attr(data-label)"：";font-size:14px;font-weight:800;color:var(--coral,#D85A30);margin-right:4px}
+html[data-view="read"] .tbl .td.k{font-size:17px;font-weight:900;background:var(--cream-2,#FFE9C2);margin:-10px -14px 6px;padding:7px 14px;max-width:none}
+html[data-view="read"] .tbl .td.k::before{display:none}
+
+/* ---------- 代码：页面不横向滚动，代码块自己滚 ---------- */
+html[data-view="read"] .code{display:block;min-width:0;max-width:100%;border-width:3px;box-shadow:4px 4px 0 var(--ink,#141414)}
+html[data-view="read"] .code .lab{font-size:14px;padding:6px 14px}
+html[data-view="read"] .code pre{
+  font-size:14px!important;line-height:1.6!important;padding:12px 14px;
+  white-space:pre!important;overflow-x:auto!important;overflow-y:hidden;max-width:100%;
+  -webkit-overflow-scrolling:touch;overflow-wrap:normal;
+}
+
+/* ---------- 封面 / 分隔页 ---------- */
+html[data-view="read"] .lay-cover{padding-top:22px}
+html[data-view="read"] .cv-bar{font-size:15px;padding:6px 14px;align-self:flex-start;line-height:1.4}
+html[data-view="read"] .cv-title{font-size:44px;line-height:1.15;margin:16px 0 0}
+html[data-view="read"] .cv-title em{padding:0 8px;border-width:3px;box-shadow:5px 5px 0 var(--ink,#141414)}
+html[data-view="read"] .cv-sub{font-size:19px;line-height:1.5;margin:20px 0 14px;padding:8px 14px;box-shadow:4px 4px 0 var(--green,#1D9E75)}
+html[data-view="read"] .cv-tags{flex-wrap:wrap;gap:8px}
+html[data-view="read"] .slide>.cv-no{position:static!important;align-self:flex-end;font-size:72px;-webkit-text-stroke:3px var(--ink,#141414);margin-top:10px}
+html[data-view="read"] .dv{align-items:flex-start;text-align:left;gap:0}
+html[data-view="read"] .dv-time{font-size:15px;padding:5px 14px}
+html[data-view="read"] .dv-t{font-size:30px;margin:14px 0 0}
+html[data-view="read"] .dv-s{font-size:17px;margin:14px 0 0;padding:10px 14px;box-shadow:4px 4px 0 var(--ink,#141414);border-width:3px}
+
+/* ---------- 老师讲解（默认折叠） ---------- */
+html[data-view="read"] .rd-notes{margin-top:16px;border:2px dashed var(--ink,#141414);background:var(--cream,#FFF6E2)}
+html[data-view="read"] .rd-notes>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 14px;font-size:16px;font-weight:800;color:var(--ink,#141414);list-style:none}
+html[data-view="read"] .rd-notes>summary::-webkit-details-marker{display:none}
+html[data-view="read"] .rd-notes>summary::before{content:"▶";font-size:14px;margin-right:8px;transition:transform .15s}
+html[data-view="read"] .rd-notes[open]>summary::before{transform:rotate(90deg)}
+html[data-view="read"] .rd-notes-body{padding:2px 14px 12px;font-size:16px;line-height:1.75;color:#2E2E2E}
+html[data-view="read"] .rd-notes-body p{margin:0 0 10px}
+
+/* 开了「减少动态效果」的用户：连折叠箭头的过渡也关掉 */
+@media (prefers-reduced-motion:reduce){
+  html[data-view="read"] *{transition:none!important;animation:none!important}
+}
