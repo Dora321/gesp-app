@@ -50,7 +50,7 @@ test('classroom admin page returns to the site that is actually serving it', () 
     assert.match(source, /<a href="\/">返回学生课堂/, 'server/admin.html must link back to the current site root');
 });
 
-test('science lesson viewer records lesson mastery and keeps status in sync', () => {
+test('science lesson viewer keeps status in sync and retains the completion button for lessons without exit checks', () => {
     const source = readText('src/pages/InnovationLesson.jsx');
     assert.match(source, /recordLessonMastered\(lesson\.path\)/, 'lesson viewer must be able to mark the current lesson as mastered');
     assert.match(source, /getLessonStatus\(lesson\.path, progress\)/, 'lesson viewer must show the current mastery status');
@@ -58,7 +58,8 @@ test('science lesson viewer records lesson mastery and keeps status in sync', ()
     assert.match(source, /完成本课学习（标记已过关）/, 'unmastered lessons need a clear call to action');
     assert.match(source, /已完成本课（再次点击刷新复习时间）/, 'mastered lessons need a checked status label');
     assert.match(source, /已完成复习，更新记录/, 'aged mastered lessons need a review refresh label');
-    assert.match(source, /<button[^>]*[\s\S]*?min-h-11/, 'mastery control must be a real button at least 44px tall');
+    assert.match(source, /<button type="button" onClick=\{\(\) => recordLessonMastered\(lesson\.path\)\} className=\{masteryActionClass\}/);
+    assert.match(source, /const masteryActionClass = `[^\n]*min-h-11/, 'mastery actions must be at least 44px tall');
 });
 
 test('hardware landing shows per-lesson status chips', () => {

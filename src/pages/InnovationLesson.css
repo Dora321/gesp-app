@@ -1,0 +1,9 @@
+.mw-science-viewer > header { border-top: 4px solid var(--mw-brand-mustard); }
+.mw-science-viewer { --color-slate-400: var(--mw-on-night-2); }
+.mw-science-viewer > header a { color: var(--mw-brand-mustard); min-height: 44px; }
+
+@media (hover: hover) {
+    .mw-science-mastery-passed:hover {
+        background-color: color-mix(in oklab, var(--color-emerald-500) 25%, transparent);
+    }
+}
