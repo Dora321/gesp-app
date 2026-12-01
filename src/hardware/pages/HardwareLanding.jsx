@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Box, CircuitBoard, Cpu, Lightbulb, Trophy } from 'lucide-react';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
+import ScienceLearningPath from '../../components/hardware/ScienceLearningPath';
 import { scienceCourses, scienceLessonLabel } from '../../data/innovationCourseCatalog';
 import { getLessonStatus, LESSON_STATUS_META, readLessonProgress } from '../../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../../utils/learningData';
@@ -69,6 +70,7 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
                         <p className="mt-3 text-xs text-stone-500">Electronics 101 · 作者 <a href="https://x.com/DilumSanjaya" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-800">Dilum Sanjaya</a> · <a href="https://electronics-101-six.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-800">查看原站</a>。感谢原作者，本站提供课堂访问入口。</p>
                     </aside>
                 )}
+                <ScienceLearningPath />
                 <section className="mt-10" aria-labelledby="science-lessons-title" data-course-lessons>
                     <h2 id="science-lessons-title" className="flex items-center gap-2 text-2xl font-black"><BookOpen size={24} />课程目录</h2>
                     <p className="mb-6 mt-3 text-sm leading-7 text-stone-600">{course.updateNote}</p>
