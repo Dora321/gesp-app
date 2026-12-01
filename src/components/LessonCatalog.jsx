@@ -78,38 +78,38 @@ const trackRoleBadgeStyles = {
 const lessonSections = [
     {
         id: 'science-foundation', subject: 'science-foundation', title: '初阶科创',
-        subtitle: '电路 · 电与磁 · 动手探究', badge: '15 课', color: 'amber', icon: Lightbulb,
+        subtitle: '电路 · 电与磁 · 动手探究', badge: `${foundationLessons.length} 课`, color: 'amber', icon: Lightbulb,
         audience: '希望通过动手实验认识电路、电与磁的学生',
         goal: '从点亮小灯到搭建小型发电站，学会连接、观察、比较与解释。',
-        bridge: '按第 1–15 课逐步完成实验，再进入 ESP32 MicroPython 高阶科创。',
+        bridge: '按课次逐步完成实验，再进入 ESP32 MicroPython 高阶科创。',
         checkpoints: ['能连接并画出简单电路', '能观察材料、电阻与电容的作用', '能探索电磁转换并制作小型发电站'],
         examPath: '/innovation-foundation', lessons: foundationLessons,
     },
     {
         id: 'arduino-foundation', subject: 'arduino', title: 'Arduino UNO',
-        subtitle: '零基础硬件编程 · 网页课件', badge: '16 课', color: 'blue', icon: Cpu,
+        subtitle: '零基础硬件编程 · 网页课件', badge: `${arduinoLessons.length} 课`, color: 'blue', icon: Cpu,
         audience: '初次接触 Arduino、希望从灯光与按键开始学习硬件编程的学生',
         goal: '从读懂 Blink 到使用传感器和舵机，完成智能垃圾桶综合项目。',
-        bridge: '按第 1–16 课顺序学习，逐步建立 Arduino 程序结构与硬件调试能力。',
+        bridge: '按课次顺序学习，逐步理解 Arduino 程序结构并练习硬件调试。',
         checkpoints: ['能读懂 setup 与 loop', '能控制灯光、按键、串口与传感器', '能组合模块完成智能垃圾桶'],
         examPath: '/hardware/arduino', lessons: arduinoLessons,
     },
     {
         id: 'innovation-advanced', subject: 'innovation', title: '高阶科创',
-        subtitle: 'ESP32 MicroPython · 网页课件', badge: '36 课', color: 'teal', icon: Cpu,
+        subtitle: 'ESP32 MicroPython · 网页课件', badge: `${innovationLessons.length} 课`, color: 'teal', icon: Cpu,
         audience: '希望通过动手制作认识编程、硬件与 AI 的学生',
         goal: '从点亮 LED 开始，用 MicroPython 与 AI 完成真实的硬件任务。',
-        bridge: '按五个阶段完成第 1–35 课与第 16.5 课，再用竞赛延伸包整理参赛材料。',
+        bridge: '按阶段完成主线课程，再用竞赛延伸包整理参赛材料。',
         checkpoints: ['能控制灯光、按钮和屏幕', '能阅读并验证 AI 生成的代码', '能将创意整理成需求文档'],
         examPath: '/hardware/esp32-curriculum',
         lessons: innovationLessons,
     },
     {
         id: 'innovation-contest', subject: 'innovation', title: '竞赛延伸包',
-        subtitle: '选修 · 与主线并行', badge: '7 课', color: 'amber', icon: Trophy,
+        subtitle: '选修 · 与主线并行', badge: `${contestLessons.length} 课`, color: 'amber', icon: Trophy,
         audience: '已经有可演示作品，准备开展研究与参赛展示的学生',
         goal: '围绕一个真实问题，完成实验、数据图表、展板、演示和答辩材料。',
-        bridge: '先完成主线中的作品，再按 C1–C7 整理完整的参赛包。',
+        bridge: '先完成主线中的作品，再按竞赛延伸课的顺序整理参赛材料。',
         checkpoints: ['能提出清楚的研究问题', '能用实验数据支持结论', '能向评委讲清作品和证据'],
         examPath: '/hardware/esp32-contest', lessons: contestLessons,
     },
@@ -391,9 +391,9 @@ function getSectionAction(section, subject) {
 }
 
 function getPracticeAction(section, subject) {
-    if (subject === 'science-foundation') return { label: '查看课程目录', path: '/innovation-foundation', hint: '按第 1–15 课顺序学习，打开网页课件跟着实验一起探索。' };
-    if (subject === 'arduino') return { label: '查看课程目录', path: '/hardware/arduino', hint: '16 节网页课已经全部上线，建议按顺序完成到智能垃圾桶项目。' };
-    if (subject === 'innovation') return { label: '查看课程目录', path: section.examPath, hint: section.id === 'innovation-contest' ? '竞赛 C1–C7 已上线，按顺序整理参赛材料。' : '第 1–35 课与第 16.5 课已上线，按五个阶段学习。' };
+    if (subject === 'science-foundation') return { label: '查看课程目录', path: '/innovation-foundation', hint: '打开网页课件，按课次完成电路实验。' };
+    if (subject === 'arduino') return { label: '查看课程目录', path: '/hardware/arduino', hint: '按顺序学习，最后完成智能垃圾桶项目。' };
+    if (subject === 'innovation') return { label: '查看课程目录', path: section.examPath, hint: section.id === 'innovation-contest' ? '按课次顺序整理参赛材料。' : '打开课程目录，按阶段完成主线项目。' };
     if (subject === 'cpp') {
         return {
             label: '练真题',

@@ -3,22 +3,24 @@ import { Ban, Binary, Box, Bug, Cpu, Database, Dices, Fingerprint, Globe, LockKe
 export const museumExhibitsPart1 = [
 {
         id: 'bug',
-        title: '第一只 Bug',
-        rarity: '夯',
+        title: 'Mark II 计算机的飞蛾',
+        category: '硬件与设备',
         year: '1947',
+        relatedCourses: [
+            { path: '/lesson/1/1', label: 'GESP C++ 一级 · 计算机与第一个程序' },
+        ],
         icon: <Bug className="w-12 h-12 text-rose-400" />,
         color: 'from-rose-500/20 to-pink-600/20 border-rose-500/50',
         accent: 'text-rose-400',
-        description: '一切的起源：那只真正的飞蛾。',
+        description: '一只夹在继电器里的飞蛾，被工程师贴进了故障日志。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-rose-300 italic mb-4">
                     "First actual case of bug being found."
                 </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-rose-500">
-                    <li><strong>意外发现：</strong>9月9日，格蕾丝·霍珀在 Mark II 计算机的继电器触点中发现了一只被夹扁的飞蛾。</li>
-                    <li><strong>术语诞生：</strong>虽然"Bug"（虫子）指代小故障早就存在，但这是第一次把它和计算机故障字面意义上联系起来。</li>
-                    <li><strong>除虫（Debug）：</strong>从此，排除程序错误的过程就被生动地称为"捉虫子"。</li>
+                    <li><strong>意外发现：</strong>1947 年，哈佛大学 Mark II 计算机的工程团队在继电器里发现了这只飞蛾，并将它贴在运行日志上。</li>
+                    <li><strong>术语传播：</strong>工程师早已用 bug 称呼设备故障。这次发现让参与该项目的格蕾丝·霍珀和团队有了一个推广 bug 与 debug 用法的生动例子。</li>
                 </ul>
                 <p className="text-right font-bold text-white mt-4">——那只飞蛾至今仍贴在美国国家历史博物馆的日志簿里。</p>
             </div>
@@ -26,13 +28,13 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'four_color_computer_proof',
-        title: '四色定理',
-        rarity: '顶级',
+        title: '四色定理的计算机辅助证明',
+        category: '算法与理论',
         year: '1976',
         icon: <Palette className="w-12 h-12 text-pink-400" />,
         color: 'from-pink-500/20 to-rose-600/20 border-pink-500/50',
         accent: 'text-pink-400',
-        description: '结束百年争论的暴力美学。',
+        description: '把地图着色的证明归结为有限种情况，再由计算机逐项检查。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-pink-300 italic mb-4">
@@ -50,7 +52,7 @@ export const museumExhibitsPart1 = [
 {
         id: 'halting',
         title: '停机问题',
-        rarity: '夯',
+        category: '算法与理论',
         year: '1936',
         icon: <Ban className="w-12 h-12 text-red-500" />,
         color: 'from-red-500/20 to-orange-600/20 border-red-500/50',
@@ -72,20 +74,20 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'tsp_optimization',
-        title: '旅行商难题',
-        rarity: '顶级',
+        title: '旅行商问题的路线优化',
+        category: '算法与理论',
         year: '1930s',
         icon: <MapPin className="w-12 h-12 text-amber-400" />,
         color: 'from-amber-500/20 to-yellow-600/20 border-amber-500/50',
         accent: 'text-amber-400',
-        description: '外卖小哥每天都在面对的世界级难题。',
+        description: '在多站点配送中，怎样选择总距离最短的路线？',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-amber-300 italic mb-4">
                     "要送10个点，怎么走最省时间？你觉得'试一试'可行吗？"
                 </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-amber-500">
-                    <li><strong>路线爆炸：</strong>点越多，可能的路线数量呈指数级增长，算不过来。</li>
+                    <li><strong>路线数量：</strong>逐一枚举时，候选路线数量随站点数按阶乘增长。</li>
                     <li><strong>最优 vs 够好：</strong>有时我们不求"绝对最省"，只求"差不多最省"的贪心或近似算法。</li>
                     <li><strong>真实应用：</strong>物流配送、芯片布线、DNA测序。</li>
                 </ul>
@@ -95,8 +97,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'enigma',
-        title: '恩尼格玛',
-        rarity: '顶级',
+        title: '恩尼格玛密码机',
+        category: '信息安全',
         year: '1920s',
         icon: <LockKeyhole className="w-12 h-12 text-slate-400" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -118,22 +120,22 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'deep_blue',
-        title: '深蓝大战',
-        rarity: '人上人',
+        title: '深蓝与国际象棋',
+        category: '人工智能',
         year: '1997',
         icon: <Swords className="w-12 h-12 text-blue-500" />,
         color: 'from-blue-500/20 to-indigo-600/20 border-blue-500/50',
         accent: 'text-blue-500',
-        description: '人类第一次在棋盘上输给机器。',
+        description: '1997 年，IBM 的深蓝在正式赛制的多局比赛中击败在任世界冠军卡斯帕罗夫。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-blue-300 italic mb-4">
                     "你下棋会想三步，机器能想多少步？"
                 </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-blue-500">
-                    <li><strong>机器优势：</strong>算得多。它能在一秒内分析上亿步棋。</li>
+                    <li><strong>搜索棋局：</strong>它能在一秒内评估上亿个棋局位置。</li>
                     <li><strong>不止蛮力：</strong>"评估函数"让它知道什么样的棋局是"优势"。</li>
-                    <li><strong>深远影响：</strong>开启了AI在博弈领域的统治，后来演化出了AlphaGo。</li>
+                    <li><strong>赛事结果：</strong>深蓝在六局比赛中以 3.5 比 2.5 获胜。</li>
                 </ul>
                 <p className="text-right font-bold text-white mt-4">——有些胜利不是更聪明，而是更会算。</p>
             </div>
@@ -141,13 +143,16 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'shannon_01',
-        title: '0与1的胜利',
-        rarity: '顶级',
+        title: '布尔代数与开关电路',
+        category: '算法与理论',
         year: '1937',
+        relatedCourses: [
+            { path: '/lesson/1/7', label: 'GESP C++ 一级 · 关系与逻辑运算' },
+        ],
         icon: <ToggleRight className="w-12 h-12 text-green-400" />,
         color: 'from-green-500/20 to-emerald-600/20 border-green-500/50',
         accent: 'text-green-400',
-        description: '香农把电路变成了"会思考的开关"。',
+        description: '香农用与、或、非等逻辑运算描述开关电路。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-green-300 italic mb-4">
@@ -164,9 +169,12 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'hash',
-        title: '哈希江湖',
-        rarity: '顶级',
+        title: '哈希函数与碰撞',
+        category: '算法与理论',
         year: '1953',
+        relatedCourses: [
+            { path: '/lesson/7/4', label: 'GESP C++ 七级 · 哈希表与冲突处理' },
+        ],
         icon: <Fingerprint className="w-12 h-12 text-fuchsia-400" />,
         color: 'from-fuchsia-500/20 to-purple-600/20 border-fuchsia-500/50',
         accent: 'text-fuchsia-400',
@@ -187,9 +195,12 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'random',
-        title: '随机数之谜',
-        rarity: '人上人',
+        title: '随机数与伪随机数',
+        category: '算法与理论',
         year: '-',
+        relatedCourses: [
+            { path: '/python/f6', label: 'Python F6 · 随机世界' },
+        ],
         icon: <Dices className="w-12 h-12 text-violet-400" />,
         color: 'from-violet-500/20 to-purple-600/20 border-violet-500/50',
         accent: 'text-violet-400',
@@ -202,7 +213,7 @@ export const museumExhibitsPart1 = [
                 <ul className="list-disc pl-5 space-y-2 marker:text-violet-500">
                     <li><strong>伪随机：</strong>看起来乱序，其实是按固定公式算出来的，有迹可循。</li>
                     <li><strong>真随机：</strong>利用热噪声、按键抖动等物理现象生成的真正随机。</li>
-                    <li><strong>用途：</strong>游戏抽卡（也许是伪的？）、密码加密（必须是真的！）。</li>
+                    <li><strong>用途：</strong>游戏模拟可以使用普通伪随机数。密码学需要专门设计的安全随机数生成器。</li>
                 </ul>
                 <p className="text-right font-bold text-white mt-4">——"看起来像"不等于"本来就是"。</p>
             </div>
@@ -210,8 +221,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'packet',
-        title: '互联网诞生',
-        rarity: '顶级',
+        title: '分组交换',
+        category: '网络与通信',
         year: '1969',
         icon: <Network className="w-12 h-12 text-cyan-500" />,
         color: 'from-cyan-500/20 to-sky-600/20 border-cyan-500/50',
@@ -233,9 +244,12 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'compression',
-        title: '压缩的魔法',
-        rarity: '人上人',
+        title: '数据压缩',
+        category: '算法与理论',
         year: '-',
+        relatedCourses: [
+            { path: '/lesson/6/3', label: 'GESP C++ 六级 · 哈夫曼编码' },
+        ],
         icon: <Minimize2 className="w-12 h-12 text-orange-400" />,
         color: 'from-orange-500/20 to-amber-600/20 border-orange-500/50',
         accent: 'text-orange-400',
@@ -257,7 +271,7 @@ export const museumExhibitsPart1 = [
 {
         id: 'moore',
         title: '摩尔定律',
-        rarity: '人上人',
+        category: '硬件与设备',
         year: '1965',
         icon: <Cpu className="w-12 h-12 text-indigo-400" />,
         color: 'from-indigo-500/20 to-violet-600/20 border-indigo-500/50',
@@ -279,13 +293,17 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'helloworld',
-        title: 'Hello World',
-        rarity: '拉完了',
+        title: 'Hello World 程序',
+        category: '软件与编程',
         year: '1972',
+        relatedCourses: [
+            { path: '/lesson/1/1', label: 'GESP C++ 一级 · 计算机与第一个程序' },
+            { path: '/python/f1', label: 'Python F1 · Python 入门' },
+        ],
         icon: <Terminal className="w-12 h-12 text-green-400" />,
         color: 'from-green-500/20 to-emerald-600/20 border-green-500/50',
         accent: 'text-green-400',
-        description: '每一位程序员的初生啼哭。',
+        description: '用一行输出验证程序能否成功运行。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-green-300 italic mb-4">
@@ -302,8 +320,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'mouse',
-        title: '道格拉斯的鼠标',
-        rarity: '人上人',
+        title: '计算机鼠标',
+        category: '硬件与设备',
         year: '1968',
         icon: <MousePointer2 className="w-12 h-12 text-slate-400" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -325,8 +343,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'opensource',
-        title: '开源精神',
-        rarity: '夯',
+        title: '开源软件',
+        category: '软件与编程',
         year: '1991',
         icon: <Box className="w-12 h-12 text-yellow-500" />,
         color: 'from-yellow-500/20 to-amber-600/20 border-yellow-500/50',
@@ -348,31 +366,26 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'wifi',
-        title: 'WiFi与女明星',
-        rarity: '顶级',
+        title: '跳频通信专利',
+        category: '网络与通信',
         year: '1942',
         icon: <Sparkles className="w-12 h-12 text-pink-500" />,
         color: 'from-pink-500/20 to-rose-600/20 border-pink-500/50',
         accent: 'text-pink-500',
-        description: '好莱坞巨星发明的通信技术。',
+        description: '海蒂·拉玛与乔治·安塞尔共同提出的抗干扰无线通信方案。',
         details: (
             <div className="space-y-4">
-                <div className="bg-black/30 p-4 rounded-xl text-center text-pink-300 italic mb-4">
-                    "比她美丽的没她聪明，比她聪明的没她美丽。"
-                </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-pink-500">
-                    <li><strong>海蒂·拉玛：</strong>白天是好莱坞当红影星，晚上是无线电发明家。</li>
-                    <li><strong>灵感：</strong>受钢琴自动演奏的启发，她发明了"跳频技术"，防止鱼雷信号被干扰。</li>
-                    <li><strong>遗产：</strong>这项技术成为了现代 WiFi、蓝牙和 GPS 的基础。</li>
+                    <li><strong>共同发明：</strong>演员海蒂·拉玛和作曲家乔治·安塞尔于 1942 年获得这项美国专利。</li>
+                    <li><strong>设计思路：</strong>让发射端与接收端同步切换频率，使无线信号更难受到固定频率的干扰。</li>
                 </ul>
-                <p className="text-right font-bold text-white mt-4">——才华，是最好的滤镜。</p>
             </div>
         )
     },
 {
         id: 'y2k',
         title: '千年虫',
-        rarity: 'NPC',
+        category: '软件与编程',
         year: '2000',
         icon: <Bug className="w-12 h-12 text-lime-400" />,
         color: 'from-lime-500/20 to-green-600/20 border-lime-500/50',
@@ -394,8 +407,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'antikythera',
-        title: '安提基特拉',
-        rarity: '顶级',
+        title: '安提基特拉机械',
+        category: '算法与理论',
         year: '-150',
         icon: <Cpu className="w-12 h-12 text-amber-500" />,
         color: 'from-amber-500/20 to-yellow-600/20 border-amber-500/50',
@@ -417,8 +430,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'lovelace',
-        title: 'Ada Lovelace',
-        rarity: '夯',
+        title: '阿达·洛芙莱斯（Ada Lovelace）',
+        category: '算法与理论',
         year: '1843',
         icon: <Sparkles className="w-12 h-12 text-purple-400" />,
         color: 'from-purple-500/20 to-fuchsia-600/20 border-purple-500/50',
@@ -441,7 +454,7 @@ export const museumExhibitsPart1 = [
 {
         id: 'cables',
         title: '海底光缆',
-        rarity: '人上人',
+        category: '网络与通信',
         year: '1850s',
         icon: <Globe className="w-12 h-12 text-emerald-400" />,
         color: 'from-emerald-500/20 to-teal-600/20 border-emerald-500/50',
@@ -463,8 +476,8 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'floppy',
-        title: '保存图标',
-        rarity: '拉完了',
+        title: '软盘与保存图标',
+        category: '硬件与设备',
         year: '1971',
         icon: <Database className="w-12 h-12 text-indigo-400" />,
         color: 'from-indigo-500/20 to-violet-600/20 border-indigo-500/50',
@@ -486,9 +499,12 @@ export const museumExhibitsPart1 = [
     },
 {
         id: 'binary',
-        title: '0与1',
-        rarity: '拉完了',
+        title: '二进制记数法',
+        category: '算法与理论',
         year: '1679',
+        relatedCourses: [
+            { path: '/lesson/3/1', label: 'GESP C++ 三级 · 进制转换' },
+        ],
         icon: <Binary className="w-12 h-12 text-cyan-400" />,
         color: 'from-cyan-500/20 to-blue-600/20 border-cyan-500/50',
         accent: 'text-cyan-400',
@@ -499,7 +515,7 @@ export const museumExhibitsPart1 = [
                     "道生一，一生二，二生万物。"
                 </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-cyan-500">
-                    <li><strong>莱布尼茨：</strong>受中国《易经》启发，他完善了二进制系统。</li>
+                    <li><strong>莱布尼茨：</strong>他先研究二进制算术，后来在通信中了解到《易经》卦象的排列与二进制之间的相似之处。</li>
                     <li><strong>物理实现：</strong>只有两个状态，完美契合了电路的"通"与"断"。</li>
                     <li><strong>本质：</strong>你看到的图像、听到的声音，本质上都是一串长长的0和1。</li>
                 </ul>
@@ -510,7 +526,7 @@ export const museumExhibitsPart1 = [
 {
         id: 'transistor',
         title: '晶体管',
-        rarity: '夯',
+        category: '硬件与设备',
         year: '1947',
         icon: <Zap className="w-12 h-12 text-yellow-500" />,
         color: 'from-yellow-500/20 to-amber-600/20 border-yellow-500/50',
@@ -533,7 +549,7 @@ export const museumExhibitsPart1 = [
 {
         id: 'ic',
         title: '集成电路',
-        rarity: '顶级',
+        category: '硬件与设备',
         year: '1958',
         icon: <Cpu className="w-12 h-12 text-blue-500" />,
         color: 'from-blue-500/20 to-cyan-600/20 border-blue-500/50',
@@ -556,7 +572,7 @@ export const museumExhibitsPart1 = [
 {
         id: 'cpu_4004',
         title: 'Intel 4004',
-        rarity: '夯',
+        category: '硬件与设备',
         year: '1971',
         icon: <Cpu className="w-12 h-12 text-indigo-500" />,
         color: 'from-indigo-500/20 to-purple-600/20 border-indigo-500/50',

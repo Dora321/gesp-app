@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Archive, Bookmark, Check, Dices, Search, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { allExhibits } from '../data/museumExhibits';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -28,6 +29,13 @@ const getEraId = (item) => {
     return ERA_DEFINITIONS.find((era) => era.min !== null && year >= era.min && year <= era.max)?.id || 'unknown';
 };
 
+const formatExhibitYear = (year) => {
+    const number = parseExhibitYear(year);
+    if (number === null) return '年份未定';
+    if (number < 0) return `公元前 ${-number} 年`;
+    return year.endsWith('s') ? `${number} 年代` : year;
+};
+
 const readCollection = () => {
     if (typeof window === 'undefined') return [];
     const saved = readLearningData().museum.collected;
@@ -35,14 +43,14 @@ const readCollection = () => {
     return Array.isArray(saved) ? [...new Set(saved.filter((id) => validIds.has(id)))] : [];
 };
 
-const getRarityBadge = (rarity) => {
-    switch (rarity) {
-        case '夯': return 'border-amber-200 bg-amber-50 text-amber-700';
-        case '顶级': return 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700';
-        case '人上人': return 'border-blue-200 bg-blue-50 text-blue-700';
-        case 'NPC': return 'border-emerald-200 bg-emerald-50 text-emerald-700';
-        default: return 'border-slate-200 bg-slate-100 text-slate-600';
-    }
+const categoryStyles = {
+    '算法与理论': 'border-indigo-200 bg-indigo-50 text-indigo-800',
+    '硬件与设备': 'border-amber-200 bg-amber-50 text-amber-800',
+    '软件与编程': 'border-blue-200 bg-blue-50 text-blue-800',
+    '网络与通信': 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    '信息安全': 'border-rose-200 bg-rose-50 text-rose-800',
+    '人工智能': 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-800',
+    '数字文化': 'border-slate-200 bg-slate-100 text-slate-700',
 };
 
 export default function ComputingMuseum() {
@@ -60,7 +68,7 @@ export default function ComputingMuseum() {
             .filter((item) => selectedEra === 'all' || getEraId(item) === selectedEra)
             .filter((item) => {
                 if (!normalizedQuery) return true;
-                return [item.title, item.description, item.year, item.rarity]
+                return [item.title, item.description, formatExhibitYear(item.year), item.category]
                     .some((value) => String(value || '').toLocaleLowerCase('zh-CN').includes(normalizedQuery));
             })
             .sort((a, b) => {
@@ -130,7 +138,7 @@ export default function ComputingMuseum() {
                             </div>
                             <h1 className="text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">计算博物馆</h1>
                             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                                从古代算法到人工智能，按年代浏览 100 件计算史展品。阅读不需要解锁；收藏只是可选的探索记录。
+                                从古代算法到人工智能，按年代浏览 {allExhibits.length} 件计算史展品，也可以收藏感兴趣的展品。
                             </p>
                         </div>
 
@@ -243,12 +251,12 @@ export default function ComputingMuseum() {
                                                             </span>
                                                             <div className="flex items-center gap-2">
                                                                 {isCollected && <Check size={18} className="text-emerald-600" aria-label="已收藏" />}
-                                                                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${getRarityBadge(item.rarity)}`}>
-                                                                    {item.rarity}
+                                                                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${categoryStyles[item.category]}`}>
+                                                                    {item.category}
                                                                 </span>
                                                             </div>
                                                         </div>
-                                                        <span className="font-mono text-xs font-bold text-blue-600">{item.year === '-' ? '年份未定' : item.year}</span>
+                                                        <span className="font-mono text-xs font-bold text-blue-600">{formatExhibitYear(item.year)}</span>
                                                         <h3 className="mt-1 text-xl font-black text-slate-900">{item.title}</h3>
                                                         <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">{item.description}</p>
                                                         <span className="mt-auto pt-5 text-sm font-bold text-blue-600">打开档案</span>
@@ -310,7 +318,7 @@ export default function ComputingMuseum() {
                                 </span>
                                 <div className="min-w-0">
                                     <h2 id="museum-dialog-title" className="text-xl font-black text-slate-950 sm:text-2xl">{selectedExhibit.title}</h2>
-                                    <p className="mt-1 font-mono text-xs font-bold text-slate-500">{selectedExhibit.year} · {selectedExhibit.rarity}</p>
+                                    <p className="mt-1 font-mono text-xs font-bold text-slate-500">{formatExhibitYear(selectedExhibit.year)} · {selectedExhibit.category}</p>
                                 </div>
                             </div>
                             <button
@@ -334,6 +342,18 @@ export default function ComputingMuseum() {
                                 </div>
                                 {selectedExhibit.details}
                             </div>
+                            {selectedExhibit.relatedCourses && (
+                                <section aria-labelledby="museum-related-courses" className="mt-6">
+                                    <h3 id="museum-related-courses" className="font-bold text-slate-900">相关课程</h3>
+                                    <ul className="mt-2">
+                                        {selectedExhibit.relatedCourses.map(({ path, label }) => (
+                                            <li key={path}>
+                                                <Link to={path} className="inline-flex min-h-11 items-center py-2 text-sm font-bold text-blue-700 underline underline-offset-4">{label}</Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
                         </div>
 
                         <div className="sticky bottom-0 flex flex-col-reverse gap-2 border-t border-slate-200 bg-slate-50 p-4 sm:flex-row sm:justify-end sm:p-5">

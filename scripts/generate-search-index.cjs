@@ -7,7 +7,7 @@ const output = path.join(root, 'public', 'search-index.json');
 async function buildSearchIndex() {
   const [
     { cppLessonIndex }, { cppLevelCatalog },
-    { pythonFoundationLessons, pythonProjects }, { scienceCourses },
+    { pythonFoundationLessons, pythonProjects }, { scienceCourses, scienceLessonLabel },
     { getPaper, paperIds, paperMeta }, { resolveTopicTags }, { paperCodingMap },
   ] = await Promise.all([
     import('../src/data/cppLessonIndex.js'), import('../src/data/cppLevelCatalog.js'),
@@ -26,7 +26,7 @@ async function buildSearchIndex() {
     ...pythonFoundationLessons.map(lesson => course(lesson.title, lesson.path, `Python 基础 · ${lesson.catalogTitle}`)),
     ...pythonProjects.map(lesson => course(lesson.title, lesson.path, `Python 项目 · ${lesson.catalogTitle}`)),
     ...Object.values(scienceCourses).flatMap(line => line.lessons.map(lesson => (
-      course(lesson.title, lesson.path, `${line.title} · 第 ${lesson.id} 课`)
+      course(lesson.title, lesson.path, `${line.title} · ${scienceLessonLabel(lesson)}`)
     ))),
   ];
 
@@ -34,9 +34,17 @@ async function buildSearchIndex() {
   const museumFiles = (await fs.readdir(museumDir)).filter(file => /^part\d+\.jsx$/.test(file)).sort();
   const exhibits = (await Promise.all(museumFiles.map(async file => {
     const source = await fs.readFile(path.join(museumDir, file), 'utf8');
-    // 展品元数据是 JSX 对象中连续的三个字段，直接读标题和年份，不执行渲染代码。
-    return [...source.matchAll(/^\s*title: '(.+)',\s*\n\s*rarity: '[^']+',\s*\n\s*year: '([^']+)',/gm)]
-      .map(([, title, year]) => ({ t: title.replace(/\\'/g, "'"), p: '/museum', c: 'museum', s: year }));
+    // 直接读取 JSX 对象开头的展品信息，不执行渲染代码。
+    const exhibits = [...source.matchAll(/^\s*title: '(.+)',\s*\n\s*category: '([^']+)',\s*\n\s*year: '([^']+)',/gm)];
+    if (exhibits.length !== [...source.matchAll(/^\s*id: '/gm)].length) {
+      throw new Error(`Invalid museum search metadata in ${file}`);
+    }
+    return exhibits.map(([, title, category, year]) => ({
+      t: title.replace(/\\'/g, "'"),
+      p: '/museum',
+      c: 'museum',
+      s: `${category} · ${year === '-' || year === '20??' ? '年份未定' : year}`,
+    }));
   }))).flat();
 
   const papers = await Promise.all(paperIds.filter(id => !paperMeta[id].unofficial).map(async id => {
