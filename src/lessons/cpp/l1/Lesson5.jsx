@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Terminal, Key, Cpu, Shield, ArrowRight, CheckCircle, XCircle, RefreshCw, Lock, Unlock, Quote, ArrowDownUp, AlertTriangle, Play, BookOpen, User, Binary, Menu, X } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 
 const lesson5MasteryItems = [
@@ -36,7 +37,7 @@ const sections = [
   { id: 5, title: '自增与自减', icon: 'play', component: () => <IncrementStage />, category: "自增自减" },
   { id: 6, title: '逗号运算符', icon: 'book', component: () => <CommaStage />, category: "逗号与交换" },
   { id: 7, title: '交换两个变量', icon: 'refresh', component: () => <SwapStage />, category: "逗号与交换" },
-  { id: 8, title: '常见错误与真题', icon: 'alert', component: () => <MistakeStage />, category: "易错与上机" },
+  { id: 8, title: '常见错误', icon: 'alert', component: () => <MistakeStage />, category: "易错与上机" },
   { id: 9, title: '上机：交换两个数 / 复合赋值连算', icon: 'terminal', component: () => <PracticeStage />, category: "易错与上机" },
   { id: 10, title: '小结与课后任务', icon: 'flag', component: () => <SummaryStage />, category: "小结与检查" },
   {
@@ -162,7 +163,7 @@ function QuizCard({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -197,7 +198,7 @@ function QuizCard({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <Key size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -318,20 +319,6 @@ N % 2 = 0;      // 左边是计算结果`}</CodePanel>
       </div>
 
       <StepTrace title="单步执行：连续赋值" steps={chainSteps} varNames={['x', 'y', 'z']} />
-
-      <QuizCard
-        badge="课堂练习"
-        source="站内题库 · 来源待核（2023 年 6 月一级第 7 题）"
-        question="不符合C++语法的语句是（ ）。"
-        mono
-        options={[
-          { id: 'A', text: 'a = b+c;' },
-          { id: 'B', text: 'b = a;' },
-          { id: 'C', text: 'c = a / b;' },
-          { id: 'D', text: 'a+c = b+c;', isCorrect: true },
-        ]}
-        explanation="赋值号左边必须是变量。D 的左边 a+c 是一个计算结果，不能存东西，编译失败；A、B、C 的左边都是变量。"
-      />
     </div>
   );
 }
@@ -345,23 +332,7 @@ function ChainExamStage() {
         <p className="mt-1 text-slate-500">先写出 b = a = 4 的执行顺序，再选。</p>
       </div>
 
-      <QuizCard
-        source="2025 年 12 月 GESP C++ 一级第 6 题"
-        question={'下面的C++代码执行后，其输出是（ ）。\nint a, b;\na = 3;\nb = a = 4;\nprintf("%d %d", a, b);'}
-        mono
-        options={[
-          { id: 'A', text: '4 4', isCorrect: true },
-          { id: 'B', text: '3 3' },
-          { id: 'C', text: '3 4' },
-          { id: 'D', text: '4 3' },
-        ]}
-        explanation="b = a = 4 等价于 b = (a = 4)：先把 4 存进 a（原来的 3 被覆盖），这个赋值表达式的值是 4，再存进 b。输出 4 4。printf 的两个 %d 依次换成 a、b 的值，第 6 课详讲。"
-      />
-
-      <div className="w-full rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-        <strong className="mb-1 block text-amber-800">常见错因</strong>
-        选 C 的同学以为 b 拿到的是 a 原来的 3。连续赋值是从右往左做的，b 拿到的是 a 被赋值之后的 4。
-      </div>
+      <PaperQuiz card={QuizCard} paperId="2025-12-l1" questionId={6} />
     </div>
   );
 }
@@ -423,18 +394,7 @@ a %= 3;  cout << a << endl;   // 4 % 3`}</CodePanel>
         misconception="把它读成 k = k * 2 + 3，得到 7。复合赋值右边整体先算。"
       />
 
-      <QuizCard
-        badge="课堂练习"
-        source="站内题库 · 来源待核（2023 年 6 月一级第 10 题）"
-        question="执行 a %= 4; 之后 a 的值（原值为 6）："
-        options={[
-          { id: 'A', text: '1' },
-          { id: 'B', text: '2', isCorrect: true },
-          { id: 'C', text: '4' },
-          { id: 'D', text: '6' },
-        ]}
-        explanation="a %= 4 等价于 a = a % 4 = 6 % 4 = 2。"
-      />
+      <PaperQuiz card={QuizCard} paperId="2023-03-l1" questionId={10} />
     </div>
   );
 }
@@ -564,18 +524,7 @@ cout << m << " " << n << endl;`}</CodePanel>
         </p>
       </div>
 
-      <QuizCard
-        source="2025 年 12 月 GESP C++ 一级第 4 题"
-        question="X 是C++的整型变量，则 cout << (X=3, X++, ++X); 执行后的输出是（ ）。"
-        mono
-        options={[
-          { id: 'A', text: '3' },
-          { id: 'B', text: '4' },
-          { id: 'C', text: '5', isCorrect: true },
-          { id: 'D', text: '不确定' },
-        ]}
-        explanation="从左到右：X = 3；X++ 让 X 变成 4；++X 让 X 变成 5，这一项的值是 5。逗号表达式的值是最后一项，输出 5。X 原来是多少不影响结果，因为第一项就把它赋成了 3。"
-      />
+      <PaperQuiz card={QuizCard} paperId="2025-12-l1" questionId={4} />
     </div>
   );
 }
@@ -616,39 +565,12 @@ cout << a << " " << b << endl;`}</CodePanel>
       <StepTrace title="单步执行：正确的交换" steps={swapSteps} varNames={['a', 'b', 't']} />
       <StepTrace title="单步执行：只写两句为什么不行" steps={wrongSwapSteps} varNames={['a', 'b']} />
 
-      <div className="grid w-full gap-6 md:grid-cols-2">
-        <QuizCard
-          badge="课堂练习"
-          source="站内题库 · 来源待核（2025 年 6 月一级第 6 题）"
-          question={'下面的C++代码执行后，其输出是 ( )。\nint x = 10, y = 20;\nx = x+y;\ny = x-y;\nx = x-y;\ncout << x << " " << y;'}
-          mono
-          options={[
-            { id: 'A', text: '10 20' },
-            { id: 'B', text: '20 10', isCorrect: true },
-            { id: 'C', text: '10 10' },
-            { id: 'D', text: '20 20' },
-          ]}
-          explanation="逐行追踪：x = 30；y = 30 - 20 = 10；x = 30 - 10 = 20。输出 20 10。这是不用第三个变量的交换写法，了解即可，考试写程序时用第三个变量更稳妥。"
-        />
-        <QuizCard
-          badge="课堂练习"
-          source="站内题库 · 来源待核（2023 年 6 月一级第 13 题）"
-          question={'在下列代码的横线处填写（ ），可以使得输出是“20 10”。\nint a = 10, b = 20;\na = ________;\nb = a + b;\na = b - a;\ncout << a << " " << b << endl;'}
-          mono
-          options={[
-            { id: 'A', text: 'a+b' },
-            { id: 'B', text: 'b' },
-            { id: 'C', text: 'a-b', isCorrect: true },
-            { id: 'D', text: 'b-a' },
-          ]}
-          explanation="把选项逐个代进去追踪。C：a = 10 - 20 = -10；b = -10 + 20 = 10；a = 10 - (-10) = 20，输出 20 10。A 得到 20 50，B 得到 20 40，D 得到 20 30。和上一题一样，这也是不借第三个变量、只用加减完成交换的写法。"
-        />
-      </div>
+      <PaperQuiz card={QuizCard} paperId="2023-03-l1" questionId={13} />
     </div>
   );
 }
 
-// 8. 常见错误与真题
+// 8. 常见错误
 const mistakeCards = [
   { title: '把 = 当成判断', code: 'N % 2 = 0;', detail: '左边是计算结果，不能被赋值，编译失败。判断相等用 ==。' },
   { title: '两句交换', code: 'a = b; b = a;', detail: '第一句已经覆盖了 a，两个变量最后都等于原来的 b。' },
@@ -674,39 +596,6 @@ function MistakeStage() {
         </div>
       </div>
 
-      <div className="w-full rounded-xl border border-indigo-100 bg-indigo-50 p-4 text-sm leading-relaxed text-indigo-950">
-        <strong className="mb-1 block text-indigo-900">选学：前置自增的结果还是变量本身</strong>
-        下面两题来自站内题库（来源待核），考的是“++a 的结果就是 a 这个变量”。答案已在本机按 C++11 编译运行核对；不会也不影响一级主线。
-      </div>
-
-      <div className="grid w-full gap-6 md:grid-cols-2">
-        <QuizCard
-          badge="选学"
-          source="站内题库 · 来源待核（2025 年 6 月一级第 7 题）"
-          question="定义整型变量 int a=16 ，则执行 ++a += 3 之后，a的值会是（ ）。"
-          mono
-          options={[
-            { id: 'A', text: '3' },
-            { id: 'B', text: '17' },
-            { id: 'C', text: '19' },
-            { id: 'D', text: '20', isCorrect: true },
-          ]}
-          explanation="++a 先把 a 变成 17，结果就是变量 a；再执行 a += 3，a 变成 20。"
-        />
-        <QuizCard
-          badge="选学"
-          source="站内题库 · 来源待核（2025 年 6 月一级第 8 题）"
-          question="已知 C++ 的 int 类型变量 x 的值为 8，如果执行 cout << (++x)++ ; 则输出和执行后 x 的值分别是 ( )。"
-          mono
-          options={[
-            { id: 'A', text: '8 9' },
-            { id: 'B', text: '9 9' },
-            { id: 'C', text: '9 10', isCorrect: true },
-            { id: 'D', text: '编译错误，无法执行' },
-          ]}
-          explanation="++x 先把 x 变成 9，结果是变量 x；外面的后置 ++ 先交出当前值 9 用于输出，再把 x 变成 10。"
-        />
-      </div>
     </div>
   );
 }

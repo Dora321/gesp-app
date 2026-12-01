@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { CodeTracer, MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { ExpressSampleViewer, MoneyBranchLab, SemicolonTrap, WeekdayLab } from './Lesson8Activities';
 import {
@@ -130,7 +131,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -165,7 +166,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <HelpCircle size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
             {retry && !selected.isCorrect && (
               <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-bold leading-relaxed text-amber-900">错了回到：{retry}</p>
@@ -306,6 +307,8 @@ else cout << "Fail" << endl;`}</CodePanel>
     </div>
 
     <MoneyBranchLab />
+
+    <PaperQuiz card={QuizCard} paperId="2026-06-l1" questionId={7} />
   </div>
 );
 
@@ -393,12 +396,7 @@ cout << " " << x << endl;`}</CodePanel>
         options={judgeOptions(true)}
         explanation="x = 0 是赋值表达式，值为 0，当作条件时为假，所以 if 的判定结果总是 false，说法正确。注意 x 也被改成了 0。"
       />
-      <QuizCard
-        source="2023 年 3 月 GESP C++ 一级判断题第 6 题"
-        question="if 语句中的条件表达式的结果必须为 bool 类型。"
-        options={judgeOptions(false)}
-        explanation="if 的条件可以是任何整数值：非 0 为真，0 为假。上面的 if (x = 0)、if (x = 5) 条件都是 int 值，照样能编译运行；if (n % 2) 也常用来判断 n 是奇数。所以说法错误。"
-      />
+      <PaperQuiz card={QuizCard} paperId="2026-06-l1" questionId={14} />
     </div>
   </div>
 );
@@ -527,31 +525,7 @@ cout << d << endl;`}</CodePanel>
 
     <WeekdayLab />
 
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 8 题"
-      question={'某个整数很长很长，形如：1232123212321...... 其规律是从1开始每逐一升高到3然后逐一降低到1，然后又逐一升高到3，.... 用 N 表示从左向右的该整数位数。编程解决上述问题，横线处应选（ ）。\nint N, M;\ncout << "请输入编号: ";\ncin >> N;\nM = ______________;\nif (M != 0)\n cout << M;\nelse\n cout << 2;'}
-      mono
-      options={[
-        { id: 'A', text: 'N % 4', isCorrect: true },
-        { id: 'B', text: 'N / 4' },
-        { id: 'C', text: 'N % 3' },
-        { id: 'D', text: 'N / 3' },
-      ]}
-      explanation="数字按 1、2、3、2 每 4 位重复一次，周期是 4，所以用 N % 4。余数 1、2、3 时输出的数字正好就是余数；余数为 0 表示第 4、8、12……位，那一位是 2，所以 else 输出 2。这就是“余数为 0 时修正”的写法。"
-    />
-
-    <QuizCard
-      source="2025 年 9 月 GESP C++ 一级第 7 题"
-      question={'当前是9月，编写C++代码求N个月后的月份。横线处应填入的代码是（ ）。\nint N, M;\ncin >> N;\nM = _____________;\nif (M == 0)\n printf("%d个月后12月", N);\nelse\n printf("%d个月后是%d月", N, M);'}
-      mono
-      options={[
-        { id: 'A', text: 'N % 12' },
-        { id: 'B', text: '9 + N % 12' },
-        { id: 'C', text: '(9 + N) / 12' },
-        { id: 'D', text: '(9 + N) % 12', isCorrect: true },
-      ]}
-      explanation="先算从 9 月往后数的位置 9 + N，再对 12 取余，括号不能省（B 会先算 N % 12）。余数为 0 时表示 12 月，代码已经用 if 单独处理。例如 N = 3：(9 + 3) % 12 = 0，走 if 分支，输出“3个月后12月”；N = 5：(9 + 5) % 12 = 2，输出“5个月后是2月”。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2025-12-l1" questionId={8} />
   </div>
 );
 
@@ -635,12 +609,7 @@ else byG = N;`}</CodePanel>
       </div>
     </div>
 
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级判断题第 9 题"
-      question="如果 x 是C++代码中的 double 型变量，则对 cout << ( x? 1227 : 12.27); 编译时将报错，因为 1227 和 12.27 分别是 int 和 double 类型，导致识别混乱。"
-      options={judgeOptions(false)}
-      explanation="能正常编译。冒号两边类型不同时，int 的 1227 会自动转换成 double，整个表达式是 double 类型。x 不为 0 时输出 1227，x 为 0 时输出 12.27。所以说法错误。（已用 g++ 编译运行核对。）"
-    />
+    <PaperQuiz card={QuizCard} paperId="2025-12-l1" questionId={24} />
   </div>
 );
 
@@ -727,85 +696,13 @@ const PracticeSlide = () => (
 
 // --- 11. 阶段诊断 B ---
 const diagnosisItems = [
-  {
-    source: '2024 年 9 月 GESP C++ 一级判断题第 5 题',
-    question: '在 C++ 代码中整型变量 X 被赋值为 20.24，则 cout << (X++, X + 1) / 10 执行后输出的是 2.124。',
-    options: judgeOptions(false),
-    explanation: 'X 是 int，存进去的是 20。逗号表达式从左到右：X++ 后 X = 21，整个括号的值是最后一项 X + 1 = 22；22 / 10 是整数除法，得 2。输出 2，不是 2.124。',
-    retry: '第 5 课「逗号运算符」；截断回看第 4 课「小数存入 int：向 0 截断」。',
-  },
-  {
-    source: '2024 年 3 月 GESP C++ 一级第 4 题',
-    question: '下面 C++ 代码执行后的输出是（ ）。\nint a = 1;\ncout << "a+1= " << a+1 << endl;',
-    mono: true,
-    options: [
-      { id: 'A', text: 'a+1= 2', isCorrect: true },
-      { id: 'B', text: 'a+1=2' },
-      { id: 'C', text: '2=2' },
-      { id: 'D', text: '2= 2' },
-    ],
-    explanation: '引号里的 a+1= 原样输出，等号后面还有一个空格；引号外的 a+1 才计算，得 2。所以输出 a+1= 2。',
-    retry: '第 6 课「cout 与 printf 对照」：引号里的字符（包括空格）原样输出，引号外的表达式才计算。',
-  },
-  {
-    source: '2024 年 3 月 GESP C++ 一级第 2 题',
-    question: 'C++ 语句 cout << "5%2=" << 5 % 2 执行后的输出是（ ）。',
-    mono: true,
-    options: [
-      { id: 'A', text: '2 2' },
-      { id: 'B', text: '1 1' },
-      { id: 'C', text: '5%2=2' },
-      { id: 'D', text: '5%2=1', isCorrect: true },
-    ],
-    explanation: 'cout 里的 "5%2=" 是字符串，原样输出；后面的 5 % 2 才计算，余数是 1。输出 5%2=1。',
-    retry: '第 6 课「cout 与 printf 对照」：% 只在 printf 的格式串里有特殊含义。',
-  },
-  {
-    source: '2024 年 9 月 GESP C++ 一级第 6 题',
-    question: 'C++ 语句 printf("6%%2={%d}", 6 % 2) 执行后的输出是（ ）。',
-    mono: true,
-    options: [
-      { id: 'A', text: '"6%2={6%2}"' },
-      { id: 'B', text: '6%2={6%2}' },
-      { id: 'C', text: '0=0' },
-      { id: 'D', text: '6%2={0}', isCorrect: true },
-    ],
-    explanation: '格式串里 %% 输出一个 %，%d 换成参数 6 % 2 的值 0，其余字符（包括花括号）原样输出。合起来是 6%2={0}。',
-    retry: '第 6 课「printf 基本用法」：占位符表里的 %% 和 %d。',
-  },
-  {
-    source: '2025 年 12 月 GESP C++ 一级第 7 题',
-    question: '下面的C++代码执行时如果先输入 10 回车后输入 20 并回车，其输出是（ ）。\nint N, M;\nprintf("第一个数:");\nscanf("%d", &N);\nprintf("第二个数:");\nscanf("%d", &M);\nprintf("%%(N+M)=%d", N+M);',
-    mono: true,
-    options: [
-      { id: 'A', text: '30=30' },
-      { id: 'B', text: '10+20=30' },
-      { id: 'C', text: '%(N+M)=30', isCorrect: true },
-      { id: 'D', text: '错误提示' },
-    ],
-    explanation: '最后一句里 %% 输出一个 %，(N+M)= 原样输出，%d 换成 N + M 的值 30，所以这一句输出 %(N+M)=30。四个选项只看最后一句的输出。',
-    retry: '第 6 课「printf 基本用法」：格式串里的普通字符原样输出，%d 按顺序换成参数。',
-  },
-  {
-    source: '2025 年 12 月 GESP C++ 一级判断题第 7 题',
-    question: "执行下面C++代码，如果输入 7，将输出 'Y' ；如果输入 8，将输出 'N'。\nint N;\ncin >> N;\nif (N > 5 || N < 10 && N % 2 != 0)\n cout << 'Y';\nelse\n cout << 'N';",
-    options: judgeOptions(false),
-    explanation: '&& 比 || 先算，条件等于 N > 5 || (N < 10 && N % 2 != 0)。输入 8 时 N > 5 已经为真，整个条件为真，输出 Y，不是 N。说法错误。（已按优先级手推并用 g++ 运行核对。）',
-    retry: '第 7 课「运算优先级」：&& 先于 ||。',
-  },
-  {
-    source: '2024 年 6 月 GESP C++ 一级第 8 题',
-    question: '下面 C++ 代码执行时输入 10 后，正确的输出是（ ）。\nint N;\ncout << "请输入正整数：";\ncin >> N;\nif (N % 3)\n printf("第5行代码%2d", N % 3);\nelse\n printf("第6行代码%2d", N % 3);',
-    mono: true,
-    options: [
-      { id: 'A', text: '第5行代码1' },
-      { id: 'B', text: '第6行代码1' },
-      { id: 'C', text: '第5行代码 1', isCorrect: true },
-      { id: 'D', text: '第6行代码 1' },
-    ],
-    explanation: '10 % 3 = 1，非 0 为真，执行第 5 行。%2d 占 2 个字符宽，1 只有一位，前面补一个空格，所以是“第5行代码 1”。A 和 C 只差这一个空格。（站内题库标注：本题选项原文待对照官方原卷，答案已按 %2d 规则手推并用 g++ 运行核对。）',
-    retry: '第 8 课「if-else 双分支」看走哪一支；第 6 课「宽度与补零」看 %2d。',
-  },
+  { paperId: '2024-09-l1', questionId: 20, retry: '第 5 课「逗号运算符」；截断回看第 4 课「小数存入 int：向 0 截断」。' },
+  { paperId: '2024-03-l1', questionId: 4, retry: '第 6 课「cout 与 printf 对照」：引号里的字符（包括空格）原样输出，引号外的表达式才计算。' },
+  { paperId: '2024-03-l1', questionId: 2, retry: '第 6 课「cout 与 printf 对照」：% 只在 printf 的格式串里有特殊含义。' },
+  { paperId: '2024-03-l1', questionId: 17, retry: '第 6 课「printf 基本用法」：逐一对应占位符与参数。' },
+  { paperId: '2024-06-l1', questionId: 19, retry: '第 6 课「常见错误」：区分格式串里的文字与参数里的运算。' },
+  { paperId: '2023-03-l1', questionId: 24, retry: '第 7 课「把文字条件翻译成表达式」：用 && 连接区间的两个边界。' },
+  { paperId: '2026-09-l1', questionId: 19, retry: '第 8 课「if-else 双分支」：测试输入刚好相等时走哪一支。' },
 ];
 
 const DiagnosisSlide = () => {
@@ -821,14 +718,12 @@ const DiagnosisSlide = () => {
         <p role="status" className="mt-4 inline-block rounded-full bg-slate-100 px-4 py-1 text-sm font-bold text-slate-700">已作答 {answered} / {diagnosisItems.length}，答对 {correct}</p>
       </div>
       {diagnosisItems.map((item, index) => (
-        <QuizCard
-          key={item.source}
+        <PaperQuiz
+          key={`${item.paperId}-${item.questionId}`}
+          card={QuizCard}
           badge={`诊断第 ${index + 1} 题`}
-          source={item.source}
-          question={item.question}
-          options={item.options}
-          explanation={item.explanation}
-          mono={item.mono}
+          paperId={item.paperId}
+          questionId={item.questionId}
           retry={item.retry}
           onAnswer={(isCorrect) => setResults((prev) => ({ ...prev, [index]: isCorrect }))}
         />

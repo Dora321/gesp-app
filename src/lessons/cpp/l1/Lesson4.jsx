@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import {
   Users,
@@ -123,7 +124,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -158,7 +159,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <AlertCircle size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
             {retry && !selected.isCorrect && (
               <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-bold leading-relaxed text-amber-900">错了回到：{retry}</p>
@@ -169,11 +170,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 1. 问题导入 ---
 const IntroSlide = () => (
@@ -298,12 +294,14 @@ const TypesSlide = () => (
         </div>
       </div>
       <ul className="mt-6 grid gap-3 text-sm text-slate-700 md:grid-cols-2">
-        <li className="rounded-xl border border-slate-100 bg-slate-50 p-3"><code>3.0</code> 和 <code>3</code> 值相等，但一个是 double、一个是 int，占用的空间也不同。</li>
+        <li className="rounded-xl border border-slate-100 bg-slate-50 p-3">判断字面量的类型时，留意小数点、单引号和后缀。</li>
         <li className="rounded-xl border border-slate-100 bg-slate-50 p-3"><code>long long</code> 是范围更大的整数类型，本课只认识名字。</li>
       </ul>
     </div>
 
     <LiteralTypeQuiz />
+
+    <PaperQuiz card={QuizCard} paperId="2024-03-l1" questionId={22} />
   </div>
 );
 
@@ -367,19 +365,6 @@ cout << (double)(a / b) << endl;`}</CodePanel>
       <p className="mt-4 text-sm text-slate-700">强制转换的写法：<code>(double)a</code>、<code>double(a)</code>、<code>(int)x</code>、<code>int(x)</code>。</p>
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 6 月一级第 12 题）"
-      question="如果 a 为 int 类型且值为 7, b 为 int 类型且值为 2，计算结果不是 3.5 的表达式："
-      mono
-      options={[
-        { id: 'A', text: '0.0+a / b', isCorrect: true },
-        { id: 'B', text: '(double)a / b' },
-        { id: 'C', text: 'a / (double)b' },
-        { id: 'D', text: 'a / 2.0' },
-      ]}
-      explanation="/ 比 + 先算：a / b 两边都是 int，先得 3，再算 0.0 + 3 = 3.0，cout 显示 3。B、C、D 都是在除之前就让一边成为 double，结果是 3.5。"
-    />
   </div>
 );
 
@@ -474,13 +459,7 @@ cout << c << " " << d << endl;`}</CodePanel>
         ]}
         explanation="int 只存整数，0.6 存入时去掉小数部分得 0；不会四舍五入成 1，也不会报错（只有警告）。"
       />
-      <QuizCard
-        badge="课堂练习"
-        source="站内题库 · 来源待核（2023 年 9 月一级判断题第 3 题）"
-        question="C++ 表达式 int(3.14) 的值为 3。"
-        options={judgeOptions(true)}
-        explanation="int(3.14) 是强制转换，把 3.14 转成 int，小数部分去掉，得 3。"
-      />
+      <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={18} />
     </div>
   </div>
 );
@@ -493,23 +472,8 @@ const ExamCastSlide = () => (
       <p className="mt-1 text-slate-500">“会截断”和“不能编译”是两回事，先分清。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 11 题"
-      question="下面关于整型变量 int x 的赋值语句不正确的是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: 'x=(3.16);' },
-        { id: 'B', text: 'x=3.16;' },
-        { id: 'C', text: 'x=int(3.16);' },
-        { id: 'D', text: 'x=3.16 int;', isCorrect: true },
-      ]}
-      explanation="A、B 把 3.16 存进 int，会截断成 3，能编译（通常只有警告）；C 是强制转换写法，也得 3。D 把类型名 int 写在数的后面，不符合 C++ 语法，编译失败。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-03-l1" questionId={11} />
 
-    <div className="w-full rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-      <strong className="mb-1 block text-amber-800">记住两种合法的转换写法</strong>
-      <code>int(3.16)</code> 和 <code>(int)3.16</code>，类型名都写在前面。
-    </div>
   </div>
 );
 
@@ -652,14 +616,6 @@ cout << c << " " << ok << endl;`}</CodePanel>
 
     <CharLiteralCheck />
     <LetterCard />
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 3 月一级判断题第 3 题）"
-      question={'执行如下C++代码如果在键盘上输入10，执行后将输出20。\nchar N;\ncin >> N;\nprintf("%d\\n", N * 2);'}
-      options={judgeOptions(false)}
-      explanation="N 是 char，输入 10 时只读入第一个字符 '1'，N 里存的不是整数 10，所以 N * 2 不会是 20。字符参与运算时用的是它的编码值，ASCII 速查和字符运算是二级前瞻选学。"
-    />
   </div>
 );
 
@@ -685,36 +641,7 @@ const MistakesSlide = () => (
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级判断题第 4 题"
-      question={'C++ 表达式 "10"*2 执行时将报错，因为 "10" 是字符串类型而 2 是整数类型，它们数据类型不同，不能在一起运算。（ ）'}
-      options={judgeOptions(true)}
-      explanation={'"10" 是字符串字面量，不是数 10，不能和整数相乘，这一行通不过编译。想算 10 × 2 要写 10 * 2。'}
-    />
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级判断题第 7 题"
-      question="C++ 语言中 3.0 和 3 的值相等，所以它们占用的存储空间也相同。（ ）"
-      options={judgeOptions(false)}
-      explanation="3.0 是 double（通常 8 字节），3 是 int（通常 4 字节）。值相等不代表类型和占用空间相同。"
-    />
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级判断题第 1 题"
-      question="在 C++ 代码中变量 X 被赋值为 16.44，则 cout << X / 10 执行后输出的一定是 1。（ ）"
-      options={judgeOptions(false)}
-      explanation="题目没有给出 X 的类型。若 X 是 double，X / 10 是小数除法，输出 1.644；只有 X 是 int（16.44 被截成 16）时才输出 1。所以“一定”不成立。"
-    />
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级判断题第 3 题"
-      question="定义 C++ 的 float 型变量 N，则语句 cin >> N; cout << int(float(N)) 可以输入正负整数和浮点数，并将其转换为整数后输出。（ ）"
-      options={judgeOptions(true)}
-      explanation="float 变量能读入正负整数和小数；int(...) 把它向 0 截断成整数再输出，例如输入 -2.7 输出 -2。"
-    />
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级判断题第 9 题"
-      question="在 C++ 语言中，整型、实数型、字符型、布尔型是不相同的数据类型，但这四种类型的变量间都可以比较大小。"
-      options={judgeOptions(true)}
-      explanation="不同类型的数比较时，会先转换成同一种类型再比较：char 按字符的编码值，bool 的 true、false 按 1、0。所以这四种类型之间都能写 <、> 比较。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-03-l1" questionId={19} />
   </div>
 );
 
@@ -798,63 +725,12 @@ const PracticeSlide = () => (
 
 // --- 10. 阶段诊断 A ---
 const diagnosisItems = [
-  {
-    source: '2024 年 3 月 GESP C++ 一级第 13 题',
-    question: '在 Dev C++ 中对一个写好的 C++ 源文件要生成一个可执行程序需要执行下面哪个处理步骤？（ ）',
-    options: [
-      { id: 'A', text: '创建' },
-      { id: 'B', text: '编辑' },
-      { id: 'C', text: '编译', isCorrect: true },
-      { id: 'D', text: '调试' },
-    ],
-    explanation: '源文件要经过编译器编译，才能生成可执行程序；编辑是写代码，调试是查找错误。',
-    retry: '第 1 课「第一次运行」：保存 → 编译 → 运行 → 核对输出。',
-  },
-  {
-    source: '2024 年 9 月 GESP C++ 一级判断题第 8 题',
-    question: '在 C++ 代码中，不可以将变量命名为 five-star，因为变量名中不可以出现 -（减号）符号。',
-    options: judgeOptions(true),
-    explanation: '变量名只能由字母、数字和下划线组成，减号会被当成减法运算符。',
-    retry: '第 2 课「变量命名三规则」。',
-  },
-  {
-    source: '2024 年 3 月 GESP C++ 一级第 1 题',
-    question: 'C++ 表达式 (3 - 2) * 3 + 5 的值是（ ）。',
-    options: [
-      { id: 'A', text: '-13' },
-      { id: 'B', text: '8', isCorrect: true },
-      { id: 'C', text: '2' },
-      { id: 'D', text: '0' },
-    ],
-    explanation: '括号最先：3 - 2 = 1；再乘：1 * 3 = 3；最后加：3 + 5 = 8。',
-    retry: '第 3 课「运算优先级与结合」。',
-  },
-  {
-    source: '2024 年 9 月 GESP C++ 一级第 5 题',
-    question: '在 C++ 中，假设 N 为正整数 10，则 cout << (N / 3 + N % 3) 将输出（ ）。',
-    options: [
-      { id: 'A', text: '6' },
-      { id: 'B', text: '4.3' },
-      { id: 'C', text: '4', isCorrect: true },
-      { id: 'D', text: '2' },
-    ],
-    explanation: '10 / 3 = 3（整数除法），10 % 3 = 1，3 + 1 = 4。',
-    retry: '第 3 课「整除与取余」：/ 求商和 % 求余数；再到「时间换算与周期」练习把生活问题翻译成商和余数。',
-  },
-  {
-    source: '2024 年 3 月 GESP C++ 一级判断题第 1 题',
-    question: '在 C++ 代码中变量 n 被赋值为 27，则 cout << n%10 执行后输出的是 7。（ ）',
-    options: judgeOptions(true),
-    explanation: '对非负整数，n % 10 取个位：27 % 10 = 7。',
-    retry: '第 3 课「拆分固定位数」。',
-  },
-  {
-    source: '2024 年 6 月 GESP C++ 一级判断题第 2 题',
-    question: 'C++ 的整型变量 N 被赋值为 10，则语句 cout << N / 4 << "->" << N % 4 << "->" << N / 4.0 执行后输出是 2->2->2.0。（ ）',
-    options: judgeOptions(false),
-    explanation: 'N / 4 = 2，N % 4 = 2，但 N / 4.0 是小数除法，结果 2.5，所以实际输出 2->2->2.5。',
-    retry: '第 4 课「整数除法与小数除法」。',
-  },
+  { paperId: '2024-03-l1', questionId: 13, retry: '第 1 课「第一次运行」：保存 → 编译 → 运行 → 核对输出。' },
+  { paperId: '2024-09-l1', questionId: 23, retry: '第 2 课「变量命名三规则」。' },
+  { paperId: '2024-03-l1', questionId: 1, retry: '第 3 课「运算优先级与结合」。' },
+  { paperId: '2024-09-l1', questionId: 5, retry: '第 3 课「整除与取余」：/ 求商和 % 求余数；再到「时间换算与周期」练习把生活问题翻译成商和余数。' },
+  { paperId: '2024-03-l1', questionId: 16, retry: '第 3 课「拆分固定位数」。' },
+  { paperId: '2024-06-l1', questionId: 17, retry: '第 4 课「整数除法与小数除法」。' },
 ];
 
 const DiagnosisSlide = () => {
@@ -870,13 +746,12 @@ const DiagnosisSlide = () => {
         <p role="status" className="mt-4 inline-block rounded-full bg-slate-100 px-4 py-1 text-sm font-bold text-slate-700">已作答 {answered} / {diagnosisItems.length}，答对 {correct}</p>
       </div>
       {diagnosisItems.map((item, index) => (
-        <QuizCard
-          key={item.source}
+        <PaperQuiz
+          key={`${item.paperId}-${item.questionId}`}
+          card={QuizCard}
           badge={`诊断第 ${index + 1} 题`}
-          source={item.source}
-          question={item.question}
-          options={item.options}
-          explanation={item.explanation}
+          paperId={item.paperId}
+          questionId={item.questionId}
           retry={item.retry}
           onAnswer={(isCorrect) => setResults((prev) => ({ ...prev, [index]: isCorrect }))}
         />

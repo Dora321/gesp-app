@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { CodeTracer, MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import CodeSnippet from '../CodeSnippet';
 import { BatteryLab, DaysLab, FallThroughLab, TrapVisualizer, WeatherReporter } from './Lesson9Activities';
@@ -75,8 +76,8 @@ const sections = [
   { id: 6, title: "switch 语法", icon: "hash", category: "switch" },
   { id: 7, title: "穿透与合并 case", icon: "rotate", category: "switch" },
   { id: 8, title: "每月天数", icon: "timer", category: "switch" },
-  { id: 9, title: "常见错误与真题", icon: "x", category: "真题" },
-  { id: 10, title: "上机：成绩分档 / 季节", icon: "terminal", category: "真题" },
+  { id: 9, title: "常见错误", icon: "x", category: "易错与上机" },
+  { id: 10, title: "上机：成绩分档 / 季节", icon: "terminal", category: "易错与上机" },
   { id: 11, title: "小结与课后任务", icon: "book", category: "小结与检查" },
   { id: 12, title: "离开前检查", icon: "check", category: "小结与检查" }
 ];
@@ -111,7 +112,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定，避免反复试选。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation, onAnswer }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -124,7 +125,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -138,12 +139,15 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 key={opt.id}
                 type="button"
                 aria-pressed={isChosen}
-                onClick={() => setSelected(opt)}
+                onClick={() => {
+                  setSelected(opt);
+                  onAnswer?.();
+                }}
                 disabled={selected !== null}
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span>{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -159,7 +163,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -441,37 +445,27 @@ else cout << "D";               // 此时 s < 60`}</CodePanel>
 );
 
 // --- 4. 真题：2024 年 3 月一级第 6 题 ---
-const ExamSlide = () => (
-  <div className="flex flex-col items-center justify-center h-full gap-8">
-    <div className="text-center">
-      <h3 className="text-2xl font-bold text-slate-800">真题：输入 21 时执行哪一行</h3>
-      <p className="mt-1 text-slate-500">题目代码左边的数字是行号。</p>
-    </div>
+const ExamSlide = () => {
+  const [answered, setAnswered] = useState(false);
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 6 题"
-      question={'下面 C++ 代码执行时输入 21 后，有关描述正确的是（ ）。\n1 int N;\n2 cin >> N;\n3 if(N % 3 == 0)\n4     cout << "能被3整除";\n5 else if (N % 7 == 0)\n6     cout << "能被7整除";\n7 else\n8     cout << "不能被3和7整除";\n9 cout << endl;'}
-      mono
-      options={[
-        { id: 'A', text: '代码第 4 行被执行', isCorrect: true },
-        { id: 'B', text: '第 4 和第 7 行代码都被执行' },
-        { id: 'C', text: '仅有代码第 7 行被执行' },
-        { id: 'D', text: '第 8 行代码将被执行，因为 input() 输入为字符串' },
-      ]}
-      explanation="21 % 3 == 0 成立，执行第 4 行，输出“能被3整除”。第 5 行的 else if 不再检查，第 6、8 行都不执行。21 也是 7 的倍数，但 else if 链只命中第一个成立的分支。第 9 行不属于分支，一定执行。"
-    />
+  return (
+    <div className="flex flex-col items-center justify-center h-full gap-8">
+      <div className="text-center">
+        <h3 className="text-2xl font-bold text-slate-800">真题：输入 21 时执行哪一行</h3>
+        <p className="mt-1 text-slate-500">从代码框里的 <code>int N;</code> 开始数，第 1 行就是变量定义。作答后可以换几个输入验证。</p>
+      </div>
 
-    <div className="w-full">
-      <span className="mb-2 inline-block rounded bg-gray-100 px-2 py-1 text-xs text-gray-600">根据 2024 年 3 月 GESP C++ 一级第 6 题改编的输入实验</span>
-      <TrapVisualizer />
-    </div>
+      <PaperQuiz card={QuizCard} paperId="2024-03-l1" questionId={6} onAnswer={() => setAnswered(true)} />
 
-    <div className="w-full rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950 shadow-sm">
-      <strong className="mb-2 block text-base text-amber-900">两个条件都要检查时</strong>
-      21 既能被 3 整除也能被 7 整除，else if 链却只输出一句。如果题目要求“能被 3 整除就输出一句，能被 7 整除也输出一句”，要写成两个独立的 if，见下一节。
+      {answered && (
+        <div className="w-full">
+          <span className="mb-2 inline-block rounded bg-gray-100 px-2 py-1 text-xs text-gray-600">根据 2024 年 3 月 GESP C++ 一级第 6 题改编</span>
+          <TrapVisualizer />
+        </div>
+      )}
     </div>
-  </div>
-);
+  );
+};
 
 // --- 5. 多个 if 与 else if ---
 const MultiIfSlide = () => (
@@ -497,6 +491,8 @@ if (N % 7 == 0) cout << "能被7整除" << endl;`}</CodePanel>
     </div>
 
     <WeatherReporter />
+
+    <PaperQuiz card={QuizCard} paperId="2023-09-l1" questionId={8} />
 
     <div className="w-full rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950 shadow-sm">
       <strong className="mb-2 block text-base text-amber-900">怎样选</strong>
@@ -604,19 +600,7 @@ three`}</OutputPanel>
       </div>
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 12 月一级第 13 题）"
-      question={'下图所示 C++ 代码对大写字母\'A\'到\'Z\'分组，对每个字母输出所属的组号，那么输入\'C\'时将输出的组号是？（ ）\nchar c;\nwhile(1){\n cin >> c;\n if(c==\'q\') break;\n switch(c){\n case \'A\': cout << "1 "; break;\n case \'B\': cout << "3 ";\n case \'C\': cout << "3 ";\n case \'D\': cout << "5 "; break;\n case \'E\': cout << "5 "; break;\n default: cout << "9 ";\n }\n cout << endl;\n}'}
-      mono
-      options={[
-        { id: 'A', text: '3' },
-        { id: 'B', text: '3 5', isCorrect: true },
-        { id: 'C', text: '3 5 9' },
-        { id: 'D', text: '以上都不对' },
-      ]}
-      explanation="while(1) 让程序反复读入字母（循环在后面的课学），这里只看一次 switch。输入 'C' 从 case 'C' 进入，输出 3；没有 break，穿透到 case 'D'，输出 5，遇到 break 跳出。所以是 3 5。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2023-12-l1" questionId={13} />
   </div>
 );
 
@@ -654,7 +638,7 @@ cout << d << endl;`}</CodePanel>
   </div>
 );
 
-// --- 9. 常见错误与真题 ---
+// --- 9. 常见错误 ---
 const mistakeCards = [
   { title: '分档顺序写反', code: 'if (s >= 60) … else if (s >= 90) …', detail: '95 分在第一支就停下，被分到 C。区间分档按一个方向排好，从高到低写。' },
   { title: '该用两个 if 却用了 else if', code: 'if (N % 3 == 0) … else if (N % 7 == 0) …', detail: '输入 21 只输出“能被3整除”。几个条件都要检测时，写成独立的 if。' },
@@ -680,19 +664,6 @@ const MistakesSlide = () => (
       </div>
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 3 月一级第 5 题）"
-      question={'下面的框架在L1和L2标记的两行处分别填写选项中的代码，哪组不能通过编译（ ）。\nint main () {\n int i = 0;\n ______________ // L1\n break;\n ______________ // L2\n return 0;\n}'}
-      mono
-      options={[
-        { id: 'A', text: 'do { (L1) 和 } while (i != 0); (L2)' },
-        { id: 'B', text: 'for (; i < 10; i++) { (L1) 和 } (L2)' },
-        { id: 'C', text: 'if (i == 0) { (L1) 和 } (L2)', isCorrect: true },
-        { id: 'D', text: 'switch (i) { (L1) 和 } (L2)' },
-      ]}
-      explanation="break 只能出现在循环（do-while、for、while）或 switch 里。A、B 是循环，D 是 switch，都能编译；C 只有 if，break 外面既没有循环也没有 switch，编译失败。（四组已分别用 g++ 编译核对。）"
-    />
 
     <BatteryLab />
   </div>
@@ -818,8 +789,8 @@ const SummarySlide = () => (
           <label className="flex cursor-pointer items-start gap-4 rounded-xl border border-yellow-100 bg-white/60 p-4 transition-colors hover:bg-white">
             <input type="checkbox" className="mt-1 h-6 w-6 shrink-0 accent-yellow-600" />
             <div>
-              <strong className="mb-1 block text-yellow-900">else if 链真题</strong>
-              <p className="text-sm text-yellow-900">完成下面两道站内题库题（来源待核）。第 8 题的条件少了 == 0，先手推 m % 2 &amp;&amp; n % 2 的值再选。</p>
+              <strong className="mb-1 block text-yellow-900">多分支复盘</strong>
+              <p className="text-sm text-yellow-900">重做“多个 if 与 else if”中的题库练习，逐条记录条件的值，再写出进入的分支。</p>
             </div>
           </label>
           <label className="flex cursor-pointer items-start gap-4 rounded-xl border border-yellow-100 bg-white/60 p-4 transition-colors hover:bg-white">
@@ -836,33 +807,6 @@ const SummarySlide = () => (
         下一课开始学习循环。分支到这里就学完了：程序重复执行时，分支会写进循环体里。
       </p>
     </div>
-
-    <QuizCard
-      badge="课后真题"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 7 题）"
-      question={'下面 C++ 代码执行后的输出是（ ）。\nint m = 14;\nint n = 12;\nif (m % 2 == 0 && n % 2 == 0)\n cout << "都是偶数";\nelse if (m % 2 == 1 && n % 2 == 1)\n cout << "都是奇数";\nelse\n cout << "不都是偶数或奇数";'}
-      mono
-      options={[
-        { id: 'A', text: '都是偶数', isCorrect: true },
-        { id: 'B', text: '都是奇数' },
-        { id: 'C', text: '不都是偶数或奇数' },
-        { id: 'D', text: '以上说法都不正确' },
-      ]}
-      explanation="14 % 2 == 0 和 12 % 2 == 0 都成立，第一个条件为真，输出“都是偶数”，后面的 else if 和 else 不再检查。"
-    />
-    <QuizCard
-      badge="课后真题"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 8 题）"
-      question={'下面 C++ 代码执行后的输出是（ ）。\nint m = 14;\nint n = 12;\nif (m % 2 && n % 2) cout << "A";\nelse if (m % 2 == 1 && n % 2 == 1) cout << "B";\nelse cout << "C";'}
-      mono
-      options={[
-        { id: 'A', text: 'A' },
-        { id: 'B', text: 'B' },
-        { id: 'C', text: 'C', isCorrect: true },
-        { id: 'D', text: '程序运行错误' },
-      ]}
-      explanation="m % 2 和 n % 2 都是 0，第一个条件是 0 && 0，为假；第二个条件 0 == 1 也为假；最后走 else，输出 C。注意 m % 2 当条件时，非 0 才为真，判断的是“是奇数”。"
-    />
   </div>
 );
 
