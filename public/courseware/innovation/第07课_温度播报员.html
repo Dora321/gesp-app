@@ -75,11 +75,11 @@
 <div class="pbody">
   <div class="hwgrid grow">
     <div class="g3"><div class="blk g"><h4>DHT11 能测两样</h4><p><b>温度</b>和<b>湿度</b>，一次测量两个数都有</p></div><div class="blk a"><h4>它反应很慢</h4><p>两次读取之间<b>必须停 2 秒</b>——这行 sleep 不能删，删了就报错</p></div><div class="blk c"><h4>捂热要有耐心</h4><p>用手心紧捂蓝色外壳，<b>持续 10 秒以上</b>才看得出温度上升</p></div></div>
-    <div class="blk a"><h4>接线速查卡（先拔 USB）</h4><p style="margin:3px 0">DHT11 数据脚 →　GPIO14</p><p style="margin:3px 0">OLED SCL 　　→　GPIO22</p><p style="margin:3px 0">OLED SDA 　　→　GPIO21</p><p style="margin:3px 0">LED 　　　　 →　GPIO2</p><p style="margin:3px 0">各模块 VCC → 3.3V、GND → GND</p></div>
+    <div class="blk a"><h4>接线速查卡（先拔 USB）</h4><p style="margin:3px 0">DHT11 模块 S → GPIO14，V → 3V3，G → GND（PH2.0 3P）</p><p style="margin:3px 0">OLED 按丝印：VCC → 3V3，GND → GND</p><p style="margin:3px 0">OLED SCL → GPIO22，SDA → GPIO21</p><p style="margin:3px 0">LED 模块 S → GPIO2，V → 3V3，G → GND（PH2.0 3P）</p></div>
   </div>
   <div style="margin-top:22px"><div class="strip g">三样元件一起接，<b>接线前先拔 USB</b>——不湿手碰、不短接、不带电插拔</div></div>
 </div>
-<div class="notes"><p>今天的新硬件叫 <b>DHT11</b>，蓝色的一小块。</p><p>它有三个特点，都会影响你们待会儿动手。</p><p>第一，它能测<b>两样</b>：温度和湿度。一次测量，两个数都拿到。</p><p>第二，它<b>反应很慢</b>。所以代码里两次读取之间<b>必须停 2 秒</b>。那行 <code class="ic">time.sleep(2)</code> 不能删——删了它来不及反应，直接报错。</p><p>第三，<b>捂热要有耐心</b>。待会儿测试报警，你要用手心紧紧捂住那个蓝色外壳，<b>持续 10 秒以上</b>才看得出温度上升。捂两秒就松手，什么都看不到，然后你就会以为代码坏了。</p><p>接线看右边这张卡，今天要接<b>三样</b>：</p><p>传感器数据脚接 GPIO14，屏幕 SCL 接 22、SDA 接 21，报警灯接 GPIO2。</p><p>三样一起接，<b>接线前先拔 USB</b>。老规矩：不湿手碰、不短接、不带电插拔。</p><p>接好了举手，我来看一眼再上电。</p></div>
+<div class="notes"><p>今天的新硬件叫 <b>DHT11</b>，蓝色的一小块。</p><p>它有三个特点，都会影响你们待会儿动手。</p><p>第一，它能测<b>两样</b>：温度和湿度。一次测量，两个数都拿到。</p><p>第二，它<b>反应很慢</b>。所以代码里两次读取之间<b>必须停 2 秒</b>。那行 <code class="ic">time.sleep(2)</code> 不能删——删了它来不及反应，直接报错。</p><p>第三，<b>捂热要有耐心</b>。待会儿测试报警，你要用手心紧紧捂住那个蓝色外壳，<b>持续 10 秒以上</b>才看得出温度上升。捂两秒就松手，什么都看不到，然后你就会以为代码坏了。</p><p>接线看右边这张卡，今天要接<b>三样</b>：</p><p>DHT11 模块 S 接 GPIO14，V 接 3V3，G 接 GND；屏幕按丝印 SCL 接 22、SDA 接 21，VCC 和 GND 一起接上；报警灯模块 S 接 GPIO2，V 接 3V3，G 接 GND。</p><p>三样一起接，<b>接线前先拔 USB</b>。老规矩：不湿手碰、不短接、不带电插拔。</p><p>接好了举手，我来看一眼再上电。</p></div>
 </section>
 
 <section class="slide lay-reqdoc" data-title="分步提问示范">

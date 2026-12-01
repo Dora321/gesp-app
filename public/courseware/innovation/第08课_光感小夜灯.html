@@ -57,15 +57,15 @@
 <span class="tslot">22–40 分</span>
 </div>
 <h2 class="ptitle">光敏模块</h2>
-<p class="psub">它有两个输出脚——今天要用的是那个「模拟」的</p>
+<p class="psub">三针 G / V / S，信号从 S 出来</p>
 <div class="pbody">
   <div class="hwgrid grow">
-    <div class="g3"><div class="blk g"><h4>AO ＝ 模拟输出</h4><p><b>今天接这个</b>。输出 0~4095 的连续值，能读出「有多亮」</p></div><div class="blk a"><h4>DO ＝ 数字输出</h4><p><b>别接这个</b>。它只输出 0 或 1，只能告诉你「黑还是不黑」</p></div><div class="blk c"><h4>要接在 ADC 脚上</h4><p>ESP32 只有部分引脚能读模拟值，<b>GPIO34 是其中一个</b></p></div></div>
-    <div class="blk a"><h4>接线速查卡（先拔 USB）</h4><p style="margin:3px 0">光敏 VCC 　→　3.3V</p><p style="margin:3px 0">光敏 GND 　→　GND</p><p style="margin:3px 0">光敏 <b>AO</b> →　<b>GPIO34</b></p><p style="margin:3px 0">LED 　　　 →　GPIO2</p><p style="margin:3px 0">接错 DO 脚 → 数值只会跳 0/1</p></div>
+    <div class="g3"><div class="blk g"><h4>S ＝ 信号</h4><p><b>今天接这个</b>。接到 GPIO34，读出 0~4095，能看出「有多亮」</p></div><div class="blk a"><h4>V 接 3V3，G 接 GND</h4><p>用 <b>PH2.0 3P 线</b>。模块上已经有电阻，不用再外接</p></div><div class="blk c"><h4>S 要接在 ADC 脚上</h4><p>ESP32 只有部分引脚能读模拟值，<b>GPIO34</b>（扩展板 P6）是其中一个</p></div></div>
+    <div class="blk a"><h4>接线速查卡（先拔 USB）</h4><p style="margin:3px 0">光敏模块 S → <b>GPIO34</b></p><p style="margin:3px 0">光敏模块 V → 3V3，G → GND</p><p style="margin:3px 0">LED 模块 S → GPIO2，V → 3V3，G → GND</p><p style="margin:3px 0">两块都用 PH2.0 3P 线</p></div>
   </div>
-  <div style="margin-top:22px"><div class="strip g">数值一直是 0 或 4095？先查两样：<b>AO 接的是不是 GPIO34</b>、代码里有没有设<b>量程</b></div></div>
+  <div style="margin-top:22px"><div class="strip g">数值一直是 0 或 4095？先查两样：<b>S 接的是不是 GPIO34</b>、代码里有没有设<b>量程</b></div></div>
 </div>
-<div class="notes"><p>今天的新硬件是<b>光敏模块</b>。拿起来看，它上面有个小圆片，那就是感光的地方。</p><p>这块板子有个坑，我先说：它有<b>两个输出脚</b>。</p><p>一个叫 <b>AO</b>，A 是 Analog，模拟的意思。它输出 0 到 4095 的连续值——<b>今天要接这个</b>。</p><p>另一个叫 <b>DO</b>，D 是 Digital，数字的意思。它只输出 0 或 1，只能告诉你「黑还是不黑」。</p><p><b>别接 DO</b>。接错了会怎么样？你的数字只会在 0 和 1 之间跳，看不到连续变化，然后你会以为模块坏了。</p><p>第三点：模拟值不是随便哪个脚都能读的。ESP32 只有部分引脚有这个本事，我们用 <b>GPIO34</b>。</p><p>接线看右边，四根线。老规矩：<b>接线前先拔 USB</b>。</p><p>最后那条提醒：如果你的数值一直是 0 或者一直是 4095，查两样——AO 是不是接在 GPIO34，还有代码里有没有那行<b>设量程</b>的。</p></div>
+<div class="notes"><p>今天的新硬件是<b>光敏模块</b>。拿起来看，它上面有个小圆片，那就是感光的地方。</p><p>这块模块只有三根针，丝印是 <b>G、V、S</b>。S 是信号，把亮度变成连续的数，从 0 到 4095——<b>今天接的就是 S</b>。</p><p>V 接 3V3，G 接 GND，用 PH2.0 的 3P 线，三针对齐就行。模块上已经有电阻，不用再外接。</p><p>第三点：模拟值不是随便哪个脚都能读的。ESP32 只有部分引脚有这个本事，我们把 S 接到 <b>GPIO34</b>，在扩展板 P6 那一组。</p><p>接线看右边。老规矩：<b>接线前先拔 USB</b>。</p><p>最后那条提醒：如果你的数值一直是 0 或者一直是 4095，查两样——S 是不是接在 GPIO34，还有代码里有没有那行<b>设量程</b>的。</p></div>
 </section>
 
 <section class="slide lay-reqdoc" data-title="三步提问示范">
@@ -77,12 +77,12 @@
 <p class="psub">还是那个规矩：跑通一步，再问下一步</p>
 <div class="pbody">
   <div class="rdgrid grow">
-    <div class="blk a"><h4>分步提问示范</h4><div class="fivelist"><div class="fv"><span class="fk">第①步 读光</span><span class="fw">「我使用的语言是 MicroPython，硬件是 ESP32。光敏模块的模拟输出脚 <b>AO 接在 GPIO34</b>。请用 ADC 读取这个引脚的值，每隔 0.5 秒在控制台打印一次。」</span></div><div class="fv"><span class="fk">第②步 调灯</span><span class="fw">「现在 <b>GPIO2</b> 接了一个 LED。请让它渐渐变亮、再渐渐变暗，像呼吸一样循环（<b>把亮度从 0% 慢慢调到 100% 再调回来</b>）。」</span></div><div class="fv"><span class="fk">第③步 联动</span><span class="fw">「请把上面两段结合：读取光敏模块的值，<b>光线越暗（数值越小），LED 就越亮</b>，做成一个自动小夜灯。」</span></div></div></div>
+    <div class="blk a"><h4>分步提问示范</h4><div class="fivelist"><div class="fv"><span class="fk">第①步 读光</span><span class="fw">「我使用的语言是 MicroPython，硬件是 ESP32。光敏模块的 <b>S 接在 GPIO34</b>。请用 ADC 读取这个引脚的值，每隔 0.5 秒在控制台打印一次。」</span></div><div class="fv"><span class="fk">第②步 调灯</span><span class="fw">「现在 <b>GPIO2</b> 接了一个 LED。请让它渐渐变亮、再渐渐变暗，像呼吸一样循环（<b>把亮度从 0% 慢慢调到 100% 再调回来</b>）。」</span></div><div class="fv"><span class="fk">第③步 联动</span><span class="fw">「请把上面两段结合：读取光敏模块的值，<b>光线越暗（数值越小），LED 就越亮</b>，做成一个自动小夜灯。」</span></div></div></div>
     <div class="blk g"><h4>每一步的验收标准</h4><div class="sqlist"><div class="sq"><span class="sn">①</span><span class="st">用手<b>慢慢</b>遮住模块，控制台数字<b>连续</b>变大变小</span></div><div class="sq"><span class="sn">②</span><span class="st">灯渐亮渐暗，<b>不是</b>一亮一灭</span></div><div class="sq"><span class="sn">③</span><span class="st">手罩住模块 → <b>灯变亮</b>；松开 → 灯变暗</span></div><div class="sq"><span class="sn">★</span><span class="st">每一步照旧过<b>验收三查</b>：查引脚 · 查超纲 · 查效果</span></div><div class="sq"><span class="sn">✗</span><span class="st">上一步没跑通，<b>不许</b>问下一句</span></div></div></div>
   </div>
   <div style="margin-top:20px"><div class="strip g">第②步那句括号是<b>关键</b>：说「亮度从 0% 到 100%」，别说「让它闪」——说法不同，AI 给的东西完全不同</div></div>
 </div>
-<div class="notes"><p>三句提问，照着问。规矩和上节课一样：跑通一步再问下一步。</p><p><b>第①步，读光。</b> 注意要写清楚 AO 接在 GPIO34。</p><p>验收怎么看？用手<b>慢慢</b>遮住模块，盯着控制台——数字应该是<b>连续</b>变大变小的，不是「咔」一下跳。</p><p>待会儿你们亲手试，这个瞬间挺神奇的。</p><p><b>第②步，调灯。</b> 这一句我要你们特别注意括号里那半句：「<b>把亮度从 0% 慢慢调到 100% 再调回来</b>」。</p><p>为什么要这么说？因为如果你只说「让它闪」，AI 给你的还是亮灭亮灭。你要说「<b>亮度百分比</b>」，它才知道你要的是<b>渐变</b>。</p><p>说法不同，AI 给的东西完全不同——这就是第 6 课学的，问法决定答案。</p><p><b>第③步，联动。</b> 把两段结合：光线越暗，灯越亮。</p><p>每一步照旧过验收三查。上一步没跑通，不许问下一句。</p></div>
+<div class="notes"><p>三句提问，照着问。规矩和上节课一样：跑通一步再问下一步。</p><p><b>第①步，读光。</b> 注意要写清楚 S 接在 GPIO34。</p><p>验收怎么看？用手<b>慢慢</b>遮住模块，盯着控制台——数字应该是<b>连续</b>变大变小的，不是「咔」一下跳。</p><p>待会儿你们亲手试，这个瞬间挺神奇的。</p><p><b>第②步，调灯。</b> 这一句我要你们特别注意括号里那半句：「<b>把亮度从 0% 慢慢调到 100% 再调回来</b>」。</p><p>为什么要这么说？因为如果你只说「让它闪」，AI 给你的还是亮灭亮灭。你要说「<b>亮度百分比</b>」，它才知道你要的是<b>渐变</b>。</p><p>说法不同，AI 给的东西完全不同——这就是第 6 课学的，问法决定答案。</p><p><b>第③步，联动。</b> 把两段结合：光线越暗，灯越亮。</p><p>每一步照旧过验收三查。上一步没跑通，不许问下一句。</p></div>
 </section>
 
 <section class="slide lay-divider" data-title="课间休息">
