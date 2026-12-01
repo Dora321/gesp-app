@@ -1,5 +1,6 @@
 import React from 'react';
 import { isLit } from './simColors';
+import { PASSIVE_BUZZER_CLICK_HINT } from './simDevices';
 
 function describeBrightness(level) {
   if (level <= 0.005) return '灭';
@@ -13,13 +14,14 @@ export default function SimReadouts({ lesson, scene, snapshot, inputs, oledView 
   const wave = snapshot.pwm[2];
   const adc = snapshot.adc[34];
   const roles = new Set(scene.modules.map((module) => module.role));
+  const ledModule = scene.modules.some((module) => module.role === 'led' && module.signalPin === 2);
   const buzzers = Object.entries(snapshot.buzzers);
   const timers = Object.entries(snapshot.timers);
   const strips = Object.entries(snapshot.strips);
   const dht = snapshot.dht;
   return (
     <dl className="sim-readouts" aria-label="当前状态">
-      <div><dt>板载 LED（GPIO2）</dt><dd data-testid="sim-read-led">{describeBrightness(led)}{wave ? `（PWM ${wave.freq} Hz，duty ${wave.duty}/1023）` : ''}</dd></div>
+      <div><dt>{ledModule ? 'LED 模块（GPIO2）' : '板载 LED（GPIO2）'}</dt><dd data-testid="sim-read-led">{describeBrightness(led)}{wave ? `（PWM ${wave.freq} Hz，duty ${wave.duty}/1023）` : ''}</dd></div>
       {lesson.controls.boot && <div><dt>BOOT 键（GPIO0）</dt><dd data-testid="sim-read-boot">{inputs.boot ? '按下，引脚读到 0' : '松开，引脚读到 1'}</dd></div>}
       {lesson.controls.button && <div><dt>按钮模块</dt><dd data-testid="sim-read-button">{inputs.button ? '按下，引脚读到 0' : '松开，引脚读到 1'}</dd></div>}
       {lesson.controls.light && <div><dt>光敏模块（GPIO34）</dt><dd data-testid="sim-read-adc">光线 {inputs.light}%，代码最近读到 {adc === undefined ? '—' : adc}</dd></div>}
@@ -34,8 +36,8 @@ export default function SimReadouts({ lesson, scene, snapshot, inputs, oledView 
       {roles.has('oled') && <div><dt>OLED</dt><dd data-testid="sim-read-oled">{oledView.on ? `亮着，点亮了 ${oledView.lit} 个像素` : '黑屏（程序还没把内容 show() 出来）'}</dd></div>}
       {buzzers.map(([pin, buzzer]) => (
         <div key={pin}>
-          <dt>蜂鸣器（GPIO{pin}）</dt>
-          <dd data-testid="sim-read-buzzer" data-on={buzzer.on ? '1' : '0'}>{buzzer.on ? `正在响 · 频率 ${buzzer.freq} Hz${buzzer.kind === 'active' ? '（有源蜂鸣器，音调固定）' : ''}` : '安静'}</dd>
+          <dt>无源蜂鸣器（GPIO{pin}）</dt>
+          <dd data-testid="sim-read-buzzer" data-on={buzzer.on ? '1' : '0'} data-click={buzzer.clicks > 0 ? '1' : '0'}>{buzzer.on ? `正在响 · 频率 ${buzzer.freq} Hz` : buzzer.clicks > 0 ? PASSIVE_BUZZER_CLICK_HINT : '安静'}</dd>
         </div>
       ))}
       {strips.map(([pin, strip]) => (

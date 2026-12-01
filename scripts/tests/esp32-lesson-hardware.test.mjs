@@ -254,3 +254,61 @@ test('课件代码与接线数据的器件和信号引脚双向匹配，例外�
   assert.deepEqual(usedWiringExceptions, new Set(PIN_CODE_EXCEPTIONS.keys()), '删除已可用课件代码验证的接线例外');
   assert.deepEqual(usedCodeExceptions, new Set(CODE_PIN_EXCEPTIONS.keys()), '删除已可用接线数据验证的代码例外');
 });
+
+test('老师确认：第 6/20/22/23/24/28 课 GPIO2 的灯是外接 LED 模块，蜂鸣器一律是无源的', () => {
+  for (const id of [6, 20, 22, 23, 24, 28]) {
+    const { parts, connections, materials, source } = esp32LessonHardware[id];
+    const led = parts.find((part) => part.id === 'led');
+    assert.ok(led, `第 ${id} 课缺少 LED 模块`);
+    assert.equal(led.kind, 'led');
+    assert.equal(led.label, 'LED 模块');
+    assert.deepEqual(led.pins, ['G', 'V', 'S']);
+    assert.ok(!Object.hasOwn(led, 'optional'), `第 ${id} 课的 LED 模块是基础档`);
+    const wires = connections.filter(({ from, to }) => from.startsWith('led.') || to.startsWith('led.'));
+    assert.deepEqual(wires.map(({ from, to }) => `${from}->${to}`).sort(), [
+      `led.G->${wires[0].to.split('.')[0]}.GND`,
+      `led.S->${wires[0].to.split('.')[0]}.GPIO2`,
+      `led.V->${wires[0].to.split('.')[0]}.3V3`,
+    ]);
+    assert.ok(materials.some(({ name }) => name === 'LED 灯模块'), `第 ${id} 课器材缺少 LED 灯模块`);
+    assert.match(source.note, /老师确认：.*GPIO2.*LED 模块/, `第 ${id} 课 source.note 要注明老师确认`);
+  }
+});
+
+test('蜂鸣器一律是无源蜂鸣器模块，灯带是 10 颗 + 5V', () => {
+  for (const [id, data] of Object.entries(esp32LessonHardware)) {
+    const text = JSON.stringify(data);
+    assert.ok(!text.includes('有源'), `第 ${id} 课仍有“有源”`);
+    for (const part of data.parts.filter(({ kind }) => kind === 'buzzer')) assert.match(part.label, /^无源蜂鸣器模块$/, `第 ${id} 课蜂鸣器标签`);
+    if (data.parts.some(({ kind }) => kind === 'buzzer')) {
+      assert.ok(data.warnings.some((line) => line.includes('PWM')), `第 ${id} 课缺少无源蜂鸣器需 PWM 的提示`);
+    }
+    assert.ok(!/需老师确认|待老师确认/.test(text), `第 ${id} 课还有待确认提示`);
+  }
+  for (const id of [31, 32, 34]) {
+    const { materials, source } = esp32LessonHardware[id];
+    assert.ok(materials.some(({ name, note }) => name === 'WS2812 灯带' && /10 颗/.test(note)), `第 ${id} 课灯带应为 10 颗`);
+    assert.match(source.note, /老师确认：灯带 10 颗、5V/);
+    assert.ok(!JSON.stringify(esp32LessonHardware[id]).includes('8 颗'), `第 ${id} 课仍有 8 颗`);
+  }
+});
+
+test('课件代码里的蜂鸣器一律是无源写法：PWM + duty，不再用 Pin.value 驱动', () => {
+  const dir = new URL('../../public/courseware/innovation/', import.meta.url);
+  let checked = 0;
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.html'))) {
+    const html = readFileSync(new URL(file, dir), 'utf8');
+    for (const { code, source, language } of extractFromHtml(html, `innovation/${file}`)) {
+      if (source !== 'pre' || language !== 'micropython' || !/buzzer/i.test(code)) continue;
+      const plain = stripComments(code);
+      assert.doesNotMatch(plain, /buzzer\s*=\s*Pin\s*\(/, `${file} 的蜂鸣器仍用 Pin 声明`);
+      assert.doesNotMatch(plain, /buzzer\.value\s*\(/, `${file} 的蜂鸣器仍用 value() 驱动`);
+      if (/buzzer\s*=/.test(plain)) {
+        assert.match(plain, /buzzer\s*=\s*PWM\s*\(\s*Pin\s*\(\s*13\s*\)\s*,\s*freq\s*=\s*2000\s*,\s*duty\s*=\s*0\s*\)/, `${file} 的蜂鸣器声明`);
+        assert.match(plain, /from machine import [^\n]*\bPWM\b/, `${file} 缺少 PWM 导入`);
+        checked += 1;
+      }
+    }
+  }
+  assert.ok(checked >= 7, `只检查到 ${checked} 段蜂鸣器声明`);
+});

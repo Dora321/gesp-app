@@ -96,13 +96,16 @@ test('灯带：write() 之前颜色不变；灯珠数由代码里的 n 决定；
   assert.throws(() => board.neopixelWrite(4, '000000'), /还没有创建/);
 });
 
-test('蜂鸣器：高电平 = 有源蜂鸣器响（2300 Hz）；PWM 占空比 > 0 = 无源蜂鸣器按 PWM 频率响；占空比 0 = 安静', () => {
+test('无源蜂鸣器：PWM 占空比 > 0 才响，音高 = PWM 频率；占空比 0 = 安静；Pin.value(1) 只“咔”一下，不会持续响', () => {
   const board = createBoard({ ...DEFAULT_BOARD, buzzers: [13] });
   board.pinInit(13, 3);
-  assert.deepEqual(board.buzzerState(13), { on: false, freq: 0, kind: 'active' });
+  assert.deepEqual(board.buzzerState(13), { on: false, freq: 0, kind: 'pin', clicks: 0 });
+  board.pinWrite(13, 1); // 有源蜂鸣器的写法：无源的只咔一下
+  assert.deepEqual(board.buzzerState(13), { on: false, freq: 0, kind: 'pin', clicks: 1 });
+  board.pinWrite(13, 1); // 电平没变，不算新的一下
+  board.pinWrite(13, 0);
   board.pinWrite(13, 1);
-  assert.deepEqual(board.buzzerState(13), { on: true, freq: 2300, kind: 'active' });
-  assert.deepEqual(board.snapshot().buzzers[13], { on: true, freq: 2300, kind: 'active' });
+  assert.deepEqual(board.snapshot().buzzers[13], { on: false, freq: 0, kind: 'pin', clicks: 2 });
   board.pwmInit(13, 440, 512);
   assert.deepEqual(board.buzzerState(13), { on: true, freq: 440, kind: 'pwm' });
   board.pwmInit(13, 880, 0);
@@ -446,7 +449,8 @@ test('wasm：第 9 课灯带——write() 之前不变、for 循环点亮整排�
 test('wasm：第 6 课 Timer——按周期触发、跟主程序 sleep 并行、脚本结束后继续跑、一次性只触发一次', wasm('timerScheduling'));
 test('wasm：Timer 回调里出错 → 报给页面，行号是回调函数里的那一行', wasm('timerCallbackError'));
 test('wasm：Timer 回调是 async（会等待）→ 报给页面', wasm('timerAsyncCallback'));
-test('wasm：第 10 课蜂鸣器——有源蜂鸣器按按钮响、PWM 无源蜂鸣器按频率响', wasm('lesson10Buzzer'));
+test('wasm：第 10 课蜂鸣器——课件的无源蜂鸣器用 PWM 按按钮响、PWM 频率就是音调', wasm('lesson10Buzzer'));
+test('wasm：第 10 课教学点——无源蜂鸣器只用 Pin.value(1) 驱动只会咔一下，不会持续响', wasm('lesson10BuzzerClick'));
 for (const id of SIM_LESSON_IDS) {
   test(`wasm：第 ${id} 课的课件默认代码能在仿真器里跑起来${id === 5 ? '（故意出错：第 4 行 SyntaxError）' : ''}`, () => runWasmCase('esp32-sim-cases-devices.mjs', 'lessonRuns', 90000, id));
 }

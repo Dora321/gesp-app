@@ -66,10 +66,11 @@ function ButtonArt({ cx, cy, pressed, handlers }) {
 function BuzzerArt({ cx, cy, buzzer }) {
   const on = Boolean(buzzer && buzzer.on);
   return (
-    <g data-testid="sim-buzzer-module" data-on={on ? '1' : '0'} data-freq={on ? buzzer.freq : 0}>
+    <g data-testid="sim-buzzer-module" data-on={on ? '1' : '0'} data-freq={on ? buzzer.freq : 0} data-click={!on && buzzer && buzzer.clicks > 0 ? '1' : '0'}>
       <circle cx={cx} cy={cy} r="22" fill="#1b1d22" stroke="#e6ece9" strokeWidth="2" />
       <circle cx={cx} cy={cy} r="5" fill="#3a3d46" />
       <text x={cx - 14} y={cy - 8} className="sim-svg-small" style={{ fill: '#fff' }}>+</text>
+      {!on && buzzer && buzzer.clicks > 0 && <text x={cx + 26} y={cy + 4} className="sim-svg-small" style={{ fill: '#ffd23f' }}>咔</text>}
       {on && [0, 1, 2].map((ring) => (
         <path key={ring} d={`M ${cx + 26 + ring * 7} ${cy - 8 - ring * 3} q 6 8 0 ${16 + ring * 6}`} fill="none" stroke="#ffd23f" strokeWidth="2.5" strokeLinecap="round" opacity={1 - ring * 0.25} />
       ))}

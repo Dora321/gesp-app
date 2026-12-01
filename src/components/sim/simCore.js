@@ -131,8 +131,11 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
     getInputs: () => inputs,
     changed,
     pwmState: (n) => api.pwmState(n),
-    pinLatch: (n) => (pins.has(n) && pins.get(n).mode === PIN.OUT ? pins.get(n).latch : 0),
   });
+  // 蜂鸣器脚没有 PWM、被直接拉高：无源蜂鸣器只会“咔”一下（页面据此提示要用 PWM）。
+  const noteBuzzerClick = (n, before, after) => {
+    if (after && !before && !pwm.has(n) && board.buzzers.includes(n)) devices.buzzerClick(n);
+  };
 
   const api = {
     config: board,
@@ -165,7 +168,11 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
         if (pull !== PIN.PULL_UP && pull !== PIN.PULL_DOWN) throw new SimError('ValueError', 'pull 只能是 Pin.PULL_UP 或 Pin.PULL_DOWN');
         state.pull = pull;
       }
-      if (value !== null && value !== undefined) state.latch = value ? 1 : 0;
+      if (value !== null && value !== undefined) {
+        const before = state.latch;
+        state.latch = value ? 1 : 0;
+        if (state.mode === PIN.OUT) noteBuzzerClick(n, before, state.latch);
+      }
       changed();
     },
     pinMode: (n) => pinState(n).mode,
@@ -175,8 +182,9 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
       const state = pinState(n);
       const next = value ? 1 : 0;
       if (state.latch === next) return;
+      const before = state.latch;
       state.latch = next;
-      if (state.mode === PIN.OUT) changed();
+      if (state.mode === PIN.OUT) { noteBuzzerClick(n, before, next); changed(); }
     },
 
     adcConfigure(n, { atten, width } = {}) {

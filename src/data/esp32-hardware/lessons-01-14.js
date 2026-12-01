@@ -90,18 +90,23 @@ export const esp32Lessons01To14Hardware = {
   6: {
     noWiring: false,
     materials: [
-      { name: 'ESP32 开发板', qty: 1, note: '暗号灯沿用 GPIO2 的板载 LED' },
+      { name: 'ESP32 开发板', qty: 1 },
+      { name: 'LED 灯模块', qty: 1, note: '暗号灯，S 接 GPIO2' },
       { name: 'SSD1306 I2C OLED 显示屏', qty: 1, note: '进阶或第三轮追问' },
       { name: 'OLED 接线', qty: 4, note: '进阶档用，沿用第 4 课接法' },
       { name: '按键模块', qty: 1, note: '第二轮追问选做' },
-      { name: 'PH2.0 3P 端子线', qty: 1, note: '选做按键用' },
+      { name: 'PH2.0 3P 端子线', qty: 2, note: '1 根接 LED 模块；另 1 根选做按键用' },
     ],
     parts: [
       { id: 'esp32', kind: 'board', label: 'ESP32 开发板', pins: ['3V3', 'GND', 'GPIO2', 'GPIO14', 'GPIO21', 'GPIO22'] },
+      { id: 'led', kind: 'led', label: 'LED 模块', pins: ['G', 'V', 'S'] },
       { id: 'oled', kind: 'display', label: 'OLED 显示屏', pins: ['VCC', 'GND', 'SCL', 'SDA'], optional: '进阶' },
       { id: 'button', kind: 'button', label: '按键模块', pins: ['G', 'V', 'S'], optional: '挑战' },
     ],
     connections: [
+      { from: 'led.S', to: 'esp32.GPIO2', role: 'signal' },
+      { from: 'led.V', to: 'esp32.3V3', role: 'power' },
+      { from: 'led.G', to: 'esp32.GND', role: 'ground' },
       { from: 'oled.SCL', to: 'esp32.GPIO22', role: 'signal' },
       { from: 'oled.SDA', to: 'esp32.GPIO21', role: 'signal' },
       { from: 'oled.VCC', to: 'esp32.3V3', role: 'power' },
@@ -112,8 +117,9 @@ export const esp32Lessons01To14Hardware = {
     ],
     warnings: [
       'OLED 的 SCL 接 GPIO22，SDA 接 GPIO21，接线前先拔 USB',
+      'GPIO2 同时也会点亮板子上的小灯，LED 模块亮时板上小灯一起亮，属正常',
     ],
-    source: { file: '第06课_好问题vs坏问题.html', note: '“好版提问”“进阶 灯屏联动”“挑战 追问三连改”。GPIO2 的 LED 用板载示例整理，OLED 的电源和地沿用第 4 课；挑战档按键的 G/V/S、3V3 供电及线材按 HelloSTEM 惯例推断。' },
+    source: { file: '第06课_好问题vs坏问题.html', note: '“好版提问”“进阶 灯屏联动”“挑战 追问三连改”。老师确认：GPIO2 为外接 LED 模块（S→GPIO2、V→3V3、G→GND）；OLED 的电源和地沿用第 4 课；挑战档按键的 G/V/S、3V3 供电及线材按 HelloSTEM 惯例推断。' },
   },
   7: {
     noWiring: false,
@@ -204,14 +210,14 @@ export const esp32Lessons01To14Hardware = {
       { name: 'ESP32 开发板', qty: 1 },
       { name: '按键模块', qty: 1 },
       { name: 'LED 灯模块', qty: 1 },
-      { name: '有源蜂鸣器模块', qty: 1 },
+      { name: '无源蜂鸣器模块', qty: 1 },
       { name: 'PH2.0 3P 端子线', qty: 3 },
     ],
     parts: [
       { id: 'esp32', kind: 'board', label: 'ESP32 开发板', pins: ['3V3', 'GND', 'GPIO2', 'GPIO13', 'GPIO14'] },
       { id: 'button', kind: 'button', label: '按键模块', pins: ['G', 'V', 'S'] },
       { id: 'led', kind: 'led', label: 'LED 模块', pins: ['G', 'V', 'S'] },
-      { id: 'buzzer', kind: 'buzzer', label: '有源蜂鸣器模块', pins: ['G', 'V', 'S'] },
+      { id: 'buzzer', kind: 'buzzer', label: '无源蜂鸣器模块', pins: ['G', 'V', 'S'] },
     ],
     connections: [
       { from: 'button.S', to: 'esp32.GPIO14', role: 'signal' },
@@ -226,9 +232,10 @@ export const esp32Lessons01To14Hardware = {
     ],
     warnings: [
       '按键的 S 接 GPIO14，按下读 0，松开读 1',
+      '无源蜂鸣器要用 PWM 才会持续响（Pin.value(1) 只会“咔”一声）',
       'GPIO2 也连着板载 LED，外接模块亮时板载灯一起亮，属正常',
     ],
-    source: { file: '第10课_需求文档大挑战.html', note: '“动手要点”“需求文档范例”“第②③步 亮灯+响”和“完整代码”。' },
+    source: { file: '第10课_需求文档大挑战.html', note: '“动手要点”“需求文档范例”“第②③步 亮灯+响”和“完整代码”。老师确认：蜂鸣器为无源，课件代码用 PWM(Pin(13), freq=2000, duty=0) 驱动。' },
   },
   11: {
     noWiring: true,
@@ -304,7 +311,7 @@ export const esp32Lessons01To14Hardware = {
       { name: 'LED 灯模块', qty: 1 },
       { name: 'DHT11 温湿度模块', qty: 1, variant: 'temperature' },
       { name: 'SSD1306 I2C OLED 显示屏', qty: 1, variant: 'temperature' },
-      { name: '有源蜂鸣器模块', qty: 1, variant: 'temperature' },
+      { name: '无源蜂鸣器模块', qty: 1, variant: 'temperature' },
       { name: 'PH2.0 3P 端子线', qty: 2, variant: 'night-light' },
       { name: 'PH2.0 3P 端子线', qty: 3, variant: 'temperature' },
       { name: 'OLED 接线', qty: 4, variant: 'temperature' },
@@ -315,7 +322,7 @@ export const esp32Lessons01To14Hardware = {
       { id: 'led', kind: 'led', label: 'LED 模块', pins: ['G', 'V', 'S'] },
       { id: 'dht11', kind: 'sensor', label: 'DHT11 温湿度模块', pins: ['G', 'V', 'S'] },
       { id: 'oled', kind: 'display', label: 'OLED 显示屏', pins: ['VCC', 'GND', 'SCL', 'SDA'] },
-      { id: 'buzzer', kind: 'buzzer', label: '有源蜂鸣器模块', pins: ['G', 'V', 'S'] },
+      { id: 'buzzer', kind: 'buzzer', label: '无源蜂鸣器模块', pins: ['G', 'V', 'S'] },
     ],
     connections: [
       { from: 'light.S', to: 'esp32.GPIO34', role: 'signal' },
@@ -338,8 +345,9 @@ export const esp32Lessons01To14Hardware = {
     warnings: [
       '两套范例按组二选一：夜灯组接光敏和 LED，温度组接 DHT11、OLED、蜂鸣器和 LED',
       'GPIO34 仅支持输入，光敏模块的 S 接 GPIO34 读取模拟值',
+      '无源蜂鸣器要用 PWM 才会持续响（Pin.value(1) 只会“咔”一声）',
       'GPIO2 也连着板载 LED，外接模块亮时板载灯一起亮，属正常',
     ],
-    source: { file: '第14课_搭积木下_决策与组装.html', note: '“路径 B 夜灯保底配置”“决策段提问”和“温度组范例”全码。复用第 13 课的传感器、LED 和 OLED 接法；新增蜂鸣器型号、G/V/S、3V3 供电及线材按 HelloSTEM 惯例推断。' },
+    source: { file: '第14课_搭积木下_决策与组装.html', note: '“路径 B 夜灯保底配置”“决策段提问”和“温度组范例”全码。复用第 13 课的传感器、LED 和 OLED 接法；老师确认：蜂鸣器为无源；新增蜂鸣器的 G/V/S、3V3 供电及线材按 HelloSTEM 惯例推断。' },
   },
 };

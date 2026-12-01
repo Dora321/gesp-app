@@ -7,6 +7,7 @@ import SimReadouts from './SimReadouts';
 import { OledScreen, StripView } from './SimDisplays';
 import useSimRunner from './useSimRunner';
 import useBuzzerAudio from './useBuzzerAudio';
+import { PASSIVE_BUZZER_CLICK_HINT } from './simDevices';
 import useClimate, { stepTemperature } from './useClimate';
 import { boardConfigFor, buildScene } from './sceneLayout';
 import { decodePixels, litCount, pixelsToPath } from './simOled';
@@ -112,6 +113,7 @@ export default function Esp32Sim({ lessonId, active = true }) {
   }, [snapshot.oled && snapshot.oled.sig, snapshot.oled && snapshot.oled.on, snapshot.oled && snapshot.oled.inverted, snapshot.oled && snapshot.oled.entireOn]); // eslint-disable-line react-hooks/exhaustive-deps
   const buzzer = Object.values(snapshot.buzzers).find((entry) => entry.on) || null;
   useBuzzerAudio(status === 'running' ? buzzer : null, soundOn);
+  const buzzerClicked = !buzzer && Object.values(snapshot.buzzers).some((entry) => entry.clicks > 0);
 
   const errorLine = error && error.line ? error.line : (error && error.kind === 'unsupported' ? error.messages[0].line : null);
   const startRun = () => run(code);
@@ -142,6 +144,7 @@ export default function Esp32Sim({ lessonId, active = true }) {
           )}
           <p className="sim-status" role="status" data-testid="sim-status">{STATUS_TEXT[status]}</p>
           <ErrorBox error={error} />
+          {buzzerClicked && <p className="sim-hint" role="status" data-testid="sim-buzzer-hint">{PASSIVE_BUZZER_CLICK_HINT}</p>}
         </div>
         <div className="sim-col">
           <h2 className="sim-h">虚拟开发板</h2>

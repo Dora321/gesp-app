@@ -65,7 +65,7 @@
 </div>
 <h2 class="ptitle">保底链路 ①-1：家当 ＋ 三档线</h2>
 <p class="psub">四个器件、一个主题、两条线——<b>全是老朋友</b></p>
-<div class="pbody"><div class="code"><span class="lab g">《植物观察员》保底链路 · ①-1</span><pre style="font-size:20px;line-height:1.55"><span class="k">from</span> machine <span class="k">import</span> Pin, SoftI2C
+<div class="pbody"><div class="code"><span class="lab g">《植物观察员》保底链路 · ①-1</span><pre style="font-size:20px;line-height:1.55"><span class="k">from</span> machine <span class="k">import</span> Pin, SoftI2C, PWM
 <span class="k">import</span> network, time, neopixel, ssd1306
 <span class="k">from</span> umqtt.simple <span class="k">import</span> MQTTClient
 
@@ -76,9 +76,9 @@ GREEN_LINE = 80; YELLOW_LINE = 50    <span class="c"># 三档线（L32 的把握
 
 i2c = SoftI2C(scl=Pin(22), sda=Pin(21))
 oled = ssd1306.SSD1306_I2C(128, 64, i2c)
-np = neopixel.NeoPixel(Pin(5), 8)
-buzzer = Pin(13, Pin.OUT)</pre></div><div style="margin-top:18px"><div class="strip a"><code class="ic">GREEN_LINE</code> / <code class="ic">YELLOW_LINE</code> 就放在<b>最显眼的地方</b>——等会儿要<b>按你组的数据调它</b></div></div></div>
-<div class="notes"><p>保底链路第①段，<b>家当</b>。</p><p>（快速过）</p><p>导入四行，参数三行——老样子。</p><p><code class="ic">TOPIC = "g1plant01"</code> —— 植物观察员的识别主题。</p><p>（指三档线那行）</p><p><code class="ic">GREEN_LINE = 80; YELLOW_LINE = 50</code> —— <b>L32 的三档线，搬过来了</b>。</p><p>（指黑条）</p><p>注意它放的位置：<b>最显眼的地方，第一屏就能看见</b>。</p><p>（放慢）</p><p>为什么要放这儿？</p><p>（加重）</p><p><b>因为等会儿你要调它。</b></p><p>（停顿）</p><p>L32 学过：两条线可以<b>按你组的测试数据微调</b>。放在最上面，改起来<b>一眼就找到</b>。</p><p>（停顿）</p><p>这是个好习惯：<b>会变的数字，放在最前面。</b></p><p>（指器件四行）</p><p>四个器件：屏、灯带、蜂鸣器——</p><p>（停顿）</p><p><b>全是老朋友，一个新东西都没有。</b></p><p>（加重）</p><p>今天这节课的难点，<b>从来不是零件</b>，是<b>把它们接成一条链</b>。</p></div>
+np = neopixel.NeoPixel(Pin(5), 10)
+buzzer = PWM(Pin(13), freq=2000, duty=0)   <span class="c"># 无源蜂鸣器</span></pre></div><div style="margin-top:18px"><div class="strip a"><code class="ic">GREEN_LINE</code> / <code class="ic">YELLOW_LINE</code> 就放在<b>最显眼的地方</b>——等会儿要<b>按你组的数据调它</b></div></div></div>
+<div class="notes"><p>保底链路第①段，<b>家当</b>。</p><p>（快速过）</p><p>导入四行，参数三行——老样子。</p><p><code class="ic">TOPIC = "g1plant01"</code> —— 植物观察员的识别主题。</p><p>（指三档线那行）</p><p><code class="ic">GREEN_LINE = 80; YELLOW_LINE = 50</code> —— <b>L32 的三档线，搬过来了</b>。</p><p>（指黑条）</p><p>注意它放的位置：<b>最显眼的地方，第一屏就能看见</b>。</p><p>（放慢）</p><p>为什么要放这儿？</p><p>（加重）</p><p><b>因为等会儿你要调它。</b></p><p>（停顿）</p><p>L32 学过：两条线可以<b>按你组的测试数据微调</b>。放在最上面，改起来<b>一眼就找到</b>。</p><p>（停顿）</p><p>这是个好习惯：<b>会变的数字，放在最前面。</b></p><p>（指器件四行）</p><p>四个器件：屏、灯带（10 颗，接 5V）、蜂鸣器——</p><p>（停顿）</p><p><b>全是老朋友，一个新东西都没有。</b></p><p>（加重）</p><p>今天这节课的难点，<b>从来不是零件</b>，是<b>把它们接成一条链</b>。</p><p>新东西：我们这个蜂鸣器是<b>无源</b>的——它自己不会响，得有人让它<b>不停地振动</b>才出声。<code class="ic">PWM</code> 就是替它振：<code class="ic">freq=2000</code> 是音高（数字越大越尖），<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="保底链路 ①-2">
@@ -89,7 +89,7 @@ buzzer = Pin(13, Pin.OUT)</pre></div><div style="margin-top:18px"><div class="st
 <h2 class="ptitle">保底链路 ①-2：两个小工具</h2>
 <p class="psub"><code class="ic">light()</code> 点灯、<code class="ic">oled_show()</code> 写屏——<b>后面全靠这两句</b></p>
 <div class="pbody"><div class="code"><span class="lab g">《植物观察员》保底链路 · ①-2</span><pre style="font-size:26px;line-height:1.55"><span class="k">def</span> light(r, g, b):
-    <span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(8):
+    <span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(10):
         np[i] = (r, g, b)
     np.write()
 
@@ -120,7 +120,7 @@ buzzer = Pin(13, Pin.OUT)</pre></div><div style="margin-top:18px"><div class="st
         light(0, 40, 0); oled_show("HEALTHY")
     <span class="k">elif</span> word == "dry":                  <span class="c"># 绿档 + 缺水 → 红灯 + 蜂鸣 + 提醒</span>
         light(40, 0, 0); oled_show("WATER!")
-        buzzer.value(1); time.sleep(1); buzzer.value(0)
+        buzzer.duty(512); time.sleep(1); buzzer.duty(0)
     <span class="k">else</span>:                                <span class="c"># 认不出 → 黄灯不动作</span>
         light(40, 30, 0); oled_show("?")</pre></div></div>
 <div class="notes"><p>这是整个作品的<b>大脑</b>，今天最该读懂的一页。</p><p>（带他们看结构，从上往下）</p><p>前四行：<b>拆消息</b>——「词,把握分」切开，分数转成数，打印出来。</p><p>然后是<b>两道关口</b>，注意顺序：</p><p><code class="ic">if score &lt; YELLOW_LINE: return</code> —— <b>红档：当没看见。</b></p><p>（加重）</p><p><code class="ic">return</code> 的意思是「<b>到此为止，后面一律不执行</b>」。</p><p>（停顿）</p><p>这是今天第一次用 <code class="ic">return</code> 做这件事。它比 L32 的 <code class="ic">pass</code> 更利落：<b>直接走人。</b></p><p><code class="ic">if score &lt; GREEN_LINE:</code> —— <b>黄档</b>：黄灯 + 屏上问号和分数，然后<b>也 return</b>。</p><p>（加重）</p><p><b>黄档不往下走。</b> 所以后面的词表判断，<b>只有绿档才够得着</b>。</p><p>（停顿）</p><p><b>闯过这两关，才轮到问「是什么」。</b></p><p>然后才是词表：</p><p><code class="ic">healthy</code> → 绿灯 + 「HEALTHY」。</p><p><code class="ic">dry</code> → <b>红灯 ＋ 蜂鸣响一秒 ＋ 屏上「WATER!」</b>。</p><p><code class="ic">else</code> → <b>认不出，黄灯，不动作</b>。</p><p>（停顿，收束）</p><p>（放慢）</p><p>读一遍这段代码的<b>骨架</b>，你会发现它在说一句话：</p><p><b>「我有把握，而且我认识它，我才动手。」</b></p><p>（停顿）</p><p><b>这就是你给它立的教养。</b></p></div>

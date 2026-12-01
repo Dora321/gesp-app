@@ -99,11 +99,11 @@
 <h2 class="ptitle">起步全码 ①：把「连云」包成函数</h2>
 <p class="psub">包成函数，<b>等会儿重连的时候再叫它一次</b></p>
 <div class="pbody"><div class="code"><span class="lab g">起步全码 · 第①步：连云函数 ＋ 本地功能打底</span><pre style="font-size:20px;line-height:1.55"><span class="k">import</span> network, time, dht
-<span class="k">from</span> machine <span class="k">import</span> Pin
+<span class="k">from</span> machine <span class="k">import</span> Pin, PWM
 <span class="k">from</span> umqtt.simple <span class="k">import</span> MQTTClient
 WIFI_SSID="你的WiFi名"; WIFI_PASS="你的WiFi密码"
 BEMFA_KEY="你的巴法云私钥"; T_UP="g1temp01/up"; LIMIT=28
-sensor=dht.DHT11(Pin(14)); buzzer=Pin(13,Pin.OUT)
+sensor=dht.DHT11(Pin(14)); buzzer=PWM(Pin(13),freq=2000,duty=0)
 <span class="k">def</span> connect_cloud():                <span class="c"># 连云单独成函数</span>
     c=MQTTClient(BEMFA_KEY,"mqtt.bemfa.com",9501)
     c.connect(); <span class="k">return</span> c
@@ -111,7 +111,7 @@ wlan=network.WLAN(network.STA_IF); wlan.active(<span class="k">True</span>)
 wlan.connect(WIFI_SSID, WIFI_PASS)
 <span class="k">while</span> <span class="k">not</span> wlan.isconnected(): time.sleep(0.5)
 client=connect_cloud(); online=<span class="k">True</span>; last_try=0</pre></div><div style="margin-top:18px"><div class="strip a">最后一行三个新变量：<code class="ic">online</code>（现在有网吗）、<code class="ic">last_try</code>（上次重连是几点）——<b>它们是产品的「自我感觉」</b></div></div></div>
-<div class="notes"><p>起步全码第①步。跟昨天比，<b>结构上只多了一样东西</b>：</p><p>中间这个 <code class="ic">def connect_cloud()</code>。</p><p>它把「连云」那三行<b>包成了一个函数</b>。</p><p>（停顿，提问）</p><p>为什么要包起来？我们昨天不是直接写的吗？</p><p>（等答）</p><p>因为——<b>等会儿断网了，我们还要再连一次。</b></p><p>包成函数，重连的时候<b>叫一声名字</b>就行，不用把三行代码再抄一遍。</p><p>（敲黑板）</p><p>这就是函数的价值：<b>同一件事要干很多遍，就给它起个名字。</b> L13 学过。</p><p>再看最后一行，三个东西并排：</p><p><code class="ic">client=connect_cloud()</code> —— 第一次连上。</p><p><code class="ic">online=True</code> —— 「<b>我现在有网</b>」。</p><p><code class="ic">last_try=0</code> —— 「<b>我上次试重连是几点</b>」。</p><p>（指黑条）</p><p>后面这两个变量很特别，我要你们体会一下：</p><p><code class="ic">online</code> 和 <code class="ic">last_try</code> <b>不控制任何硬件</b>——它们既不点灯也不响蜂鸣器。</p><p>它们是产品的「<b>自我感觉</b>」：<b>我现在是什么状态，我刚才干过什么。</b></p><p>（停顿）</p><p>一个东西开始<b>知道自己的状态</b>，它就离「聪明」近了一步。</p></div>
+<div class="notes"><p>起步全码第①步。跟昨天比，<b>结构上只多了一样东西</b>：</p><p>中间这个 <code class="ic">def connect_cloud()</code>。</p><p>它把「连云」那三行<b>包成了一个函数</b>。</p><p>（停顿，提问）</p><p>为什么要包起来？我们昨天不是直接写的吗？</p><p>（等答）</p><p>因为——<b>等会儿断网了，我们还要再连一次。</b></p><p>包成函数，重连的时候<b>叫一声名字</b>就行，不用把三行代码再抄一遍。</p><p>（敲黑板）</p><p>这就是函数的价值：<b>同一件事要干很多遍，就给它起个名字。</b> L13 学过。</p><p>再看最后一行，三个东西并排：</p><p><code class="ic">client=connect_cloud()</code> —— 第一次连上。</p><p><code class="ic">online=True</code> —— 「<b>我现在有网</b>」。</p><p><code class="ic">last_try=0</code> —— 「<b>我上次试重连是几点</b>」。</p><p>（指黑条）</p><p>后面这两个变量很特别，我要你们体会一下：</p><p><code class="ic">online</code> 和 <code class="ic">last_try</code> <b>不控制任何硬件</b>——它们既不点灯也不响蜂鸣器。</p><p>它们是产品的「<b>自我感觉</b>」：<b>我现在是什么状态，我刚才干过什么。</b></p><p>（停顿）</p><p>一个东西开始<b>知道自己的状态</b>，它就离「聪明」近了一步。</p><p>新东西：我们这个蜂鸣器是<b>无源</b>的——它自己不会响，得有人让它<b>不停地振动</b>才出声。<code class="ic">PWM</code> 就是替它振：<code class="ic">freq=2000</code> 是音高（数字越大越尖），<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="起步全码 ② 主循环">
@@ -123,7 +123,7 @@ client=connect_cloud(); online=<span class="k">True</span>; last_try=0</pre></di
 <p class="psub">看缩进：<b>本地那两行在最外面</b>——它不受任何网络条件管</p>
 <div class="pbody"><div class="code"><span class="lab g">起步全码 · 第②步：主循环</span><pre style="font-size:22px;line-height:1.55"><span class="k">while</span> <span class="k">True</span>:
     sensor.measure(); t=sensor.temperature()
-    buzzer.value(1 <span class="k">if</span> t&gt;LIMIT <span class="k">else</span> 0)   <span class="c"># 本地报警：不靠网</span>
+    buzzer.duty(512 <span class="k">if</span> t&gt;LIMIT <span class="k">else</span> 0)  <span class="c"># 本地报警：不靠网</span>
     <span class="k">if</span> online:
         try: client.publish(T_UP, str(t))
         except: online=<span class="k">False</span>; print('断网，转本地')
