@@ -208,7 +208,7 @@ async function run() {
 
   const unverifiedPaper = await pickUnverifiedPaper();
   await page.goto(`${baseUrl}/question-bank/${unverifiedPaper.level}/${unverifiedPaper.id}`, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: /解析模式/ }).click();
+  await page.getByRole('button', { name: /^解析模式/ }).click();
   await page.locator('.question-option').first().waitFor({ timeout: 10000 });
   await page.locator('.question-option').first().click();
   await page.getByText(/题库答案（尚未完成核验）/).waitFor({ timeout: 10000 });
