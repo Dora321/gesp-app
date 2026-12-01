@@ -40,7 +40,7 @@ test('search indexes all course lines, exhibits and formal papers with their kno
   assert.deepEqual(new Set(courses.map(row => row.p)), new Set(expectedCourses));
   const exhibits = index.filter(row => row.c === 'museum');
   assert.equal(exhibits.length, 100);
-  assert.ok(exhibits.some(row => row.p === '/museum' && row.t === '第一只 Bug' && row.s === '1947'));
+  assert.ok(exhibits.some(row => row.p === '/museum' && row.t === 'Mark II 计算机的飞蛾' && row.s === '硬件与设备 · 1947'));
   const papers = index.filter(row => row.c === 'paper');
   const official = paperIds.filter(id => !paperMeta[id].unofficial);
   assert.equal(papers.length, 108);
