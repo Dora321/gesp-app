@@ -6,6 +6,7 @@ import { getLessonStatus, readLessonProgress, recordLessonMastered, recordLesson
 import { LEARNING_DATA_EVENT } from '../utils/learningData';
 
 const AIChat = lazy(() => import('../components/AIChat'));
+const LessonHardwareLoader = lazy(() => import('../components/hardware/LessonHardwareLoader'));
 
 export default function InnovationLesson({ courseId = 'advanced', redirectLegacy = false }) {
     const { id, num } = useParams();
@@ -108,6 +109,7 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                 <iframe ref={frameRef} key={lesson.path} onLoad={() => setLoadedPath(lesson.path)} src={url} title={`${label}：${lesson.title}`} className="absolute left-1/2 top-1/2 border-0" style={{ width: 1280, height: 720, transform: `translate(-50%, -50%) scale(${scale})` }} allow="fullscreen" />
                 <Suspense fallback={null}><AIChat corner /></Suspense>
             </div>
+            {courseId === 'advanced' && <Suspense fallback={null}><LessonHardwareLoader lessonId={lesson.id} lessonLabel={label} /></Suspense>}
             <nav aria-label="课件导航" className="flex flex-wrap items-center justify-between gap-3 px-4 pb-16 pt-3 text-sm">
                 {previous ? <Link to={previous.path} className="inline-flex items-center gap-2"><ArrowLeft size={16} />{scienceLessonLabel(previous)} · {previous.title}</Link> : <span>课程起点</span>}
                 <span className="text-xs text-slate-400">已收录 {innovationLessons.length} 课 · 手机横屏查看更清晰</span>

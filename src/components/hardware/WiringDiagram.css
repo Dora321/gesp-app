@@ -1,0 +1,112 @@
+/*
+ * 接线图配色：只在 .wd 作用域内定义变量。
+ * 站点没有全局暗色模式，代码块这类组件用 data-theme="light|dark" 显式切换；
+ * 这里同样支持 data-theme，未指定（auto）时跟随系统 prefers-color-scheme。
+ * 三种连线同时用颜色 + 线型 + 文字标签区分（色弱友好，配色取 Okabe-Ito）。
+ */
+.wd {
+    --wd-surface: var(--mw-surface, #ffffff);
+    --wd-box: #f7f5f0;
+    --wd-box-board: #e9edf6;
+    --wd-ink: var(--mw-ink, #23283d);
+    --wd-ink-2: var(--mw-ink-2, #4a4f63);
+    --wd-rule: var(--mw-rule-strong, #c9c2b3);
+    --wd-power: #d55e00;
+    --wd-power-text: #a84600;
+    --wd-ground: #0072b2;
+    --wd-signal: #007a5a;
+    color: var(--wd-ink);
+    font-family: var(--mw-font-sans, system-ui, sans-serif);
+}
+
+.wd[data-theme="dark"] {
+    --wd-surface: #23283d;
+    --wd-box: #2d3350;
+    --wd-box-board: #38406a;
+    --wd-ink: #f1eee7;
+    --wd-ink-2: #b9bcc8;
+    --wd-rule: #6b7396;
+    --wd-power: #ff9a5c;
+    --wd-power-text: #ff9a5c;
+    --wd-ground: #6cb8ee;
+    --wd-signal: #4fd1a5;
+}
+
+@media (prefers-color-scheme: dark) {
+    .wd:not([data-theme="light"]):not([data-theme="dark"]) {
+        --wd-surface: #23283d;
+        --wd-box: #2d3350;
+        --wd-box-board: #38406a;
+        --wd-ink: #f1eee7;
+        --wd-ink-2: #b9bcc8;
+        --wd-rule: #6b7396;
+        --wd-power: #ff9a5c;
+    --wd-power-text: #ff9a5c;
+        --wd-ground: #6cb8ee;
+        --wd-signal: #4fd1a5;
+    }
+}
+
+.wd-canvas {
+    background: var(--wd-surface);
+    border: 1px solid var(--wd-rule);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.wd-svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+
+.wd-box { fill: var(--wd-box); stroke: var(--wd-ink-2); stroke-width: 1.5; }
+.wd-box--board { fill: var(--wd-box-board); stroke: var(--wd-ink); stroke-width: 2.5; }
+.wd-title { fill: var(--wd-ink); font-size: 15px; font-weight: 700; }
+.wd-pin-label { fill: var(--wd-ink); font-size: 15px; font-family: var(--mw-font-code, monospace); }
+.wd-pin-label--idle { fill: var(--wd-ink-2); }
+.wd-pin-dot { fill: var(--wd-ink); stroke: var(--wd-ink); stroke-width: 2; }
+.wd-pin-dot--idle { fill: var(--wd-surface); stroke: var(--wd-ink-2); }
+
+.wd-wire { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.wd-wire--power { stroke: var(--wd-power); stroke-width: 3.5; }
+.wd-wire--ground { stroke: var(--wd-ground); stroke-width: 3; stroke-dasharray: 9 5; stroke-linecap: butt; }
+.wd-wire--signal { stroke: var(--wd-signal); stroke-width: 3; stroke-dasharray: 0.1 6; }
+
+.wd-tag-bg { fill: var(--wd-surface); stroke-width: 1.5; }
+.wd-tag-bg--power { stroke: var(--wd-power); }
+.wd-tag-bg--ground { stroke: var(--wd-ground); }
+.wd-tag-bg--signal { stroke: var(--wd-signal); }
+.wd-tag { fill: var(--wd-ink); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+.wd-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; }
+.wd-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.wd-legend svg { width: 44px; height: 10px; flex: none; }
+
+.wd-table-wrap { overflow-x: auto; margin-top: 12px; }
+.wd-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.wd-table caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.wd-table th, .wd-table td { border-top: 1px solid var(--wd-rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+.wd-table thead th { border-top: 0; border-bottom: 2px solid var(--wd-rule); color: var(--wd-ink-2); font-weight: 600; }
+.wd-role { font-weight: 700; white-space: nowrap; }
+.wd-role--power { color: var(--wd-power-text); }
+.wd-role--ground { color: var(--wd-ground); }
+.wd-role--signal { color: var(--wd-signal); }
+.wd-table-pin { font-family: var(--mw-font-code, monospace); }
+
+/* 面板（LessonHardwarePanel）：同一份变量，折叠区、器材、警告、来源 */
+.wd-panel { border: 1px solid var(--wd-rule); border-radius: 6px; background: var(--wd-surface); }
+.wd-panel > summary {
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
+    font-weight: 700; cursor: pointer; list-style: none;
+}
+.wd-panel > summary::-webkit-details-marker { display: none; }
+.wd-panel > summary::before { content: '▸'; display: inline-block; transition: transform 160ms; }
+.wd-panel[open] > summary::before { transform: rotate(90deg); }
+.wd-panel > summary:focus-visible { outline: 3px solid var(--wd-ground); outline-offset: -3px; }
+.wd-panel-body { padding: 4px 14px 14px; display: grid; gap: 14px; }
+.wd-panel h3 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 700; }
+.wd-materials { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); font-size: 0.875rem; }
+.wd-materials li { display: flex; gap: 6px; }
+.wd-qty { font-family: var(--mw-font-figure, inherit); font-weight: 700; white-space: nowrap; }
+.wd-note { color: var(--wd-ink-2); }
+.wd-warnings { margin: 0; padding: 10px 12px 10px 14px; list-style: none; display: grid; gap: 6px; border-left: 5px solid var(--wd-power); background: var(--wd-box); border-radius: 4px; }
+.wd-warnings li { display: flex; gap: 8px; font-weight: 600; font-size: 0.875rem; }
+.wd-source { margin: 0; font-size: 0.8125rem; color: var(--wd-ink-2); }
+.wd-nowiring { margin: 0; padding: 10px 12px; border-left: 5px solid var(--wd-signal); background: var(--wd-box); border-radius: 4px; font-size: 0.9375rem; }
