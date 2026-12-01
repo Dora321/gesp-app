@@ -4,7 +4,7 @@ const MIN_ROWS = 8;
 const MAX_ROWS = 18;
 
 /** 带行号的 textarea：行号列与文本同字号 / 行高，跟着文本一起滚动；出错的行号标红。 */
-export default function CodeEditor({ value, onChange, errorLine = null, onRun }) {
+export default function CodeEditor({ value, onChange, errorLine = null, onRun, label = "MicroPython 代码（可以直接修改）" }) {
   const gutterRef = useRef(null);
   const count = value.split('\n').length;
   const rows = Math.min(MAX_ROWS, Math.max(MIN_ROWS, count + 1));
@@ -18,7 +18,7 @@ export default function CodeEditor({ value, onChange, errorLine = null, onRun })
       <textarea
         className="sim-code"
         data-testid="sim-code"
-        aria-label="MicroPython 代码（可以直接修改）"
+        aria-label={label}
         value={value}
         wrap="off"
         spellCheck={false}

@@ -161,6 +161,8 @@ jobs:
             command: npm run check:esp32-read
           - name: ESP32 browser simulator (offline)
             command: npm run check:esp32-sim
+          - name: Arduino browser simulator (offline)
+            command: npm run check:arduino-sim
           - name: Visual and layout regression
             command: npm run visual
 

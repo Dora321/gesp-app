@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { embeddedAiPages, embedAiLauncher } from './scripts/lib/embedded-ai-pages.mjs'
+import { arduinoSimCode } from './scripts/lib/arduino-sim-code.mjs'
 import { extractSimDefaultCode, extractSimPages } from './scripts/lib/esp32-sim-code.mjs'
 import { applyVerifiedQuestionCorrections } from './src/data/gesp/verifiedQuestionCorrections.js'
 import { buildKnowledgeTagStats } from './src/utils/knowledgeTagStats.js'
@@ -113,7 +114,7 @@ const embeddedAiPreview = {
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
-  plugins: [react(), embeddedAiPreview, gespTagStats(), esp32SimCode(), micropythonLoaderForBrowser()],
+  plugins: [react(), embeddedAiPreview, gespTagStats(), esp32SimCode(), arduinoSimCode(ROOT_DIR), micropythonLoaderForBrowser()],
   // MicroPython 的加载器是 ES 模块（带 import.meta），仿真 Worker 必须按 ES 格式打包。
   worker: { format: 'es', plugins: () => [micropythonLoaderForBrowser()] },
   // 开发服务器默认会用 esbuild 预打包依赖，它同样过不了那处顶层 await；

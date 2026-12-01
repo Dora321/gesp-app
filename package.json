@@ -36,6 +36,7 @@
     "check:cpp-l1-mastery-ui": "npm run check:course-mastery-ui",
     "smoke": "node scripts/smoke-app.cjs",
     "check:esp32-read": "node scripts/with-preview.cjs scripts/check-esp32-read-mode.mjs",
+    "check:arduino-sim": "node scripts/with-preview.cjs scripts/check-arduino-sim.mjs",
     "check:esp32-sim": "node scripts/with-preview.cjs scripts/check-esp32-sim.mjs",
     "check:a11y": "node scripts/accessibility-check.cjs",
     "check:bundle": "node scripts/check-bundle-budget.cjs",

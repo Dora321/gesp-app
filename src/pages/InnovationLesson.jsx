@@ -8,10 +8,12 @@ import { LEARNING_DATA_EVENT } from '../utils/learningData';
 import { appendReadView, supportsReadMode } from '../utils/innovationReadMode';
 import useInnovationViewMode from '../hooks/useInnovationViewMode';
 import { DeckModeSwitch, ReadModeFrame } from '../components/InnovationReadMode';
+import { hasArduinoSim } from '../components/arduino-sim/simLessons';
 import './InnovationLesson.css';
 
 const AIChat = lazy(() => import('../components/AIChat'));
 const LessonHardwareLoader = lazy(() => import('../components/hardware/LessonHardwareLoader'));
+const ArduinoSimLoader = lazy(() => import('../components/arduino-sim/ArduinoSimLoader'));
 const Esp32SimLoader = lazy(() => import('../components/sim/Esp32SimLoader'));
 const ExitCheck = lazy(() => import('../components/science/ExitCheck'));
 
@@ -138,6 +140,9 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
             )}
             {courseId === 'advanced' && <Suspense fallback={null}><LessonHardwareLoader lessonId={lesson.id} lessonLabel={label} /></Suspense>}
             {courseId === 'advanced' && <Suspense fallback={null}><Esp32SimLoader key={lesson.id} lessonId={lesson.id} /></Suspense>}
+            {courseId === 'arduino' && hasArduinoSim(lesson.id) && (
+                <Suspense fallback={null}><ArduinoSimLoader key={lesson.id} lessonId={lesson.id} /></Suspense>
+            )}
             <nav aria-label="课件导航" className="flex flex-wrap items-center justify-between gap-3 px-4 pb-16 pt-3 text-sm">
                 {previous ? <Link to={previous.path} className="inline-flex items-center gap-2"><ArrowLeft size={16} />{scienceLessonLabel(previous)} · {previous.title}</Link> : <span>课程起点</span>}
                 <span className="text-xs text-slate-400">已收录 {innovationLessons.length} 课{reading ? '' : ' · 手机横屏查看更清晰'}</span>

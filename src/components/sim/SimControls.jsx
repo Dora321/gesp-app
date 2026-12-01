@@ -20,7 +20,7 @@ export function HoldButton({ testId, className = '', pressed, handlers, set, idl
   );
 }
 
-function Slider({ testId, label, min, max, value, onChange, unit }) {
+export function Slider({ testId, label, min, max, value, onChange, unit }) {
   return (
     <label className="sim-light">
       <span>{label}：{Math.round(value)}{unit}</span>
