@@ -5,6 +5,7 @@
  * 等待类函数（sleep_ms / yield_now）返回 Promise，由改写后的 `await` 接住。
  */
 import { SimError } from './simCore.js';
+import { createTimers } from './simTimer.js';
 
 // 忙等循环（while 里不 sleep）每跑这么久就真正让出一次，Worker 才收得到页面发来的按键 / 滑块状态。
 export const YIELD_SLICE_MS = 5;
@@ -12,6 +13,7 @@ export const YIELD_SLICE_MS = 5;
 const defaultRuntime = {
   now: () => performance.now(),
   setTimeout: (fn, ms) => setTimeout(fn, ms),
+  clearTimeout: (handle) => clearTimeout(handle),
 };
 
 export function guard(fn) {
@@ -26,8 +28,14 @@ export function guard(fn) {
   };
 }
 
-export function createBridge(board, runtime = defaultRuntime) {
+/** hooks.onTimerError(error)：Timer 的回调里出了错（真板子上也是“回调出错、主程序继续”，这里更严格地把它报给学生）。 */
+export function createBridge(board, runtime = defaultRuntime, hooks = {}) {
   let lastYield = runtime.now();
+  const timers = createTimers(runtime, {
+    onError: (error) => (hooks.onTimerError || (() => {}))(error),
+    onChange: () => board.touch(),
+  });
+  board.attachTimers(timers);
   const pause = (ms) => new Promise((resolve) => {
     runtime.setTimeout(() => {
       lastYield = runtime.now();
@@ -57,6 +65,20 @@ export function createBridge(board, runtime = defaultRuntime) {
       if (!wave) return field === 0 ? 5000 : 0;
       return [wave.freq, wave.duty, wave.duty16][field];
     }),
+
+    // DHT11：返回 温度 * 1000 + 湿度（桥函数不能返回数组，字符串又是“出错”的约定）
+    dht_measure: guard((pin) => { const [temp, humidity] = board.dhtMeasure(pin); return temp * 1000 + humidity; }),
+
+    // I2C：扫描只会找到 OLED（0x3C），没有就返回 0；写入的数据是十六进制串
+    i2c_scan: guard((scl, sda) => board.i2cScan(scl, sda)[0] || 0),
+    i2c_write: guard((scl, sda, addr, hex) => { board.i2cWrite(scl, sda, addr, hex); }),
+
+    np_init: guard((pin, n) => { board.neopixelInit(pin, n); }),
+    np_write: guard((pin, hex) => { board.neopixelWrite(pin, hex); }),
+
+    // Timer：callback 是 Python 一侧包好的无参函数
+    timer_init: guard((id, mode, period, callback) => { timers.init(id, { mode, period, callback }); }),
+    timer_deinit: guard((id) => { timers.deinit(id); }),
 
     sleep_ms: pause,
     yield_now: () => pause(0),

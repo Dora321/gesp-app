@@ -7,6 +7,9 @@
  * ADC.ATTN_11DB=3、ADC.WIDTH_12BIT=3 ……），学生以后换真板子，代码不用改。
  */
 
+import { SimError } from './simError.js';
+import { createDevices } from './simDevices.js';
+
 export const PIN = { IN: 1, OUT: 3, PULL_DOWN: 1, PULL_UP: 2, NONE: -1 };
 
 // ESP32 能引出的 GPIO；6~11 连着板载闪存，20/24/28~31 芯片上没有。
@@ -27,26 +30,28 @@ export const PWM_MAX_DUTY = 1023;
 export const PWM_MIN_FREQ = 1;
 export const PWM_MAX_FREQ = 40000000;
 
-/** 引脚上要报给学生的“用错了”：type 对应 Python 异常类，message 直接是中文。 */
-export class SimError extends Error {
-  constructor(type, message) {
-    super(message);
-    this.name = 'SimError';
-    this.pyType = type;
-  }
-}
+export { SimError };
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
-/** 默认的 ESP32 开发板：GPIO0 上有 BOOT 键（板上外接上拉），GPIO34 接光敏模块的 S。 */
+/**
+ * 默认的 ESP32 开发板：GPIO0 上有 BOOT 键（板上外接上拉），GPIO34 接光敏模块的 S。
+ * 课件里用到的其它模块（按钮、DHT11、OLED、灯带、蜂鸣器）由页面按接线图补进 config：
+ *   buttons: { button: { pin: 14 } }   dht: { pin: 14 }   oled: { scl: 22, sda: 21 }   buzzers: [13]
+ */
 export const DEFAULT_BOARD = {
   externalPullUps: [0],
   buttons: { boot: { pin: 0 } },
   // 光线滑块 0~100 → 光敏模块 S 脚电压 0~3.3V。
   analog: { light: { pin: 34 } },
+  dht: null,
+  oled: null,
+  buzzers: [],
 };
 
-export const DEFAULT_INPUTS = { boot: false, light: 50 };
+// temp / humidity 是 DHT11 看到的环境（℃ / %）。
+export const DEFAULT_INPUTS = { boot: false, button: false, light: 50, temp: 26, humidity: 60 };
+const NUMERIC_INPUTS = { light: [0, 100], temp: [0, 50], humidity: [20, 90] };
 
 /** 模拟读数：光线强弱(0~100) → 引脚电压(V)。越亮电压越高，课件里“光线越暗 value 越小”。 */
 export function lightToVolts(light) {
@@ -84,7 +89,7 @@ function checkPin(n) {
 export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPUTS) {
   const board = { ...DEFAULT_BOARD, ...config };
   const pins = new Map(); // n -> { mode, pull, latch }
-  const pwm = new Map(); // n -> { freq, duty }
+  const pwm = new Map(); // n -> { freq, duty16 }
   const lastAdc = new Map(); // n -> 最近一次 read() 的结果（给页面展示）
   const adcSettings = new Map(); // n -> { atten, width }
   const inputs = { ...DEFAULT_INPUTS, ...initialInputs };
@@ -95,6 +100,7 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
     return pins.get(n);
   };
   const changed = () => { for (const listener of listeners) listener(); };
+  let timers = null; // simBridge 创建的 Timer 调度器，快照里要带上它的状态
 
   /** 引脚上外部世界正在拉着的电平：按下的按钮把 BOOT 脚拉到 0。 */
   const externalLevel = (n) => {
@@ -120,12 +126,24 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
     return 0;
   };
 
+  const devices = createDevices({
+    config: board,
+    getInputs: () => inputs,
+    changed,
+    pwmState: (n) => api.pwmState(n),
+    pinLatch: (n) => (pins.has(n) && pins.get(n).mode === PIN.OUT ? pins.get(n).latch : 0),
+  });
+
   const api = {
     config: board,
+    ...devices,
+    attachTimers(scheduler) { timers = scheduler; api.timers = scheduler; },
+    touch: changed,
 
     setInput(name, value) {
       if (!(name in inputs)) return;
-      const next = name === 'light' ? clamp(Number(value) || 0, 0, 100) : Boolean(value);
+      const range = NUMERIC_INPUTS[name];
+      const next = range ? clamp(Number(value) || 0, range[0], range[1]) : Boolean(value);
       if (inputs[name] === next) return;
       inputs[name] = next;
       changed();
@@ -225,8 +243,9 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
 
     /** 给页面画图用的快照：只含可序列化的数字 / 布尔。 */
     snapshot(watchPins = [0, 2, 34]) {
-      const out = { pins: {}, adc: {}, pwm: {} };
-      for (const n of watchPins) {
+      const out = { pins: {}, adc: {}, pwm: {}, buzzers: {}, timers: timers ? timers.info() : {} };
+      const watched = new Set([...watchPins, ...pins.keys(), ...board.buzzers]);
+      for (const n of watched) {
         const state = pins.get(n);
         out.pins[n] = {
           mode: state ? state.mode : PIN.IN,
@@ -234,6 +253,8 @@ export function createBoard(config = DEFAULT_BOARD, initialInputs = DEFAULT_INPU
           brightness: api.brightness(n),
         };
       }
+      for (const pin of board.buzzers) out.buzzers[pin] = api.buzzerState(pin);
+      Object.assign(out, api.deviceSnapshot());
       for (const [n, raw] of lastAdc) out.adc[n] = raw;
       for (const n of pwm.keys()) out.pwm[n] = api.pwmState(n);
       out.inputs = { ...inputs };

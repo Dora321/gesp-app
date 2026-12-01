@@ -27,6 +27,20 @@ export const GEOMETRY = {
   minGap: 96,
 };
 
+/** 模块多（仿真器的第 13 / 14 课有 4 个模块）时用的紧凑版式：行距、走线间距、列宽都收一收。 */
+export const COMPACT_GEOMETRY = {
+  boardWidth: 124,
+  moduleWidth: 136,
+  rowHeight: 22,
+  headerLineHeight: 16,
+  headerPadding: 10,
+  pinsPadding: 6,
+  partGap: 12,
+  channelSpacing: 14,
+  channelPadding: 18,
+  minGap: 76,
+};
+
 /** 估算文字宽度（SVG 单位，14px 字号）：CJK/全角 ≈ 1em，其余 ≈ 0.58em。 */
 export function textWidth(text, fontSize = 14) {
   let width = 0;
@@ -80,8 +94,7 @@ function validate(data) {
   return { byId, connections };
 }
 
-function measurePart(part, width) {
-  const geo = GEOMETRY;
+function measurePart(part, width, geo = GEOMETRY) {
   const lines = wrapLabel(part.label, width - 20);
   const headerHeight = geo.headerPadding + lines.length * geo.headerLineHeight;
   const height = headerHeight + geo.pinsPadding + part.pins.length * geo.rowHeight + geo.pinsPadding;
@@ -90,20 +103,19 @@ function measurePart(part, width) {
 }
 
 /** 把一列零件自上而下排好，返回该列总高度。 */
-function stackColumn(parts, x, width, side, top) {
+function stackColumn(parts, x, width, side, top, geo = GEOMETRY) {
   let y = top;
   for (const part of parts) {
     part.x = x;
     part.y = y;
     part.w = width;
     part.side = side;
-    y += part.h + GEOMETRY.partGap;
+    y += part.h + geo.partGap;
   }
-  return parts.length ? y - GEOMETRY.partGap - top : 0;
+  return parts.length ? y - geo.partGap - top : 0;
 }
 
-function placePins(part) {
-  const geo = GEOMETRY;
+function placePins(part, geo = GEOMETRY) {
   const pinX = part.side === 'right' ? part.x + part.w : part.x;
   part.pinList = part.pins.map((name, index) => ({
     name,
@@ -264,8 +276,7 @@ function permutations(items) {
  * 决定右列零件的上下顺序：先按“所连开发板引脚平均高度”排序（重心法），
  * 零件不多时再穷举排列，选“开发板→模块连线交叉最少、总竖向落差最小”的顺序。
  */
-function orderColumn(others, connections, boardPinY, boardHeight) {
-  const geo = GEOMETRY;
+function orderColumn(others, connections, boardPinY, boardHeight, geo = GEOMETRY) {
   const owner = (endpoint) => splitEndpoint(endpoint)[0];
   const barycenter = (part) => {
     const ys = [];
@@ -319,14 +330,15 @@ function orderColumn(others, connections, boardPinY, boardHeight) {
   return best;
 }
 
-export function layoutWiring(data) {
-  const geo = GEOMETRY;
+/** options.geometry：覆盖 GEOMETRY 里的部分尺寸（仿真器在模块很多时用更紧凑的版式）。 */
+export function layoutWiring(data, options = {}) {
+  const geo = { ...GEOMETRY, ...(options.geometry || {}) };
   const { connections } = validate(data);
 
   const parts = data.parts.map((part) => {
     const isBoard = part.kind === 'board';
     const width = isBoard ? geo.boardWidth : geo.moduleWidth;
-    return { ...part, ...measurePart(part, width), isBoard, w: width, pins: part.pins.slice() };
+    return { ...part, ...measurePart(part, width, geo), isBoard, w: width, pins: part.pins.slice() };
   });
   const boards = parts.filter((part) => part.isBoard);
   const others = parts.filter((part) => !part.isBoard);
@@ -340,19 +352,19 @@ export function layoutWiring(data) {
   const rightX = geo.margin + leftWidth + gap;
 
   // 先放左列，得到开发板引脚高度，再据此给右列零件排序。
-  const leftHeight = stackColumn(boards, leftX, geo.boardWidth, 'right', geo.margin);
-  boards.forEach(placePins);
+  const leftHeight = stackColumn(boards, leftX, geo.boardWidth, 'right', geo.margin, geo);
+  boards.forEach((part) => placePins(part, geo));
   const pinY = new Map();
   for (const part of boards) for (const pin of part.pinList) pinY.set(`${part.id}.${pin.name}`, pin.y);
-  const orderedOthers = orderColumn(others, connections, pinY, leftHeight);
-  const rightHeight = stackColumn(orderedOthers, rightX, geo.moduleWidth, 'left', geo.margin);
+  const orderedOthers = orderColumn(others, connections, pinY, leftHeight, geo);
+  const rightHeight = stackColumn(orderedOthers, rightX, geo.moduleWidth, 'left', geo.margin, geo);
 
   // 矮的一列整体下移居中，让两侧引脚大致对齐。
   const bodyHeight = Math.max(leftHeight, rightHeight);
   const shift = (column, height) => column.forEach((part) => { part.y += (bodyHeight - height) / 2; });
   shift(boards, leftHeight);
   shift(orderedOthers, rightHeight);
-  parts.forEach(placePins);
+  parts.forEach((part) => placePins(part, geo));
 
   const pinIndex = new Map();
   for (const part of parts) for (const pin of part.pinList) pinIndex.set(`${part.id}.${pin.name}`, pin);

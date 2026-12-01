@@ -19,7 +19,18 @@ import { SUPPORTED_MACHINE_NAMES, UNSUPPORTED_PREFIX } from './pyShim.js';
 export const ALLOWED_MODULES = [
   'machine', 'time', 'utime', 'math', 'cmath', 'random', 'urandom', 'gc', 'sys', 'json', 'ujson',
   'struct', 'ustruct', 'collections', 'array', 'micropython', 'binascii', 'errno', 'io', 'heapq',
+  // 课件里的外设驱动：仿真器内置等价模块（见 pyModules.js）
+  'framebuf', 'ssd1306', 'dht', 'neopixel',
 ];
+// 真 MicroPython 里有、但仿真器没做的库：import 时就给“暂不支持”。不在两张表里的名字（比如 AI 瞎猜的
+// oled_display）放行，让它在运行时报真正的 ImportError: no module named ...，行号和真板子一样。
+export const KNOWN_UNSUPPORTED_MODULES = [
+  'network', 'urequests', 'requests', 'socket', 'usocket', 'ssl', 'ussl', 'bluetooth', 'espnow', 'esp', 'esp32',
+  'uasyncio', 'asyncio', '_thread', 'onewire', 'ds18x20', 'ntptime', 'webrepl', 'umqtt', 'urllib', 'select',
+  'uselect', 'os', 'uos', 'vfs', 'uio', 'ure', 're', 'hashlib', 'uhashlib', 'cryptolib', 'lcd160cr', 'btree',
+  'deflate', 'uctypes', 'usb', 'rp2', 'pyb', 'i2s',
+];
+const moduleProblem = (module, line) => `${UNSUPPORTED_PREFIX} ${module}（第 ${line} 行）：这个库在浏览器仿真里没有，请用真开发板试`;
 
 const SLEEP_FUNCS = { sleep: '_sim_sleep', sleep_ms: '_sim_sleep_ms', sleep_us: '_sim_sleep_us' };
 const TIME_MODULES = ['time', 'utime'];
@@ -182,7 +193,7 @@ function readDotted(tokens, from, parts) {
 }
 
 function parseImports(lines, errors) {
-  const timeModules = new Set(TIME_MODULES);
+  const timeModules = new Set(); // 只有真正 import 了 time，time.sleep 才会被改写；没 import 就让它报 NameError
   const sleepNames = new Map();
   for (const { tokens, line } of lines) {
     const first = tokens[0];
@@ -195,8 +206,8 @@ function parseImports(lines, errors) {
         const root = module.split('.')[0];
         let alias = root;
         if (isName(tokens[i], 'as') && isName(tokens[i + 1])) { alias = tokens[i + 1].value; i += 2; }
-        if (root && !ALLOWED_MODULES.includes(root)) errors.push({ line, message: `${UNSUPPORTED_PREFIX} ${module}（第 ${line} 行）：这节课的仿真只带了 machine、time 等基础模块` });
-        else if (TIME_MODULES.includes(root) && alias !== root) timeModules.add(alias);
+        if (root && KNOWN_UNSUPPORTED_MODULES.includes(root)) errors.push({ line, message: moduleProblem(module, line) });
+        else if (TIME_MODULES.includes(root) && !module.includes('.')) timeModules.add(alias);
         if (isOp(tokens[i], ',')) i += 1;
         else break;
       }
@@ -208,10 +219,11 @@ function parseImports(lines, errors) {
       const root = module.split('.')[0];
       if (!isName(tokens[i], 'import')) continue;
       if (!root) { errors.push({ line, message: `${UNSUPPORTED_PREFIX} 相对导入（第 ${line} 行）` }); continue; }
-      if (!ALLOWED_MODULES.includes(root)) {
-        errors.push({ line, message: `${UNSUPPORTED_PREFIX} ${module}（第 ${line} 行）：这节课的仿真只带了 machine、time 等基础模块` });
+      if (KNOWN_UNSUPPORTED_MODULES.includes(root)) {
+        errors.push({ line, message: moduleProblem(module, line) });
         continue;
       }
+      if (!ALLOWED_MODULES.includes(root)) continue; // 瞎猜的库名：留给运行时的 ImportError
       for (i += 1; i < tokens.length; i += 1) {
         const token = tokens[i];
         if (isOp(token, '*')) {
@@ -223,7 +235,7 @@ function parseImports(lines, errors) {
         let alias = imported;
         if (isName(tokens[i + 1], 'as') && isName(tokens[i + 2])) { alias = tokens[i + 2].value; i += 2; }
         if (root === 'machine' && !SUPPORTED_MACHINE_NAMES.includes(imported)) {
-          errors.push({ line, message: `${UNSUPPORTED_PREFIX} machine.${imported}（第 ${line} 行）：这节课的仿真只支持 ${SUPPORTED_MACHINE_NAMES.join(' / ')}` });
+          errors.push({ line, message: `${UNSUPPORTED_PREFIX} machine.${imported}（第 ${line} 行）：仿真器目前只做了 ${SUPPORTED_MACHINE_NAMES.join(' / ')}` });
         }
         if (TIME_MODULES.includes(root) && SLEEP_FUNCS[imported]) sleepNames.set(alias, imported);
       }
@@ -272,6 +284,15 @@ export function transformForSim(source) {
     if (tokens.length > 3 && isName(tokens[0]) && isOp(tokens[1], '=') && isName(tokens[2]) && classNames.has(tokens[2].value) && isOp(tokens[3], '(')) {
       varClass.set(tokens[0].value, tokens[2].value);
     }
+  }
+  // Timer 的回调：callback=名字。回调要又快又短，里面不能 sleep；它里面的 while 也不加让出点。
+  const callbackNames = new Map(); // 名字 -> 出现 callback= 的行号
+  for (const { tokens } of lines) {
+    tokens.forEach((token, index) => {
+      if (isName(token, 'callback') && isOp(tokens[index + 1], '=') && isName(tokens[index + 2]) && !callbackNames.has(tokens[index + 2].value)) {
+        callbackNames.set(tokens[index + 2].value, tokens[index + 2].line);
+      }
+    });
   }
   const innermost = (list, kind) => { for (let k = list.length - 1; k >= 0; k -= 1) if (list[k].kind === kind) return list[k]; return null; };
 
@@ -337,7 +358,8 @@ export function transformForSim(source) {
   const markOwner = (site) => { if (site.owner.def && !asyncKeys.has(site.owner.def.key)) { asyncKeys.add(site.owner.def.key); return true; } return false; };
   const dunder = (entry) => /^__.*__$/.test(entry.name);
   // while 在特殊方法 / 生成器里不加让出点（硬停止靠 Worker.terminate），也就不连累函数变 async。
-  const yieldable = (site) => !site.owner.classBody && (!site.owner.def || (!dunder(site.owner.def) && !site.owner.def.isGen));
+  const isCallback = (def) => Boolean(def) && !def.cls && callbackNames.has(def.name);
+  const yieldable = (site) => !site.owner.classBody && (!site.owner.def || (!dunder(site.owner.def) && !site.owner.def.isGen && !isCallback(site.owner.def)));
   for (const site of sites) if ((site.type === 'sleep' || (site.type === 'while' && yieldable(site)))) markOwner(site);
   for (let changed = true; changed;) {
     changed = false;
@@ -348,6 +370,11 @@ export function transformForSim(source) {
   const edits = [];
   for (const key of asyncKeys) {
     const entry = defs.get(key);
+    if (isCallback(entry)) {
+      const useLine = callbackNames.get(entry.name);
+      errors.push({ line: useLine, message: `${UNSUPPORTED_PREFIX}在 Timer 的回调函数 ${entry.name} 里 sleep（第 ${useLine} 行）：回调要又快又短，等待请放到主循环里；定时的事交给 Timer 的 period` });
+      continue;
+    }
     if (entry.hasAsyncKw) continue;
     if (dunder(entry) || entry.isGen) {
       errors.push({ line: entry.line, message: `${UNSUPPORTED_PREFIX}在 ${entry.name} 这类${entry.isGen ? '生成器（带 yield）' : '特殊方法'}里 sleep（第 ${entry.line} 行）：请把等待放到普通函数里` });

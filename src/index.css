@@ -2,6 +2,8 @@
 @source "../index.html";
 @source "../ai-assistant.html";
 @source not "./data/gesp";
+@source not "./components/sim/pyModules.js"; /* 此文件内嵌 MicroPython 源码。 */
+@source not "./components/sim/pyShim.js";
 
 /* ===== Tailwind v4 theme =====
  * v4 不读取 tailwind.config.js（且项目从未写 @config），原配置里的颜色和动画

@@ -1,6 +1,7 @@
 /**
- * 写进 MicroPython 虚拟文件系统的两个 Python 模块：
- *   - machine.py：课件用到的 Pin / ADC / PWM（薄薄一层，真正的硬件逻辑在 simCore.js，经 _simhw 桥调用）。
+ * 写进 MicroPython 虚拟文件系统的两个 Python 模块（ssd1306 / dht / neopixel 在 pyModules.js）：
+ *   - machine.py：课件用到的 Pin / ADC / PWM / I2C / SoftI2C / Timer（薄薄一层，真正的硬件逻辑在
+ *     simCore.js / simDevices.js，经 _simhw 桥调用）。
  *   - _sim.py：协作式等待。改写后的代码把 time.sleep(...) 换成 `await _sim_sleep(...)`，
  *     每个 while 循环开头换成 `await _sim_yield()`，让 Worker 有机会收到按键 / 光线滑块的最新状态。
  *
@@ -12,7 +13,7 @@
 export const UNSUPPORTED_PREFIX = '仿真器暂不支持';
 
 // 仿真器已实现的 machine 成员；其余在 import 时就会被静态检查拦下，运行时再由 __getattr__ 兜底。
-export const SUPPORTED_MACHINE_NAMES = ['Pin', 'ADC', 'PWM', 'freq'];
+export const SUPPORTED_MACHINE_NAMES = ['Pin', 'ADC', 'PWM', 'I2C', 'SoftI2C', 'Timer', 'freq'];
 
 export const MACHINE_PY = String.raw`
 import _simhw
@@ -23,6 +24,10 @@ _EXC = {"ValueError": ValueError, "TypeError": TypeError, "NotImplementedError":
 def _c(r):
     if isinstance(r, str):
         kind, _, text = r.partition(":")
+        if kind == "OSError" and text == "ENODEV":
+            raise OSError(19, "ENODEV")
+        if kind == "OSError" and text == "ETIMEDOUT":
+            raise OSError(110, "ETIMEDOUT")
         raise _EXC.get(kind, RuntimeError)(text)
     return r
 
@@ -145,6 +150,91 @@ class PWM:
 
     def duty_ns(self, value=None):
         _unsupported("PWM.duty_ns")
+
+
+class SoftI2C:
+    def __init__(self, scl, sda, *, freq=400000, timeout=50000):
+        self._scl = _pin_id(scl)
+        self._sda = _pin_id(sda)
+        _c(_simhw.pin_init(self._scl, -1, -1, None))
+        _c(_simhw.pin_init(self._sda, -1, -1, None))
+
+    def scan(self):
+        found = _c(_simhw.i2c_scan(self._scl, self._sda))
+        return [found] if found else []
+
+    def writeto(self, addr, buf, stop=True):
+        data = bytes(buf)
+        _c(_simhw.i2c_write(self._scl, self._sda, addr, data.hex()))
+        return len(data)
+
+    def writevto(self, addr, vector, stop=True):
+        data = b"".join(vector)
+        _c(_simhw.i2c_write(self._scl, self._sda, addr, data.hex()))
+        return len(data)
+
+    def readfrom(self, addr, nbytes, stop=True):
+        _unsupported("I2C.readfrom（读 I2C 设备）")
+
+    def readfrom_mem(self, addr, memaddr, nbytes, *, addrsize=8):
+        _unsupported("I2C.readfrom_mem（读 I2C 设备）")
+
+    def writeto_mem(self, addr, memaddr, buf, *, addrsize=8):
+        _unsupported("I2C.writeto_mem")
+
+
+class I2C(SoftI2C):
+    def __init__(self, id=0, *, scl=None, sda=None, freq=400000):
+        if id not in (0, 1):
+            raise ValueError("I2C 的编号要是 0 或 1，例如 I2C(0, scl=Pin(22), sda=Pin(21))")
+        if scl is None:
+            scl = 18 if id == 0 else 25
+        if sda is None:
+            sda = 19 if id == 0 else 26
+        SoftI2C.__init__(self, scl, sda, freq=freq)
+
+
+class _Gen:
+    def __iter__(self):
+        yield
+
+
+_GENERATOR = type(_Gen().__iter__())
+
+
+class Timer:
+    ONE_SHOT = 0
+    PERIODIC = 1
+
+    def __init__(self, id=-1, **kwargs):
+        if id not in (0, 1, 2, 3):
+            raise ValueError("Timer 的编号要是 0~3，例如 Timer(0)")
+        self._id = id
+        if kwargs:
+            self.init(**kwargs)
+
+    def init(self, *, mode=1, period=-1, callback=None, freq=-1, tick_hz=None, hard=None):
+        if freq != -1:
+            if freq <= 0:
+                raise ValueError("freq 要大于 0")
+            period = 1000 / freq
+        if period <= 0:
+            raise ValueError("Timer 需要 period=毫秒数，例如 tim.init(period=1000, callback=...)")
+        if callback is None or not callable(callback):
+            raise TypeError("Timer 需要 callback=一个函数，例如 callback=blink（blink 要接收一个参数 t）")
+        if mode not in (0, 1):
+            raise ValueError("mode 要用 Timer.ONE_SHOT 或 Timer.PERIODIC")
+        timer = self
+
+        def _fire():
+            result = callback(timer)
+            if type(result) is _GENERATOR:
+                raise RuntimeError("Timer 的回调函数里不能 time.sleep，也不要用会等待的写法：回调要又快又短，等待请放到主循环里")
+
+        _c(_simhw.timer_init(self._id, mode, period, _fire))
+
+    def deinit(self):
+        _c(_simhw.timer_deinit(self._id))
 
 
 def freq():
