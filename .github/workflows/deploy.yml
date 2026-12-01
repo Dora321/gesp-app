@@ -58,6 +58,9 @@ jobs:
       - name: Run course and route checks
         run: npm run check
 
+      - name: Check courseware MicroPython syntax
+        run: node scripts/check-courseware-micropython.mjs
+
       - name: Run unit tests
         run: npm test
 
@@ -90,6 +93,46 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
+
+  arduino-courseware:
+    name: Arduino courseware compile
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2.1.0
+        with:
+          version: '1.6.0'
+
+      - name: Install Arduino AVR core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Install Arduino libraries
+        run: |
+          mapfile -t libs < <(node scripts/check-courseware-arduino.mjs --list-external-libs)
+          if [ "${#libs[@]}" -eq 0 ]; then
+            echo "No external Arduino libraries to install."
+          else
+            arduino-cli lib install "${libs[@]}"
+          fi
+
+      - name: Compile courseware sketches
+        run: node scripts/check-courseware-arduino.mjs --require
 
   browser-checks:
     name: ${{ matrix.name }}
@@ -158,7 +201,7 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: [build, browser-checks]
+    needs: [build, browser-checks, arduino-courseware]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
