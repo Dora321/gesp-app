@@ -56,6 +56,23 @@ export const placementQuestions = [
     prerequisites: [1, 7, 9],
   },
   {
+    id: 'reference-parameter', level: 4, topic: '值传递与引用传递',
+    prompt: '调用 adjust 后，下面的程序会输出什么？',
+    code: `void adjust(int& x, int y) {
+    x += y;
+    y = x - y;
+}
+
+int main() {
+    int a = 4, b = 7;
+    adjust(a, b);
+    std::cout << a << " " << b;
+}`,
+    options: ['11 4', '4 7', '11 7', '4 4'], answer: 2,
+    explanation: 'x 是 a 的引用，x += y 把 a 改成 4 + 7 = 11。y 是 b 的副本，下一行只把 y 改成 11 − 7 = 4，b 仍为 7。',
+    prerequisites: [2],
+  },
+  {
     id: 'strategy', level: 5, topic: '贪心与二分的适用条件',
     prompt: '任务甲是在升序数组中找一个指定数。任务乙是选出尽可能多的互不重叠会议。每场会议都有正时长，前一场结束时可接下一场。哪组方法能分别完成这两个任务？',
     options: ['甲用二分，乙总选最早开始的会议', '甲用二分，乙总选时长最短的会议', '甲用二分，乙每次选能衔接且最早结束的会议', '甲总检查数组中点，乙总选最早开始的会议'], answer: 2,
@@ -82,12 +99,117 @@ export const placementQuestions = [
     explanation: 'BFS 按边数逐层扩展，首次到访就是最短距离。根到叶只经过一个孩子，叶节点的路径和等于自身权值，父节点在已有的孩子结果中取最大。',
     prerequisites: [2, 4, 11],
   },
+  {
+    id: 'knapsack-reverse', level: 6, topic: '0/1 背包的容量枚举',
+    prompt: '背包容量为 6，dp[c] 表示总重量不超过 c 时的最大价值。这段代码会输出什么？',
+    code: `int weight[] = {2, 3};
+int value[] = {4, 7};
+int dp[7] = {};
+for (int i = 0; i < 2; ++i) {
+    for (int c = 6; c >= weight[i]; --c) {
+        dp[c] = std::max(dp[c], dp[c - weight[i]] + value[i]);
+    }
+}
+std::cout << dp[6];`,
+    options: ['11', '14', '7', '0'], answer: 0,
+    explanation: '容量从大到小更新，右侧较小容量的状态还没被本轮改写，所以每件物品最多用一次。第一轮后 dp[6] 和 dp[3] 都是 4，第二轮先更新 dp[6]，取 4 与 4 + 7 的较大值 11。',
+    prerequisites: [12, 11],
+  },
+  {
+    id: 'graph-components', level: 7, topic: '邻接表与图的连通分量',
+    prompt: 'adj 存储一张无向图。下面的程序会输出什么？',
+    code: `const std::vector<int> adj[] = {
+    {2, 4}, {4}, {0, 4}, {5}, {0, 1, 2}, {3}, {}
+};
+bool seen[7] = {};
+
+void dfs(int u) {
+    seen[u] = true;
+    for (int v : adj[u]) {
+        if (!seen[v]) dfs(v);
+    }
+}
+
+int main() {
+    int count = 0;
+    for (int u = 0; u < 7; ++u) {
+        if (seen[u]) continue;
+        dfs(u);
+        ++count;
+    }
+    std::cout << count;
+}`,
+    options: ['1', '2', '4', '3'], answer: 3,
+    explanation: '从 0 出发会标记 0、1、2、4，标记也防止沿环重复访问。下一个未访问点 3 能到达 5，最后孤立点 6 自成一个分量。因此外层循环共启动三次 DFS。',
+    prerequisites: [6, 5],
+  },
+  {
+    id: 'lcs-prefixes', level: 7, topic: '最长公共子序列的二维 DP',
+    prompt: 'dp[i][j] 记录两个字符串各自前 i、j 个字符的最长公共子序列长度。下面的代码会输出什么？',
+    code: `std::string a = "ABACA", b = "BAAC";
+int dp[6][5] = {};
+for (int i = 1; i <= 5; ++i) {
+    for (int j = 1; j <= 4; ++j) {
+        if (a[i - 1] == b[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+            dp[i][j] = std::max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+}
+std::cout << dp[5][4];`,
+    options: ['2', '3', '4', '1'], answer: 1,
+    explanation: '前缀末尾相同就接在较短前缀的答案后面，否则分别跳过一个末尾，取较长的结果。BAC 是长度为 3 的公共子序列。长度若为 4，就必须匹配整个 BAAC，但在 ABACA 中，B 和 C 之间只有一个 A，因此 dp[5][4] = 3。',
+    prerequisites: [9],
+  },
+  {
+    id: 'floyd-relaxation', level: 8, topic: 'Floyd 最短路与中转点',
+    prompt: 'd 是有向图的初始距离矩阵，99 表示没有直连边。执行 Floyd 更新后，下面的代码会输出什么？',
+    code: `int d[4][4] = {
+    {0,  9,  3, 15},
+    {99, 0, 99,  2},
+    {99, 4,  0, 10},
+    {99, 99, 99, 0}
+};
+for (int k = 0; k < 4; ++k) {
+    for (int i = 0; i < 4; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            d[i][j] = std::min(d[i][j], d[i][k] + d[k][j]);
+        }
+    }
+}
+std::cout << d[0][3];`,
+    options: ['15', '11', '13', '9'], answer: 3,
+    explanation: '允许节点 1 中转时，0 到 3 缩短为 9 + 2 = 11，2 到 3 缩短为 4 + 2 = 6。再允许节点 2 中转后，0 到 3 可走 0 → 2 → 1 → 3，总长 3 + 6 = 9。',
+    prerequisites: [7],
+  },
+  {
+    id: 'interval-merge', level: 8, topic: '相邻合并的区间 DP',
+    prompt: '每次只能合并相邻两堆，代价为合并后的重量。下面用区间 DP 求合并四堆的最小总代价，会输出什么？',
+    code: `int weight[] = {4, 3, 3, 4};
+int dp[4][4] = {};
+for (int len = 2; len <= 4; ++len) {
+    for (int l = 0; l + len <= 4; ++l) {
+        int r = l + len - 1;
+        int sum = 0;
+        for (int i = l; i <= r; ++i) sum += weight[i];
+        dp[l][r] = 100;
+        for (int k = l; k < r; ++k) {
+            dp[l][r] = std::min(dp[l][r], dp[l][k] + dp[k + 1][r] + sum);
+        }
+    }
+}
+std::cout << dp[0][3];`,
+    options: ['26', '28', '30', '14'], answer: 1,
+    explanation: '单堆无需合并，代价为 0。三个长度为 2 的区间代价分别为 7、6、7，两个长度为 3 的区间代价都是 6 + 10 = 16。最后一轮按 1+3、2+2、3+1 拆分，子区间代价分别为 16、14、16，再加总重量 14，最小值为 28。',
+    prerequisites: [9],
+  },
 ].map(question => ({
   ...question,
   lessons: question.prerequisites.map(id => getCppLesson(question.level, id)),
 }));
 
-// 先补最早出现缺口的一段。全对时仍在诊断覆盖的最高等级用真题验证。
+// 题目按级别升序排列，优先补最低级的缺口；全对时用最高级的真题验证。
 export function scorePlacement(answers) {
   const responses = placementQuestions.map(question => ({
     ...question,
