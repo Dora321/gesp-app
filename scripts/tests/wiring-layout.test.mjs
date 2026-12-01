@@ -3,7 +3,19 @@ import test from 'node:test';
 import { describeConnections, layoutWiring, splitEndpoint } from '../../src/components/hardware/wiringLayout.js';
 import { esp32LessonHardware } from '../../src/data/esp32LessonHardware.js';
 
-const sample = esp32LessonHardware[8];
+// 固定样例（与课程数据解耦，课程数据改动不影响这些断言）
+const sample = {
+  parts: [
+    { id: 'esp32', kind: 'board', label: 'ESP32 开发板', pins: ['3V3', 'GND', 'GPIO2', 'GPIO34'] },
+    { id: 'light', kind: 'module', label: '光敏模块', pins: ['VCC', 'GND', 'AO', 'DO'] },
+    { id: 'led', kind: 'led', label: 'LED', pins: ['+', '-'] },
+  ],
+  connections: [
+    { from: 'light.VCC', to: 'esp32.3V3', role: 'power' },
+    { from: 'light.GND', to: 'esp32.GND', role: 'ground' },
+    { from: 'light.AO', to: 'esp32.GPIO34', role: 'signal' },
+  ],
+};
 
 // 3–6 个零件、约 12 条连线的压力样例（开发板 + LED + 电阻 + 按钮 + 蜂鸣器 + OLED）
 const dense = {
@@ -39,7 +51,11 @@ function pinPosition(layout, endpoint) {
   return part.pinList.find((pin) => pin.name === pinName);
 }
 
-for (const [name, data] of [['第 8 课样例', sample], ['12 条连线压力样例', dense]]) {
+const lessonSamples = Object.entries(esp32LessonHardware)
+  .filter(([, data]) => !data.noWiring && data.parts?.length)
+  .map(([id, data]) => [`课程数据第 ${id} 课`, data]);
+
+for (const [name, data] of [['固定样例', sample], ['12 条连线压力样例', dense], ...lessonSamples]) {
   test(`${name}：零件盒子互不重叠且都在画布内`, () => {
     const layout = layoutWiring(data);
     for (const part of layout.parts) {
