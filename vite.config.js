@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { embeddedAiPages, embedAiLauncher } from './scripts/lib/embedded-ai-pages.mjs'
+import { extractSimDefaultCode } from './scripts/lib/esp32-sim-code.mjs'
 import { applyVerifiedQuestionCorrections } from './src/data/gesp/verifiedQuestionCorrections.js'
 import { buildKnowledgeTagStats } from './src/utils/knowledgeTagStats.js'
 
@@ -62,6 +63,35 @@ const gespTagStats = () => ({
   },
 })
 
+// ESP32 仿真器的默认代码直接取自课件 HTML 的代码页，构建 / 开发时读一次，不另存一份会过期的副本。
+const SIM_CODE_ID = 'virtual:esp32-sim-code'
+const RESOLVED_SIM_CODE_ID = `\0${SIM_CODE_ID}`
+const esp32SimCode = () => ({
+  name: 'esp32-sim-code',
+  resolveId(id) {
+    if (id === SIM_CODE_ID) return RESOLVED_SIM_CODE_ID
+  },
+  load(id) {
+    if (id !== RESOLVED_SIM_CODE_ID) return null
+    return `export const simDefaultCode = ${JSON.stringify(extractSimDefaultCode(ROOT_DIR))};\n`
+  },
+})
+
+// micropython.mjs 末尾带一段“用 node 直接运行它”的命令行入口，里面有顶层 await；
+// 浏览器永远走不到那段，但顶层 await 会让 Vite 的默认构建目标（es2020）直接报错。
+// 只把这一处 await 去掉（Promise 仍在，node 分支反正不会被执行），不必为此提高整站的构建目标。
+const MICROPYTHON_NODE_CLI_AWAIT = 'const path=await(import("path")),url=await(import("url"))'
+const micropythonLoaderForBrowser = () => ({
+  name: 'micropython-loader-for-browser',
+  transform(code, id) {
+    if (!/@micropython[\\/]micropython-webassembly-pyscript[\\/]micropython\.mjs$/.test(id)) return null
+    if (!code.includes(MICROPYTHON_NODE_CLI_AWAIT)) {
+      throw new Error('micropython.mjs 的布局变了：找不到 node 命令行入口里的顶层 await，请更新 vite.config.js 里的 micropythonLoaderForBrowser')
+    }
+    return { code: code.replace(MICROPYTHON_NODE_CLI_AWAIT, 'const path=(import("path")),url=(import("url"))'), map: null }
+  },
+})
+
 const embeddedAiPreview = {
   name: 'embedded-ai-preview',
   configureServer(server) {
@@ -83,7 +113,12 @@ const embeddedAiPreview = {
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
-  plugins: [react(), embeddedAiPreview, gespTagStats()],
+  plugins: [react(), embeddedAiPreview, gespTagStats(), esp32SimCode(), micropythonLoaderForBrowser()],
+  // MicroPython 的加载器是 ES 模块（带 import.meta），仿真 Worker 必须按 ES 格式打包。
+  worker: { format: 'es', plugins: () => [micropythonLoaderForBrowser()] },
+  // 开发服务器默认会用 esbuild 预打包依赖，它同样过不了那处顶层 await；
+  // 直接按原样提供，由上面的 micropythonLoaderForBrowser 插件处理。
+  optimizeDeps: { exclude: ['@micropython/micropython-webassembly-pyscript'] },
   server: {
     proxy: {
       '/api': 'http://127.0.0.1:8787',

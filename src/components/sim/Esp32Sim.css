@@ -1,0 +1,93 @@
+/*
+ * ESP32 仿真面板。配色变量沿用 WiringDiagram.css 的 .wd 作用域（含深色模式），
+ * 面板外壳直接用 .wd-panel。手机 390px：代码、按钮、模块图上下排列，没有横向滚动条。
+ */
+.sim { display: grid; gap: 14px; color: var(--wd-ink); min-width: 0; }
+.sim-intro { margin: 0; font-size: 0.9375rem; line-height: 1.6; }
+.sim-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.sim-col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+@media (min-width: 900px) {
+    .sim-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.sim-h { margin: 0; font-size: 0.9375rem; font-weight: 700; }
+
+.sim-editor {
+    --sim-line: 24px;
+    display: flex;
+    height: calc(var(--sim-rows, 10) * var(--sim-line) + 16px);
+    border: 1px solid var(--wd-rule);
+    border-radius: 6px;
+    background: var(--wd-box);
+    overflow: hidden;
+    font-family: var(--mw-font-code, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+    font-size: 16px;
+    line-height: var(--sim-line);
+}
+.sim-editor:focus-within { outline: 3px solid var(--wd-ground); outline-offset: 1px; }
+.sim-gutter {
+    flex: none; width: 2.6em; padding: 8px 8px 8px 0; overflow: hidden; text-align: right;
+    color: var(--wd-ink-2); border-right: 1px solid var(--wd-rule); user-select: none;
+}
+.sim-gutter span { display: block; height: var(--sim-line); }
+.sim-gutter span.is-error { background: #b3261e; color: #fff; font-weight: 700; }
+.sim-code {
+    flex: 1; min-width: 0; margin: 0; padding: 8px 10px; border: 0; resize: none; background: transparent;
+    color: var(--wd-ink); font: inherit; line-height: var(--sim-line); white-space: pre; overflow: auto; tab-size: 4;
+}
+.sim-code:focus { outline: none; }
+
+.sim-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-btn {
+    min-height: 44px; padding: 8px 14px; border: 1px solid var(--wd-rule); border-radius: 8px;
+    background: var(--wd-surface); color: var(--wd-ink); font: inherit; font-weight: 600; font-size: 0.9375rem; cursor: pointer;
+}
+.sim-btn:hover:not(:disabled) { border-color: var(--wd-ink-2); }
+.sim-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sim-btn:focus-visible, .sim-boot:focus-visible, .sim-light input:focus-visible, .sim-serial:focus-visible { outline: 3px solid var(--wd-ground); outline-offset: 2px; }
+.sim-btn--primary { background: #0f766e; border-color: #0f766e; color: #fff; }
+.sim-btn--primary:hover:not(:disabled) { background: #0b5f58; border-color: #0b5f58; }
+.sim-btn--small { min-height: 36px; padding: 4px 12px; font-size: 0.8125rem; }
+
+.sim-status { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--wd-ink-2); }
+.sim[data-status="running"] .sim-status { color: var(--wd-signal); }
+.sim-error { padding: 10px 12px; border-left: 5px solid #b3261e; border-radius: 4px; background: var(--wd-box); font-size: 0.9375rem; }
+.sim-error strong { display: block; color: #b3261e; }
+@media (prefers-color-scheme: dark) {
+    .wd:not([data-theme="light"]) .sim-error strong { color: #ff8a80; }
+}
+.sim-error p, .sim-error ul { margin: 6px 0 0; }
+.sim-error ul { padding-left: 1.2em; }
+.sim-error details { margin-top: 8px; font-size: 0.8125rem; }
+.sim-error pre { margin: 6px 0 0; overflow-x: auto; font-family: var(--mw-font-code, monospace); font-size: 0.8125rem; white-space: pre-wrap; word-break: break-word; }
+
+.sim-scene { padding: 8px; border: 1px solid var(--wd-rule); border-radius: 6px; background: var(--wd-surface); }
+.sim-svg { display: block; width: 100%; height: auto; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.sim-svg-title { fill: #fff; font-size: 13px; font-weight: 700; }
+.sim-svg-dark { fill: #2b2f3a; font-size: 12px; font-weight: 700; }
+.sim-svg-label { fill: #fff; font-size: 12px; font-weight: 700; }
+.sim-svg-small { fill: #cfe0f3; font-size: 11px; font-family: var(--mw-font-code, monospace); }
+.sim-svg-silk { fill: #fff; font-size: 16px; font-weight: 700; font-family: var(--mw-font-code, monospace); }
+.sim-svg-pin { fill: #fff; font-size: 13px; font-family: var(--mw-font-code, monospace); }
+
+.sim-controls { display: grid; gap: 10px; }
+.sim-boot {
+    min-height: 56px; padding: 10px 14px; border: 2px solid var(--wd-ink-2); border-radius: 10px;
+    background: var(--wd-box); color: var(--wd-ink); font: inherit; font-size: 1rem; font-weight: 700;
+    cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.sim-boot.is-down { background: #0f766e; border-color: #0f766e; color: #fff; }
+.sim-light { display: grid; gap: 6px; font-size: 0.9375rem; font-weight: 600; }
+.sim-light input { width: 100%; min-height: 32px; accent-color: #0f766e; }
+
+.sim-readouts { display: grid; gap: 4px; margin: 0; font-size: 0.875rem; }
+.sim-readouts > div { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.sim-readouts dt { color: var(--wd-ink-2); }
+.sim-readouts dd { margin: 0; font-weight: 700; }
+
+.sim-serial-wrap { display: grid; gap: 6px; }
+.sim-serial-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sim-serial {
+    margin: 0; height: 9.5em; overflow: auto; padding: 8px 10px; border-radius: 6px; background: #14181f; color: #d7f5e3;
+    font-family: var(--mw-font-code, ui-monospace, Menlo, Consolas, monospace); font-size: 0.875rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+}
+.sim-note { margin: 0; font-size: 0.8125rem; color: var(--wd-ink-2); }

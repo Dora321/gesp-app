@@ -23,7 +23,8 @@ npm run check            # check:course-flow + check:links (course catalog/flow 
 npm run smoke            # Playwright smoke: ~18 key routes × desktop/mobile (self-starts dev on 127.0.0.1:4176)
 npm run check:a11y       # axe-core accessibility over key routes × 2 viewports (vite preview)
 npm run visual           # Layout-fingerprint regression vs scripts/visual-baseline.json (visual:update to rebaseline)
-npm run check:bundle     # Enforce bundle-size budgets over dist/ (run after build)
+npm run check:bundle     # Enforce bundle-size budgets over dist/ (run after build; includes the ESP32 simulator chunks)
+npm run check:esp32-sim  # Playwright: ESP32 browser simulator (lessons 1/3/8), run offline against vite preview (needs a build)
 npm run check:prerender  # Verify per-route static metadata + PWA assets in dist/ (run after build)
 ```
 
@@ -57,6 +58,9 @@ Lesson pages don't hand-roll chrome; they use one of three shells: `src/lessons/
 
 ### Sub-modules
 `src/ekart/` and `src/hardware/` are self-contained feature areas with their own `*Layout.jsx` and nested routes. `hardware/pages/Esp32AiCourseSystem.jsx` ties into the ESP32/MicroPython course (see the `esp32-debug` skill for the physical hardware).
+
+### ESP32 browser simulator (`src/components/sim/`)
+"仿真试一试" on `InnovationLesson` (lessons 1/3/8, entry in `simLessons.js`) runs the official MicroPython wasm (`@micropython/micropython-webassembly-pyscript`, npm-bundled, no CDN) inside a **module Web Worker**; Stop = `worker.terminate()`. GitHub Pages can't send COOP/COEP, so there is no SharedArrayBuffer: `pyTransform.js` rewrites the student's code line-preservingly so every `time.sleep` and `while` header `await`s (functions that need it become `async def`), which lets the worker receive button/slider messages between reads. Hardware logic lives in the pure `simCore.js`; `pyShim.js` holds the Python `machine` module, bridged through `simBridge.js` (bridge calls return `"ValueError:msg"` strings, never throw — JS exceptions can't be caught from Python). Default code is extracted from the courseware HTML at build time (`virtual:esp32-sim-code`, `scripts/lib/esp32-sim-code.mjs`); to add a lesson edit `SIM_LESSON_FILES`, `simLessons.js` and `simConfig.js`. `vite.config.js` patches one node-only top-level `await` out of `micropython.mjs` (`micropythonLoaderForBrowser`) and excludes the package from dep pre-bundling.
 
 ## Deployment
 `.github/workflows/deploy.yml` runs the full gate suite (audit/lint/validate/tests/checks, then build + prerender/bundle checks, with browser checks in a parallel job) on push to `main` and publishes `dist/` to GitHub Pages. It copies `index.html` → `404.html` and adds `.nojekyll` for SPA routing. The `/gesp-app/` base path in `vite.config.js` is tied to the repo name — changing the repo name requires updating `base`.

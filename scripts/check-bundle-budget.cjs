@@ -111,6 +111,28 @@ assertBudget('On-demand math incremental graph', difference(mathAssets, entryAss
 assertBudget('Museum route chunk', new Set([manifest[museumKey].file]), { raw: 135 * 1024, gzip: 36 * 1024 });
 assertBudget('Luogu question data chunk', new Set([manifest[luoguKey].file]), { raw: 190 * 1024, gzip: 52 * 1024 });
 
+// ESP32 浏览器仿真器：界面分块、MicroPython 加载器（Worker）、wasm 三块都只能在学生点开
+// 「仿真试一试」/「启动仿真」时才下载，既不进入口静态图，也不能被首页预加载。
+// Worker 分块不在 Vite manifest 里，按文件名在 dist/assets 里找。
+const simUiKey = findKey(value => value.src === 'src/components/sim/Esp32Sim.jsx', 'Esp32Sim');
+const simLoaderKey = findKey(value => value.src === 'src/components/sim/Esp32SimLoader.jsx', 'Esp32SimLoader');
+const findAsset = (pattern, label) => {
+  const name = fs.readdirSync(path.join(distDir, 'assets')).find(file => pattern.test(file));
+  if (!name) throw new Error(`Required simulator asset is missing from dist/assets: ${label}`);
+  return `assets/${name}`;
+};
+const simWorkerAsset = findAsset(/^simWorker-.+\.js$/, 'simWorker');
+const simWasmAsset = findAsset(/^micropython-.+\.wasm$/, 'micropython wasm');
+const simUiAssets = difference(new Set([...collectStaticAssets(simUiKey), ...collectStaticAssets(simLoaderKey)]), entryAssets);
+for (const asset of [...simUiAssets, simWorkerAsset, simWasmAsset]) {
+  if (entryAssets.has(asset) || homeAssets.has(asset)) failures.push(`Simulator asset leaked into the first-paint graph: ${asset}`);
+}
+const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+if (/simWorker|micropython|Esp32Sim/.test(indexHtml)) failures.push('dist/index.html references simulator assets (preload leak)');
+assertBudget('ESP32 simulator UI chunk (lazy)', simUiAssets, { raw: 60 * 1024, gzip: 25 * 1024 });
+assertBudget('ESP32 simulator worker (MicroPython loader)', new Set([simWorkerAsset]), { raw: 110 * 1024, gzip: 38 * 1024 });
+assertBudget('ESP32 simulator wasm (MicroPython)', new Set([simWasmAsset]), { raw: 470 * 1024, gzip: 210 * 1024 });
+
 const globalCss = new Set([...entryAssets].filter(asset => asset.endsWith('.css')));
 if (!globalCss.size) throw new Error('The initial app graph has no CSS asset.');
 assertBudget('Global CSS', globalCss, { raw: 290 * 1024, gzip: 35 * 1024 });

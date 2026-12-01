@@ -85,7 +85,8 @@ function measurePart(part, width) {
   const lines = wrapLabel(part.label, width - 20);
   const headerHeight = geo.headerPadding + lines.length * geo.headerLineHeight;
   const height = headerHeight + geo.pinsPadding + part.pins.length * geo.rowHeight + geo.pinsPadding;
-  return { lines, headerHeight, h: height };
+  // minHeight：仿真器要在开发板盒子里画板载 LED / BOOT 键，需要比引脚表更高的盒子（接线图不传，行为不变）。
+  return { lines, headerHeight, h: Math.max(height, part.minHeight || 0) };
 }
 
 /** 把一列零件自上而下排好，返回该列总高度。 */

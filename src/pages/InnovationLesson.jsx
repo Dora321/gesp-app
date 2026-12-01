@@ -10,6 +10,7 @@ import { DeckModeSwitch, ReadModeFrame } from '../components/InnovationReadMode'
 
 const AIChat = lazy(() => import('../components/AIChat'));
 const LessonHardwareLoader = lazy(() => import('../components/hardware/LessonHardwareLoader'));
+const Esp32SimLoader = lazy(() => import('../components/sim/Esp32SimLoader'));
 
 export default function InnovationLesson({ courseId = 'advanced', redirectLegacy = false }) {
     const { id, num } = useParams();
@@ -116,6 +117,7 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                 <Suspense fallback={null}><AIChat corner /></Suspense>
             </div>}
             {courseId === 'advanced' && <Suspense fallback={null}><LessonHardwareLoader lessonId={lesson.id} lessonLabel={label} /></Suspense>}
+            {courseId === 'advanced' && <Suspense fallback={null}><Esp32SimLoader key={lesson.id} lessonId={lesson.id} /></Suspense>}
             <nav aria-label="课件导航" className="flex flex-wrap items-center justify-between gap-3 px-4 pb-16 pt-3 text-sm">
                 {previous ? <Link to={previous.path} className="inline-flex items-center gap-2"><ArrowLeft size={16} />{scienceLessonLabel(previous)} · {previous.title}</Link> : <span>课程起点</span>}
                 <span className="text-xs text-slate-400">已收录 {innovationLessons.length} 课{reading ? '' : ' · 手机横屏查看更清晰'}</span>

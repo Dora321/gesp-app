@@ -36,6 +36,7 @@
     "check:cpp-l1-mastery-ui": "npm run check:course-mastery-ui",
     "smoke": "node scripts/smoke-app.cjs",
     "check:esp32-read": "node scripts/with-preview.cjs scripts/check-esp32-read-mode.mjs",
+    "check:esp32-sim": "node scripts/with-preview.cjs scripts/check-esp32-sim.mjs",
     "check:a11y": "node scripts/accessibility-check.cjs",
     "check:bundle": "node scripts/check-bundle-budget.cjs",
     "visual": "node scripts/visual-regression.cjs",
@@ -48,6 +49,7 @@
     "generate:science-summaries": "node scripts/extract-science-lesson-summaries.mjs"
   },
   "dependencies": {
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6",
     "framer-motion": "^12.23.26",
     "katex": "^0.16.33",
     "lucide-react": "^0.562.0",
