@@ -1,5 +1,3 @@
-import { arduinoLessons, contestLessons, foundationLessons, innovationLessons } from '../data/innovationCourseCatalog.js';
-
 export const PLACEMENT_PATH = '/placement';
 export const SITE_NAME = '魔丸聚集地';
 export const SITE_ORIGIN = 'https://Dora321.github.io/gesp-app';
@@ -14,6 +12,14 @@ const LEVEL_FOCUS = {
   6: '树与二叉树、哈夫曼编码、BFS/DFS 搜索、面向对象与一维动态规划',
   7: '图论存储与遍历、搜索剪枝、二维动态规划、二叉搜索树与哈希表',
   8: '计数原理与杨辉三角、Dijkstra/Floyd 最短路、最小生成树、区间/树形 DP 与快速幂',
+};
+
+const EKART_META = {
+  '/ekart': { title: 'E-Kart 智能车实验室', description: '通过电动卡丁车项目学习机械结构、电子电路与嵌入式编程，了解车辆如何供电、控制和运动。' },
+  '/ekart/roadmap': { title: 'E-Kart 学习地图', description: '查看智能车项目各阶段的前置知识、实践任务和配套课程，从机械基础走到遥测数据与辅助驾驶探索。' },
+  '/ekart/toolbox': { title: 'E-Kart 工具箱', description: '预览或下载项目记录单和作品整理清单，保留设计草图、调试记录与测试证据。' },
+  '/ekart/gallery': { title: 'E-Kart 作品展厅', description: '了解智能车作品展示所需的设计过程、实测数据和改进记录，以及学生作品的发布条件。' },
+  '/ekart/parent-portal': { title: 'E-Kart 学习记录', description: '查看本机保存的科创课程学习记录，并可导出备份或导入已有记录。' },
 };
 
 // GitHub Pages 的静态 shell 是「路由/index.html」，所以 /question-bank 会被 301 到
@@ -32,19 +38,10 @@ export const publicPath = (pathname) => {
 
 export const absoluteUrl = (pathname) => `${SITE_ORIGIN}${publicPath(pathname)}`;
 
+export const isSciencePath = (pathname) => /^\/(hardware|innovation-foundation)(\/|$)/.test(pathname);
+
 export const routeMeta = (rawPathname) => {
   const pathname = normalizePathname(rawPathname);
-  const foundationLesson = foundationLessons.find((lesson) => lesson.path === pathname);
-  if (foundationLesson) return { title: `初阶科创 · 第 ${foundationLesson.id} 课 · ${foundationLesson.title}`, description: '初阶科创网页课件，从电路实验到电磁探究与小型发电站。' };
-  if (pathname === '/innovation-foundation') return { title: '初阶科创 · 15 节探究课', description: '从点亮小灯开始，探索电路、导电材料、电与磁，制作小型发电站。' };
-  const arduinoLesson = arduinoLessons.find((lesson) => lesson.path === pathname);
-  if (arduinoLesson) return { title: `Arduino UNO · 第 ${arduinoLesson.id} 课 · ${arduinoLesson.title}`, description: 'Arduino UNO 零基础网页课件，从 Blink、灯光与按键逐步学习到传感器、舵机和综合项目。' };
-  if (pathname === '/hardware/arduino') return { title: 'Arduino UNO 零基础课程 · 16 节网页课', description: '16 节 Arduino UNO 零基础网页课，从读懂 Blink 到完成智能垃圾桶综合项目。' };
-  const innovationLesson = innovationLessons.find((lesson) => lesson.path === pathname);
-  if (innovationLesson) return { title: `高阶科创 · 第 ${innovationLesson.id} 课 · ${innovationLesson.title}`, description: 'ESP32 × AI 高阶科创网页课件，用 MicroPython 与 AI 完成真实的硬件任务。' };
-  const contestLesson = contestLessons.find((lesson) => lesson.path === pathname);
-  if (contestLesson) return { title: `竞赛延伸 · ${contestLesson.label} · ${contestLesson.title}`, description: 'ESP32 × AI 竞赛延伸网页课件，从真实问题到参赛材料与现场答辩。' };
-  if (pathname === '/hardware/esp32-contest') return { title: 'ESP32 × AI 竞赛延伸包 · 7 节选修课', description: 'ESP32 × AI 竞赛延伸课程，共 7 节网页课，涵盖选题、实验、数据、展板、演示、答辩与赛前准备。' };
   if (pathname === '/') return { title: 'GESP 编程备考与编程课堂', description: DEFAULT_DESCRIPTION };
   if (pathname === '/question-bank') return { title: 'GESP C++ 真题题库', description: '按等级和年份练习 GESP C++ 真题，支持考试模式、逐题解析和错题复盘。' };
   if (pathname === '/museum') return { title: '计算机博物馆', description: '通过互动展品认识计算机发展史、硬件组成和编程世界。' };
@@ -74,8 +71,8 @@ export const routeMeta = (rawPathname) => {
   if (match) return { title: `GESP C++ ${match[1]}级知识体系`, description: `系统学习 GESP C++ ${match[1]}级知识点、代码模板和实战方法。` };
 
   if (pathname.startsWith('/python/')) return { title: 'Python 互动编程课程', description: '面向青少年的 Python 基础、进阶与项目式互动课程。' };
-  if (pathname.startsWith('/hardware')) return { title: 'ESP32 MicroPython 高阶科创', description: `硬件与科创网页课件：${innovationLessons.length} 节 ESP32 主线课、${arduinoLessons.length} 节 Arduino UNO 课与 ${contestLessons.length} 节竞赛延伸课。` };
-  if (pathname.startsWith('/ekart')) return { title: 'E-Kart 智能车实验室', description: '智能车学习路线、工具箱、作品展示与家长学习报告。' };
+  if (isSciencePath(pathname)) return { title: '硬件与科创课程', description: '通过电路实验、Arduino UNO 和 ESP32 项目学习硬件与编程。' };
+  if (Object.hasOwn(EKART_META, pathname)) return EKART_META[pathname];
 
   return { title: 'GESP 编程备考与编程课堂', description: DEFAULT_DESCRIPTION };
 };

@@ -7,14 +7,14 @@ import { arduinoLessons, innovationLessons, scienceCourses } from '../data/innov
 const items = [
     {
         title: '计算博物馆',
-        desc: '从古代算法到人工智能，按年代浏览 100 件计算史展品。适合课前五分钟，也适合课后自己逛。',
+        desc: '从古代算法到人工智能，按年代浏览计算史展品，并从相关展品进入编程课。',
         action: '进入博物馆',
         route: '/museum',
         icon: Landmark,
     },
     {
         title: scienceCourses.advanced.title,
-        desc: `ESP32 与 MicroPython 网页课件，${innovationLessons.length} 节课分五个阶段：从点亮 LED 到联网和 AI 作品。`,
+        desc: `ESP32 与 MicroPython 网页课件，共 ${innovationLessons.length} 节课，从点亮 LED 到联网和 AI 作品。`,
         action: '查看硬件课',
         route: '/hardware',
         icon: Cpu,
@@ -42,7 +42,7 @@ const items = [
     },
     {
         title: 'E-Kart Lab',
-        desc: '智能小车项目站：路线图、工具箱、作品展，还有写给家长的说明页。',
+        desc: '电动卡丁车项目的学习地图、资料工具箱和作品展厅，也可查看本机学习记录。',
         action: '进入项目站',
         route: '/ekart',
         icon: Bot,

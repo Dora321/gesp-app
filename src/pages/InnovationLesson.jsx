@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ExternalLink } from 'lucide-react';
-import { scienceCourses, innovationLessonUrl } from '../data/innovationCourseCatalog';
+import { scienceCourses, innovationLessonUrl, scienceLessonLabel } from '../data/innovationCourseCatalog';
 import { getLessonStatus, readLessonProgress, recordLessonMastered, recordLessonVisit } from '../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../utils/learningData';
 
@@ -71,13 +71,14 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
     const previous = innovationLessons[index - 1];
     const next = innovationLessons[index + 1];
     const url = innovationLessonUrl(lesson, courseId);
+    const label = scienceLessonLabel(lesson);
     return (
         <main className="mw-surface mw-line-maker mw-science-viewer flex min-h-screen flex-col bg-slate-950 text-white">
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
                 <Link to={course.path} className="inline-flex items-center gap-2 text-sm text-teal-200">
                     <ArrowLeft size={16} />课程体系
                 </Link>
-                <h1 className="text-sm font-bold sm:text-base">{course.shortTitle} · 第 {lesson.id} 课 · {lesson.title}</h1>
+                <h1 className="text-sm font-bold sm:text-base">{course.shortTitle} · {label} · {lesson.title}</h1>
                 <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-teal-200">
                     独立打开课件<ExternalLink size={16} />
                 </a>
@@ -104,13 +105,13 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                 <span className="sr-only" role="status" aria-live="polite">{masteryAnnouncement}</span>
             </div>
             <div ref={stageRef} className="relative min-h-[55vh] w-full flex-1 overflow-hidden bg-black" style={{ height: 'calc(100dvh - 230px)' }}>
-                <iframe ref={frameRef} key={lesson.path} onLoad={() => setLoadedPath(lesson.path)} src={url} title={`第 ${lesson.id} 课：${lesson.title}`} className="absolute left-1/2 top-1/2 border-0" style={{ width: 1280, height: 720, transform: `translate(-50%, -50%) scale(${scale})` }} allow="fullscreen" />
+                <iframe ref={frameRef} key={lesson.path} onLoad={() => setLoadedPath(lesson.path)} src={url} title={`${label}：${lesson.title}`} className="absolute left-1/2 top-1/2 border-0" style={{ width: 1280, height: 720, transform: `translate(-50%, -50%) scale(${scale})` }} allow="fullscreen" />
                 <Suspense fallback={null}><AIChat corner /></Suspense>
             </div>
             <nav aria-label="课件导航" className="flex flex-wrap items-center justify-between gap-3 px-4 pb-16 pt-3 text-sm">
-                {previous ? <Link to={previous.path} className="inline-flex items-center gap-2"><ArrowLeft size={16} />第 {previous.id} 课 · {previous.title}</Link> : <span>从点亮第一盏灯开始</span>}
+                {previous ? <Link to={previous.path} className="inline-flex items-center gap-2"><ArrowLeft size={16} />{scienceLessonLabel(previous)} · {previous.title}</Link> : <span>课程起点</span>}
                 <span className="text-xs text-slate-400">已收录 {innovationLessons.length} 课 · 手机横屏查看更清晰</span>
-                {next ? <Link to={next.path} className="inline-flex items-center gap-2">第 {next.id} 课 · {next.title}<ArrowRight size={16} /></Link> : <Link to={course.path}>返回课程目录 →</Link>}
+                {next ? <Link to={next.path} className="inline-flex items-center gap-2">{scienceLessonLabel(next)} · {next.title}<ArrowRight size={16} /></Link> : <Link to={course.path}>返回课程目录 →</Link>}
             </nav>
         </main>
     );

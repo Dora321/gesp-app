@@ -81,13 +81,27 @@ async function completeMastery(page, storageKey) {
         assert.deepEqual(results.violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, detail: n.failureSummary })) })), [], route + ' accessibility');
       }
       await page.goto(base + '/ekart/toolbox');
-      const downloadPromise = page.waitForEvent('download');
-      await page.getByRole('link', { name: '下载项目记录单', exact: true }).click();
-      const download = await downloadPromise;
-      assert.equal(download.suggestedFilename(), 'project-notebook.md');
-      assert.ok((await readFile(await download.path(), 'utf8')).includes('测试记录'));
+      for (const [title, filename, excerpt] of [
+        ['项目记录单', 'project-notebook.md', '测试记录'],
+        ['作品整理清单', 'portfolio-checklist.md', '要解决的问题与设计草图'],
+      ]) {
+        const summary = page.getByText(`预览${title}`, { exact: true });
+        await summary.focus();
+        await summary.press('Enter');
+        const preview = page.getByRole('region', { name: `${title}正文`, exact: true });
+        await preview.getByText(excerpt, { exact: true }).waitFor();
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${title} preview overflows`);
+        await summary.press('Enter');
+        await preview.waitFor({ state: 'hidden' });
+
+        const downloadPromise = page.waitForEvent('download');
+        await page.getByRole('link', { name: `下载${title}`, exact: true }).click();
+        const download = await downloadPromise;
+        assert.equal(download.suggestedFilename(), filename);
+        assert.ok((await readFile(await download.path(), 'utf8')).includes(excerpt));
+      }
       await context.close();
-      console.log('E-Kart routes and real downloads passed at ' + width + 'px');
+      console.log('E-Kart routes, resource previews and real downloads passed at ' + width + 'px');
     }
 
     const context = await browser.newContext({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });

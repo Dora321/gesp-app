@@ -4,7 +4,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'chatgpt',
         title: 'ChatGPT',
-        rarity: '夯',
+        category: '人工智能',
         year: '2022',
         icon: <Bot className="w-12 h-12 text-emerald-500" />,
         color: 'from-emerald-500/20 to-teal-600/20 border-emerald-500/50',
@@ -26,8 +26,8 @@ export const museumExhibitsPart4 = [
     },
 {
         id: 'deepfakes',
-        title: 'Deepfake',
-        rarity: '人上人',
+        title: '深度伪造（Deepfake）',
+        category: '信息安全',
         year: '2017',
         icon: <Ghost className="w-12 h-12 text-red-400" />,
         color: 'from-red-500/20 to-rose-600/20 border-red-500/50',
@@ -50,7 +50,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'neuralink',
         title: '脑机接口',
-        rarity: '夯',
+        category: '硬件与设备',
         year: '2016',
         icon: <Brain className="w-12 h-12 text-pink-400" />,
         color: 'from-pink-500/20 to-fuchsia-600/20 border-pink-500/50',
@@ -73,7 +73,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'spacex',
         title: '可回收火箭',
-        rarity: '夯',
+        category: '硬件与设备',
         year: '2015',
         icon: <Rocket className="w-12 h-12 text-orange-500" />,
         color: 'from-orange-500/20 to-red-600/20 border-orange-500/50',
@@ -96,7 +96,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'qrcode',
         title: '二维码',
-        rarity: '拉完了',
+        category: '算法与理论',
         year: '1994',
         icon: <QrCode className="w-12 h-12 text-stone-400" />,
         color: 'from-stone-500/20 to-gray-600/20 border-stone-500/50',
@@ -119,7 +119,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'privacy',
         title: '个人隐私',
-        rarity: '夯',
+        category: '信息安全',
         year: '20??',
         icon: <Eye className="w-12 h-12 text-red-600" />,
         color: 'from-red-500/20 to-rose-600/20 border-red-500/50',
@@ -142,7 +142,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'ssd',
         title: '固态硬盘',
-        rarity: '拉完了',
+        category: '硬件与设备',
         year: '1991',
         icon: <HardDrive className="w-12 h-12 text-blue-500" />,
         color: 'from-blue-500/20 to-cyan-600/20 border-blue-500/50',
@@ -165,7 +165,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'biometrics',
         title: '生物识别',
-        rarity: 'NPC',
+        category: '信息安全',
         year: '2013',
         icon: <Fingerprint2 className="w-12 h-12 text-yellow-400" />,
         color: 'from-yellow-400/20 to-amber-500/20 border-yellow-400/50',
@@ -188,7 +188,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'smart_home',
         title: '智能家居',
-        rarity: '拉完了',
+        category: '网络与通信',
         year: '2000s',
         icon: <Lightbulb className="w-12 h-12 text-orange-300" />,
         color: 'from-orange-400/20 to-yellow-500/20 border-orange-400/50',
@@ -211,7 +211,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'theranos',
         title: 'Theranos',
-        rarity: '拉完了',
+        category: '数字文化',
         year: '2003',
         icon: <Skull className="w-12 h-12 text-rose-500" />,
         color: 'from-rose-500/20 to-red-600/20 border-rose-500/50',
@@ -234,7 +234,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'silk_road',
         title: '丝绸之路',
-        rarity: '拉完了',
+        category: '信息安全',
         year: '2011',
         icon: <Ban className="w-12 h-12 text-slate-500" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -257,7 +257,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'wechat',
         title: '微信',
-        rarity: '夯',
+        category: '数字文化',
         year: '2011',
         icon: <MessageCircle className="w-12 h-12 text-green-500" />,
         color: 'from-green-500/20 to-emerald-600/20 border-green-500/50',
@@ -280,7 +280,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'tiktok',
         title: 'TikTok',
-        rarity: '夯',
+        category: '数字文化',
         year: '2016',
         icon: <Video className="w-12 h-12 text-pink-500" />,
         color: 'from-pink-500/20 to-cyan-500/20 border-pink-500/50',
@@ -303,7 +303,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'linux',
         title: 'Linux',
-        rarity: '夯',
+        category: '软件与编程',
         year: '1991',
         icon: <Terminal className="w-12 h-12 text-yellow-300" />,
         color: 'from-yellow-400/20 to-orange-500/20 border-yellow-400/50',
@@ -325,8 +325,8 @@ export const museumExhibitsPart4 = [
     },
 {
         id: 'mvp_future',
-        title: '未来(你)',
-        rarity: '夯',
+        title: '计算技术的未来',
+        category: '数字文化',
         year: '20??',
         icon: <Sparkles className="w-12 h-12 text-white animate-pulse" />,
         color: 'from-white/20 to-slate-200/20 border-white/50',
@@ -349,7 +349,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'four_color',
         title: '四色定理',
-        rarity: '人上人',
+        category: '算法与理论',
         year: '1976',
         icon: <Palette className="w-12 h-12 text-pink-500" />,
         color: 'from-pink-500/20 to-rose-600/20 border-pink-500/50',
@@ -372,7 +372,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'tsp',
         title: '旅行商问题',
-        rarity: '顶级',
+        category: '算法与理论',
         year: '1930s',
         icon: <Map2 className="w-12 h-12 text-amber-500" />,
         color: 'from-amber-500/20 to-orange-600/20 border-amber-500/50',
@@ -384,9 +384,9 @@ export const museumExhibitsPart4 = [
                     "想去遍所有城市不走回头路？祝你好运。"
                 </div>
                 <ul className="list-disc pl-5 space-y-2 marker:text-amber-500">
-                    <li><strong>NP-hard：</strong>随着城市数量增加，计算量呈指数级爆炸。</li>
+                    <li><strong>计算难度：</strong>这是一个 NP 困难问题。逐一枚举路线时，城市数量增加会使候选路线按阶乘增长。</li>
                     <li><strong>应用：</strong>物流配送、电路板钻孔、DNA测序都离不开它。</li>
-                    <li><strong>优化：</strong>我们找不到绝对最优解，但可以用蚁群算法找到"足够好"的解。</li>
+                    <li><strong>优化：</strong>精确算法可以求得最优路线，启发式算法则可以较快找到可用路线。</li>
                 </ul>
                 <p className="text-right font-bold text-white mt-4">——计算的迷宫。</p>
             </div>
@@ -395,7 +395,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'game_of_life',
         title: '生命游戏',
-        rarity: '夯',
+        category: '算法与理论',
         year: '1970',
         icon: <Grid2 className="w-12 h-12 text-green-400" />,
         color: 'from-green-500/20 to-emerald-600/20 border-green-500/50',
@@ -418,7 +418,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'mandelbrot',
         title: '曼德勃罗集',
-        rarity: '夯',
+        category: '算法与理论',
         year: '1980',
         icon: <InfinityIcon className="w-12 h-12 text-violet-500" />,
         color: 'from-violet-500/20 to-fuchsia-600/20 border-violet-500/50',
@@ -440,8 +440,8 @@ export const museumExhibitsPart4 = [
     },
 {
         id: 'p_vs_np',
-        title: 'P vs NP',
-        rarity: '夯',
+        title: 'P 与 NP 问题',
+        category: '算法与理论',
         year: '1971',
         icon: <HelpCircle className="w-12 h-12 text-red-500" />,
         color: 'from-red-500/20 to-rose-600/20 border-red-500/50',
@@ -464,7 +464,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'captcha',
         title: '验证码',
-        rarity: '拉完了',
+        category: '信息安全',
         year: '2003',
         icon: <Puzzle className="w-12 h-12 text-slate-400" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -486,8 +486,8 @@ export const museumExhibitsPart4 = [
     },
 {
         id: 'bsod',
-        title: '蓝屏死机',
-        rarity: 'NPC',
+        title: 'Windows 蓝屏错误',
+        category: '软件与编程',
         year: '1993',
         icon: <Skull2 className="w-12 h-12 text-blue-600" />,
         color: 'from-blue-600/20 to-indigo-700/20 border-blue-600/50',
@@ -510,7 +510,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'stackoverflow',
         title: 'Stack Overflow',
-        rarity: '夯',
+        category: '软件与编程',
         year: '2008',
         icon: <Layers className="w-12 h-12 text-orange-500" />,
         color: 'from-orange-500/20 to-amber-600/20 border-orange-500/50',
@@ -532,13 +532,13 @@ export const museumExhibitsPart4 = [
     },
 {
         id: 'alphago',
-        title: 'AlphaGo',
-        rarity: '夯',
+        title: 'AlphaGo 与围棋',
+        category: '人工智能',
         year: '2016',
         icon: <Brain className="w-12 h-12 text-cyan-500" />,
         color: 'from-cyan-500/20 to-sky-600/20 border-cyan-500/50',
         accent: 'text-cyan-500',
-        description: '神之一手。',
+        description: '通过与李世石的五局对弈，认识围棋人工智能。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-cyan-300 italic mb-4">
@@ -556,7 +556,7 @@ export const museumExhibitsPart4 = [
 {
         id: 'glitch',
         title: '故障艺术',
-        rarity: '拉完了',
+        category: '数字文化',
         year: '20??',
         icon: <AlertTriangle className="w-12 h-12 text-rose-400" />,
         color: 'from-rose-500/20 to-pink-600/20 border-rose-500/50',

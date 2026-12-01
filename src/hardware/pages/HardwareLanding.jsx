@@ -3,17 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Box, CircuitBoard, Cpu, Lightbulb, Trophy } from 'lucide-react';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
-import { scienceCourses } from '../../data/innovationCourseCatalog';
+import { scienceCourses, scienceLessonLabel } from '../../data/innovationCourseCatalog';
 import { getLessonStatus, LESSON_STATUS_META, readLessonProgress } from '../../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../../utils/learningData';
-
-const advancedStages = [
-    { title: '第一阶段 · 读懂 AI', range: '第 1–5 课', start: 1, end: 5 },
-    { title: '第二阶段 · 指挥 AI', range: '第 6–10 课', start: 6, end: 10 },
-    { title: '第三阶段 · 超越 AI', range: '第 11–16 课', start: 11, end: 16 },
-    { title: '第四阶段 · 驾驭 AI', range: '第 16.5–27 课 · 物联网', start: 16.5, end: 27 },
-    { title: '第五阶段 · 融合 AI', range: '第 28–35 课', start: 28, end: 35 },
-];
 
 const courseIcons = {
     advanced: Cpu,
@@ -40,9 +32,8 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
             window.removeEventListener('focus', refresh);
         };
     }, []);
-    const lessonGroups = advanced
-        ? advancedStages.map((stage) => ({ ...stage, lessons: course.lessons.filter((lesson) => lesson.id >= stage.start && lesson.id <= stage.end) }))
-        : [{ title: null, lessons: course.lessons }];
+    const lessonGroups = course.stages || [{ title: null, lessons: course.lessons }];
+    const firstLesson = course.lessons[0];
     // 四条课程线互相导流：主线、Arduino UNO、竞赛延伸包、初阶科创。
     const related = Object.values(scienceCourses).filter((item) => item.path !== course.path);
     return (
@@ -58,8 +49,8 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
                         <span className="rounded-full bg-white/10 px-4 py-2">网页演示课件</span>
                         <span className="rounded-full bg-white/10 px-4 py-2">支持翻页、备注与全屏</span>
                     </div>
-                    <Link to={course.lessons[0].path} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-200 px-5 py-3 font-bold text-stone-950 hover:bg-amber-100">
-                        从第 1 课开始<ArrowRight size={18} />
+                    <Link to={firstLesson.path} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-200 px-5 py-3 font-bold text-stone-950 hover:bg-amber-100">
+                        从{scienceLessonLabel(firstLesson)}开始<ArrowRight size={18} />
                     </Link>
                 </header>
                 {courseId === 'arduino' && (
@@ -83,7 +74,7 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
                     <p className="mb-6 mt-3 text-sm leading-7 text-stone-600">{course.updateNote}</p>
                     {lessonGroups.map((group) => (
                         <div key={group.title || courseId} className="mb-9">
-                            {group.title && <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-stone-300 pb-3"><h3 className="text-lg font-bold">{group.title}</h3><span className="text-sm text-stone-600">{group.range}</span></div>}
+                            {group.title && <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-stone-300 pb-3"><h3 className="text-lg font-bold">{group.title}</h3><span className="text-sm text-stone-600">第 {group.lessons[0].id}–{group.lessons.at(-1).id} 课</span></div>}
                             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                 {group.lessons.map((lesson) => {
                                     const status = getLessonStatus(lesson.path, progress);
@@ -94,7 +85,7 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
                                             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-stone-100 text-base font-black text-stone-800">{String(lesson.id).padStart(2, '0')}</span>
                                             <span className="flex-1">
                                                 <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                                                    <span className="block text-xs font-bold text-stone-500">{lesson.label || `第 ${lesson.id} 课`}</span>
+                                                    <span className="block text-xs font-bold text-stone-500">{scienceLessonLabel(lesson)}</span>
                                                     {statusMeta && (
                                                         <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold ring-1 ${statusMeta.chip}`}>
                                                             <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot}`} aria-hidden="true" />

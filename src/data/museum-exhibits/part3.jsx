@@ -4,7 +4,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'excel',
         title: 'Excel',
-        rarity: '拉完了',
+        category: '软件与编程',
         year: '1985',
         icon: <Layout className="w-12 h-12 text-green-600" />,
         color: 'from-green-600/20 to-emerald-700/20 border-green-600/50',
@@ -27,7 +27,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'arpanet',
         title: 'ARPANET',
-        rarity: '夯',
+        category: '网络与通信',
         year: '1969',
         icon: <Network className="w-12 h-12 text-slate-500" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -50,7 +50,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'tcpip',
         title: 'TCP/IP',
-        rarity: '顶级',
+        category: '网络与通信',
         year: '1974',
         icon: <Link className="w-12 h-12 text-blue-400" />,
         color: 'from-blue-500/20 to-sky-600/20 border-blue-500/50',
@@ -73,7 +73,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'dns',
         title: 'DNS',
-        rarity: '拉完了',
+        category: '网络与通信',
         year: '1983',
         icon: <Search className="w-12 h-12 text-amber-500" />,
         color: 'from-amber-500/20 to-yellow-600/20 border-amber-500/50',
@@ -96,7 +96,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'netscape',
         title: 'Netscape',
-        rarity: '夯',
+        category: '软件与编程',
         year: '1994',
         icon: <Globe2 className="w-12 h-12 text-teal-500" />,
         color: 'from-teal-500/20 to-emerald-600/20 border-teal-500/50',
@@ -119,7 +119,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'amazon',
         title: '电子商务',
-        rarity: '拉完了',
+        category: '数字文化',
         year: '1994',
         icon: <ShoppingCart className="w-12 h-12 text-orange-400" />,
         color: 'from-orange-500/20 to-amber-600/20 border-orange-500/50',
@@ -142,7 +142,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'facebook',
         title: '社交网络',
-        rarity: '人上人',
+        category: '数字文化',
         year: '2004',
         icon: <Share2 className="w-12 h-12 text-blue-600" />,
         color: 'from-blue-600/20 to-indigo-700/20 border-blue-600/50',
@@ -165,7 +165,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'aws',
         title: '云计算',
-        rarity: '顶级',
+        category: '网络与通信',
         year: '2006',
         icon: <Cloud className="w-12 h-12 text-sky-400" />,
         color: 'from-sky-500/20 to-blue-600/20 border-sky-500/50',
@@ -188,7 +188,7 @@ export const museumExhibitsPart3 = [
 {
         id: '5g',
         title: '5G',
-        rarity: '拉完了',
+        category: '网络与通信',
         year: '2019',
         icon: <Radio className="w-12 h-12 text-purple-500" />,
         color: 'from-purple-500/20 to-pink-600/20 border-purple-500/50',
@@ -211,7 +211,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'youtube',
         title: 'YouTube',
-        rarity: '人上人',
+        category: '数字文化',
         year: '2005',
         icon: <Video className="w-12 h-12 text-red-500" />,
         color: 'from-red-500/20 to-rose-600/20 border-red-500/50',
@@ -234,7 +234,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'wikipedia',
         title: '维基百科',
-        rarity: '顶级',
+        category: '数字文化',
         year: '2001',
         icon: <Globe className="w-12 h-12 text-slate-300" />,
         color: 'from-slate-400/20 to-gray-500/20 border-slate-400/50',
@@ -257,7 +257,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'ssl',
         title: 'SSL/TLS',
-        rarity: '人上人',
+        category: '信息安全',
         year: '1995',
         icon: <LockKeyhole className="w-12 h-12 text-green-400" />,
         color: 'from-green-500/20 to-emerald-600/20 border-green-500/50',
@@ -280,7 +280,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'firewall',
         title: '防火墙',
-        rarity: '拉完了',
+        category: '信息安全',
         year: '1988',
         icon: <Shield className="w-12 h-12 text-orange-500" />,
         color: 'from-orange-500/20 to-red-600/20 border-orange-500/50',
@@ -303,7 +303,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'icq',
         title: 'ICQ',
-        rarity: '拉完了',
+        category: '数字文化',
         year: '1996',
         icon: <MessageCircle className="w-12 h-12 text-green-500" />,
         color: 'from-green-500/20 to-lime-600/20 border-green-500/50',
@@ -326,7 +326,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'iot',
         title: '物联网',
-        rarity: '人上人',
+        category: '网络与通信',
         year: '1999',
         icon: <Wifi className="w-12 h-12 text-cyan-400" />,
         color: 'from-cyan-500/20 to-blue-600/20 border-cyan-500/50',
@@ -349,7 +349,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'blog',
         title: '博客',
-        rarity: '拉完了',
+        category: '数字文化',
         year: '1994',
         icon: <Rss className="w-12 h-12 text-orange-400" />,
         color: 'from-orange-500/20 to-amber-600/20 border-orange-500/50',
@@ -372,7 +372,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'tor',
         title: 'Tor',
-        rarity: '顶级',
+        category: '信息安全',
         year: '2002',
         icon: <Globe className="w-12 h-12 text-violet-500" />,
         color: 'from-violet-500/20 to-purple-600/20 border-violet-500/50',
@@ -394,8 +394,8 @@ export const museumExhibitsPart3 = [
     },
 {
         id: 'modem',
-        title: 'Modem',
-        rarity: '拉完了',
+        title: '调制解调器（Modem）',
+        category: '网络与通信',
         year: '1958',
         icon: <RefreshCw className="w-12 h-12 text-slate-400" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -418,7 +418,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'napster',
         title: 'Napster',
-        rarity: '人上人',
+        category: '数字文化',
         year: '1999',
         icon: <Share2 className="w-12 h-12 text-blue-400" />,
         color: 'from-blue-500/20 to-indigo-600/20 border-blue-500/50',
@@ -441,7 +441,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'flash',
         title: 'Adobe Flash',
-        rarity: '夯',
+        category: '软件与编程',
         year: '1996',
         icon: <Zap className="w-12 h-12 text-red-500" />,
         color: 'from-red-500/20 to-orange-600/20 border-red-500/50',
@@ -464,7 +464,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'android',
         title: 'Android',
-        rarity: '拉完了',
+        category: '软件与编程',
         year: '2008',
         icon: <Smartphone className="w-12 h-12 text-lime-500" />,
         color: 'from-lime-500/20 to-green-600/20 border-lime-500/50',
@@ -487,7 +487,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'vr',
         title: '虚拟现实',
-        rarity: '人上人',
+        category: '硬件与设备',
         year: '2016',
         icon: <Glasses className="w-12 h-12 text-teal-400" />,
         color: 'from-teal-500/20 to-emerald-600/20 border-teal-500/50',
@@ -510,7 +510,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'nft',
         title: 'NFT',
-        rarity: '人上人',
+        category: '数字文化',
         year: '2014',
         icon: <Gem className="w-12 h-12 text-pink-500" />,
         color: 'from-pink-500/20 to-fuchsia-600/20 border-pink-500/50',
@@ -533,7 +533,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'quantum',
         title: '量子计算',
-        rarity: '夯',
+        category: '算法与理论',
         year: '2019',
         icon: <Box className="w-12 h-12 text-violet-400" />,
         color: 'from-violet-500/20 to-purple-600/20 border-violet-500/50',
@@ -556,7 +556,7 @@ export const museumExhibitsPart3 = [
 {
         id: 'starlink',
         title: '星链',
-        rarity: '人上人',
+        category: '网络与通信',
         year: '2019',
         icon: <Satellite className="w-12 h-12 text-slate-400" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',

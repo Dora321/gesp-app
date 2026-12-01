@@ -4,7 +4,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'ibm_pc',
         title: 'IBM PC',
-        rarity: '人上人',
+        category: '硬件与设备',
         year: '1981',
         icon: <Monitor className="w-12 h-12 text-slate-400" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -27,7 +27,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'gameboy',
         title: 'Game Boy',
-        rarity: '人上人',
+        category: '硬件与设备',
         year: '1989',
         icon: <Gamepad2 className="w-12 h-12 text-purple-500" />,
         color: 'from-purple-500/20 to-fuchsia-600/20 border-purple-500/50',
@@ -50,7 +50,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'iphone',
         title: 'iPhone',
-        rarity: '夯',
+        category: '硬件与设备',
         year: '2007',
         icon: <Smartphone className="w-12 h-12 text-zinc-400" />,
         color: 'from-zinc-500/20 to-slate-600/20 border-zinc-500/50',
@@ -73,7 +73,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'raspberry_pi',
         title: '树莓派',
-        rarity: '拉完了',
+        category: '硬件与设备',
         year: '2012',
         icon: <Cpu className="w-12 h-12 text-rose-500" />,
         color: 'from-rose-500/20 to-red-600/20 border-rose-500/50',
@@ -96,7 +96,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'gpu',
         title: 'GPU',
-        rarity: '人上人',
+        category: '硬件与设备',
         year: '1999',
         icon: <Box className="w-12 h-12 text-lime-400" />,
         color: 'from-lime-500/20 to-green-600/20 border-lime-500/50',
@@ -119,7 +119,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'usb',
         title: 'USB',
-        rarity: '拉完了',
+        category: '硬件与设备',
         year: '1996',
         icon: <Usb className="w-12 h-12 text-blue-400" />,
         color: 'from-blue-500/20 to-sky-600/20 border-blue-500/50',
@@ -142,7 +142,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'digital_camera',
         title: '数码相机',
-        rarity: '拉完了',
+        category: '硬件与设备',
         year: '1975',
         icon: <Camera className="w-12 h-12 text-zinc-300" />,
         color: 'from-zinc-500/20 to-gray-600/20 border-zinc-500/50',
@@ -164,13 +164,13 @@ export const museumExhibitsPart2 = [
     },
 {
         id: 'c_lang',
-        title: 'C语言',
-        rarity: '夯',
+        title: 'C 语言',
+        category: '软件与编程',
         year: '1972',
         icon: <Code2 className="w-12 h-12 text-blue-500" />,
         color: 'from-blue-500/20 to-indigo-600/20 border-blue-500/50',
         accent: 'text-blue-500',
-        description: '上帝语言。',
+        description: '用于操作系统与其他系统软件的通用编程语言。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-blue-300 italic mb-4">
@@ -188,7 +188,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'unix',
         title: 'UNIX',
-        rarity: '夯',
+        category: '软件与编程',
         year: '1969',
         icon: <Terminal className="w-12 h-12 text-slate-200" />,
         color: 'from-slate-500/20 to-gray-600/20 border-slate-500/50',
@@ -211,7 +211,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'tetris',
         title: '俄罗斯方块',
-        rarity: '顶级',
+        category: '数字文化',
         year: '1984',
         icon: <Layout className="w-12 h-12 text-yellow-500" />,
         color: 'from-yellow-500/20 to-orange-600/20 border-yellow-500/50',
@@ -234,7 +234,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'www',
         title: '万维网',
-        rarity: '夯',
+        category: '网络与通信',
         year: '1989',
         icon: <Globe className="w-12 h-12 text-emerald-400" />,
         color: 'from-emerald-500/20 to-green-600/20 border-emerald-500/50',
@@ -257,7 +257,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'git',
         title: 'Git',
-        rarity: '顶级',
+        category: '软件与编程',
         year: '2005',
         icon: <GitBranch className="w-12 h-12 text-orange-500" />,
         color: 'from-orange-500/20 to-red-600/20 border-orange-500/50',
@@ -280,7 +280,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'photoshop',
         title: 'Photoshop',
-        rarity: '人上人',
+        category: '软件与编程',
         year: '1990',
         icon: <AppWindow className="w-12 h-12 text-cyan-500" />,
         color: 'from-cyan-500/20 to-blue-600/20 border-cyan-500/50',
@@ -303,7 +303,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'minecraft',
         title: 'Minecraft',
-        rarity: '顶级',
+        category: '数字文化',
         year: '2011',
         icon: <Box className="w-12 h-12 text-green-500" />,
         color: 'from-green-500/20 to-emerald-600/20 border-green-500/50',
@@ -325,8 +325,8 @@ export const museumExhibitsPart2 = [
     },
 {
         id: 'rsa',
-        title: 'RSA算法',
-        rarity: '夯',
+        title: 'RSA 算法',
+        category: '信息安全',
         year: '1977',
         icon: <Lock className="w-12 h-12 text-purple-400" />,
         color: 'from-purple-500/20 to-pink-600/20 border-purple-500/50',
@@ -348,13 +348,13 @@ export const museumExhibitsPart2 = [
     },
 {
         id: 'alphago_move37',
-        title: 'AlphaGo',
-        rarity: '夯',
+        title: 'AlphaGo 的第 37 手',
+        category: '人工智能',
         year: '2016',
         icon: <Cpu className="w-12 h-12 text-teal-400" />,
         color: 'from-teal-500/20 to-cyan-600/20 border-teal-500/50',
         accent: 'text-teal-400',
-        description: '那一刻，人类终于回想起了被支配的恐惧。',
+        description: 'AlphaGo 对阵李世石时，一步出乎职业棋手预料的落子。',
         details: (
             <div className="space-y-4">
                 <div className="bg-black/30 p-4 rounded-xl text-center text-teal-300 italic mb-4">
@@ -372,7 +372,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'doom',
         title: '毁灭战士',
-        rarity: '人上人',
+        category: '数字文化',
         year: '1993',
         icon: <Swords className="w-12 h-12 text-red-600" />,
         color: 'from-red-600/20 to-rose-700/20 border-red-600/50',
@@ -395,7 +395,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'java',
         title: 'Java',
-        rarity: '拉完了',
+        category: '软件与编程',
         year: '1995',
         icon: <Code2 className="w-12 h-12 text-orange-400" />,
         color: 'from-orange-500/20 to-amber-600/20 border-orange-500/50',
@@ -418,7 +418,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'google',
         title: 'PageRank',
-        rarity: '夯',
+        category: '算法与理论',
         year: '1998',
         icon: <Search className="w-12 h-12 text-blue-400" />,
         color: 'from-blue-500/20 to-sky-600/20 border-blue-500/50',
@@ -441,7 +441,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'email',
         title: '电子邮件',
-        rarity: '拉完了',
+        category: '网络与通信',
         year: '1971',
         icon: <Box className="w-12 h-12 text-yellow-300" />,
         color: 'from-yellow-400/20 to-orange-500/20 border-yellow-400/50',
@@ -464,7 +464,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'mp3',
         title: 'MP3',
-        rarity: '人上人',
+        category: '数字文化',
         year: '1993',
         icon: <Play className="w-12 h-12 text-pink-400" />,
         color: 'from-pink-500/20 to-rose-600/20 border-pink-500/50',
@@ -487,7 +487,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'bitcoin',
         title: '比特币',
-        rarity: '人上人',
+        category: '数字文化',
         year: '2009',
         icon: <Braces className="w-12 h-12 text-amber-500" />,
         color: 'from-amber-500/20 to-yellow-600/20 border-amber-500/50',
@@ -510,7 +510,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'docker',
         title: 'Docker',
-        rarity: '人上人',
+        category: '软件与编程',
         year: '2013',
         icon: <Box className="w-12 h-12 text-blue-400" />,
         color: 'from-blue-500/20 to-cyan-600/20 border-blue-500/50',
@@ -533,7 +533,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'emoji',
         title: 'Emoji',
-        rarity: '拉完了',
+        category: '数字文化',
         year: '1999',
         icon: <Sparkles className="w-12 h-12 text-yellow-400" />,
         color: 'from-yellow-400/20 to-amber-500/20 border-yellow-400/50',
@@ -556,7 +556,7 @@ export const museumExhibitsPart2 = [
 {
         id: 'unity',
         title: 'Unity',
-        rarity: '人上人',
+        category: '软件与编程',
         year: '2005',
         icon: <Box className="w-12 h-12 text-stone-300" />,
         color: 'from-stone-500/20 to-gray-600/20 border-stone-500/50',

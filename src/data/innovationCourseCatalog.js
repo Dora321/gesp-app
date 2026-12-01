@@ -1,54 +1,62 @@
-export const innovationLessons = [
-    [1, '第01课_LED亮了.html'],
-    [2, '第02课_闪烁密码.html'],
-    [3, '第03课_谁按了按钮.html'],
-    [4, '第04课_小屏幕说话了.html'],
-    [5, '第05课_AI错了.html'],
-    [6, '第06课_好问题vs坏问题.html'],
-    [7, '第07课_温度播报员.html'],
-    [8, '第08课_光感小夜灯.html'],
-    [9, '第09课_彩虹灯带.html'],
-    [10, '第10课_需求文档大挑战.html'],
-    [11, '第11课_我的问题我的方案.html'],
-    [12, '第12课_系统设计.html'],
-    [13, '第13课_搭积木上_感知与显示.html'],
-    [14, '第14课_搭积木下_决策与组装.html'],
-    [15, '第15课_讲好你的故事.html'],
-    [16, '第16课_科创发布会.html'],
-    [16.5, '第16.5课_联网预备包.html'],
-    [17, '第17课_它能上网了.html'],
-    [18, '第18课_给云端发消息.html'],
-    [19, '第19课_远程看板.html'],
-    [20, '第20课_远程开关.html'],
-    [21, '第21课_会报警的系统.html'],
-    [22, '第22课_两块板对话.html'],
-    [23, '第23课_智能家居模块上.html'],
-    [24, '第24课_联调与上线下.html'],
-    [25, '第25课_断网了怎么办.html'],
-    [26, '第26课_安全与隐私.html'],
-    [27, '第27课_我的物联网作品发布会.html'],
-    [28, '第28课_它听得懂话了.html'],
-    [29, '第29课_它睁开眼了.html'],
-    [30, '第30课_它认出来了.html'],
-    [31, '第31课_看见就行动.html'],
-    [32, '第32课_它认错了.html'],
-    [33, '第33课_它会看图说话.html'],
-    [34, '第34课_把AI装进去.html'],
-    [35, '第35课_智能发布会.html'],
-].map(([id, file]) => ({
-    id,
-    title: file.replace(/^第[\d.]+课_/, '').replace(/\.html$/, '').replaceAll('_', ' · '),
-    path: `/hardware/esp32/${id}`,
-    file,
-    badge:
-        id === 16.5
-            ? '衔接加课'
-            : id <= 16
-                ? '第一阶段 · 硬件与系统设计'
-                : id >= 17 && id <= 27
-                    ? '第二阶段 · 物联网与云端联调'
-                    : '第三阶段 · 边缘 AI 与视觉语音',
+const innovationStages = [
+    ['第一阶段 · 读懂 AI', [
+        [1, '第01课_LED亮了.html'],
+        [2, '第02课_闪烁密码.html'],
+        [3, '第03课_谁按了按钮.html'],
+        [4, '第04课_小屏幕说话了.html'],
+        [5, '第05课_AI错了.html'],
+    ]],
+    ['第二阶段 · 指挥 AI', [
+        [6, '第06课_好问题vs坏问题.html'],
+        [7, '第07课_温度播报员.html'],
+        [8, '第08课_光感小夜灯.html'],
+        [9, '第09课_彩虹灯带.html'],
+        [10, '第10课_需求文档大挑战.html'],
+    ]],
+    ['第三阶段 · 超越 AI', [
+        [11, '第11课_我的问题我的方案.html'],
+        [12, '第12课_系统设计.html'],
+        [13, '第13课_搭积木上_感知与显示.html'],
+        [14, '第14课_搭积木下_决策与组装.html'],
+        [15, '第15课_讲好你的故事.html'],
+        [16, '第16课_科创发布会.html'],
+    ]],
+    ['第四阶段 · 驾驭 AI · 物联网', [
+        [16.5, '第16.5课_联网预备包.html'],
+        [17, '第17课_它能上网了.html'],
+        [18, '第18课_给云端发消息.html'],
+        [19, '第19课_远程看板.html'],
+        [20, '第20课_远程开关.html'],
+        [21, '第21课_会报警的系统.html'],
+        [22, '第22课_两块板对话.html'],
+        [23, '第23课_智能家居模块上.html'],
+        [24, '第24课_联调与上线下.html'],
+        [25, '第25课_断网了怎么办.html'],
+        [26, '第26课_安全与隐私.html'],
+        [27, '第27课_我的物联网作品发布会.html'],
+    ]],
+    ['第五阶段 · 融合 AI', [
+        [28, '第28课_它听得懂话了.html'],
+        [29, '第29课_它睁开眼了.html'],
+        [30, '第30课_它认出来了.html'],
+        [31, '第31课_看见就行动.html'],
+        [32, '第32课_它认错了.html'],
+        [33, '第33课_它会看图说话.html'],
+        [34, '第34课_把AI装进去.html'],
+        [35, '第35课_智能发布会.html'],
+    ]],
+].map(([title, entries]) => ({
+    title,
+    lessons: entries.map(([id, file]) => ({
+        id,
+        title: file.replace(/^第[\d.]+课_/, '').replace(/\.html$/, '').replaceAll('_', ' · '),
+        path: `/hardware/esp32/${id}`,
+        file,
+        stage: title,
+    })),
 }));
+
+export const innovationLessons = innovationStages.flatMap((stage) => stage.lessons);
 
 export const arduinoLessons = [
     [1, '第01课_看懂Blink.html'],
@@ -188,31 +196,34 @@ export const scienceCourses = {
         title: 'ESP32 MicroPython 高阶科创', shortTitle: '高阶科创',
         path: '/hardware/esp32-curriculum', assetDirectory: 'innovation',
         description: '用 MicroPython 与 AI 完成 ESP32 硬件项目，在实践中读懂代码、验证想法、表达需求。',
-        updateNote: '主线第 1–35 课、联网预备包第 16.5 课均已上线；另有 7 节竞赛延伸课。',
+        updateNote: '按阶段学习。从硬件控制和系统设计起步，再完成物联网与边缘 AI 项目。',
+        stages: innovationStages,
         lessons: innovationLessons,
     },
     arduino: {
         title: 'Arduino UNO 零基础课程', shortTitle: 'Arduino UNO',
         path: '/hardware/arduino', assetDirectory: 'arduino',
         description: '面向零基础学生，从读懂 Blink 开始，逐步掌握灯光、按键、串口、传感器与舵机，最终完成智能垃圾桶项目。',
-        updateNote: '16 节 Arduino UNO 网页课，按第 1–16 课顺序学习。',
+        updateNote: '按课次顺序学习，逐步完成智能垃圾桶项目。',
         lessons: arduinoLessons,
     },
     contest: {
         title: 'ESP32 × AI 竞赛延伸包', shortTitle: '竞赛延伸',
         path: '/hardware/esp32-contest', assetDirectory: 'innovation',
-        description: '与主线并行的 7 节选修课，从选题、实验和数据分析，到展板、演示与答辩，逐步整理参赛材料。',
-        updateNote: '竞赛 C1–C7 已全部上线。建议先完成一个可演示的 ESP32 作品，再进入这条学习线。',
+        description: '与主线并行的选修课，从选题、实验和数据分析，到展板、演示与答辩，逐步整理参赛材料。',
+        updateNote: '建议先完成一个可演示的 ESP32 作品，再进入这条学习线。',
         lessons: contestLessons,
     },
     foundation: {
         title: '初阶科创', shortTitle: '初阶科创',
         path: '/innovation-foundation', assetDirectory: 'innovation-foundation',
         description: '从点亮小灯开始，动手探索电路、导电材料、电与磁，逐步完成自己的小型发电站。',
-        updateNote: '15 节科创探究课，按第 1–15 课顺序学习。',
+        updateNote: '按课次顺序完成实验，观察并记录电路变化。',
         lessons: foundationLessons,
     },
 };
+
+export const scienceLessonLabel = (lesson) => lesson.label || `第 ${lesson.id} 课`;
 
 export function innovationLessonUrl(lesson, courseId = 'advanced') {
     const course = scienceCourses[courseId];

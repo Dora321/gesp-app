@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getRouteSeo, lessonRouteMeta, pythonRouteMeta, withSiteMeta } from '../seo/routeMeta';
+import { getRouteSeo, isSciencePath, lessonRouteMeta, pythonRouteMeta, withSiteMeta } from '../seo/routeMeta';
 
 const setMeta = (selector, attribute, value) => {
   let element = document.head.querySelector(selector);
@@ -36,7 +36,17 @@ export default function RouteSeo() {
 
   useEffect(() => {
     let cancelled = false;
-    applySeo(getRouteSeo(pathname));
+    if (isSciencePath(pathname)) {
+      import('../seo/scienceRouteMeta.js').then(({ scienceRouteMeta }) => {
+        if (cancelled) return;
+        const refined = scienceRouteMeta(pathname);
+        applySeo(refined ? withSiteMeta(refined, pathname) : getRouteSeo(pathname));
+      }).catch(() => {
+        if (!cancelled) applySeo(getRouteSeo(pathname));
+      });
+    } else {
+      applySeo(getRouteSeo(pathname));
+    }
 
     // 课名索引（96 条）只对课程页有意义，动态加载而不是压进首屏包。
     // 静态 shell 在构建期就写好了精确标题，所以爬虫拿到的一直是精修版本；

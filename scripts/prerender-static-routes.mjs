@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { absoluteUrl, getRouteSeo, lessonRouteMeta, normalizePathname, pythonRouteMeta, SITE_ORIGIN, withSiteMeta } from '../src/seo/routeMeta.js';
 import { cppLessonIndex, getCppLesson } from '../src/data/cppLessonIndex.js';
 import * as pythonCourseCatalog from '../src/data/pythonCourseCatalog.js';
+import { scienceRouteMeta } from '../src/seo/scienceRouteMeta.js';
 import { embeddedAiPages, embedAiLauncher } from './lib/embedded-ai-pages.mjs';
 
 // 课名索引在构建期没有体积代价，静态 shell 直接用精修标题，
@@ -15,8 +16,8 @@ const seoFor = (pathname) => {
     const refined = lessonRouteMeta(level, lessonId, getCppLesson(level, lessonId));
     if (refined) return withSiteMeta(refined, pathname);
   }
-  const pythonRefined = pythonRouteMeta(pathname, pythonCourseCatalog);
-  if (pythonRefined) return withSiteMeta(pythonRefined, pathname);
+  const refined = pythonRouteMeta(pathname, pythonCourseCatalog) || scienceRouteMeta(pathname);
+  if (refined) return withSiteMeta(refined, pathname);
   return getRouteSeo(pathname);
 };
 

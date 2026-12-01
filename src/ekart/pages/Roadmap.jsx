@@ -14,6 +14,6 @@ export default function Roadmap() {
       <span className="mw-lab-step">阶段 {index + 1}</span><h2>{stage.title}</h2><p><strong>开始前：</strong>{stage.prerequisite}</p><p><strong>这一阶段留下：</strong>{stage.task}</p>
       <Link className="mw-lab-action" to={stage.path}>{stage.link}<ArrowRight size={18} aria-hidden="true" /></Link>
     </li>)}</ol>
-    <Link className="mw-lab-action" to="/ekart/toolbox">下载项目记录单<ArrowRight size={18} /></Link>
+    <Link className="mw-lab-action" to="/ekart/toolbox">到工具箱查看项目记录单<ArrowRight size={18} /></Link>
   </div>;
 }
