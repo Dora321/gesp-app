@@ -14,9 +14,13 @@ import {
   XCircle
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202403 } from '../../../data/gesp/level1/2024-03-l1';
+import { paperData as paper202406 } from '../../../data/gesp/level1/2024-06-l1';
+import { paperData as paper202409 } from '../../../data/gesp/level1/2024-09-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { FactorScanner, PowerChecker } from './Lesson15Activities';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -105,7 +109,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定，避免反复试选。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -118,7 +122,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -137,7 +141,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span className="break-words">{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -153,7 +157,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -236,7 +240,7 @@ const IntroSlide = () => (
       prompt="按定义找 12 的全部因数，i 至少要试到几？"
       options={['6', '12', '144']}
       correctIndex={1}
-      explanation="n 本身也是 n 的因数，按定义写 i <= n，要试到 12。一级只要求按定义逐个试；“试到 √n 就够”的写法在二级 L2-9 再学。"
+      explanation="n 本身也是 n 的因数，按定义写 i <= n，要试到 12。"
       misconception="以为最大的因数是 n / 2，漏掉 n 本身。"
     />
 
@@ -298,31 +302,7 @@ else cout << "No" << endl;`}</CodePanel>
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 10 题"
-      question={'下面 C++ 代码用于判断键盘输入的整数是否为质数。质数是只能被 1 和它本身整除的数。在横线处应填入代码是（ ）。\nint N;\ncin >> N;\nint cnt = 0; // 记录N被整除的次数\nfor(int i=1; i<N+1; i++)\n    if(________________)\n        cnt += 1;\nif(cnt == 2)\n    cout << N << "是质数";\nelse\n    cout << N << "不是质数";'}
-      mono
-      options={[
-        { id: 'A', text: 'N % i' },
-        { id: 'B', text: 'N % i == 0', isCorrect: true },
-        { id: 'C', text: 'N / i == 0' },
-        { id: 'D', text: 'N / i' },
-      ]}
-      explanation="要数的是能整除 N 的 i，条件是 N % i == 0。A 正好相反（不能整除时为真）。C、D 用的是整数除法：i <= N 时 N / i 至少是 1，C 一次也不计数，D 每个 i 都计数。i < N+1 就是 i <= N。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 12 月一级第 9 题）"
-      question={'下面 C++ 代码用于判断一个数是否为质数（素数），在横线处应填入代码是（　）。\ncin >> N;\ncnt = 0;\nfor (int i = 1; i < N + 1; i++)\n    if (N % i == 0)\n        ________;\nif (cnt == 2)\n    cout << N << "是质数。";\nelse\n    cout << N << "不是质数。";'}
-      mono
-      options={[
-        { id: 'A', text: 'cnt = 1' },
-        { id: 'B', text: 'cnt = 2' },
-        { id: 'C', text: 'cnt =+ 1' },
-        { id: 'D', text: 'cnt += 1', isCorrect: true },
-      ]}
-      explanation="每找到一个因数，计数器加 1，写 cnt += 1。A、B 是赋值；C 的 =+ 1 其实是 cnt = +1，也只是赋值成 1（编译器会警告“可能想写 +=”）。只有 D 能把因数个数数出来。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202403, 10)} />
   </div>
 );
 
@@ -346,24 +326,11 @@ if (flag) cout << "Yes" << endl;
 else cout << "No" << endl;`}</CodePanel>
       </div>
       <div className="min-w-0 space-y-3">
-        <p className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">只在 2～n−1 中找因数：找到一个就说明不是质数，flag = false 并 break，剩下的不必再试（第 12 课“找到就停”）。</p>
+        <p className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">从 2 逐个试到 n−1，跳过每个 n 都能被其整除的 1 和 n。找到一个因数就将 flag 设为 false，再用 break 结束试除。</p>
         <p className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">n &lt; 2（0、1、负数）不进 if，flag 保持 false，直接判为不是质数。</p>
-        <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">n = 2 时循环条件 2 &lt; 2 一开始就为假，循环体一次也不执行；flag 保持 true，2 是质数。这正是下面这道真题考的点。</p>
+        <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">手推 n = 2 时，先检查第一轮的条件 2 &lt; 2，再看 flag 最后是什么值。</p>
       </div>
     </div>
-
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 10 题"
-      question={'下面 C++ 代码用于判断 N 是否为质数（只能被 1 和它本身整除的正整数）。程序执行后，下面有关描述正确的是（ ）。\nint N;\ncout << "请输入整数：";\ncin >> N;\nbool Flag = false;\nif (N >= 2){\n    Flag = true;\n    for (int i=2; i < N; i++)\n        if (N % i == 0){\n            Flag = false;\n            break;\n        }\n}\nif(Flag)\n    cout << "是质数";\nelse\n    cout << "不是质数";'}
-      mono
-      options={[
-        { id: 'A', text: '如果输入负整数，可能输出“是质数”' },
-        { id: 'B', text: '如果输入 2，将输出“不是质数”，因为此时循环不起作用' },
-        { id: 'C', text: '如果输入 2，将输出“是质数”，即便此时循环体没有被执行', isCorrect: true },
-        { id: 'D', text: '如果将 if (N >= 2) 改为 if (N > 2) 将能正确判断 N 是否质数' },
-      ]}
-      explanation="负整数不满足 N >= 2，Flag 保持 false，只会输出“不是质数”（A 错）。输入 2 时 Flag 先被设为 true，循环 2 < 2 为假、一次不执行，Flag 不变，输出“是质数”（C 对，B 错）。改成 N > 2 后，2 进不了 if，会被误判为不是质数（D 错）。"
-    />
 
     <PredictCheck
       className="w-full"
@@ -373,6 +340,8 @@ else cout << "No" << endl;`}</CodePanel>
       explanation="i = 2：9 % 2 = 1，继续；i = 3：9 % 3 == 0，flag = false，break。循环体执行 2 次就结束了，4～8 不再试。"
       misconception="忘了 break，以为一定要试完 2～n−1。"
     />
+
+    <QuizCard {...lessonExamQuestion(paper202406, 10)} />
   </div>
 );
 
@@ -395,24 +364,13 @@ cout << found << endl;`}</CodePanel>
       <div className="min-w-0">
         <p className="mb-2 text-sm font-bold text-slate-600">输出</p>
         <OutputPanel>{'1'}</OutputPanel>
-        <p className="mt-2 text-sm text-slate-700">i = 7 时 7 × 7 == 49，found = true，break；bool 用 cout 输出是 1（第 4 课）。i * i 已经大于 n 时，后面的 i 只会更大，不可能再相等，所以条件写 i * i &lt;= n 就能提前停。立方数同理：x * x * x &lt;= n。</p>
+        <p className="mt-2 text-sm text-slate-700">i = 7 时 7 × 7 == 49，found = true，break。用 cout 输出 true 得到 1。按从小到大的顺序试乘积，只要 i * i &lt;= n 就继续检查。乘积一旦大于 n，之后只会更大。检验正整数是不是立方数时，x * x * x &lt;= n 也是同一个道理。</p>
       </div>
     </div>
 
     <PowerChecker />
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 12 题"
-      question={'如果一个整数 N 能够表示为 X*X 的形式，那么它就是一个完全平方数，下面 C++ 代码用于完成判断 N 是否为一个完全平方数，在横线处应填入的代码是（ ）。\nint N;\ncin >> N;\nfor(int i = 0; i <= N; i++)\n    if(___________________)\n        cout << N << "是一个完全平方数\\n";'}
-      mono
-      options={[
-        { id: 'A', text: 'i == N*N' },
-        { id: 'B', text: 'i*10 == N' },
-        { id: 'C', text: 'i+i == N' },
-        { id: 'D', text: 'i*i == N', isCorrect: true },
-      ]}
-      explanation="完全平方数的定义是存在整数 i 使 i × i 等于 N，条件写 i*i == N。A 是“i 等于 N 的平方”，B、C 是 10 倍和 2 倍。这段代码一直试到 N、也没有 break，结果正确但做了很多无用的检验；例 3 的写法更快。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202406, 12)} />
   </div>
 );
 
@@ -433,18 +391,7 @@ const DivisionTrapSlide = () => (
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 15 题"
-      question={'如果一个正整数 N 能够表示成 X * (X + 1) 的形式，就称它是一个“兄弟数”。用来判断 N 是否为兄弟数，在 if() 中可选的表达式有几个？\ni) N == i * (i + 1)\nii) N == i * (i - 1)\niii) N / (i + 1) == i\niv) N / (i - 1) == i'}
-      mono
-      options={[
-        { id: 'A', text: '1' },
-        { id: 'B', text: '2', isCorrect: true },
-        { id: 'C', text: '3' },
-        { id: 'D', text: '4' },
-      ]}
-      explanation="i) 就是定义。ii) 的 i * (i − 1) 就是 X = i − 1 时的 X * (X + 1)，逐个枚举 i 时同样能找到，也可用。iii) 用整数除法：N = 7、i = 2 时 7 / 3 = 2 == i 成立，但 7 不是兄弟数（2 × 3 = 6）；iv) 同样会误判，i = 1 时还会除以 0。可用的是 i) 和 ii)，共 2 个（已用 g++ 对 N = 6、7、8 运行核对）。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202409, 15)} />
   </div>
 );
 
@@ -455,45 +402,6 @@ const FactorFilterSlide = () => (
       <strong className="mb-2 block text-base text-blue-900">在“是因数”上再加条件，或者换个方向输出</strong>
       “奇因数”就是“是因数 并且 是奇数”，两个条件用 {'&&'} 连接（第 7 课）。题目要求从小到大输出，i 从 1 往上；要求从大到小，i 从 n 往下。
     </div>
-
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 14 题"
-      question={'如果正整数N的所有奇因数（即能平整除N的奇数）的和是27的倍数，则称N为27的神秘数。下面的C++代码用于判断输入的N是否为27的神秘数。L2横线处应填入的代码是（ ）。\nint i, N, cnt = 0;\ncin >> N;\nfor (i=1; i <= N; i++) {\n if (____________) // L2\n cnt += i;\n}\nif (cnt % 27 == 0) cout << \'Y\';\nelse cout << \'N\';'}
-      mono
-      options={[
-        { id: 'A', text: '(N % i == 0) || (i % 2 == 0)' },
-        { id: 'B', text: '(N % i == 0) || (i % 2 != 0)' },
-        { id: 'C', text: '(N % i == 0) && (i % 2 != 0)', isCorrect: true },
-        { id: 'D', text: '(N % i == 0) && (i % 2 == 0)' },
-      ]}
-      explanation="要累加的 i 必须同时是 N 的因数（N % i == 0）和奇数（i % 2 != 0），用 &&。A、B 用 || 会把不是因数的数也加进去；D 加的是偶因数。注意这里的 cnt 是累加器，名字叫 cnt 但做的是 += i。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 13 题）"
-      question={'下面C++代码用于求正整数的所有因数。在横线处应填写（ ）。\nint n; cin >> n;\nfor (______) {\n if (n % i == 0) cout << i << endl;\n}'}
-      mono
-      options={[
-        { id: 'A', text: 'int i = 1; i < n; i+1' },
-        { id: 'B', text: 'int i = 1; i < n+1; i+1' },
-        { id: 'C', text: 'int i = 1; i < n; i = i+1' },
-        { id: 'D', text: 'int i = 1; i <= n; i = i+1', isCorrect: true },
-      ]}
-      explanation="A、B 的更新段写成 i+1，只算出一个值，并没有改变 i，i 永远是 1，死循环。C 的条件 i < n 漏掉了 n 本身。D 从 1 试到 n（含 n），每轮 i 加 1。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 6 月一级第 12 题）"
-      question={'下面的 C++ 代码用于求 N 的所有因数（即能将 N 整除的数），如输入 12 则将输出 12,6,4,3,2,1。横线处应填入（　）。\nint i, N;\ncin >> N;\ni = N;\nwhile (_______){\n    if (N % i == 0)\n        printf("%d,", i);\n    i -= 1;\n}\nprintf("1");'}
-      mono
-      options={[
-        { id: 'A', text: 'i -= 1' },
-        { id: 'B', text: 'i == 1' },
-        { id: 'C', text: 'i > 1', isCorrect: true },
-        { id: 'D', text: 'i >= 1' },
-      ]}
-      explanation="循环外还有一句 printf 单独输出 1，所以循环只处理 N 到 2，条件是 i > 1。写成 i >= 1 会把 1 输出两次（12,6,4,3,2,1,1）；B 的 i == 1 第一次就为假，只输出 1。这是从大到小输出因数的写法。"
-    />
   </div>
 );
 
@@ -633,8 +541,8 @@ int main() {
     tag: '提高题 15-B',
     title: '质数判断',
     statement: '输入正整数 n（1 ≤ n ≤ 1000）。是质数输出 Yes，否则输出 No。要求按定义统计因数个数。',
-    samples: [['7', 'Yes'], ['1', 'No']],
-    hint: '在 15-A 的基础上判断 cnt == 2。另测 2（Yes）和 9（No）。',
+    samples: [['7', 'Yes'], ['1', 'No'], ['2', 'Yes'], ['9', 'No']],
+    hint: '像 15-A 一样，把 i 从 1 试到 n。因数个数 cnt 恰好是 2 时输出 Yes。',
     code: `#include <iostream>
 using namespace std;
 
@@ -721,7 +629,7 @@ const SummarySlide = () => (
       </div>
 
       <p className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-950">
-        下一课：一级综合复盘。一级编程题的两种主型——“读 n 个数统计”和“按定义检验”——到此齐了；下一课用 2026 年 3 月整卷测评，按错因回到对应的课复习。二级 L2-9 会在本课基础上学“试到 √n 就够”。
+        下一课用 2026 年 3 月整卷测评，按错因回到对应的课复习。二级第 9 课会用因数成对出现的性质，把质数试除的上界缩到平方根。
       </p>
     </div>
   </div>

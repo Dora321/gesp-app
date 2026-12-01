@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   HelpCircle,
   Layers,
+  Lightbulb,
   ListOrdered,
   Replace,
   Table,
@@ -12,12 +13,18 @@ import {
   Users,
   AlertTriangle,
   Terminal,
+  Trophy,
   XCircle
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202403 } from '../../../data/gesp/level1/2024-03-l1';
+import { paperData as paper202406 } from '../../../data/gesp/level1/2024-06-l1';
+import { paperData as paper202412 } from '../../../data/gesp/level1/2024-12-l1';
+import { paperData as paper202512 } from '../../../data/gesp/level1/2025-12-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { ReviewMapTable, ReviewRouter } from './Lesson16Activities';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -93,6 +100,63 @@ const Button = ({ onClick, children, variant = 'primary', disabled = false, clas
     >
       {children}
     </button>
+  );
+};
+
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation }) => {
+  const [selected, setSelected] = useState(null);
+  const correctOption = options.find((opt) => opt.isCorrect);
+
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md transition-shadow hover:shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-6 py-3">
+        <span className="flex items-center gap-1 text-xs font-bold tracking-wider text-slate-600">
+          <Trophy size={14} className="text-yellow-500" /> {badge}
+        </span>
+        <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
+      </div>
+      <div className="p-6">
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
+        <div className="grid grid-cols-1 gap-3">
+          {options.map((opt) => {
+            const isChosen = selected?.id === opt.id;
+            const stateClass = selected === null
+              ? 'border-slate-200 hover:border-blue-400 hover:bg-blue-50'
+              : isChosen
+                ? (opt.isCorrect ? 'border-green-500 bg-green-50 ring-2 ring-green-200 ring-offset-1' : 'border-red-500 bg-red-50 ring-2 ring-red-200 ring-offset-1')
+                : (opt.isCorrect ? 'border-green-500 bg-green-50' : 'border-slate-100 opacity-50');
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={isChosen}
+                onClick={() => setSelected(opt)}
+                disabled={selected !== null}
+                className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
+              >
+                <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
+                <span className="break-words">{opt.text}</span>
+                {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
+                {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
+              </button>
+            );
+          })}
+        </div>
+
+        {selected && (
+          <div role="status" className="mt-6 space-y-3">
+            <div className={`flex items-start gap-3 rounded-xl p-4 ${selected.isCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+              {selected.isCorrect ? <CheckCircle2 className="mt-0.5 shrink-0" /> : <XCircle className="mt-0.5 shrink-0" />}
+              <p className="text-lg font-bold">{selected.isCorrect ? '回答正确' : `回答错误，正确答案是 ${correctOption?.id}`}</p>
+            </div>
+            <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
+              <Lightbulb size={16} className="mt-0.5 shrink-0 text-blue-600" />
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 
@@ -283,6 +347,9 @@ const ErrorTypesSlide = () => (
       <strong className="mb-2 block text-base text-blue-900">错题本的一行怎么写</strong>
       题号 → 错因类别 → 一句话说明错在哪 → 回到第几课哪一节 → 重做的同类题结果。只写“粗心”不算复盘。
     </div>
+
+    <QuizCard {...lessonExamQuestion(paper202512, 9)} />
+    <QuizCard {...lessonExamQuestion(paper202512, 14)} />
   </div>
 );
 
@@ -318,6 +385,8 @@ const QuickReviewSlide = () => (
       explanation="编译器把源程序翻译成可执行程序。调试是找错和改错，输入是程序运行时读数据。"
       misconception="把“运行”和“编译”混为一谈。保存—编译—运行是三步（第 1 课）。"
     />
+    <QuizCard {...lessonExamQuestion(paper202403, 13)} />
+
     <PredictCheck
       className="w-full"
       title="速查 2：表达式求值"
@@ -327,6 +396,9 @@ const QuickReviewSlide = () => (
       explanation="/ 和 * 同级，从左到右：7 / 2 = 3，3 * 2 = 6；7 % 2 = 1；6 + 1 = 7。两个 int 运算结果还是 int，不会出现 7.0。这正是“被除数 = 除数 × 商 + 余数”。"
       misconception="把 7 / 2 算成 3.5。int 除以 int 是整数除法。"
     />
+    <QuizCard {...lessonExamQuestion(paper202412, 4)} />
+    <QuizCard {...lessonExamQuestion(paper202406, 6)} />
+
     <PredictCheck
       className="w-full"
       title="速查 3：程序追踪"
@@ -336,6 +408,8 @@ const QuickReviewSlide = () => (
       explanation="for 后面的分号是空循环体。i 取 0、3、6、9 时条件为真，9 + 3 = 12 时 12 < 10 为假，循环结束，输出 12。"
       misconception="以为结束值是最后一次进入时的 9，或以为结束值一定等于条件里的 10。"
     />
+
+    <QuizCard {...lessonExamQuestion(paper202412, 25)} />
   </div>
 );
 

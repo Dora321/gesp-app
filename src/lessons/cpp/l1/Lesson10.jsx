@@ -13,9 +13,12 @@ import {
   Hash
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202403 } from '../../../data/gesp/level1/2024-03-l1';
+import { paperData as paper202409 } from '../../../data/gesp/level1/2024-09-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { CodeTracer, MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { LoopStepper, RangeCounter } from './Lesson10Activities';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -68,7 +71,7 @@ const sections = [
   { id: 6, title: "省略三段与自增", icon: "arrow", category: "常见写法" },
   { id: 7, title: "空循环体与循环内改 i", icon: "alert", category: "常见写法" },
   { id: 8, title: "单步调试", icon: "bug", category: "常见写法" },
-  { id: 9, title: "常见错误与真题", icon: "x", category: "真题" },
+  { id: 9, title: "常见错误", icon: "x", category: "真题" },
   { id: 10, title: "上机：每天多读一页 / 区间个数与和", icon: "terminal", category: "真题" },
   { id: 11, title: "小结与课后任务", icon: "book", category: "小结与检查" },
   { id: 12, title: "离开前检查", icon: "check", category: "小结与检查" }
@@ -104,7 +107,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定，避免反复试选。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -117,7 +120,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -136,7 +139,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span className="break-words">{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -152,7 +155,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -160,11 +163,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 1. 问题导入 ---
 const IntroSlide = () => (
@@ -356,42 +354,7 @@ const CountExamSlide = () => (
       <p className="mt-1 text-slate-500">四道题都只考次数和结束值。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 7 题"
-      question={'下面 C++ 代码第 2 行，总共被执行次数是（ ）。\nfor(int i=-10; i<10; i++)\n    cout << i << " ";'}
-      mono
-      options={[
-        { id: 'A', text: '10' },
-        { id: 'B', text: '19' },
-        { id: 'C', text: '20', isCorrect: true },
-        { id: 'D', text: '21' },
-      ]}
-      explanation="i 从 -10 取到 9。条件是 i < 10，用 b − a：10 − (−10) = 20。也可以分段数：-10～-1 有 10 个，0～9 有 10 个，共 20 次。"
-    />
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级判断题第 6 题"
-      question={'下面 C++ 代码执行后，最后一次输出是 10。\nfor (int i = 1; i < 10; i += 3)\n cout << i << endl;'}
-      options={judgeOptions(false)}
-      explanation="输出的是循环体里的 i：1、4、7。i 变成 10 时 10 < 10 为假，循环已经结束，10 不会被输出。说法错误。“结束后 i 是 10”和“最后一次输出 10”是两回事。"
-    />
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 9 题"
-      question={"下面C++代码执行后其输出是 ( )。\nint i, tnt = 0;\nfor (i = 0; i < 100; i++)\n tnt += 1;\ncout << tnt << ' ' << i;"}
-      mono
-      options={[
-        { id: 'A', text: '99 99' },
-        { id: 'B', text: '100 99' },
-        { id: 'C', text: '99 100' },
-        { id: 'D', text: '100 100', isCorrect: true },
-      ]}
-      explanation="i 取 0～99，共 100 次，tnt = 100；i 在循环外声明，结束时停在第一个让 i < 100 为假的值 100。输出 100 100。"
-    />
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级判断题第 5 题"
-      question={'下面C++代码执行后将输出 99，因为 i < 100 不包括 100，而是到 99。\nint cnt = 0;\nfor (int i = 0; i < 100; i++)\n cnt++;\ncout << cnt;'}
-      options={judgeOptions(false)}
-      explanation="i 确实只到 99，但 i 从 0 开始，0～99 共 100 个值，cnt 是 100。说法错误。数次数要同时看起点和终点。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202403, 7)} />
   </div>
 );
 
@@ -434,31 +397,7 @@ i = 4：s = 10，total = 20
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 8 题"
-      question={'下面 C++ 代码执行后输出是（ ）。\nint Sum = 0;\nfor (int i = 0; i < 10; i++)\n Sum += i;\ncout << Sum;'}
-      mono
-      options={[
-        { id: 'A', text: '55' },
-        { id: 'B', text: '45', isCorrect: true },
-        { id: 'C', text: '10' },
-        { id: 'D', text: '9' },
-      ]}
-      explanation="累加的是 i 本身：0 + 1 + … + 9 = 45。i 不会取到 10，所以不是 55。同卷第 9 题把 Sum += i 换成 N += 1，那是计数，结果是 10。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 6 月一级第 15 题）"
-      question={'未初始化 sum 变量的输出：\nint sum;\nfor (int i = 1; i <= 10; i++) sum += i;\ncout << sum << endl;'}
-      mono
-      options={[
-        { id: 'A', text: '55' },
-        { id: 'B', text: '0' },
-        { id: 'C', text: '45' },
-        { id: 'D', text: '无法确定', isCorrect: true },
-      ]}
-      explanation="sum 定义时没有赋初值，它原来是什么值无法确定，加上 55 之后仍然无法确定。累加器、计数器在循环前一定先清 0。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202409, 8)} />
   </div>
 );
 
@@ -481,30 +420,7 @@ for ( ; i < 3; ) {
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 9 题"
-      question={'下面 C++ 代码执行后输出是（ ）。\nint Sum = 0, i = 0;\nfor ( ; i < 10; )\n    Sum += i++;\ncout << i << " " << Sum;'}
-      mono
-      options={[
-        { id: 'A', text: '9 45' },
-        { id: 'B', text: '10 55' },
-        { id: 'C', text: '10 45', isCorrect: true },
-        { id: 'D', text: '11 55' },
-      ]}
-      explanation="Sum += i++ 先用 i 的旧值累加，再让 i 加 1（第 5 课）。所以加进去的是 0、1、…、9，Sum = 45；i 加到 10 时 10 < 10 为假，循环结束。输出 10 45。"
-    />
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 12 题"
-      question={'执行下面 C++ 代码后得到的输出是（ ）。\nint count = 0, i, s;\nfor (i = 0, s = 0; i < 20; i++, count++)\n s += i++;\ncout << s << " " << count;'}
-      mono
-      options={[
-        { id: 'A', text: '190 20' },
-        { id: 'B', text: '95 10' },
-        { id: 'C', text: '90 19' },
-        { id: 'D', text: '90 10', isCorrect: true },
-      ]}
-      explanation="每轮 i 加 2：循环体里 i++ 一次，更新段 i++ 再一次。所以累加的是 0、2、4、…、18，共 10 轮，s = 90；count 每轮加 1，是 10。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202409, 12)} />
   </div>
 );
 
@@ -526,32 +442,9 @@ cout << total << endl;`}</CodePanel>
       </div>
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 12 月一级第 6 题）"
-      question={'下面C++代码执行后的输出是（　）。\ncnt = 0;\nfor(int i = 1; i < 10; i++){\n    cnt += 1;\n    i += 2;\n}\ncout << cnt;'}
-      mono
-      options={[
-        { id: 'A', text: '10' },
-        { id: 'B', text: '9' },
-        { id: 'C', text: '3', isCorrect: true },
-        { id: 'D', text: '1' },
-      ]}
-      explanation="循环体里 i += 2，更新段再 i++，每轮 i 共加 3。i 取 1、4、7，共 3 轮，cnt = 3。在循环体里改循环变量会改变次数。"
-    />
-
-    <QuizCard
-      badge="提高"
-      source="2025 年 12 月 GESP C++ 一级判断题第 4 题"
-      question={'下面C++代码中的 i > -10; i-- 改为 i < 10; i++ 执行结果相同。\nint tnt = 0;\nfor (int i = 0; i > -10; i--){\n if (i < 0)\n i = -i;\n tnt += i;\n}\ncout << tnt;'}
-      mono
-      options={judgeOptions(false)}
-      explanation="原代码：i = 0 时累加 0，i-- 变成 -1；判断 -1 > -10 为真，循环体把 i 改成 1，累加 1，i-- 又回到 0……i 在 0 和 1 之间来回，永远不会小于等于 -10，是死循环。改成 i < 10; i++ 后 i 从 0 到 9，输出 45。结果不同，说法错误。"
-    />
-
     <div className="w-full rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950 shadow-sm">
       <strong className="mb-2 block text-base text-amber-900">for 也可能是死循环</strong>
-      条件永远为真（如上题），或省略了更新段又没有在循环体里更新，for 一样停不下来。写完循环先问：每轮之后，i 离“条件变假”是不是更近了一步？
+      条件永远为真，或省略了更新段又没有在循环体里更新，for 一样停不下来。写完循环先问：每轮之后，i 离“条件变假”是不是更近了一步？
     </div>
   </div>
 );
@@ -576,34 +469,11 @@ const DebugSlide = () => (
       <p className="mt-4 rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm text-slate-700">对循环最有用的做法：在循环体第一行设断点，每停一次记下 i 和累加器的值。也可以临时加一句 cout 输出中间结果，核对完再删掉。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 2 题"
-      question="C++ 程序执行出现错误时，不太常见的调试手段是（ ）。"
-      options={[
-        { id: 'A', text: '阅读源代码' },
-        { id: 'B', text: '单步调试' },
-        { id: 'C', text: '输出执行中间结果' },
-        { id: 'D', text: '跟踪汇编代码', isCorrect: true },
-      ]}
-      explanation="阅读源代码、单步调试、输出中间结果都是写 C++ 时常用的调试手段。跟踪汇编代码要读机器层面的指令，一般写程序时很少用到。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 6 月一级第 2 题）"
-      question={'关于计算机编程环境及断点调试，下列说法是错误的是( )。\n1 int N = 0; // L1\n2 cin >> N; // L2\n3 if (N < 9)\n4 printf("N不能大于等于9"); // L4'}
-      mono
-      options={[
-        { id: 'A', text: '断点不可以设置在L1标记的代码行', isCorrect: true },
-        { id: 'B', text: '执行暂停在L2标记的代码行时，可以检测N的值' },
-        { id: 'C', text: '执行暂停在L3标记的代码行时，可以修改局部变量N' },
-        { id: 'D', text: '执行有可能暂停在L4标记的代码行' },
-      ]}
-      explanation="定义并初始化变量的语句也是可执行的语句，断点可以设在 L1，A 的说法错误。暂停时可以查看、修改变量；输入小于 9 时程序会执行到 L4，所以也可能停在 L4。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202409, 2)} />
   </div>
 );
 
-// --- 9. 常见错误与真题 ---
+// --- 9. 常见错误 ---
 const mistakeCards = [
   { title: '把最后一次进入当成结束值', code: 'for (i = 1; i < 10; i++)', detail: '最后一次进入时 i = 9，结束后 i = 10。结束值是第一个让条件变假的值。' },
   { title: '累加器没有清 0', code: 'int sum; … sum += i;', detail: '未初始化的变量值无法确定，结果也无法确定。' },
@@ -628,51 +498,6 @@ const MistakesSlide = () => (
         ))}
       </div>
     </div>
-
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 10 题"
-      question={'有关下面C++代码的发展，错误的是 ( )\nint tnt = 0;\nfor (int i = 1; i < 10; i += 2) // L1\n tnt += i; // L2\ncout << tnt;'}
-      mono
-      options={[
-        { id: 'A', text: 'L1 的 i < 10 改为 i < 11 结果相同。' },
-        { id: 'B', text: 'L1 的 i = 1 改为 i = 0 结果相同。', isCorrect: true },
-        { id: 'C', text: 'tnt += i 与 tnt = tnt+i 结果相同。' },
-        { id: 'D', text: 'tnt += i 与 tnt = i+tnt 结果相同。' },
-      ]}
-      explanation="原代码 i 取 1、3、5、7、9，tnt = 25。改成 i < 11 时 i 仍取这 5 个值（11 不满足），结果相同；改成 i = 0 后 i 取 0、2、4、6、8，tnt = 20，结果不同，B 错误。C、D 是复合赋值的等价写法。"
-    />
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级判断题第 10 题"
-      question="任何一个 for 循环都可以转化为等价的 while 循环。（ ）"
-      options={judgeOptions(true)}
-      explanation="把 for 的初始化写在 while 前面，条件写进 while 的括号，更新写在循环体末尾，就得到等价的 while 循环。第 11 课会具体改写。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 3 月一级第 13 题）"
-      question={'下面C++代码执行后输出是（ ）。\nint tnt = 0;\nfor (int i = -1000; i < 1000; i++)\n tnt += i;\ncout << tnt << endl;'}
-      mono
-      options={[
-        { id: 'A', text: '-1000', isCorrect: true },
-        { id: 'B', text: '0' },
-        { id: 'C', text: '999' },
-        { id: 'D', text: '1000' },
-      ]}
-      explanation="i 从 -1000 到 999。-999 和 999、-998 和 998……两两抵消为 0，0 本身也是 0，只剩下 -1000 没有配对，结果是 -1000。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 9 月一级第 8 题）"
-      question={'下面C++代码执行后的输出是（ ）。\nint n = 0;\nfor (int i = 0; i < 100; i++)\n    n += i % 2;\ncout << n;'}
-      mono
-      options={[
-        { id: 'A', text: '5050' },
-        { id: 'B', text: '4950' },
-        { id: 'C', text: '50', isCorrect: true },
-        { id: 'D', text: '49' },
-      ]}
-      explanation="i % 2 在 i 为奇数时是 1，偶数时是 0。0～99 中有 50 个奇数，n 累加 50 个 1，结果是 50。累加一个“是或否”的值，就是在计数。"
-    />
   </div>
 );
 

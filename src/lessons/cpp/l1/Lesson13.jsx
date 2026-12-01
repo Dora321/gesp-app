@@ -15,9 +15,12 @@ import {
   XCircle
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202409 } from '../../../data/gesp/level1/2024-09-l1';
+import { paperData as paper202512 } from '../../../data/gesp/level1/2025-12-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { CodeTracer, MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { DigitReplaceLab, DigitSplitLab } from './Lesson13Activities';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -71,7 +74,7 @@ const sections = [
   { id: 6, title: "按位重建：替换数字", icon: "replace", category: "常见写法" },
   { id: 7, title: "逐位判断：找到就停", icon: "search", category: "常见写法" },
   { id: 8, title: "固定位数：直接拆", icon: "grid", category: "真题" },
-  { id: 9, title: "常见错误与真题", icon: "x", category: "真题" },
+  { id: 9, title: "常见错误", icon: "x", category: "真题" },
   { id: 10, title: "上机：数字能量 / 数字反转", icon: "terminal", category: "真题" },
   { id: 11, title: "小结与课后任务", icon: "book", category: "小结与检查" },
   { id: 12, title: "离开前检查", icon: "check", category: "小结与检查" }
@@ -107,7 +110,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定，避免反复试选。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -120,7 +123,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -139,7 +142,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span className="break-words">{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -155,7 +158,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -163,11 +166,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 1. 问题导入 ---
 const IntroSlide = () => (
@@ -355,24 +353,7 @@ const BackupExamSlide = () => (
       <p className="mt-1 text-slate-500">两道题都在考：数位循环改掉了 n，结束条件写错会停在哪。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 13 题"
-      question={'下面 C++ 代码拟用于计算整数 N 的位数，比如对 123 则输出 123是3位整数，但代码中可能存在 bug。下列描述正确的是（ ）。\nint N, N0, rc = 0;\ncout << "请输入整数:";\ncin >> N;\nN0 = N;\nwhile (N) {\n rc++;\n N /= 10;\n}\nprintf("%d是%d位整数\\n", N, rc); // L11'}
-      mono
-      options={[
-        { id: 'A', text: '变量 N0 占用额外空间，可以去掉' },
-        { id: 'B', text: '代码对所有整数都能计算出正确位数' },
-        { id: 'C', text: 'L11 标记的代码行简单修改后可以对正整数给出正确输出', isCorrect: true },
-        { id: 'D', text: 'L11 标记的代码行的输出格式有误' },
-      ]}
-      explanation="循环结束时 N 已经变成 0，L11 输出的是 0 而不是原数；把 L11 的 N 改成 N0，正整数就能正确输出，C 正确。N0 正是备份，不能去掉（A 错）。输入 0 时 while (N) 一次也不执行，rc = 0，输出“0是0位整数”，不是所有整数都对（B 错）。格式串本身没有问题（D 错）。"
-    />
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级判断题第 6 题"
-      question={'下面C++代码执行后，其输出为 N % 10。\nint N;\ncin >> N;\nwhile (N > 10)\n N /= 10;\ncout << N;'}
-      options={judgeOptions(false)}
-      explanation="N % 10 是个位，这段代码却在不断去掉个位，留下的是最高位：输入 123 输出 1，不是 3。条件 while (N > 10) 还有边界问题：输入 10 或 100 时停在 10，输出两位数 10；想留下一位数要写 N >= 10。说法错误。（本卷判断题的站内答案待核，这里按运行结果判断，已用 g++ 运行核对。）"
-    />
+    <QuizCard {...lessonExamQuestion(paper202409, 13)} />
   </div>
 );
 
@@ -409,19 +390,7 @@ n = 1   ：r = 2 * 10 + 1 = 21
       misconception="以为 r 一次就得到最终结果。r 是一轮一轮接出来的，每轮只多一位。"
     />
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 9 月一级第 11 题）"
-      question={'下面的C++代码用于求N的镜面数（N的个位到最高位的各位数字依次反过来出现在数字中，但高位0将被忽略，不输出），如输入1234，则将输出 4321 ，又如输入120，则将输出 21 ，错误的选项是（ ）。\ncout << "请输入个位数不为0的正整数：";\ncin >> N;\nrst = 0; // 保存逆序结果\nwhile (______________){\n    rst = rst * 10 + N % 10;\n    N = N / 10;\n}\ncout << rst << endl;'}
-      mono
-      options={[
-        { id: 'A', text: 'N != 0' },
-        { id: 'B', text: 'not (N == 0)' },
-        { id: 'C', text: 'N = 0', isCorrect: true },
-        { id: 'D', text: 'N > 0' },
-      ]}
-      explanation="A、B、D 在 N 为正整数时都表示“还有数位没取完”（not 是 ! 的另一种写法）。C 是赋值不是比较：N = 0 把 N 改成 0，整个表达式的值是 0，为假，循环一次也不执行，输出 0。所以错误的是 C。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202512, 21)} />
   </div>
 );
 
@@ -468,19 +437,6 @@ const CheckDigitSlide = () => (
       用标志变量记结果：先设为假；循环里取出个位判断，满足就把标志设为真并 break（第 12 课），剩下的位不必再看。
     </div>
 
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 13 题"
-      question={'如果一个正整数能被3整除，或者其某一位能被3整除，则称之为"漂亮数"。下面的C++代码用于判断正整数 N 是否为漂亮数。L1行的横线处应该填入的代码是（ ）。\nint N, Flag;\ncin >> N;\nFlag = 0;\nif (N % 3 == 0)\n Flag = 1;\nelse\n while (N != 0) {\n if (____________){ // L1\n Flag = 1;\n break;\n }\n N /= 10;\n }\ncout << (Flag? "漂亮数" : "非漂亮数");'}
-      mono
-      options={[
-        { id: 'A', text: 'N % 10 == 0' },
-        { id: 'B', text: 'N % 3 % 10 == 0' },
-        { id: 'C', text: 'N % 10 % 3' },
-        { id: 'D', text: 'N % 10 % 3 == 0', isCorrect: true },
-      ]}
-      explanation="N % 10 取出当前个位，再判断它 % 3 == 0；找到一位就置 Flag = 1 并 break。C 少了 == 0，能编译，但意思正好相反（这一位不能被 3 整除时为真）。A 只认出数字 0；B 先对 3 取余，看的不是数位。"
-    />
-
     <div className="grid w-full gap-4 md:grid-cols-2">
       <div className="min-w-0">
         <p className="mb-2 text-sm font-bold text-slate-600">课堂练习：逢七过（含 7 或是 7 的倍数就说“过”）</p>
@@ -510,6 +466,8 @@ else cout << n;`}</CodePanel>
       explanation="7 的倍数：7、14、21、28；含数字 7：7、17、27。7 两边都满足，只算一次。合起来是 7、14、17、21、27、28，共 6 个（已用 g++ 运行核对）。"
       misconception="把 7 数了两次，或只判断倍数、漏掉 17 和 27。"
     />
+
+    <QuizCard {...lessonExamQuestion(paper202512, 13)} />
   </div>
 );
 
@@ -524,51 +482,26 @@ const FixedDigitSlide = () => (
       </ul>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 14 题"
-      question={'下面的 C++ 代码用于求连续输入的若干正五位数的百位数之和。例如输入 32488 25731 41232 0，则输出 3个正五位数的百位数之和为13。有关描述错误的是（ ）。\nint M, Sum = 0, rc = 0;\ncout << "请输入正整数:";\ncin >> M;\nwhile (M) {\n M = (M / 100 % 10); // L6\n Sum += M;\n rc++;\n cin >> M;\n}\ncout << rc << "个正五位数的百位数之和为" << Sum;'}
-      mono
-      options={[
-        { id: 'A', text: '如果输入 23221 23453 12345 11111 0，则最后一行中 Sum 的值是 10' },
-        { id: 'B', text: '如果输入 2322 2345 1234 1111 0，程序也能运行' },
-        { id: 'C', text: '将 L6 改为 M = (M % 1000 / 100); 同样能实现题目要求' },
-        { id: 'D', text: '将 L6 改为 M = (M % 100 / 10); 同样能实现题目要求', isCorrect: true },
-      ]}
-      explanation="M / 100 % 10 取百位：32488 / 100 = 324，324 % 10 = 4。A：百位是 2、4、3、1，和为 10，正确。B：四位数也能运行，只是不符合“五位数”的题意。C：M % 1000 / 100 先留下后三位再取最高位，也是百位，正确。D：M % 100 / 10 取的是十位，错误。"
-    />
-
     <PredictCheck
       className="w-full"
-      title="根据 2025 年 12 月 GESP C++ 一级第 15 题改编"
-      prompt="i = 5116 时，执行 a = (tmp = i) / 1000; tmp -= a * 1000; bc = tmp / 10; d = tmp - bc * 10; 之后，a、bc、d 分别是多少？"
-      options={['5、11、6', '5、116、6', '5、1、16']}
+      title="课堂练习：拆出中间两位"
+      prompt="要把 5832 拆成千位、中间两位、个位，结果分别是什么？"
+      options={['5、83、2', '5、832、2', '5、8、32']}
       correctIndex={0}
-      explanation="(tmp = i) 先把 5116 赋给 tmp，这个表达式的值就是 5116，除以 1000 得千位 a = 5；tmp -= 5000 剥掉千位，tmp = 116；bc = 116 / 10 = 11 是中间两位；d = 116 − 110 = 6 是个位。5 + 6 == 11，原题要统计的正是这种“千位加个位等于中间两位”的四位数。原题问横线处填 tmp -= a * 1000;，但 tmp = i % 1000; 也能得到同样的 tmp，站内只给前者，所以这里改成预测题。"
-      misconception="把 bc 当成一位数字，或以为 tmp -= a * 1000 只减去了 a。"
+      explanation="5832 / 1000 得千位 5，5832 / 10 % 100 得中间两位 83，5832 % 10 得个位 2。"
+      misconception="只去掉千位仍有三位，中间两位还要去掉个位。"
     />
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 6 月一级第 15 题）"
-      question={'以下 C++ 代码可以找出百位、十位和个位满足特定条件的三位数，横线处应该填入的是（ ）。\nint count = 0;\nfor (int i = 100; i <= 999; i++) {\n    int a = i / 100;\n    _________________________\n    int c = i % 10;\n    if (a * a + b * b == c * c) {\n        count++;\n    }\n}'}
-      mono
-      options={[
-        { id: 'A', text: 'int b = (i / 10) / 10;' },
-        { id: 'B', text: 'int b = (i / 10) % 10;', isCorrect: true },
-        { id: 'C', text: 'int b = (i % 10) / 10;' },
-        { id: 'D', text: 'int b = (i % 10) % 10;' },
-      ]}
-      explanation="b 应该是十位：i / 10 去掉个位，再 % 10 取新的个位，345 → 34 → 4。A 得到的是百位，C 恒为 0，D 是个位。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202512, 15)} />
   </div>
 );
 
-// --- 9. 常见错误与真题 ---
+// --- 9. 常见错误 ---
 const mistakeCards = [
   { title: '循环后再用 n 输出原数', code: 'while (n) { … n /= 10; } cout << n;', detail: '循环结束 n 已经是 0。循环前先 n0 = n 备份（2024 年 9 月第 13 题）。' },
   { title: '0 的位数', code: 'cnt = 0; while (n > 0) { … }', detail: 'n = 0 时一次也不执行，cnt 为 0。0 是 1 位数，求位数要特判。' },
   { title: '反转后末尾的 0 消失', code: '1200 → 21', detail: '整数开头的 0 不会显示。题目要求逐位输出（如 0021）时要换写法。' },
-  { title: '条件写成 N > 10', code: 'while (N > 10) N /= 10;', detail: 'N 恰好是 10、100 时停在 10。要留下一位数，条件写 N >= 10（2025 年 12 月判断题第 6 题）。' },
+  { title: '条件写成 N > 10', code: 'while (N > 10) N /= 10;', detail: 'N 恰好是 10、100 时停在 10。要留下一位数，条件写 N >= 10。' },
   { title: '负数取余为负', code: '-123 % 10 的值是 -3', detail: 'C++ 的余数与被除数同号。一级题目一般给正整数，遇到负数先看数据范围。' },
 ];
 

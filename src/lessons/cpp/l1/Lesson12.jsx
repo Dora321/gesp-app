@@ -14,9 +14,13 @@ import {
   XCircle
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202406 } from '../../../data/gesp/level1/2024-06-l1';
+import { paperData as paper202409 } from '../../../data/gesp/level1/2024-09-l1';
+import { paperData as paper202512 } from '../../../data/gesp/level1/2025-12-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { BreakContinueLab, FirstMultipleLab, MixedJumpTracer, WhileOneTracer } from './Lesson12Activities';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -54,7 +58,7 @@ const lesson12MasteryItems = [
   },
   {
     label: '能手推含 break/continue 的输出。',
-    evidence: '能逐轮写出 i、两个条件的真假和累加器：混合追踪器输出 9 7；站内练习 2025 年 6 月第 13 题输出 4。',
+    evidence: '能逐轮写出 i、两个条件的真假和累加器。混合追踪器输出 9 7。',
     retryHint: '回到“continue 与 break 混合追踪”，把每一轮的 i、i % 2 == 0、i > 6 和 s 写成表格。',
   },
 ];
@@ -68,7 +72,7 @@ const sections = [
   { id: 5, title: "while (1) 与 break", icon: "stop", category: "常见写法" },
   { id: 6, title: "continue 与 break 混合追踪", icon: "layers", category: "常见写法" },
   { id: 7, title: "真题：break 与 continue", icon: "check", category: "真题" },
-  { id: 8, title: "常见错误与真题", icon: "x", category: "真题" },
+  { id: 8, title: "常见错误", icon: "x", category: "真题" },
   { id: 9, title: "上机：跳过三的倍数 / 第一个倍数", icon: "terminal", category: "真题" },
   { id: 10, title: "阶段诊断 C", icon: "check", category: "诊断" },
   { id: 11, title: "小结与课后任务", icon: "book", category: "小结与检查" },
@@ -105,7 +109,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定。retry 只在答错时显示“回到哪一课哪一节”。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false, retry, onAnswer }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation, retry, onAnswer }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -123,7 +127,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -142,7 +146,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span className="break-words">{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -158,7 +162,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
             {retry && !selected.isCorrect && (
               <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-bold leading-relaxed text-amber-900">错了回到：{retry}</p>
@@ -290,6 +294,8 @@ cout << endl;`}</CodePanel>
       explanation="i = 1、2、3 时条件为假，各输出一次；i = 4 时执行 break，循环结束，5 不再处理。输出 123。"
       misconception="把 break 当成 continue，以为只跳过 4、还会输出 5。"
     />
+
+    <QuizCard {...lessonExamQuestion(paper202406, 20)} />
   </div>
 );
 
@@ -349,19 +355,7 @@ while (i < 5) {
       misconception="以为 continue 在 while 里也会自动执行更新。自动执行更新的只有 for 括号里的第三段。"
     />
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 9 月一级第 14 题）"
-      question={'下面C++代码执行后输出是（ ）。\nnum = 0;\nwhile (num <= 5){\n    num += 1;\n    if (num == 3)\n        continue;\n    printf("%d#", num);\n}'}
-      mono
-      options={[
-        { id: 'A', text: '1#2#4#5#6#', isCorrect: true },
-        { id: 'B', text: '1#2#4#5#6' },
-        { id: 'C', text: '1#2#3#4#5#6#' },
-        { id: 'D', text: '1#2#3#4#5#6' },
-      ]}
-      explanation="num += 1 写在 continue 前面，不会死循环。num 依次变成 1～6，只有 num = 3 那一轮跳过 printf；每个数后面都跟着 #。num = 5 时判断 5 <= 5 为真，还会再加到 6 并输出 6#，所以是 1#2#4#5#6#。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202409, 10)} />
   </div>
 );
 
@@ -397,33 +391,6 @@ cout << ans << endl;`}</CodePanel>
     </div>
 
     <FirstMultipleLab />
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 9 月一级第 10 题）"
-      question={'下面C++代码执行后输出是（ ）。\nint i;\nfor(i = 1; i < 5; i++){\n    if(i % 3 == 0)\n        break;\n    printf("%d#",i);\n}\nif(i > 5) printf("END\\n");'}
-      mono
-      options={[
-        { id: 'A', text: '1#2#', isCorrect: true },
-        { id: 'B', text: '1#2#END' },
-        { id: 'C', text: '1#2' },
-        { id: 'D', text: '1#2#3#4#END' },
-      ]}
-      explanation="i = 1、2 时输出 1#2#；i = 3 时 3 % 3 == 0，执行 break，i 停在 3，不再加 1。循环后判断 3 > 5 为假，END 不输出。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 14 题）"
-      question={'下面 C++ 代码段执行后的输出是（ ）。\nint n = 10;\nwhile (n > 0) {\n    if (n % 3 == 0) break;\n    n -= 2;\n}\ncout << n;'}
-      mono
-      options={[
-        { id: 'A', text: '10' },
-        { id: 'B', text: '8' },
-        { id: 'C', text: '4' },
-        { id: 'D', text: '6', isCorrect: true },
-      ]}
-      explanation="n = 10：10 % 3 = 1，减 2 得 8；n = 8：8 % 3 = 2，减 2 得 6；n = 6：6 % 3 == 0，break，n 停在 6。这就是“从 10 往下找第一个 3 的倍数（步长 2）”。"
-    />
   </div>
 );
 
@@ -471,59 +438,6 @@ const MixedSlide = () => (
     </div>
 
     <MixedJumpTracer />
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 6 月一级第 13 题）"
-      question={'下面 C++ 代码执行后输出的是（　）。\nint Sum = 0;\nfor (int i = 0; i < 10; i++){\n    if (i % 2 == 0)\n        continue;\n    if (i % 5 == 0)\n        break;\n    Sum += i;\n}\ncout << Sum;'}
-      mono
-      options={[
-        { id: 'A', text: '55' },
-        { id: 'B', text: '15' },
-        { id: 'C', text: '9' },
-        { id: 'D', text: '4', isCorrect: true },
-      ]}
-      explanation="偶数 0、2、4 被 continue 跳过；奇数 1、3 累加，Sum = 4；i = 5 时第二个 if 成立，break，5 本身没有加进去。输出 4。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 3 月一级第 15 题）"
-      question={'下面C++代码执行后输出的是（ ）。\nint tnt = 0;\nfor (int i = 5; i < 100; i += 5){\n    if (i % 2 == 0) continue;\n    tnt += 1;\n    if (i % 3 == 0 && i % 7 == 0) break;\n}\ncout << tnt << endl;'}
-      mono
-      options={[
-        { id: 'A', text: '500' },
-        { id: 'B', text: '450' },
-        { id: 'C', text: '10', isCorrect: true },
-        { id: 'D', text: '1' },
-      ]}
-      explanation="i 取 5、10、…、95。偶数被 continue 跳过，剩下 5、15、25、…、95 共 10 个奇数，tnt 各加 1。break 要求 i 同时是 3 和 7 的倍数，而 i 又是 5 的倍数，那就得是 105 的倍数，100 以内没有，break 从未执行。输出 10。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 12 月一级第 7 题）"
-      question={'下面C++代码执行后的输出是（　）。\ncnt = 0;\nfor(int i = 1; i < 20; i++){\n    if(i%2)\n        continue;\n    else if(i%3==0 && i%5==0)\n        break;\n    cnt += i;\n}\ncout << cnt;'}
-      mono
-      options={[
-        { id: 'A', text: '90', isCorrect: true },
-        { id: 'B', text: '44' },
-        { id: 'C', text: '20' },
-        { id: 'D', text: '10' },
-      ]}
-      explanation="i % 2 为 1（奇数）时 continue。偶数里同时是 3 和 5 的倍数的最小是 30，不在 1～19 中（15 是奇数，已被跳过），break 没有机会执行。累加 2 + 4 + … + 18 = 90。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 15 题）"
-      question={'下面 C++ 代码段执行后的输出是（ ）。\nint s = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) continue;\n    s = s+i;\n}\ncout << s;'}
-      mono
-      options={[
-        { id: 'A', text: '25', isCorrect: true },
-        { id: 'B', text: '10' },
-        { id: 'C', text: '55' },
-        { id: 'D', text: '30' },
-      ]}
-      explanation="偶数被 continue 跳过，只累加奇数 1 + 3 + 5 + 7 + 9 = 25。"
-    />
   </div>
 );
 
@@ -532,55 +446,14 @@ const ExamSlide = () => (
   <div className="flex flex-col items-center justify-center h-full gap-8">
     <div className="text-center">
       <h3 className="text-2xl font-bold text-slate-800">真题：先判断跳转，再数次数</h3>
-      <p className="mt-1 text-slate-500">前两题考输出，后三题考规则。</p>
+      <p className="mt-1 text-slate-500">把循环内和循环外的两条输出语句分开追踪。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 10 题"
-      question={'下面 C++ 代码执行后输出的是（ ）。\nint N = 0;\nfor (int i = 1; i < 10; i += 2) {\n if (i % 2 == 1)\n continue;\n N += 1;\n}\ncout << N;'}
-      mono
-      options={[
-        { id: 'A', text: '5' },
-        { id: 'B', text: '4' },
-        { id: 'C', text: '2' },
-        { id: 'D', text: '0', isCorrect: true },
-      ]}
-      explanation="i 取 1、3、5、7、9，全是奇数，每一轮 i % 2 == 1 都为真，continue 跳过 N += 1。N 一次也没加，输出 0。"
-    />
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 11 题"
-      question={'下面C++代码执行后输出是 ( )。\nint i;\nfor (i = 10; i < 100; i += 10) {\n if (i % 10 == 0)\n continue;\n printf("%d#", i);\n}\nif (i >= 100)\n printf("%d END", i);'}
-      mono
-      options={[
-        { id: 'A', text: '10#20#30#40#50#60#70#80#90#100 END' },
-        { id: 'B', text: '100#100 END' },
-        { id: 'C', text: '100 END', isCorrect: true },
-        { id: 'D', text: '110 END' },
-      ]}
-      explanation="i 取 10、20、…、90，都是 10 的倍数，每一轮都 continue，printf 一次也没执行。continue 不影响更新，循环正常结束时 i = 100；100 >= 100 为真，输出 100 END。"
-    />
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级判断题第 5 题"
-      question="在 C++ 中，break 语句用于终止当前层次的循环，循环可以是 for 循环，也可以是 while 循环。（ ）"
-      options={judgeOptions(true)}
-      explanation="break 可以用在 for、while、do-while 循环里，终止它所在的那一层循环。说法正确。"
-    />
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级判断题第 6 题"
-      question="在 C++，continue 语句通常与 if 语句配合使用。（ ）"
-      options={judgeOptions(true)}
-      explanation="无条件的 continue 会让它后面的语句永远执行不到，没有意义；实际都是“满足某个条件才跳过本轮”，所以和 if 配合使用。说法正确。"
-    />
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级判断题第 6 题"
-      question="在 C++，break 语句用于提前终止当前层次循环，适用于 while 循环，但不适用于 for 循环。（ ）"
-      options={judgeOptions(false)}
-      explanation="break 对 for、while、do-while 都适用，还可以用在 switch 里。说它不适用于 for 循环是错的；例 1 第二段就是 for 里的 break。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202512, 11)} />
   </div>
 );
 
-// --- 8. 常见错误与真题 ---
+// --- 8. 常见错误 ---
 const mistakeCards = [
   { title: '以为 continue 会结束循环', code: 'if (i == 3) continue;', detail: 'continue 只跳过这一轮剩下的语句，下一轮照常进行。要结束整个循环用 break。' },
   { title: '以为 break 不能用在 for 里', code: 'for (…) { if (…) break; }', detail: 'for、while、do-while 和 switch 里都能用 break。' },
@@ -605,27 +478,6 @@ const MistakesSlide = () => (
         ))}
       </div>
     </div>
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 3 月一级判断题第 9 题）"
-      question="C++语言中continue语句可以来提前结束循环。"
-      options={judgeOptions(false)}
-      explanation="continue 只结束本轮循环剩下的部分，然后进入下一轮（for 先更新再判断，while 直接判断），并不终止整个循环。提前结束循环的是 break。说法错误。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 3 月一级第 14 题）"
-      question={'下面C++代码执行后输出的是（ ）。\nint i;\nfor (i = 1; i < 100; i += 5)\n continue;\ncout << i << endl;'}
-      mono
-      options={[
-        { id: 'A', text: '101', isCorrect: true },
-        { id: 'B', text: '100' },
-        { id: 'C', text: '99' },
-        { id: 'D', text: '96' },
-      ]}
-      explanation="循环体只有一条 continue，相当于每轮什么也不做，但更新 i += 5 照常执行。i 取 1、6、…、96，96 + 5 = 101，101 < 100 为假，循环结束，输出 101。"
-    />
   </div>
 );
 
@@ -719,61 +571,86 @@ const PracticeSlide = () => (
 const diagnosisItems = [
   {
     badge: '诊断第 1 题',
-    source: '站内题库 · 来源待核（2023 年 9 月一级第 9 题）',
-    question: '下面 C++ 代码执行后的输出是（ ）。\nint n = 7;\nif (n / 5 != 0) cout << 0;\nelse if (n / 3 != 0) cout << 1;\nelse if (n % 2 != 0) cout << 2;\nelse cout << 3;',
-    mono: true,
+    source: '课堂练习',
+    question: (
+      <>
+        <p className="mb-3">下面的代码输出什么？</p>
+        <CodePanel>{`int score = 92;
+if (score >= 90) cout << "A";
+else if (score >= 80) cout << "B";
+else cout << "C";`}</CodePanel>
+      </>
+    ),
     options: [
-      { id: 'A', text: '0', isCorrect: true },
-      { id: 'B', text: '1' },
-      { id: 'C', text: '2' },
-      { id: 'D', text: '3' },
+      { id: 'A', text: 'A', isCorrect: true },
+      { id: 'B', text: 'AB' },
+      { id: 'C', text: 'B' },
+      { id: 'D', text: 'C' },
     ],
-    explanation: '7 / 5 = 1，1 != 0 为真，第一支成立，输出 0。后面三个条件虽然也成立，但 else if 链只执行第一个成立的分支。',
-    retry: '第 9 课「if / else if / else」：从上往下，第一个成立的分支执行后，后面的 else if 都不再判断。',
+    explanation: '92 >= 90 成立，程序输出 A。第一支执行后，剩下的分支都跳过。',
+    retry: '第 9 课「if / else if / else」：从上往下检查条件，执行第一个成立的分支。',
   },
   {
     badge: '诊断第 2 题',
-    source: '2024 年 6 月 GESP C++ 一级第 13 题',
-    question: '执行下面 C++ 代码后输出的 cnt 的值是（ ）。\nint cnt=0;\nfor(int i = 0; i*i < 64; i+=2)\n    cnt++;\ncout << cnt;',
-    mono: true,
+    source: '课堂练习',
+    question: (
+      <>
+        <p className="mb-3">这条 for 循环的循环体执行几次？</p>
+        <CodePanel>{`for (int i = 13; i > 1; i -= 3)
+    cout << i << " ";`}</CodePanel>
+      </>
+    ),
     options: [
-      { id: 'A', text: '8' },
-      { id: 'B', text: '7' },
-      { id: 'C', text: '4', isCorrect: true },
-      { id: 'D', text: '1' },
+      { id: 'A', text: '3 次' },
+      { id: 'B', text: '4 次', isCorrect: true },
+      { id: 'C', text: '5 次' },
+      { id: 'D', text: '12 次' },
     ],
-    explanation: 'i 取 0、2、4、6，平方依次是 0、4、16、36，都小于 64；i = 8 时 64 < 64 为假，循环结束。共 4 次。',
-    retry: '第 10 课「执行次数与结束值」：步长不是 1、条件不是简单比较时，先列出 i 的取值再数。',
+    explanation: 'i 取 13、10、7、4 时都满足条件。到 1 时，1 > 1 为假，循环结束，一共执行 4 次。',
+    retry: '第 10 课「执行次数与结束值」：先列出 i 的取值，再逐个检查循环条件。',
   },
   {
     badge: '诊断第 3 题',
-    source: '2024 年 3 月 GESP C++ 一级判断题第 5 题',
-    question: '在 C++ 中，while 可能是死循环，而 for 循环不可能是死循环。（ ）',
+    source: '课堂练习',
+    question: (
+      <>
+        <p className="mb-3">下面的循环会在 i 变成 5 时结束。这个说法对吗？</p>
+        <CodePanel>{`for (int i = 1; i < 5; i++) {
+    cout << i << " ";
+    i--;
+}`}</CodePanel>
+      </>
+    ),
     options: judgeOptions(false),
-    explanation: 'for ( ; ; ) 省略了条件，就是一个死循环；条件永远为真，或循环体把循环变量改回去，for 一样停不下来。说法错误。',
-    retry: '第 10 课「空循环体与循环内改 i」：for 也可能是死循环。',
+    explanation: '每轮先在循环体里把 i 减到 0，再在更新段加回 1。每次判断时 i 都是 1，循环一直继续。',
+    retry: '第 10 课「空循环体与循环内改 i」：同时追踪循环体和更新段对 i 的修改。',
   },
   {
     badge: '诊断第 4 题',
-    source: '2024 年 6 月 GESP C++ 一级第 11 题',
-    question: '下面的 C++ 代码用于求 1~N 之间所有奇数之和，其中 N 为正整数，如果 N 为奇数，则求和时包括 N。有关描述错误的是（ ）。\nint N;\ncout << "请输入正整数：";\ncin >> N;\nint i = 1, Sum = 0;\nwhile (i <= N){\n    if (i % 2 == 1)\n        Sum += i;\n    i += 1;\n}\ncout << i << " " << Sum;',
-    mono: true,
+    source: '课堂练习',
+    question: (
+      <>
+        <p className="mb-3">下面的程序会输出哪组数？</p>
+        <CodePanel>{`int n = 8;
+while (n > 2) {
+    n -= 2;
+    cout << n << " ";
+}`}</CodePanel>
+      </>
+    ),
     options: [
-      { id: 'A', text: '执行代码时如果输入 10，则最后一行输出将是 11 25' },
-      { id: 'B', text: '执行代码时如果输入 5，则最后一行输出将是 6 9' },
-      { id: 'C', text: '将 i += 1 移到 if (i % 2 == 1) 前一行，同样能实现题目要求', isCorrect: true },
-      { id: 'D', text: '删除 if (i % 2 == 1)，并将 i += 1 改为 i += 2，同样可以实现题目要求' },
+      { id: 'A', text: '8 6 4' },
+      { id: 'B', text: '6 4' },
+      { id: 'C', text: '6 4 2', isCorrect: true },
+      { id: 'D', text: '8 6 4 2' },
     ],
-    explanation: '原代码输入 10 输出 11 25，输入 5 输出 6 9，A、B 正确。把 i += 1 提到判断前面，第一轮就先变成 2，奇数 1 被跳过，最后还会多处理一个 N + 1：输入 10 时 Sum 变成 3 + 5 + 7 + 9 + 11 = 35，C 错误。D 让 i 只取 1、3、5……，正确。',
-    retry: '第 11 课「常见错误与真题」：更新语句放到处理之前，第一个值被跳过，最后还多处理一个越界的值。',
+    explanation: '每轮先减 2 再输出，依次输出 6、4、2。n 等于 4 时已经通过本轮判断，所以仍会输出更新后的 2。',
+    retry: '第 11 课「常见错误与真题」：分清进入时的值和更新后的值。',
   },
   {
+    ...lessonExamQuestion(paper202512, 18),
     badge: '诊断第 5 题',
-    source: '2025 年 12 月 GESP C++ 一级判断题第 3 题',
-    question: '下面C++代码执行后输出 0。\nint i;\nfor (i = 0; i < 10; i++)\n if (i % 3 == 0)\n continue;\ncout << i;',
-    options: judgeOptions(false),
-    explanation: '循环体里只有 continue，不影响更新 i++，循环照常结束；i 是第一个让 i < 10 变假的值 10，输出 10，不是 0。说法错误。（本卷判断题的站内答案待核，这里按运行结果判断，已用 g++ 运行核对。）',
-    retry: '第 12 课「常见错误与真题」：只有 continue 的循环照常结束，i 停在第一个让条件变假的值。',
+    retry: '第 12 课「break 与 continue 的规则」：continue 后仍会执行 for 的更新段，break 则直接跳出循环。',
   },
 ];
 
@@ -786,19 +663,13 @@ const DiagnosisSlide = () => {
     <div className="flex flex-col items-center justify-center h-full gap-8">
       <div className="w-full rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-lg">
         <h3 className="text-2xl font-bold text-slate-800">阶段诊断 C：第 9～12 课</h3>
-        <p className="mt-2 text-slate-600">5 道题，覆盖 else if 链、for 执行次数、死循环、while 更新位置和 continue 后的循环变量。答错的题会告诉你回到哪一课哪一节。</p>
+        <p className="mt-2 text-slate-600">5 道题，覆盖 else if 链、for 执行次数、死循环、while 更新位置和 跳转后的循环变量。答错的题会告诉你回到哪一课哪一节。</p>
         <p role="status" className="mt-4 inline-block rounded-full bg-slate-100 px-4 py-1 text-sm font-bold text-slate-700">已作答 {answered} / {diagnosisItems.length}，答对 {correct}</p>
       </div>
       {diagnosisItems.map((item, index) => (
         <QuizCard
           key={item.badge}
-          badge={item.badge}
-          source={item.source}
-          question={item.question}
-          options={item.options}
-          explanation={item.explanation}
-          mono={item.mono}
-          retry={item.retry}
+          {...item}
           onAnswer={(isCorrect) => setResults((prev) => ({ ...prev, [index]: isCorrect }))}
         />
       ))}
@@ -821,7 +692,7 @@ const homeworkTasks = [
   {
     title: '换一条跳转语句',
     source: '课堂练习',
-    detail: '把站内练习 2025 年 9 月第 14 题里的 continue 换成 break，先预测输出（1#2#），再在本机运行核对。',
+    detail: '把「continue 在 for 与 while 里」的例 3 改成遇到 3 就 break。先预测累加结果，再在本机运行核对。',
   },
 ];
 

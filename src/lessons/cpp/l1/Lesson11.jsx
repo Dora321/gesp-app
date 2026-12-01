@@ -13,8 +13,12 @@ import {
   RotateCcw
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202403 } from '../../../data/gesp/level1/2024-03-l1';
+import { paperData as paper202406 } from '../../../data/gesp/level1/2024-06-l1';
+import { paperData as paper202512 } from '../../../data/gesp/level1/2025-12-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { CodeTracer, MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -64,7 +68,7 @@ const sections = [
   { id: 4, title: "for 与 while 互相改写", icon: "refresh", category: "while" },
   { id: 5, title: "读到 0 为止", icon: "inbox", category: "while" },
   { id: 6, title: "do-while", icon: "rotate", category: "do-while" },
-  { id: 7, title: "真题：2024 年 3 月 / 2025 年 12 月", icon: "check", category: "真题" },
+  { id: 7, title: "while 的应用：更相减损", icon: "check", category: "真题" },
   { id: 8, title: "常见错误与真题", icon: "x", category: "真题" },
   { id: 9, title: "上机：每次减半 / 更相减损", icon: "terminal", category: "真题" },
   { id: 10, title: "小结与课后任务", icon: "book", category: "小结与检查" },
@@ -101,7 +105,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定，避免反复试选。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -114,7 +118,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -133,7 +137,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span className="break-words">{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -149,7 +153,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -157,11 +161,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 1. 问题导入 ---
 const IntroSlide = () => (
@@ -288,20 +287,6 @@ const WhileSlide = () => (
         hint="先预测一共判断几次、循环体执行几次，再逐步核对。"
       />
     </div>
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 11 题）"
-      question={'下面 C++ 代码段执行后的输出是（ ）。\nint n = 5;\nwhile (n < 5) n += 2;\ncout << n;'}
-      mono
-      options={[
-        { id: 'A', text: '7' },
-        { id: 'B', text: '5', isCorrect: true },
-        { id: 'C', text: '4' },
-        { id: 'D', text: '6' },
-      ]}
-      explanation="第一次判断 5 < 5 就为假，n += 2 一次也不执行，输出 5。while 先判断后执行，可能一次都不执行。"
-    />
   </div>
 );
 
@@ -333,19 +318,7 @@ while (n > 0) {
       条件里用到了哪个变量？循环体里哪一句在改变它，改变的方向能不能让条件变假？两句都答得出来，才不会写成死循环。
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 12 题）"
-      question={'下面 C++ 代码段执行后的输出是（ ）。\nint n = 5; int cnt = 1;\nwhile (n >= 0) {\n cnt += 1;\n n -= 2;\n}\ncout << cnt;'}
-      mono
-      options={[
-        { id: 'A', text: '3' },
-        { id: 'B', text: '4', isCorrect: true },
-        { id: 'C', text: '5' },
-        { id: 'D', text: '2' },
-      ]}
-      explanation="n 依次是 5、3、1 时条件为真，执行 3 轮；n 变成 -1 时 -1 >= 0 为假。cnt 从 1 开始加了 3 次，输出 4。注意计数器的初值不是 0。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202403, 9)} />
   </div>
 );
 
@@ -375,19 +348,7 @@ while (i <= 5) {    // 条件
       <p className="mt-4 text-sm text-slate-700">两段执行后都是 s = 15、i = 6。for 的三段分别放到 while 前面、while 的括号里和循环体末尾，就能互相改写。次数已知时 for 更紧凑，次数要等条件变假才知道时 while 更自然。</p>
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 6 月一级第 11 题）"
-      question={'下面 C++ 代码执行后的输出是 ( )。\nint n = 10, i = 1;\nwhile (i < n) {\n n--;\n i++;\n}\ncout << n << " " << i;'}
-      mono
-      options={[
-        { id: 'A', text: '5 6', isCorrect: true },
-        { id: 'B', text: '6 5' },
-        { id: 'C', text: '6 6' },
-        { id: 'D', text: '5 5' },
-      ]}
-      explanation="两个变量相向变化：(n, i) 依次是 (10, 1)、(9, 2)、(8, 3)、(7, 4)、(6, 5)，此时 5 < 6 仍为真，再走一轮变成 (5, 6)；6 < 5 为假，循环结束。输出 5 6。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202403, 25)} />
   </div>
 );
 
@@ -513,50 +474,19 @@ cout << c1 << " " << c2 << endl;`}</CodePanel>
       explanation="k 依次变成 3、6、9（每次判断都 < 10，继续），再加到 12，判断 12 < 10 为假，结束。k = 12。"
       misconception="以为 k 一到接近 10 就停。条件是在加完之后才判断的。"
     />
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 6 月一级判断题第 7 题）"
-      question="do ... while 语句的循环体至少会执行一次。"
-      options={judgeOptions(true)}
-      explanation="do-while 先执行循环体再判断条件，所以无论条件开始时真假，循环体都至少执行一次。"
-    />
   </div>
 );
 
-// --- 7. 真题 ---
+// --- 7. while 的应用：更相减损 ---
 const ExamSlide = () => (
   <div className="flex flex-col items-center justify-center h-full gap-8">
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 9 题"
-      question={'下面 C++ 代码执行后的输出是（ ）。\nint N = 10;\nwhile(N){\n    N -= 1;\n    if(N%3 == 0)\n        cout << N << "#";\n}'}
-      mono
-      options={[
-        { id: 'A', text: '9#6#3#' },
-        { id: 'B', text: '9#6#3#0#', isCorrect: true },
-        { id: 'C', text: '8#7#5#4#2#1#' },
-        { id: 'D', text: '10#8#7#5#4#2#1#' },
-      ]}
-      explanation="while(N) 等于 while(N != 0)（第 7 课：非零即真）。每轮先减 1 再判断：N 依次是 9、8、…、1、0，其中 9、6、3、0 能被 3 整除，都输出。N 变成 0 的那一轮仍在循环体里，所以 0# 也会输出；之后判断 while(0) 为假才结束。"
-    />
 
     <div className="w-full rounded-2xl border border-blue-200 bg-blue-50 p-6 text-sm leading-relaxed text-blue-950 shadow-sm">
       <strong className="mb-2 block text-base text-blue-900">更相减损</strong>
       两个正整数只要不相等，就用大数减去小数替换大数，直到两数相等。例如 12 和 18：(12, 18) → (12, 6) → (6, 6)，结果是 6，就是两数的最大公因数。减几次事先不知道，正适合 while。
     </div>
 
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 12 题"
-      question={'两个正整数，只要不相等，就一直进行如下操作：最大数减去最小数得到一个值，该值和两个数中的最小数构成两个新的正整数，重复操作，直到两个数相等。此时输出。编程解决上述问题，横线处应选 ( )。\nwhile (N != M) {\n if (N > M)\n ________________\n else\n ________________\n}\ncout << N;'}
-      mono
-      options={[
-        { id: 'A', text: 'N = N-M; M = M-N;', isCorrect: true },
-        { id: 'B', text: 'N -= M; M -= N;' },
-        { id: 'C', text: 'N = M; M = N;' },
-        { id: 'D', text: 'M = N; N = M;' },
-      ]}
-      explanation="两个横线分别填在 if 和 else 后：N 大时 N = N - M，否则 M = M - N，大数被差替换。A 把这两句依次填入两条横线，正确。B 按同样方式拆开也是 N -= M 和 M -= N，与 A 等价——但站内题库给出的答案是 A，选项 B 若按原卷写法是一条横线里连写两句，就会每轮都执行两次减法。C、D 只是赋值，两数立刻相等，结果不对。（A 已用 12 18 编译运行核对，输出 6。）"
-    />
+    <QuizCard {...lessonExamQuestion(paper202512, 12)} />
   </div>
 );
 
@@ -641,18 +571,7 @@ const MistakesSlide = () => (
       while (1) 的条件永远为真，只能靠循环体里的 break 离开。break 在第 9 课的 switch 里见过：执行到它就立即跳出。下一课专门学循环里的 break 和 continue。
     </div>
 
-    <QuizCard
-      source="2023 年 12 月 GESP C++ 一级第 8 题（本站已对照官方卷校订）"
-      question={'下面 C++ 代码执行后的输出是（　）。\nN = 10;\ncnt = 0;\nwhile (1) {\n    if (N == 0) break;\n    cnt += 1;\n    N -= 2;\n}\ncout << cnt;'}
-      mono
-      options={[
-        { id: 'A', text: '11' },
-        { id: 'B', text: '10' },
-        { id: 'C', text: '5', isCorrect: true },
-        { id: 'D', text: '4' },
-      ]}
-      explanation="N 依次是 10、8、6、4、2 时不等于 0，cnt 各加 1，共 5 次；N 变成 0 后，下一轮执行 break 跳出循环。输出 5。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202406, 11)} />
   </div>
 );
 
