@@ -61,7 +61,7 @@
 .sim-error pre { margin: 6px 0 0; overflow-x: auto; font-family: var(--mw-font-code, monospace); font-size: 0.8125rem; white-space: pre-wrap; word-break: break-word; }
 
 .sim-scene { padding: 8px; border: 1px solid var(--wd-rule); border-radius: 6px; background: var(--wd-surface); }
-.sim-svg { display: block; width: 100%; height: auto; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.sim-svg { display: block; width: 100%; height: auto; max-height: 52vh; max-width: 560px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
 .sim-svg-title { fill: #fff; font-size: 13px; font-weight: 700; }
 .sim-svg-dark { fill: #2b2f3a; font-size: 12px; font-weight: 700; }
 .sim-svg-label { fill: #fff; font-size: 12px; font-weight: 700; }
