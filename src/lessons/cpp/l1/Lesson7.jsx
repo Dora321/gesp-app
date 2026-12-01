@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import {
   Siren,
@@ -128,7 +129,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -163,7 +164,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <HelpCircle size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -171,11 +172,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 1. 问题导入 ---
 const IntroSlide = () => (
@@ -491,26 +487,8 @@ const PrioritySlide = () => (
       misconception="以为 && 会得到数值 6 或 2；逻辑运算的结果只有 0 和 1。"
     />
 
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级判断题第 7 题"
-      question={"执行下面C++代码，如果输入 7，将输出 'Y' ；如果输入 8，将输出 'N'。\nint N;\ncin >> N;\nif (N > 5 || N < 10 && N % 2 != 0)\n cout << 'Y';\nelse\n cout << 'N';"}
-      options={judgeOptions(false)}
-      explanation="&& 比 || 先算，条件等于 N > 5 || (N < 10 && N % 2 != 0)。输入 7：N > 5 为真，输出 Y。输入 8：N > 5 仍为真，|| 左边为真，直接输出 Y，不是 N。所以说法错误。（答案已按优先级手推并用 g++ 运行核对。）"
-    />
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 3 题）"
-      question="C++ 表达式 2-1 && 2 % 10 的值是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: '0' },
-        { id: 'B', text: '1', isCorrect: true },
-        { id: 'C', text: '2' },
-        { id: 'D', text: '3' },
-      ]}
-      explanation="算术先算：2 - 1 = 1，2 % 10 = 2；再算 1 && 2，两边都非 0，结果为 1。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2023-09-l1" questionId={3} />
   </div>
 );
 
@@ -581,12 +559,7 @@ const ExamChainSlide = () => (
       <p className="mt-1 text-slate-500">把连写拆成两步，从左往右算。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级判断题第 10 题"
-      question="C++ 中，定义变量 int a = 5, b = 4, c = 3，则表达式 (a < b < c) 的值为逻辑假。"
-      options={judgeOptions(false)}
-      explanation="按 (a < b) < c 计算：5 < 4 不成立，得 0；再算 0 < 3，成立，得 1。表达式的值是真，不是假，所以说法错误。数学里 5 < 4 < 3 不成立，C++ 的结果却是真——这正是连写不能表示区间的原因。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-09-l1" questionId={25} />
   </div>
 );
 
@@ -680,19 +653,6 @@ cout << (a % 9 == 0 && a % 8 != 0) << endl;`}</CodePanel>
 
     <LeapYearLab />
 
-    <QuizCard
-      badge="课堂练习"
-      source="根据站内题库 2025 年 3 月一级第 12 题改编 · 来源待核"
-      question="i 是 0～99 的整数。要表示“i 能被 2 整除，且除以 7 余数为 2”，下列条件不能实现的是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: '((i % 2 == 0) && (i % 7 == 2))' },
-        { id: 'B', text: '((!(i % 2)) && (i % 7 == 2))' },
-        { id: 'C', text: '((!(i % 2)) && (!(i % 7)))', isCorrect: true },
-        { id: 'D', text: '((i % 2 != 1) && (i % 7 == 2))' },
-      ]}
-      explanation="!(i % 2) 在 i % 2 为 0 时才是真，等于“能被 2 整除”；i 不是负数时，i % 2 != 1 也等于“是偶数”。C 的后半 !(i % 7) 表示“能被 7 整除”（余数为 0），不是“余数为 2”，所以 C 不能实现。"
-    />
   </div>
 );
 
@@ -704,12 +664,7 @@ const ExamNotNotSlide = () => (
       <p className="mt-1 text-slate-500">! 的结果只有 0 和 1。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级判断题第 9 题"
-      question="C++ 中定义变量 int N，则表达式 (!!N) 的值也是 N 的值。（ ）"
-      options={judgeOptions(false)}
-      explanation="!N 把 N 当作真假再取反，结果只能是 0 或 1；再取一次反，!!N 也只能是 0 或 1。N = 5 时 !!N 是 1，不是 5。只有 N 恰好是 0 或 1 时两者才相等。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={24} />
 
     <div className="w-full rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-950">
       <strong className="mb-1 block text-blue-900">用法</strong>
@@ -743,38 +698,7 @@ const MistakesSlide = () => (
       </div>
     </div>
 
-    <QuizCard
-      source="2023 年 3 月 GESP C++ 一级第 11 题"
-      question={'如果 a 和 b 均为 int 类型的变量，下列表达式不能正确判断"a 等于 0 且 b 等于 0"的是（ ）'}
-      mono
-      options={[
-        { id: 'A', text: '(a == 0) && (b == 0)' },
-        { id: 'B', text: '(a == b == 0)', isCorrect: true },
-        { id: 'C', text: '(!a) && (!b)' },
-        { id: 'D', text: '(a == 0) + (b == 0) == 2' },
-      ]}
-      explanation="B 是连写比较，按 (a == b) == 0 计算：a、b 都是 0 时 a == b 得 1，1 == 0 为假，结果反而是 0；a = 3、b = 5 时 a == b 得 0，0 == 0 为真。它判断的其实是“a 和 b 不相等”。A 是标准写法；C 中 !a 在 a 为 0 时才是 1，等于 a == 0；D 中 + 比 == 先算，两个比较各得 0 或 1，和为 2 说明两个都成立。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 9 月一级第 5 题）"
-      question="在 C++ 语言中，int 类型的变量 x、y、z 的值分别为 2、4、6，以下表达式的值为真的是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: 'x > y || x > z' },
-        { id: 'B', text: 'x != z-y' },
-        { id: 'C', text: 'z > y+x' },
-        { id: 'D', text: 'x < y || ! (x < z)', isCorrect: true },
-      ]}
-      explanation="A：2 > 4、2 > 6 都假，结果假。B：z - y = 2，2 != 2 假。C：y + x = 6，6 > 6 假。D：x < y 即 2 < 4 为真，|| 左边为真，整体为真。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 6 月一级判断题第 2 题）"
-      question="若 N 为 5，则表达式 (N+!N) 的值为 4。"
-      options={judgeOptions(false)}
-      explanation="! 比 + 先算：!N 中 N = 5 是真，!N 为 0；N + 0 = 5，不是 4。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2023-03-l1" questionId={11} />
   </div>
 );
 

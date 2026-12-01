@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import {
   Pizza,
@@ -29,7 +30,7 @@ const lesson3MasteryItems = [
   {
     label: '能按三层优先级手算混合表达式。',
     evidence: '能写出 9 / 4 - 6 % (6 - 2) * 10 的每一步：括号得 4，9 / 4 得 2，6 % 4 得 2，2 * 10 得 20，最后 2 - 20 = -18。',
-    retryHint: '回到“运算优先级与结合”，一行只算一个运算符，同级从左到右。',
+    retryHint: '回到“运算优先级与结合”，再做真题里的 3 - 3 * 3 / 5。每行只算一个运算符，同级从左到右。',
   },
   {
     label: '能用 / 100、/ 10 % 10、% 10 拆三位数。',
@@ -176,7 +177,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -211,7 +212,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <Brain size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -219,11 +220,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 章节内容 ---
 
@@ -357,6 +353,8 @@ cout << 17 / 5 << " " << 17 % 5 << endl;`}</CodePanel>
     </div>
 
     <QueueSimulator />
+
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={3} />
   </div>
 );
 
@@ -502,19 +500,6 @@ const PrioritySlide = () => (
     </div>
 
     <ExpressionStepper />
-
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 4 题"
-      question="C++ 表达式 10 - 3 * 2 的值是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: '14' },
-        { id: 'B', text: '4', isCorrect: true },
-        { id: 'C', text: '1' },
-        { id: 'D', text: '0' },
-      ]}
-      explanation="* 在第二层，比 - 先算：3 * 2 = 6，再算 10 - 6 = 4。选 A 的同学是从左到右先算了 10 - 3 = 7，再乘 2；只有写成 (10 - 3) * 2 才得 14。"
-    />
   </div>
 );
 
@@ -526,26 +511,11 @@ const ExamPriorityOneSlide = () => (
       <p className="mt-1 text-slate-500">先按三层优先级排好顺序，再判断每一步是不是整数除法。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 2 题"
-      question="C++ 表达式 3 - 3 * 3 / 5 的值是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: '-1.2' },
-        { id: 'B', text: '1' },
-        { id: 'C', text: '0' },
-        { id: 'D', text: '2', isCorrect: true },
-      ]}
-      explanation="* 和 / 同级，从左到右：3 * 3 = 9；9 / 5 是整数除法，得 1（不是 1.8）；最后 3 - 1 = 2。C 是不分优先级、从左到右算出的 0；B 是把 9 / 5 四舍五入成 2 得到的 1。"
-    />
-
     <SourceNote title="解题顺序">
-      <ol className="list-decimal space-y-1 pl-5">
-        <li>标层次：<code>*</code>、<code>/</code> 在第二层，<code>-</code> 在第三层。</li>
-        <li>第二层从左到右：<code>3 * 3 = 9</code>，<code>9 / 5 = 1</code>。</li>
-        <li>第三层：<code>3 - 1 = 2</code>。</li>
-      </ol>
+      先圈出同级的乘除，按从左到右的顺序算完，再做减法。
     </SourceNote>
+
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={2} />
   </div>
 );
 
@@ -557,37 +527,7 @@ const ExamPriorityTwoSlide = () => (
       <p className="mt-1 text-slate-500">在草稿纸上一行只写一步，写完再选。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 7 题"
-      question="表达式 9/4 - 6 % (6 - 2) * 10 的值是（ ）。"
-      mono
-      options={[
-        { id: 'A', text: '-17.75' },
-        { id: 'B', text: '-18', isCorrect: true },
-        { id: 'C', text: '-14' },
-        { id: 'D', text: '-12.75' },
-      ]}
-      explanation="括号：6 - 2 = 4。第二层从左到右：9 / 4 = 2（整数除法），6 % 4 = 2，2 * 10 = 20。第三层：2 - 20 = -18。A 把 9 / 4 当成了 2.25。"
-    />
-
-    <div className="w-full rounded-2xl border border-slate-100 bg-white p-6 shadow-lg">
-      <h4 className="mb-4 font-bold text-slate-800">逐步化简</h4>
-      <ol className="list-none space-y-3 text-sm text-slate-700">
-        {[
-          ['9/4 - 6 % (6 - 2) * 10', '原式'],
-          ['9/4 - 6 % 4 * 10', '括号最先：6 - 2 = 4'],
-          ['2 - 6 % 4 * 10', '第二层最左边：9 / 4 = 2'],
-          ['2 - 2 * 10', '继续从左到右：6 % 4 = 2'],
-          ['2 - 20', '2 * 10 = 20'],
-          ['-18', '第三层：2 - 20 = -18'],
-        ].map(([expr, note], index) => (
-          <li key={expr} className="flex gap-3 rounded-lg border border-blue-100 bg-white p-3">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{index + 1}</span>
-            <span><code className="font-bold">{expr}</code><span className="ml-2 text-slate-500">{note}</span></span>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={7} />
   </div>
 );
 
@@ -663,20 +603,6 @@ cout << a << " " << b << " " << c << endl;`}</CodePanel>
     </div>
 
     <DigitSplitter />
-
-    <QuizCard
-      badge="课堂练习"
-      source="根据 2025 年 6 月 GESP C++ 一级第 15 题改编"
-      question={'三位数 i 的百位写成 int a = i / 100;，个位写成 int c = i % 10;。十位应写成（ ）。'}
-      mono
-      options={[
-        { id: 'A', text: 'int b = (i / 10) / 10;' },
-        { id: 'B', text: 'int b = (i / 10) % 10;', isCorrect: true },
-        { id: 'C', text: 'int b = (i % 10) / 10;' },
-        { id: 'D', text: 'int b = (i % 10) % 10;' },
-      ]}
-      explanation="以 345 为例：345 / 10 = 34 去掉个位，34 % 10 = 4 正好是十位。A 得到百位 3；C 得到 0；D 得到个位 5。"
-    />
   </div>
 );
 
@@ -740,19 +666,6 @@ cout << s / 3600 << " "        // 时：1
       </div>
     </div>
 
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 12 月一级第 3 题）"
-      question={'小杨同学现在是上午10点，求 N 小时后的时间是几点（24小时制）。横线处应选 ( )。\nint N;\ncin >> N;\ncout << ____________;'}
-      mono
-      options={[
-        { id: 'A', text: '(10+N) % 12' },
-        { id: 'B', text: '(10+N) % 24', isCorrect: true },
-        { id: 'C', text: '(10+N) / 24' },
-        { id: 'D', text: '10+N' },
-      ]}
-      explanation="24 小时制每 24 小时循环一次，所以对 24 取余，结果落在 0～23。A 是 12 小时制的周期；C 求的是经过了几个整天；D 超过 23 时不是合法时刻。"
-    />
 
     <TimeCalculator />
 
@@ -814,44 +727,9 @@ const MistakesSlide = () => (
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级判断题第 2 题"
-      question="在 C++ 中，表达式 10 / 4 和 10 % 4 的值相同，都是整数 2，说明 / 和 % 可以互相替换。"
-      options={judgeOptions(false)}
-      explanation="10 / 4 求的是商 2，10 % 4 求的是余数 2，结果相同只是巧合（10 = 4 × 2 + 2）。换成 11 / 4 和 11 % 4，结果分别是 2 和 3。/ 和 % 含义不同，不能互换。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-09-l1" questionId={17} />
 
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级判断题第 2 题"
-      question="C++ 表达式 10 * 4 % 6 和 10 * 2 % 3 的结果相同。"
-      options={judgeOptions(false)}
-      explanation="同级从左到右：10 * 4 = 40，40 % 6 = 4；10 * 2 = 20，20 % 3 = 2。4 和 2 不同，说法错误。（答案已按 C++ 运算规则手算并用 g++ 运行核对。）"
-    />
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 3 题"
-      question="在 C++ 中，假设 N 为正整数，则表达式 cout << (N % 3 + N % 7) 可能输出的最大值是（ ）。"
-      options={[
-        { id: 'A', text: '6' },
-        { id: 'B', text: '8', isCorrect: true },
-        { id: 'C', text: '9' },
-        { id: 'D', text: '10' },
-      ]}
-      explanation="余数一定比除数小：N % 3 最大是 2，N % 7 最大是 6，和最大为 8。8 能取到，例如 N = 20 时 20 % 3 = 2、20 % 7 = 6。"
-    />
-
-    <QuizCard
-      source="2025 年 12 月 GESP C++ 一级第 5 题"
-      question="C++ 表达式 2+3 * 4 % 5 的值为（ ）。"
-      mono
-      options={[
-        { id: 'A', text: '0' },
-        { id: 'B', text: '4', isCorrect: true },
-        { id: 'C', text: '14' },
-        { id: 'D', text: '50' },
-      ]}
-      explanation="第二层从左到右：3 * 4 = 12，12 % 5 = 2；第三层：2 + 2 = 4。C 是漏算了 % 5 得到的 2 + 12。"
-    />
   </div>
 );
 

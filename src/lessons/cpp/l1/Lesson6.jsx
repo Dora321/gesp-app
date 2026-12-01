@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
+import PaperQuiz from './PaperQuiz';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import {
   Shield,
@@ -74,7 +75,7 @@ const sections = [
   { id: 6, title: "scanf 读入", icon: "arrow-right", category: "scanf" },
   { id: 7, title: "输入遇到非数字字符时", icon: "alert", category: "scanf" },
   { id: 8, title: "cout 与 printf 对照", icon: "brain", category: "对照与易错" },
-  { id: 9, title: "常见错误与真题", icon: "x", category: "对照与易错" },
+  { id: 9, title: "常见错误", icon: "x", category: "对照与易错" },
   { id: 10, title: "上机：时间格式 / 正确率", icon: "zap", category: "对照与易错" },
   { id: 11, title: "小结与课后任务", icon: "lightbulb", category: "小结与检查" },
   { id: 12, title: "离开前检查", icon: "check", category: "小结与检查" }
@@ -123,7 +124,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -158,7 +159,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <Lightbulb size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -166,11 +167,6 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
     </div>
   );
 };
-
-const judgeOptions = (correctIsTrue) => [
-  { id: 'A', text: '正确', isCorrect: correctIsTrue },
-  { id: 'B', text: '错误', isCorrect: !correctIsTrue },
-];
 
 // --- 1. 问题导入 ---
 const IntroSlide = () => {
@@ -256,18 +252,6 @@ const PrintfBasicSlide = () => (
       </p>
     </div>
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 5 题"
-      question={'下面 C++ 代码执行后的输出是（ ）。\nint a = 1;\nprintf("a+1=%d\\n", a+1);'}
-      mono
-      options={[
-        { id: 'A', text: 'a+1= 2' },
-        { id: 'B', text: 'a+1=2', isCorrect: true },
-        { id: 'C', text: '2=2' },
-        { id: 'D', text: '2= 2' },
-      ]}
-      explanation="格式串 a+1= 是普通字符，原样输出，等号后面没有空格；%d 换成参数 a+1 的值 2。所以输出 a+1=2。"
-    />
   </div>
 );
 
@@ -385,23 +369,8 @@ const ExamPercentSlide = () => (
       <p className="mt-1 text-slate-500">先把格式串分成“普通字符”和“占位符”两类，再写输出。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 4 题"
-      question={'C++ 语句 printf("5%%2={%d}\\n",5 % 2) 执行后的输出是（ ）。'}
-      mono
-      options={[
-        { id: 'A', text: '1={1}' },
-        { id: 'B', text: '5%2={5%2}' },
-        { id: 'C', text: '5%2={1}', isCorrect: true },
-        { id: 'D', text: '5 ={1}' },
-      ]}
-      explanation="5 原样输出；%% 输出一个 %；2={ 原样输出；%d 换成参数 5 % 2 的值 1；} 原样输出。合起来是 5%2={1}。花括号对 printf 没有特殊含义。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={4} />
 
-    <div className="w-full rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-      <strong className="mb-1 block text-amber-800">拆格式串的方法</strong>
-      <code>{'5 | %% | 2={ | %d | } | \\n'}</code>：只有 <code>%%</code> 和 <code>%d</code> 是特殊的，其余全部原样输出。
-    </div>
   </div>
 );
 
@@ -413,18 +382,7 @@ const ExamFloatSlide = () => (
       <p className="mt-1 text-slate-500">先追踪 a 最后是多少，再看格式串怎样输出。</p>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级第 6 题"
-      question={'下面 C++ 代码执行后的输出是（ ）。\nfloat a;\na = 101.101;\na = 101;\nprintf("a+1={%.0f}", a+1);'}
-      mono
-      options={[
-        { id: 'A', text: '102={102}' },
-        { id: 'B', text: 'a+1={a+1}' },
-        { id: 'C', text: 'a+1={102}', isCorrect: true },
-        { id: 'D', text: 'a 先被赋值为浮点数，后被赋值为整数，执行将报错' },
-      ]}
-      explanation="a 最后被赋值为 101（float 变量可以保存整数值，不会报错），a + 1 是 102。格式串里 a+1={ 原样输出，%.0f 表示按小数输出、保留 0 位小数，得 102，再输出 }。结果 a+1={102}。"
-    />
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={6} />
 
     <div className="w-full rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-950">
       <strong className="mb-1 block text-blue-900">记一句</strong>
@@ -473,25 +431,7 @@ int main() {
       </div>
     </div>
 
-    <div className="grid w-full gap-6 md:grid-cols-2">
-      <QuizCard
-        source="2024 年 3 月 GESP C++ 一级第 12 题"
-        question="C++ 语言中下面可以完成数据输入的语句是（ ）。"
-        options={[
-          { id: 'A', text: 'printf语句' },
-          { id: 'B', text: 'scanf语句', isCorrect: true },
-          { id: 'C', text: 'default语句' },
-          { id: 'D', text: 'cout语句' },
-        ]}
-        explanation="scanf 是格式化输入；printf 和 cout 都是输出；default 是 switch 语句里的一个分支标签（第 9 课学）。"
-      />
-      <QuizCard
-        source="2024 年 3 月 GESP C++ 一级判断题第 3 题"
-        question="C++ 函数 scanf() 必须含有参数，且其参数为字符串型字面量，其功能是提示输入。（ ）"
-        options={judgeOptions(false)}
-        explanation="scanf 的功能是读入数据，不是提示输入；除了格式串，它还需要接收数据的变量地址（如 &a）。要显示提示文字应该用 printf 或 cout，但考试程序不要输出提示语。"
-      />
-    </div>
+    <PaperQuiz card={QuizCard} paperId="2024-03-l1" questionId={12} />
   </div>
 );
 
@@ -536,43 +476,8 @@ printf("%d\\n", P);`}</CodePanel>
       misconception="以为 cin 会四舍五入成 4，或者能把 3.9 存进 int。"
     />
 
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级第 11 题"
-      question={'下面 C++ 代码执行时输入 14+7 后，正确的输出是（ ）。\nint P;\nprintf("请输入正整数P: ");\nscanf("%d", &P);\nif (P % 3 || P % 7)\n printf("第5行代码%d, %d", P % 3, P % 7);\nelse\n printf("第7行代码%2d", P % 3 && P % 7);'}
-      mono
-      options={[
-        { id: 'A', text: '第5行代码2, 0', isCorrect: true },
-        { id: 'B', text: '第5行代码1, 0' },
-        { id: 'C', text: '第7行代码 1' },
-        { id: 'D', text: '第7行代码 0' },
-      ]}
-      explanation="关键是 P 读到 14，不是 21。14 % 3 = 2，14 % 7 = 0。条件 P % 3 || P % 7 里 2 不为 0，条件成立，执行第 5 行，输出 第5行代码2, 0。（|| 和 if 在第 7、8 课学，这里先抓住读入结果。若误以为 P = 21，两个余数都是 0，会错选 D。）"
-    />
 
-    <div className="grid w-full gap-6 md:grid-cols-2">
-      <QuizCard
-        source="2024 年 6 月 GESP C++ 一级第 5 题"
-        question="对整型变量 i，执行 C++ 语句 cin >> i, cout << i 时如果输入 5+2，下述说法正确的是（ ）。"
-        options={[
-          { id: 'A', text: '将输出整数 7' },
-          { id: 'B', text: '将输出 5', isCorrect: true },
-          { id: 'C', text: '语句执行将报错，输入表达式不能作为输出的参数' },
-          { id: 'D', text: '语句能执行，但输出内容不确定' },
-        ]}
-        explanation="i 是 int，cin 读到 5 遇到 + 就停下，i = 5，输出 5。这条语句里的逗号是第 5 课的逗号运算符：先读入，再输出。"
-      />
-      <QuizCard
-        source="2024 年 3 月 GESP C++ 一级第 3 题"
-        question="执行 C++ 语句 cin >> a 时如果输入 5+2，下述说法正确的是（ ）。"
-        options={[
-          { id: 'A', text: '变量 a 将被赋值为整数 7' },
-          { id: 'B', text: '变量 a 将被赋值为字符串，字符串内容为 5+2' },
-          { id: 'C', text: '语句执行将报错，不能输入表达式' },
-          { id: 'D', text: '依赖于变量 a 的类型。如果没有定义，会有编译错误', isCorrect: true },
-        ]}
-        explanation="题目没有给出 a 的类型。cin 怎样读取由 a 的类型决定：a 是 int 时读到 5；a 是 char 时只读字符 '5'。如果 a 根本没有定义，程序编译就会出错。"
-      />
-    </div>
+    <PaperQuiz card={QuizCard} paperId="2024-06-l1" questionId={5} />
   </div>
 );
 
@@ -623,7 +528,7 @@ const CompareSlide = () => (
   </div>
 );
 
-// --- 9. 常见错误与真题 ---
+// --- 9. 常见错误 ---
 const mistakeCards = [
   { title: '漏写 &', code: 'scanf("%d", a);', detail: 'scanf 拿不到变量的位置，读入失败甚至程序出错。应写 &a。' },
   { title: '把 %% 写成 %', code: 'printf("50%");', detail: '格式串里单独一个 % 不能可靠地输出 % 号，要写 %%。' },
@@ -648,53 +553,7 @@ const MistakesSlide = () => (
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 6 月 GESP C++ 一级判断题第 4 题"
-      question={'C++ 的整型 N 被赋值为 5，语句 printf("%d*2",N) 执行后将输出 10。（ ）'}
-      options={judgeOptions(false)}
-      explanation={'%d 换成 N 的值 5，*2 是普通字符，原样输出，结果是 5*2，不是 10。要输出 10 应写 printf("%d", N * 2)。'}
-    />
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级判断题第 2 题"
-      question={'C++ 语句 printf("%d#%d&",2,3) 执行后输出的是 2#3&。（ ）'}
-      options={judgeOptions(true)}
-      explanation="两个 %d 按顺序换成 2 和 3，# 和 & 是普通字符原样输出，结果正是 2#3&。"
-    />
-    <QuizCard
-      source="2024 年 9 月 GESP C++ 一级判断题第 3 题"
-      question={'N 是 C++ 程序中的整型变量，则语句 scanf("%d", &N) 能接收正整数、负整数和 0 输入，但如果输入含字母或带小数点的数，将导致程序无法执行。'}
-      options={judgeOptions(false)}
-      explanation="%d 能读正整数、负整数和 0。遇到字母或小数点时，scanf 只是读到那里为止（或这次读入失败），程序照样继续执行，不会“无法执行”。例如输入 3.5 时 N 读到 3。"
-    />
 
-    <div className="grid w-full gap-6 md:grid-cols-2">
-      <QuizCard
-        badge="课堂练习"
-        source="站内题库 · 来源待核（2025 年 3 月一级第 10 题）"
-        question={'下面C++代码执行后的输出是( )。\nint N = 10;\nprintf("{N}*{N}={%d*%d}", N, N, N * N);'}
-        mono
-        options={[
-          { id: 'A', text: '10*10={10*10}' },
-          { id: 'B', text: '100=10' },
-          { id: 'C', text: 'N*N=100' },
-          { id: 'D', text: '{N}*{N}={10*10}', isCorrect: true },
-        ]}
-        explanation="{N} 是普通字符，原样输出；格式串里只有两个 %d，依次换成前两个参数 10 和 10；多出来的第三个参数 N * N 没有占位符，不会输出。"
-      />
-      <QuizCard
-        badge="课堂练习"
-        source="站内题库 · 来源待核（2025 年 6 月一级第 9 题）"
-        question={'下面 C++ 代码执行后的输出是（　）。\nint a, b;\na = 3;\nb = 4;\nprintf("a+b=%02d#a+b={a+b}", a + b, a + b);'}
-        mono
-        options={[
-          { id: 'A', text: 'a+b=07#a+b={a+b}', isCorrect: true },
-          { id: 'B', text: 'a+b= 7#a+b=7' },
-          { id: 'C', text: 'a+b=7#a+b={a+b}' },
-          { id: 'D', text: 'a+b=7#a+b=7' },
-        ]}
-        explanation="%02d 把 7 补成 07；{a+b} 是普通字符原样输出，printf 不会替换花括号里的内容；第二个参数没有占位符，不输出。"
-      />
-    </div>
   </div>
 );
 
