@@ -71,6 +71,30 @@ export function splitEndpoint(endpoint) {
   return [text.slice(0, dot), text.slice(dot + 1)];
 }
 
+/** 课堂按组选材，共用器材和开发板保留。 */
+export function wiringForVariant(data, variant) {
+  if (!variant) return data;
+  const included = new Set(variant.partIds);
+  const parts = data.parts.filter((part) => part.kind === 'board' || included.has(part.id));
+  const visible = new Set(parts.map((part) => part.id));
+  return {
+    ...data,
+    parts,
+    connections: data.connections.filter(({ from, to }) => (
+      visible.has(splitEndpoint(from)[0]) && visible.has(splitEndpoint(to)[0])
+    )),
+    materials: data.materials.filter((item) => !item.variant || item.variant === variant.id),
+  };
+}
+
+export function optionalLabel(tier) {
+  return tier === '选做' ? tier : `${tier}档`;
+}
+
+function connectionTier({ from, to }, parts) {
+  return parts.get(splitEndpoint(from)[0]).optional ?? parts.get(splitEndpoint(to)[0]).optional;
+}
+
 function validate(data) {
   if (!data || !Array.isArray(data.parts)) throw new Error('接线数据缺少 parts');
   const byId = new Map();
@@ -96,7 +120,7 @@ function validate(data) {
 
 function measurePart(part, width, geo = GEOMETRY) {
   const lines = wrapLabel(part.label, width - 20);
-  const headerHeight = geo.headerPadding + lines.length * geo.headerLineHeight;
+  const headerHeight = geo.headerPadding + lines.length * geo.headerLineHeight + (part.optional ? 20 : 0);
   const height = headerHeight + geo.pinsPadding + part.pins.length * geo.rowHeight + geo.pinsPadding;
   // minHeight：仿真器要在开发板盒子里画板载 LED / BOOT 键，需要比引脚表更高的盒子（接线图不传，行为不变）。
   return { lines, headerHeight, h: Math.max(height, part.minHeight || 0) };
@@ -333,7 +357,7 @@ function orderColumn(others, connections, boardPinY, boardHeight, geo = GEOMETRY
 /** options.geometry：覆盖 GEOMETRY 里的部分尺寸（仿真器在模块很多时用更紧凑的版式）。 */
 export function layoutWiring(data, options = {}) {
   const geo = { ...GEOMETRY, ...(options.geometry || {}) };
-  const { connections } = validate(data);
+  const { byId, connections } = validate(data);
 
   const parts = data.parts.map((part) => {
     const isBoard = part.kind === 'board';
@@ -374,6 +398,7 @@ export function layoutWiring(data, options = {}) {
     from: connection.from,
     to: connection.to,
     role: connection.role,
+    optional: connectionTier(connection, byId),
     start: { ...pinIndex.get(connection.from), key: connection.from },
     end: { ...pinIndex.get(connection.to), key: connection.to },
   }));
@@ -410,11 +435,16 @@ export function describeConnections(data) {
     const [partId, pin] = splitEndpoint(endpoint);
     return { partLabel: byId.get(partId).label, pin, text: `${byId.get(partId).label} ${pin}` };
   };
-  return connections.map((connection) => ({
-    from: part(connection.from),
-    to: part(connection.to),
-    role: connection.role,
-    roleLabel: ROLE_LABELS[connection.role],
-    text: `${part(connection.from).text} → ${part(connection.to).text}`,
-  }));
+  return connections.map((connection) => {
+    const from = part(connection.from);
+    const to = part(connection.to);
+    const optional = connectionTier(connection, byId);
+    const note = optional ? `（${optionalLabel(optional)}）` : '';
+    return {
+      from, to, note,
+      role: connection.role,
+      roleLabel: ROLE_LABELS[connection.role],
+      text: `${from.text} → ${to.text}${note}`,
+    };
+  });
 }

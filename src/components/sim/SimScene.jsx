@@ -71,7 +71,7 @@ export default function SimScene({ scene, snapshot, handlers, oledView }) {
             <text x={pin.x - 13} y={pin.y} textAnchor="end" dominantBaseline="central" className="sim-svg-pin">{pin.name}</text>
           </g>
         ))}
-        {scene.crowded && <text x={scene.width / 2} y={scene.height + 8} textAnchor="middle" className="sim-svg-note">各模块的 G 接 GND、V 接 3V3（这两根线已接好，图里省略）</text>}
+        {scene.crowded && <text x={scene.width / 2} y={scene.height + 8} textAnchor="middle" className="sim-svg-note">电源线和地线已接好，图中仅显示信号线</text>}
         {scene.modules.map((module) => <ModuleArt key={module.id} module={module} snapshot={snapshot} inputs={inputs} fid={fid} oledView={oledView} handlers={handlers} />)}
       </g>
     </svg>

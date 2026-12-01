@@ -58,7 +58,10 @@
 
 .wd-box { fill: var(--wd-box); stroke: var(--wd-ink-2); stroke-width: 1.5; }
 .wd-box--board { fill: var(--wd-box-board); stroke: var(--wd-ink); stroke-width: 2.5; }
+.wd-box--optional { stroke-width: 2; stroke-dasharray: 5 4; }
 .wd-title { fill: var(--wd-ink); font-size: 15px; font-weight: 700; }
+.wd-tier rect { fill: var(--wd-box-board); }
+.wd-tier text { fill: var(--wd-ink); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .wd-pin-label { fill: var(--wd-ink); font-size: 15px; font-family: var(--mw-font-code, monospace); }
 .wd-pin-label--idle { fill: var(--wd-ink-2); }
 .wd-pin-dot { fill: var(--wd-ink); stroke: var(--wd-ink); stroke-width: 2; }
@@ -68,6 +71,7 @@
 .wd-wire--power { stroke: var(--wd-power); stroke-width: 3.5; }
 .wd-wire--ground { stroke: var(--wd-ground); stroke-width: 3; stroke-dasharray: 9 5; stroke-linecap: butt; }
 .wd-wire--signal { stroke: var(--wd-signal); stroke-width: 3; stroke-dasharray: 0.1 6; }
+.wd-wire--optional { stroke-dasharray: 5 4; stroke-linecap: butt; opacity: 0.65; }
 
 .wd-tag-bg { fill: var(--wd-surface); stroke-width: 1.5; }
 .wd-tag-bg--power { stroke: var(--wd-power); }
@@ -101,6 +105,14 @@
 .wd-panel[open] > summary::before { transform: rotate(90deg); }
 .wd-panel > summary:focus-visible { outline: 3px solid var(--wd-ground); outline-offset: -3px; }
 .wd-panel-body { padding: 4px 14px 14px; display: grid; gap: 14px; }
+.wd-variant-content { display: grid; gap: 14px; min-width: 0; }
+.wd-variants { display: flex; flex-wrap: wrap; gap: 8px; }
+.wd-variants button {
+    min-height: 44px; padding: 6px 14px; border: 1px solid var(--wd-ink-2);
+    border-radius: 6px; color: var(--wd-ink); background: var(--wd-surface); cursor: pointer;
+}
+.wd-variants button[aria-pressed="true"] { background: var(--wd-ink); color: var(--wd-surface); font-weight: 700; }
+.wd-variants button:focus-visible { outline: 3px solid var(--wd-ground); outline-offset: 2px; }
 .wd-panel h3 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 700; }
 .wd-materials { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); font-size: 0.875rem; }
 .wd-materials li { display: flex; gap: 6px; }

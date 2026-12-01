@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { describeConnections, layoutWiring, splitEndpoint } from '../../src/components/hardware/wiringLayout.js';
+import { describeConnections, layoutWiring, splitEndpoint, wiringForVariant } from '../../src/components/hardware/wiringLayout.js';
 import { esp32LessonHardware } from '../../src/data/esp32LessonHardware.js';
 
 // 固定样例（与课程数据解耦，课程数据改动不影响这些断言）
@@ -53,7 +53,9 @@ function pinPosition(layout, endpoint) {
 
 const lessonSamples = Object.entries(esp32LessonHardware)
   .filter(([, data]) => !data.noWiring && data.parts?.length)
-  .map(([id, data]) => [`课程数据第 ${id} 课`, data]);
+  .flatMap(([id, data]) => data.variants
+    ? data.variants.map((variant) => [`课程数据第 ${id} 课 ${variant.label}`, wiringForVariant(data, variant)])
+    : [[`课程数据第 ${id} 课`, data]]);
 
 for (const [name, data] of [['固定样例', sample], ['12 条连线压力样例', dense], ...lessonSamples]) {
   test(`${name}：零件盒子互不重叠且都在画布内`, () => {
@@ -138,4 +140,17 @@ test('文字接线表与连线一一对应', () => {
     '光敏模块 AO → ESP32 开发板 GPIO34',
   ]);
   assert.deepEqual(rows.map((row) => row.roleLabel), ['电源', '地', '信号']);
+});
+
+test('第 23 课在布局和文字接线表中标明每条选做连线的档位', () => {
+  const data = esp32LessonHardware[23];
+  const layout = layoutWiring(data);
+  const rows = describeConnections(data);
+  const expected = { dht11: [], button: ['选做', '（选做）'], buzzer: ['挑战', '（挑战档）'], oled: ['再挑战', '（再挑战档）'] };
+  for (const [index, wire] of layout.wires.entries()) {
+    const [tier, note = ''] = expected[splitEndpoint(wire.from)[0]];
+    assert.equal(wire.optional, tier);
+    assert.equal(rows[index].note, note);
+    assert.equal(rows[index].text, `${rows[index].from.text} → ${rows[index].to.text}${note}`);
+  }
 });

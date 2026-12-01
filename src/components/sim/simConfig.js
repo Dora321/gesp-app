@@ -4,9 +4,9 @@
  *
  * 接线（画面里摆哪些模块）：有课件接线数据（src/data/esp32LessonHardware.js）就用它，
  * 没有、或者数据里缺这一课仿真必须有的模块，就用这里写的该课“最小场景”（minimalWiring）。
- * 课堂器材是 HelloSTEM 同款模块：单信号模块三针 G/V/S（PH2.0 线），OLED 按丝印 VCC / GND / SCL / SDA。
+ * 单信号模块用 G/V/S，OLED 用 VCC/GND/SCL/SDA，WS2812 用 5V 和 VCC/GND/DIN。
  */
-import { esp32LessonHardware } from '../../data/esp32LessonHardware.js';
+import { esp32Lessons01To14Hardware } from '../../data/esp32-hardware/lessons-01-14.js';
 import { pickWiring } from './sceneLayout.js';
 
 export { gpioNumber } from './sceneLayout.js';
@@ -23,11 +23,13 @@ const SINGLE = {
 
 /** modules：[['light', 34], ['dht', 14], ['oled', { scl: 22, sda: 21 }]]；按这个顺序生成零件和连线。 */
 export function minimalWiring(modules, source) {
-  const pins = ['3V3', 'GND'];
+  const pins = ['GND'];
   const parts = [];
   const connections = [];
   const gpio = (n) => { const name = `GPIO${n}`; if (!pins.includes(name)) pins.push(name); return `esp32.${name}`; };
   for (const [id, spec] of modules) {
+    const supply = id === 'strip' ? '5V' : '3V3';
+    if (!pins.includes(supply)) pins.unshift(supply);
     if (id === 'oled') {
       parts.push({ id, kind: 'oled', label: 'OLED 显示屏模块', pins: ['VCC', 'GND', 'SCL', 'SDA'] });
       connections.push(
@@ -37,11 +39,13 @@ export function minimalWiring(modules, source) {
         { from: 'oled.GND', to: 'esp32.GND', role: 'ground' },
       );
     } else {
-      parts.push({ id, ...SINGLE[id], pins: ['G', 'V', 'S'] });
+      const isStrip = id === 'strip';
+      const [ground, power, signal] = isStrip ? ['GND', 'VCC', 'DIN'] : ['G', 'V', 'S'];
+      parts.push({ id, ...SINGLE[id], pins: isStrip ? [power, ground, signal] : [ground, power, signal] });
       connections.push(
-        { from: `${id}.S`, to: gpio(spec), role: 'signal' },
-        { from: `${id}.V`, to: 'esp32.3V3', role: 'power' },
-        { from: `${id}.G`, to: 'esp32.GND', role: 'ground' },
+        { from: `${id}.${signal}`, to: gpio(spec), role: 'signal' },
+        { from: `${id}.${power}`, to: `esp32.${supply}`, role: 'power' },
+        { from: `${id}.${ground}`, to: 'esp32.GND', role: 'ground' },
       );
     }
   }
@@ -100,7 +104,8 @@ tim.init(period=500, mode=Timer.PERIODIC, callback=tick)   # 每 500 毫秒调�
 // controls：页面给学生哪些“手”。boot / button 按住；light 滑块；climate = 温度 + 湿度滑块 + “用手捂”；sound = 蜂鸣器声音开关
 const lesson = (id, config) => ({
   id,
-  wiring: pickWiring(esp32LessonHardware[id], MINIMAL[id] || null, config.requires || []),
+  // 保留各组和选做模块，让同一仿真场景能运行不同课件页的代码。
+  wiring: pickWiring(esp32Lessons01To14Hardware[id], MINIMAL[id] || null, config.requires || []),
   fallbackWiring: MINIMAL[id] || null,
   requires: [],
   controls: {},
@@ -160,7 +165,7 @@ export const SIM_LESSONS = {
   9: lesson(9, {
     title: '彩虹灯带',
     requires: ['strip'],
-    intro: 'WS2812 灯带的 S（数据脚）接 GPIO5，灯珠数跟着代码里的 NeoPixel(Pin(5), n) 走。颜色是 (红, 绿, 蓝)，每个 0~255；改了 np[i] 之后一定要 np.write() 灯才会变。',
+    intro: 'WS2812 灯带的 DIN 接 GPIO5，VCC 接 5V，GND 接 GND。灯珠数跟着 NeoPixel(Pin(5), n) 走。颜色是 (红, 绿, 蓝)，每个 0~255；改了 np[i] 之后一定要 np.write() 灯才会变。',
     pageLabels: { 7: '第 7 页：第 1 颗亮红色', 9: '第 9 页：for 循环点亮整排', 11: '第 11 页：跑马灯' },
   }),
   10: lesson(10, {

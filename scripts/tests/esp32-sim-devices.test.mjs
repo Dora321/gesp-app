@@ -364,6 +364,18 @@ test('每个可仿真的课：场景能排版，模块角色和引脚绑定齐�
   assert.equal(buildScene(SIM_LESSONS[2]).wired, false);
 });
 
+test('第 9 课灯带从课件接线数据取用 VCC/GND/DIN，后备场景也使用 5V', () => {
+  const lesson = SIM_LESSONS[9];
+  assert.equal(lesson.wiring.source.file, SIM_LESSON_FILES[9]);
+  for (const wiring of [lesson.wiring, lesson.fallbackWiring]) {
+    const scene = buildScene({ ...lesson, wiring });
+    assert.deepEqual(scene.modules[0].pins.map(({ name }) => name), ['VCC', 'GND', 'DIN']);
+    assert.deepEqual(scene.board.pins.map(({ name }) => name), ['5V', 'GND', 'GPIO5']);
+    assert.equal(scene.modules[0].signalPin, 5);
+    assert.ok(wiring.connections.some(({ from, to, role }) => from === 'strip.VCC' && to === 'esp32.5V' && role === 'power'));
+  }
+});
+
 test('紧凑版式：几何参数覆盖后更窄更矮，默认行为不变', () => {
   const data = SIM_LESSONS[13].wiring;
   const normal = layoutWiring(data);

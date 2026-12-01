@@ -3,25 +3,41 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { esp32LessonHardware } from '../../src/data/esp32LessonHardware.js';
 import { innovationLessons } from '../../src/data/innovationCourseCatalog.js';
+import { layoutWiring, splitEndpoint, wiringForVariant } from '../../src/components/hardware/wiringLayout.js';
+import { classifyPart } from '../../src/components/sim/sceneLayout.js';
 import { extractFromHtml, stripComments } from '../extract-courseware-code.mjs';
 
 const PART_KINDS = new Set(['board', 'module', 'led', 'resistor', 'button', 'buzzer', 'servo', 'display', 'sensor', 'other']);
 const CONNECTION_ROLES = new Set(['power', 'ground', 'signal']);
 const GPIO_PIN = /^GPIO\d+$/;
 const BOARD_PIN = /^(?:GPIO\d+|3V3|5V|GND)$/;
+const OPTIONAL_TIERS = new Set(['进阶', '挑战', '再挑战', '选做']);
 
 // 只放行课件文字明确指定或明确沿用、但本课代码没有重新声明的信号。
 const PIN_CODE_EXCEPTIONS = new Map([
   ['5:oled.SDA->esp32.GPIO21', '“Bug 4”教师讲稿要求改回 GPIO21，代码块特意写成 Pin(99)。'],
   ['6:button.S->esp32.GPIO14', '“挑战 追问三连改”指定 GPIO14，按键代码由学生生成。'],
+  ['17:oled.SCL->esp32.GPIO22', '联网小钟表挑战的 OLED 接法沿用第 4 课。'],
+  ['17:oled.SDA->esp32.GPIO21', '联网小钟表挑战的 OLED 接法沿用第 4 课。'],
   ['18:light.S->esp32.GPIO34', '“分层任务”指定光敏 GPIO34，课件只给了温度上传代码。'],
   ['20:buzzer.S->esp32.GPIO13', '“分层任务”指定远程门铃用 GPIO13，课件只给了灯的回调。'],
   ['23:button.S->esp32.GPIO27', '“自选用途”的引脚备忘给出同用按键与 DHT11 的 GPIO27 写法。'],
-  ['23:buzzer.S->esp32.GPIO13', '“分层任务”的挑战档移植第 21 课报警逻辑，蜂鸣器沿用其 GPIO13。'],
+  ['23:buzzer.S->esp32.GPIO13', '沿用第 21 课 buzzer = Pin(13)'],
+  ['23:oled.SCL->esp32.GPIO22', '再挑战的 OLED 接法沿用第 4 课。'],
+  ['23:oled.SDA->esp32.GPIO21', '再挑战的 OLED 接法沿用第 4 课。'],
+  ['25:oled.SCL->esp32.GPIO22', 'OLED 状态提示挑战的接法沿用第 4 课。'],
+  ['25:oled.SDA->esp32.GPIO21', 'OLED 状态提示挑战的接法沿用第 4 课。'],
+  ['28:oled.SCL->esp32.GPIO22', '再挑战的 OLED 接法沿用第 4 课。'],
+  ['28:oled.SDA->esp32.GPIO21', '再挑战的 OLED 接法沿用第 4 课。'],
   ['32:oled.SCL->esp32.GPIO22', '“判断段升级 ①”明确沿用第 31 课代码，当前课件只给出判断段。'],
   ['32:oled.SDA->esp32.GPIO21', '“判断段升级 ①”明确沿用第 31 课代码，当前课件只给出判断段。'],
   ['32:strip.DIN->esp32.GPIO5', '“判断段升级 ①”明确沿用第 31 课代码，当前课件只给出判断段。'],
 ]);
+
+const CODE_PIN_EXCEPTIONS = new Map([
+  ['5:oled.SDA->GPIO99', '“Bug 4”故意写错 SDA，教师讲稿要求实物按 GPIO21 接线。'],
+]);
+const ONBOARD_SIGNALS = new Set(['led.S->GPIO2', 'button.S->GPIO0']);
 
 function assertFields(object, required, optional = []) {
   assert.ok(object && typeof object === 'object' && !Array.isArray(object));
@@ -36,18 +52,46 @@ function assertText(value) {
   assert.ok(value.trim().length > 0);
 }
 
-function readCoursewarePins(file) {
+function addCoursewareSignals(code, signals) {
+  for (const [, ctor, pin] of code.matchAll(/\b(DHT11|NeoPixel|ADC)\s*\(\s*(?:machine\.)?Pin\s*\(\s*(?:id\s*=\s*)?(\d+)\s*\)/g)) {
+    const role = { DHT11: 'dht', NeoPixel: 'strip', ADC: 'light' }[ctor];
+    signals.add(`${role}.${role === 'strip' ? 'DIN' : 'S'}->GPIO${pin}`);
+  }
+  for (const [, args] of code.matchAll(/\b(?:SoftI2C|I2C)\s*\(((?:[^()]|\([^()]*\))*)\)/g)) {
+    for (const [, pinName, pin] of args.matchAll(/\b(scl|sda)\s*=\s*(?:(?:machine\.)?Pin\s*\(\s*(?:id\s*=\s*)?)?(\d+)\s*(?=[,)]|$)/g)) {
+      signals.add(`oled.${pinName.toUpperCase()}->GPIO${pin}`);
+    }
+  }
+  for (const [, name, pin, mode] of code.matchAll(/(?:\b(\w+)\s*=\s*)?\b(?:machine\.)?Pin\s*\(\s*(?:id\s*=\s*)?(\d+)\s*,\s*(?:mode\s*=\s*)?(?:machine\.)?Pin\.(IN|OUT)\b/g)) {
+    const role = mode === 'IN' ? 'button' : outputRole(name);
+    signals.add(`${role}.S->GPIO${pin}`);
+  }
+  for (const [, name, pin] of code.matchAll(/(?:\b(\w+)\s*=\s*)?\b(?:machine\.)?PWM\s*\(\s*(?:machine\.)?Pin\s*\(\s*(?:id\s*=\s*)?(\d+)\s*\)/g)) {
+    signals.add(`${outputRole(name)}.S->GPIO${pin}`);
+  }
+}
+
+function outputRole(name = '') {
+  if (/buzzer|beep|alarm|蜂鸣/i.test(name)) return 'buzzer';
+  if (/led|lamp|灯/i.test(name)) return 'led';
+  return 'output';
+}
+
+function readCoursewareSignals(file) {
   const html = readFileSync(new URL(`../../public/courseware/innovation/${file}`, import.meta.url), 'utf8');
   const blocks = extractFromHtml(html, `innovation/${file}`);
-  const pins = new Set();
+  const signals = new Set();
   for (const { code, source, language } of blocks) {
     if (source !== 'pre' || language !== 'micropython') continue;
-    const codeWithoutComments = stripComments(code);
-    // 支持 Pin(14)、machine.Pin(14)、Pin(id=14) 与 scl=22/sda=21 等数值写法。
-    const declarations = /\b(?:Pin\s*\(\s*(?:id\s*=\s*)?|(?:scl|sda|trig|echo)\s*=\s*)(\d+)\s*(?=[,)])/g;
-    for (const [, number] of codeWithoutComments.matchAll(declarations)) pins.add(`GPIO${number}`);
+    addCoursewareSignals(stripComments(code), signals);
   }
-  return pins;
+  return signals;
+}
+
+function assertException(exceptions, used, key, message) {
+  assert.ok(exceptions.has(key), message);
+  assertText(exceptions.get(key));
+  used.add(key);
 }
 
 test('接线数据覆盖 ESP32 目录中的全部 36 课，包括 16.5', () => {
@@ -76,7 +120,7 @@ test('ESP32 接线数据单文件最多 1000 行', () => {
 for (const { id, file } of innovationLessons) {
   test(`第 ${id} 课的器材、零件和接线结构合法`, () => {
     const data = esp32LessonHardware[id];
-    assertFields(data, ['noWiring', 'materials', 'parts', 'connections', 'warnings', 'source'], ['noWiringReason']);
+    assertFields(data, ['noWiring', 'materials', 'parts', 'connections', 'warnings', 'source'], ['noWiringReason', 'variants']);
     assert.equal(typeof data.noWiring, 'boolean');
     for (const field of ['materials', 'parts', 'connections', 'warnings']) {
       assert.ok(Array.isArray(data[field]), `${field} 必须是数组`);
@@ -89,23 +133,42 @@ for (const { id, file } of innovationLessons) {
     assert.equal(data.source.file, file);
     assertText(data.source.note);
     data.warnings.forEach(assertText);
+    const variantIds = new Set();
+    if (Object.hasOwn(data, 'variants')) {
+      assert.ok(Array.isArray(data.variants) && data.variants.length > 1);
+      assert.ok(!data.noWiring);
+      for (const variant of data.variants) {
+        assertFields(variant, ['id', 'label', 'partIds']);
+        assertText(variant.id);
+        assertText(variant.label);
+        assert.ok(!variantIds.has(variant.id), `重复分组 ${variant.id}`);
+        variantIds.add(variant.id);
+        assert.ok(Array.isArray(variant.partIds) && variant.partIds.length > 0);
+        assert.equal(new Set(variant.partIds).size, variant.partIds.length, `${variant.label} 有重复器件`);
+      }
+    }
     for (const material of data.materials) {
-      assertFields(material, ['name'], ['qty', 'note']);
+      assertFields(material, ['name'], ['qty', 'note', 'variant']);
       assertText(material.name);
       if (Object.hasOwn(material, 'qty')) assert.ok(Number.isInteger(material.qty) && material.qty > 0);
       if (Object.hasOwn(material, 'note')) assertText(material.note);
+      if (Object.hasOwn(material, 'variant')) assert.ok(variantIds.has(material.variant), `未知分组 ${material.variant}`);
     }
 
     const partIds = new Set();
     const endpoints = new Map();
     for (const part of data.parts) {
-      assertFields(part, ['id', 'kind', 'label', 'pins']);
+      assertFields(part, ['id', 'kind', 'label', 'pins'], ['optional']);
       assertText(part.id);
       assert.match(part.id, /^[a-zA-Z][\w-]*$/);
       assert.ok(!partIds.has(part.id), `重复零件 ${part.id}`);
       partIds.add(part.id);
       assert.ok(PART_KINDS.has(part.kind), `未知零件类型 ${part.kind}`);
       assertText(part.label);
+      if (Object.hasOwn(part, 'optional')) {
+        assert.notEqual(part.kind, 'board');
+        assert.ok(OPTIONAL_TIERS.has(part.optional), `无效选做档位 ${part.optional}`);
+      }
       assert.ok(Array.isArray(part.pins) && part.pins.length > 0);
       for (const pin of part.pins) {
         assertText(pin);
@@ -129,33 +192,65 @@ for (const { id, file } of innovationLessons) {
       const key = [from, to].sort().join('->');
       assert.ok(!connections.has(key), `重复连线 ${key}`);
       connections.add(key);
-      if (role === 'signal') {
-        assert.ok([from, to].some((endpoint) => {
-          const { part, pin } = endpoints.get(endpoint);
-          return part.kind === 'board' && GPIO_PIN.test(pin);
-        }), `信号线 ${from} → ${to} 缺少开发板 GPIO`);
+      const ends = [endpoints.get(from), endpoints.get(to)];
+      const board = ends.find(({ part }) => part.kind === 'board');
+      const module = ends.find(({ part }) => part.kind !== 'board');
+      assert.ok(board && module, `${from} → ${to} 必须连接开发板与模块`);
+      if (role === 'signal') assert.match(board.pin, GPIO_PIN, `信号线 ${from} → ${to} 缺少开发板 GPIO`);
+      if (role === 'power') {
+        assert.match(module.pin, /^(V|VCC)$/);
+        assert.equal(board.pin, classifyPart(module.part) === 'strip' ? '5V' : '3V3', `${module.part.label} 的供电`);
       }
+      if (role === 'ground') {
+        assert.match(module.pin, /^(G|GND)$/);
+        assert.equal(board.pin, 'GND', `${module.part.label} 的地线`);
+      }
+    }
+    for (const part of data.parts.filter(({ kind }) => kind !== 'board')) {
+      for (const pin of part.pins) {
+        const endpoint = `${part.id}.${pin}`;
+        const wires = data.connections.filter(({ from, to }) => from === endpoint || to === endpoint);
+        const role = /^(G|GND)$/.test(pin) ? 'ground' : /^(V|VCC)$/.test(pin) ? 'power' : 'signal';
+        assert.deepEqual(wires.map((wire) => wire.role), [role], `${endpoint} 应有且只有一条 ${role} 连线`);
+      }
+    }
+    for (const variant of data.variants || []) {
+      for (const partId of variant.partIds) assert.ok(partIds.has(partId), `${variant.label} 引用了未知零件 ${partId}`);
+      const wiring = wiringForVariant(data, variant);
+      const { parts, wires } = layoutWiring(wiring);
+      const expected = data.parts.filter((part) => part.kind === 'board' || variant.partIds.includes(part.id));
+      assert.deepEqual(parts.map(({ id }) => id), expected.map(({ id }) => id));
+      assert.ok(wires.length > 0);
+      assert.deepEqual(wiring.materials, data.materials.filter((item) => !item.variant || item.variant === variant.id));
     }
   });
 }
 
-test('外接信号 GPIO 能在本课参考代码中找到，或者有逐线注明原因的例外', () => {
-  const usedExceptions = new Set();
+test('课件代码与接线数据的器件和信号引脚双向匹配，例外逐项说明', () => {
+  const usedWiringExceptions = new Set();
+  const usedCodeExceptions = new Set();
   for (const { id, file } of innovationLessons) {
     const { parts, connections } = esp32LessonHardware[id];
-    const boardIds = new Set(parts.filter(({ kind }) => kind === 'board').map((part) => part.id));
-    const codePins = readCoursewarePins(file);
+    const partById = new Map(parts.map((part) => [part.id, part]));
+    const codeSignals = readCoursewareSignals(file);
+    const wiringSignals = new Set();
     for (const { from, to, role } of connections) {
       if (role !== 'signal') continue;
-      for (const endpoint of [from, to]) {
-        const [partId, pin] = endpoint.split('.');
-        if (!boardIds.has(partId) || codePins.has(pin)) continue;
-        const key = `${id}:${from}->${to}`;
-        assert.ok(PIN_CODE_EXCEPTIONS.has(key), `第 ${id} 课代码缺少 ${pin}（${from} → ${to}）`);
-        assertText(PIN_CODE_EXCEPTIONS.get(key));
-        usedExceptions.add(key);
+      const ends = [from, to].map(splitEndpoint);
+      const [partId, modulePin] = ends.find(([partId]) => partById.get(partId).kind !== 'board');
+      const [, boardPin] = ends.find(([partId]) => partById.get(partId).kind === 'board');
+      const signal = `${classifyPart(partById.get(partId))}.${modulePin}->${boardPin}`;
+      wiringSignals.add(signal);
+      if (!codeSignals.has(signal)) {
+        assertException(PIN_CODE_EXCEPTIONS, usedWiringExceptions, `${id}:${from}->${to}`, `第 ${id} 课代码缺少 ${signal}`);
+      }
+    }
+    for (const signal of codeSignals) {
+      if (!ONBOARD_SIGNALS.has(signal) && !wiringSignals.has(signal)) {
+        assertException(CODE_PIN_EXCEPTIONS, usedCodeExceptions, `${id}:${signal}`, `第 ${id} 课接线缺少 ${signal}`);
       }
     }
   }
-  assert.deepEqual(usedExceptions, new Set(PIN_CODE_EXCEPTIONS.keys()), '删除已可用课件代码验证的例外');
+  assert.deepEqual(usedWiringExceptions, new Set(PIN_CODE_EXCEPTIONS.keys()), '删除已可用课件代码验证的接线例外');
+  assert.deepEqual(usedCodeExceptions, new Set(CODE_PIN_EXCEPTIONS.keys()), '删除已可用接线数据验证的代码例外');
 });

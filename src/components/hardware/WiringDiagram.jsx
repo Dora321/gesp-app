@@ -1,5 +1,5 @@
 import React, { useId, useMemo } from 'react';
-import { describeConnections, layoutWiring, ROLE_LABELS, ROLES } from './wiringLayout';
+import { describeConnections, layoutWiring, optionalLabel, ROLE_LABELS, ROLES } from './wiringLayout';
 import './WiringDiagram.css';
 
 const LEGEND_STROKE = {
@@ -14,7 +14,7 @@ function pinsInUse(wires) {
     return used;
 }
 
-function Legend() {
+function Legend({ hasOptional }) {
     return (
         <ul className="wd-legend" aria-label="线型图例">
             {ROLES.map((role) => (
@@ -25,6 +25,14 @@ function Legend() {
                     <span>{ROLE_LABELS[role]}{role === 'power' ? '（实线）' : role === 'ground' ? '（虚线）' : '（点线）'}</span>
                 </li>
             ))}
+            {hasOptional && (
+                <li>
+                    <svg viewBox="0 0 44 10" aria-hidden="true" focusable="false">
+                        <line x1="2" y1="5" x2="42" y2="5" className="wd-wire wd-wire--signal wd-wire--optional" />
+                    </svg>
+                    <span>浅色短虚线与虚框：按角标选接</span>
+                </li>
+            )}
         </ul>
     );
 }
@@ -53,14 +61,20 @@ export default function WiringDiagram({ data, theme = 'auto', title = '接线图
                     aria-describedby={tableId}
                 >
                     {layout.wires.map((wire) => (
-                        <polyline key={wire.id} className={`wd-wire wd-wire--${wire.role}`} points={wire.points.map((point) => point.join(',')).join(' ')} />
+                        <polyline key={wire.id} className={`wd-wire wd-wire--${wire.role}${wire.optional ? ' wd-wire--optional' : ''}`} points={wire.points.map((point) => point.join(',')).join(' ')} />
                     ))}
                     {layout.parts.map((part) => (
                         <g key={part.id} data-part={part.id}>
-                            <rect className={`wd-box${part.isBoard ? ' wd-box--board' : ''}`} x={part.x} y={part.y} width={part.w} height={part.h} rx="6" />
+                            <rect className={`wd-box${part.isBoard ? ' wd-box--board' : ''}${part.optional ? ' wd-box--optional' : ''}`} x={part.x} y={part.y} width={part.w} height={part.h} rx="6" />
                             {part.lines.map((line, index) => (
                                 <text key={line} className="wd-title" x={part.x + part.w / 2} y={part.y + 20 + index * 18} textAnchor="middle">{line}</text>
                             ))}
+                            {part.optional && (
+                                <g className="wd-tier">
+                                    <rect x={part.x + part.w - 68} y={part.y + part.headerHeight - 18} width="60" height="18" rx="4" />
+                                    <text x={part.x + part.w - 38} y={part.y + part.headerHeight - 9}>{optionalLabel(part.optional)}</text>
+                                </g>
+                            )}
                             {part.pinList.map((pin) => {
                                 const inUse = used.has(`${part.id}.${pin.name}`);
                                 const onRight = pin.side === 'right';
@@ -86,7 +100,7 @@ export default function WiringDiagram({ data, theme = 'auto', title = '接线图
                         </g>
                     ))}
                 </svg>
-                <Legend />
+                <Legend hasOptional={layout.parts.some((part) => part.optional)} />
             </div>
             <div className="wd-table-wrap">
                 <table className="wd-table" id={tableId}>
@@ -99,7 +113,7 @@ export default function WiringDiagram({ data, theme = 'auto', title = '接线图
                             <tr key={`${row.text}-${index}`}>
                                 <td><span className={`wd-role wd-role--${row.role}`}>{row.roleLabel}</span></td>
                                 <td>{row.from.partLabel} <span className="wd-table-pin">{row.from.pin}</span></td>
-                                <td>{row.to.partLabel} <span className="wd-table-pin">{row.to.pin}</span></td>
+                                <td>{row.to.partLabel} <span className="wd-table-pin">{row.to.pin}</span>{row.note}</td>
                             </tr>
                         ))}
                     </tbody>

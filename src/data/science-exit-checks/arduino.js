@@ -492,7 +492,7 @@ digitalWrite(RED, LOW);`,
         },
         {
             id: "arduino-16-2",
-            prompt: "盖子开着，since 记下了上次发现人的时间，为 1200 毫秒。现在 millis() 返回 4200，且这轮没发现人。下面的条件成立吗？",
+            prompt: "盖子开着，since 里存着上次发现人那一刻的 millis() 读数：1200。现在 millis() 返回 4200，且这轮没发现人。下面的条件成立吗？",
             code: "millis() - since >= 3000",
             options: [
                 "成立，因为已经过去 3000 毫秒",
