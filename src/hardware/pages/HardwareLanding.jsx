@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Box, CircuitBoard, Cpu, Lightbulb, Trophy } from 
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import ScienceLearningPath from '../../components/hardware/ScienceLearningPath';
+import Esp32CommunityShelf from './Esp32CommunityShelf';
 import { distinctiveLessonTags } from '../../utils/scienceLessonTags';
 import { scienceCourses, scienceLessonLabel } from '../../data/innovationCourseCatalog';
 import { getLessonStatus, LESSON_STATUS_META, readLessonProgress } from '../../utils/lessonProgress';
@@ -148,6 +149,7 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
                         <p className="mt-3 text-xs text-stone-500">作者 Dilum Sanjaya（<a href="https://x.com/DilumSanjaya" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-800">x.com/DilumSanjaya</a>），原站 <a href="https://learn-esp32.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-800">learn-esp32.vercel.app</a>；离线镜像供课堂使用，默认简体中文，感谢原作者。</p>
                     </aside>
                 )}
+                {advanced && <Esp32CommunityShelf />}
                 {advanced && electronicsAside}
                 <aside className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-300 bg-[#fffdf8] p-6">
                     <div><h2 className="font-bold">继续探索</h2><p className="mt-2 text-sm text-stone-600">{related.map((item) => `${item.title} · ${item.lessons.length} 课`).join('　／　')}</p></div>
