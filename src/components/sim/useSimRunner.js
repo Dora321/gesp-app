@@ -5,17 +5,19 @@ import { describeError } from './pyErrors';
 
 const MAX_SERIAL_CHARS = 6000;
 
-export const freshSnapshot = (inputs) => createBoard(DEFAULT_BOARD, inputs).snapshot();
+export const freshSnapshot = (inputs, config = DEFAULT_BOARD) => createBoard(config, inputs).snapshot();
 
 /**
  * 仿真会话的生命周期：每次“运行”新建一个 Worker（MicroPython wasm 在里面跑），
  * “停止 / 重新运行 / 页面卸载”一律 worker.terminate()——忙等、sleep、死循环都能立刻消失，
  * 旧会话不会残留，连续运行也不会泄漏。wasm 只在第一次运行时才被 Worker 加载。
  */
-export default function useSimRunner(inputs) {
+export default function useSimRunner(inputs, config = DEFAULT_BOARD) {
   const workerRef = useRef(null);
   const inputsRef = useRef(inputs);
-  const [state, setState] = useState(() => ({ status: 'idle', snapshot: freshSnapshot(inputs), error: null }));
+  const configRef = useRef(config);
+  configRef.current = config;
+  const [state, setState] = useState(() => ({ status: 'idle', snapshot: freshSnapshot(inputs, config), error: null }));
   const [serial, setSerial] = useState('');
 
   useEffect(() => {
@@ -41,10 +43,10 @@ export default function useSimRunner(inputs) {
     setSerial('');
     const result = transformForSim(code);
     if (result.errors.length) {
-      setState({ status: 'error', snapshot: freshSnapshot(inputsRef.current), error: { kind: 'unsupported', messages: result.errors } });
+      setState({ status: 'error', snapshot: freshSnapshot(inputsRef.current, configRef.current), error: { kind: 'unsupported', messages: result.errors } });
       return;
     }
-    setState({ status: 'loading', snapshot: freshSnapshot(inputsRef.current), error: null });
+    setState({ status: 'loading', snapshot: freshSnapshot(inputsRef.current, configRef.current), error: null });
     let worker;
     try {
       worker = new Worker(new URL('./simWorker.js', import.meta.url), { type: 'module' });
@@ -58,7 +60,7 @@ export default function useSimRunner(inputs) {
       if (!live()) return;
       const message = event.data || {};
       if (message.type === 'ready') {
-        worker.postMessage({ type: 'run', code: result.code, config: DEFAULT_BOARD, inputs: inputsRef.current });
+        worker.postMessage({ type: 'run', code: result.code, config: configRef.current, inputs: inputsRef.current });
       } else if (message.type === 'started') {
         setState((current) => ({ ...current, status: 'running' }));
       } else if (message.type === 'snapshot') {

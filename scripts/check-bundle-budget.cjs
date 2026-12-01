@@ -129,7 +129,9 @@ for (const asset of [...simUiAssets, simWorkerAsset, simWasmAsset]) {
 }
 const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 if (/simWorker|micropython|Esp32Sim/.test(indexHtml)) failures.push('dist/index.html references simulator assets (preload leak)');
-assertBudget('ESP32 simulator UI chunk (lazy)', simUiAssets, { raw: 60 * 1024, gzip: 25 * 1024 });
+// 界面分块（只在点开「仿真试一试」时才下载）：第 4~14 课加了 OLED / DHT11 / 灯带 / 蜂鸣器 / 按钮的画面和控件，
+// 并且把 12 节课的课件代码页（默认代码 + 可载入的页）内联进来，所以从 60KB / 25KB 放宽到 100KB / 36KB。
+assertBudget('ESP32 simulator UI chunk (lazy)', simUiAssets, { raw: 100 * 1024, gzip: 36 * 1024 });
 assertBudget('ESP32 simulator worker (MicroPython loader)', new Set([simWorkerAsset]), { raw: 110 * 1024, gzip: 38 * 1024 });
 assertBudget('ESP32 simulator wasm (MicroPython)', new Set([simWasmAsset]), { raw: 470 * 1024, gzip: 210 * 1024 });
 

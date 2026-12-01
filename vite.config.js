@@ -4,7 +4,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { embeddedAiPages, embedAiLauncher } from './scripts/lib/embedded-ai-pages.mjs'
-import { extractSimDefaultCode } from './scripts/lib/esp32-sim-code.mjs'
+import { extractSimDefaultCode, extractSimPages } from './scripts/lib/esp32-sim-code.mjs'
 import { applyVerifiedQuestionCorrections } from './src/data/gesp/verifiedQuestionCorrections.js'
 import { buildKnowledgeTagStats } from './src/utils/knowledgeTagStats.js'
 
@@ -73,7 +73,7 @@ const esp32SimCode = () => ({
   },
   load(id) {
     if (id !== RESOLVED_SIM_CODE_ID) return null
-    return `export const simDefaultCode = ${JSON.stringify(extractSimDefaultCode(ROOT_DIR))};\n`
+    return `export const simDefaultCode = ${JSON.stringify(extractSimDefaultCode(ROOT_DIR))};\nexport const simCoursewarePages = ${JSON.stringify(extractSimPages(ROOT_DIR))};\n`
   },
 })
 

@@ -1,9 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { simDefaultCode } from 'virtual:esp32-sim-code';
+import { simCoursewarePages, simDefaultCode } from 'virtual:esp32-sim-code';
 import CodeEditor from './CodeEditor';
 import SimScene from './SimScene';
+import SimControls from './SimControls';
+import SimReadouts from './SimReadouts';
+import { OledScreen, StripView } from './SimDisplays';
 import useSimRunner from './useSimRunner';
-import { buildScene } from './sceneLayout';
+import useBuzzerAudio from './useBuzzerAudio';
+import useClimate, { stepTemperature } from './useClimate';
+import { boardConfigFor, buildScene } from './sceneLayout';
+import { decodePixels, litCount, pixelsToPath } from './simOled';
 import { getSimLesson } from './simConfig';
 import '../hardware/WiringDiagram.css';
 import './Esp32Sim.css';
@@ -16,25 +22,6 @@ const STATUS_TEXT = {
   stopped: '已停止',
   error: '出错了',
 };
-
-function describeBrightness(level) {
-  if (level <= 0.005) return '灭';
-  if (level >= 0.995) return '亮';
-  return `亮度 ${Math.round(level * 100)}%`;
-}
-
-function Readouts({ lesson, snapshot, inputs }) {
-  const led = snapshot.pins[2] ? snapshot.pins[2].brightness : 0;
-  const wave = snapshot.pwm[2];
-  const adc = snapshot.adc[34];
-  return (
-    <dl className="sim-readouts" aria-label="当前状态">
-      <div><dt>板载 LED（GPIO2）</dt><dd data-testid="sim-read-led">{describeBrightness(led)}{wave ? `（PWM ${wave.freq} Hz，duty ${wave.duty}/1023）` : ''}</dd></div>
-      {lesson.controls.boot && <div><dt>BOOT 键（GPIO0）</dt><dd data-testid="sim-read-boot">{inputs.boot ? '按下，引脚读到 0' : '松开，引脚读到 1'}</dd></div>}
-      {lesson.controls.light && <div><dt>光敏模块（GPIO34）</dt><dd data-testid="sim-read-adc">光线 {inputs.light}%，代码最近读到 {adc === undefined ? '—' : adc}</dd></div>}
-    </dl>
-  );
-}
 
 function ErrorBox({ error }) {
   if (!error) return null;
@@ -50,7 +37,7 @@ function ErrorBox({ error }) {
     return (
       <div className="sim-error" role="alert" data-testid="sim-error">
         <strong>仿真器没能启动</strong>
-        <p>可能是网络不稳，或浏览器版本太旧（需要支持 Web Worker 和 WebAssembly）。刷新页面再试一次。</p>
+        <p>可能是浏览器版本太旧（需要支持 Web Worker 和 WebAssembly），或者页面没加载完整。刷新页面再试一次。</p>
         {error.message && <details><summary>技术细节</summary><pre>{error.message}</pre></details>}
       </div>
     );
@@ -64,42 +51,75 @@ function ErrorBox({ error }) {
   );
 }
 
+/** 按住才算按下的指针事件：鼠标 / 触屏 / 笔都行，手指滑出去也算松开。 */
+const holdHandlers = (set) => ({
+  onPointerDown: (event) => {
+    event.preventDefault();
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* 不支持 capture 的环境靠 cancel 兜底 */ }
+    set(true);
+  },
+  onPointerUp: () => set(false),
+  onPointerCancel: () => set(false),
+  onLostPointerCapture: () => set(false),
+  onContextMenu: (event) => event.preventDefault(),
+});
+
+const INITIAL_INPUTS = { boot: false, button: false, light: 70, temp: 26, humidity: 60 };
+
 /** “仿真试一试”：代码框 + 运行 / 停止 + 虚拟开发板 + 串口。active=false（面板收起）时自动停止仿真。 */
 export default function Esp32Sim({ lessonId, active = true }) {
   const lesson = getSimLesson(lessonId);
   const defaultCode = simDefaultCode[lessonId] || '';
+  const pages = simCoursewarePages[lessonId] || {};
   const scene = useMemo(() => buildScene(lesson), [lesson]);
+  const boardConfig = useMemo(() => boardConfigFor(lesson.wiring), [lesson]);
   const [code, setCode] = useState(defaultCode);
-  const [inputs, setInputs] = useState({ boot: false, light: 70 });
-  const { status, snapshot, error, serial, run, stop, clearSerial } = useSimRunner(inputs);
+  const [inputs, setInputs] = useState(INITIAL_INPUTS);
+  const [ambient, setAmbient] = useState(INITIAL_INPUTS.temp);
+  const [warming, setWarming] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+  const { status, snapshot, error, serial, run, stop, clearSerial } = useSimRunner(inputs, boardConfig);
   const busy = status === 'loading' || status === 'running';
 
   useEffect(() => { if (!active) stop(); }, [active, stop]);
 
-  const setBoot = useCallback((pressed) => setInputs((current) => (current.boot === pressed ? current : { ...current, boot: pressed })), []);
-  const bootHandlers = useMemo(() => ({
-    onPointerDown: (event) => {
-      event.preventDefault();
-      try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* 不支持 capture 的环境靠 leave / cancel 兜底 */ }
-      setBoot(true);
-    },
-    onPointerUp: () => setBoot(false),
-    onPointerCancel: () => setBoot(false),
-    onLostPointerCapture: () => setBoot(false),
-    onContextMenu: (event) => event.preventDefault(),
-  }), [setBoot]);
-  const keyHandlers = {
-    onKeyDown: (event) => { if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) { event.preventDefault(); setBoot(true); } },
-    onKeyUp: (event) => { if (event.key === ' ' || event.key === 'Enter') setBoot(false); },
-    onBlur: () => setBoot(false),
+  const setInput = useCallback((name, value) => setInputs((current) => (current[name] === value ? current : { ...current, [name]: value })), []);
+  const setters = useMemo(() => ({
+    boot: (pressed) => setInput('boot', pressed),
+    button: (pressed) => setInput('button', pressed),
+  }), [setInput]);
+  const handlers = useMemo(() => ({ boot: holdHandlers(setters.boot), button: holdHandlers(setters.button) }), [setters]);
+
+  const setTemp = useCallback((value) => setInput('temp', value), [setInput]);
+  const warm = {
+    ambient,
+    holding: warming,
+    setHolding: setWarming,
+    handlers: useMemo(() => holdHandlers(setWarming), []),
+    setAmbient: (value) => { setAmbient(value); setTemp(value); },
   };
+  const advanceTemp = useCallback((dt) => setInputs((current) => {
+    const next = stepTemperature({ temp: current.temp, ambient, holding: warming, dt });
+    return next === current.temp ? current : { ...current, temp: next };
+  }), [ambient, warming]);
+  useClimate(Boolean(lesson.controls.climate) && (warming || inputs.temp > ambient), advanceTemp);
 
   const display = { ...snapshot, inputs };
+  const oledView = useMemo(() => {
+    const raw = snapshot.oled;
+    const pixels = decodePixels(raw);
+    return { sig: raw ? raw.sig : '', on: Boolean(raw && raw.on), lit: litCount(pixels), path: pixelsToPath(pixels) };
+  }, [snapshot.oled && snapshot.oled.sig, snapshot.oled && snapshot.oled.on, snapshot.oled && snapshot.oled.inverted, snapshot.oled && snapshot.oled.entireOn]); // eslint-disable-line react-hooks/exhaustive-deps
+  const buzzer = Object.values(snapshot.buzzers).find((entry) => entry.on) || null;
+  useBuzzerAudio(status === 'running' ? buzzer : null, soundOn);
+
   const errorLine = error && error.line ? error.line : (error && error.kind === 'unsupported' ? error.messages[0].line : null);
   const startRun = () => run(code);
+  const stripModule = scene.modules.find((module) => module.role === 'strip');
+  const pageButtons = Object.keys(pages).map(Number).filter((page) => pages[page] !== defaultCode);
 
   return (
-    <div className="sim" data-testid="esp32-sim" data-status={status}>
+    <div className={`sim${scene.hasOled ? ' sim--oled' : ''}`} data-testid="esp32-sim" data-status={status}>
       <p className="sim-intro">{lesson.intro}</p>
       <div className="sim-grid">
         <div className="sim-col">
@@ -109,44 +129,29 @@ export default function Esp32Sim({ lessonId, active = true }) {
             <button type="button" className="sim-btn sim-btn--primary" data-testid="sim-run" onClick={startRun}>{busy ? '↻ 重新运行' : '▶ 启动仿真'}</button>
             <button type="button" className="sim-btn" data-testid="sim-stop" onClick={stop} disabled={!busy}>■ 停止</button>
             <button type="button" className="sim-btn" data-testid="sim-reset" onClick={() => setCode(defaultCode)} disabled={code === defaultCode}>↺ 重置为课件代码</button>
-            {lesson.examples.map((example) => (
-              <button key={example.label} type="button" className="sim-btn" onClick={() => setCode(example.code)}>{example.label}</button>
-            ))}
           </div>
+          {(pageButtons.length > 0 || lesson.examples.length > 0) && (
+            <div className="sim-actions sim-actions--pages" role="group" aria-label="换一段代码">
+              {pageButtons.map((page) => (
+                <button key={page} type="button" className="sim-btn sim-btn--small" data-testid={`sim-page-${page}`} onClick={() => setCode(pages[page])}>{lesson.pageLabels[page] || `载入课件第 ${page} 页代码`}</button>
+              ))}
+              {lesson.examples.map((example) => (
+                <button key={example.label} type="button" className="sim-btn sim-btn--small" onClick={() => setCode(example.code)}>{example.label}</button>
+              ))}
+            </div>
+          )}
           <p className="sim-status" role="status" data-testid="sim-status">{STATUS_TEXT[status]}</p>
           <ErrorBox error={error} />
         </div>
         <div className="sim-col">
           <h2 className="sim-h">虚拟开发板</h2>
           <div className="sim-scene wd">
-            <SimScene scene={scene} snapshot={display} bootHandlers={bootHandlers} />
+            <SimScene scene={scene} snapshot={display} handlers={handlers} oledView={oledView} />
           </div>
-          <div className="sim-controls">
-            {lesson.controls.boot && (
-              <button
-                type="button"
-                className={`sim-boot${inputs.boot ? ' is-down' : ''}`}
-                data-testid="sim-boot"
-                aria-pressed={inputs.boot}
-                {...bootHandlers}
-                {...keyHandlers}
-              >{inputs.boot ? '按住中…（引脚读到 0）' : '按住这里 = 按下 BOOT 键'}</button>
-            )}
-            {lesson.controls.light && (
-              <label className="sim-light">
-                <span>光线强弱：{inputs.light}%（左暗 → 右亮）</span>
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={inputs.light}
-                  data-testid="sim-light"
-                  onChange={(event) => setInputs((current) => ({ ...current, light: Number(event.target.value) }))}
-                />
-              </label>
-            )}
-          </div>
-          <Readouts lesson={lesson} snapshot={snapshot} inputs={inputs} />
+          {scene.hasOled && <OledScreen view={oledView} />}
+          {stripModule && <StripView strip={snapshot.strips[stripModule.signalPin]} pin={stripModule.signalPin} />}
+          <SimControls controls={lesson.controls} inputs={inputs} setInput={setInput} handlers={handlers} setters={setters} warm={warm} sound={{ enabled: soundOn, setEnabled: setSoundOn }} />
+          <SimReadouts lesson={lesson} scene={scene} snapshot={snapshot} inputs={inputs} oledView={oledView} />
         </div>
       </div>
       <div className="sim-serial-wrap">
@@ -156,7 +161,7 @@ export default function Esp32Sim({ lessonId, active = true }) {
         </div>
         <pre className="sim-serial" role="log" aria-label="串口输出" data-testid="sim-serial" tabIndex={0}>{serial || '（程序里 print() 的内容会显示在这里）'}</pre>
       </div>
-      <p className="sim-note">这是浏览器里的简化仿真：假定接线都正确，只模拟本课用到的 Pin / ADC / PWM；真板子上的结果以实物为准。</p>
+      <p className="sim-note">这是浏览器里的简化仿真：假定接线都正确，只模拟课件用到的 Pin / ADC / PWM / I2C（OLED）/ DHT11 / NeoPixel / Timer；真板子上的结果以实物为准。</p>
     </div>
   );
 }

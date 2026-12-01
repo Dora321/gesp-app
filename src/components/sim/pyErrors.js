@@ -40,7 +40,11 @@ function explain({ type, message }) {
       return { title: '缩进不对', hint: '同一段代码前面的空格数要一样；冒号后面的下一行要多缩进 4 个空格。' };
     case 'NameError': {
       const name = quoted(message);
-      return { title: `用到了还没定义的名字${name ? ` “${name}”` : ''}`, hint: '检查拼写和大小写；变量要先写 变量 = ... 才能用；Pin、ADC、PWM 要先 from machine import ...，time 要先 import time。' };
+      const modules = { time: 'import time', ssd1306: 'import ssd1306', dht: 'import dht', neopixel: 'import neopixel' };
+      const hint = modules[name]
+        ? `代码里用到了 ${name}，但前面没有写 ${modules[name]}。在文件开头补上这一行。`
+        : '检查拼写和大小写；变量要先写 变量 = ... 才能用；Pin、ADC、PWM 要先 from machine import ...，time 要先 import time。';
+      return { title: `用到了还没定义的名字${name ? ` “${name}”` : ''}`, hint };
     }
     case 'AttributeError': {
       const name = (/attribute '([^']+)'/.exec(message) || [])[1];
@@ -54,12 +58,14 @@ function explain({ type, message }) {
       return { title: '除数不能是 0', hint: '检查除号 / 或 // 后面的数有没有可能是 0。' };
     case 'ImportError': {
       const name = quoted(message);
-      return { title: `找不到模块${name ? ` “${name}”` : ''}`, hint: `要么名字拼错了，要么${UNSUPPORTED_PREFIX}它。课件里这一课只用 machine 和 time。` };
+      return { title: `找不到模块${name ? ` “${name}”` : ''}`, hint: `名字拼错了，或者这个库在 MicroPython 里根本不存在（AI 常常随口编一个库名）。换成课件里出现过的库：machine、time、ssd1306、dht、neopixel。` };
     }
     case 'KeyError':
     case 'IndexError':
       return { title: '取值的位置超出了范围', hint: '列表 / 字典里没有你要的那一项，检查下标或名字。' };
     case 'OSError':
+      if (/ENODEV/.test(message)) return { title: 'I2C 设备没有回应（ENODEV）', hint: '总线上找不到 OLED：检查 SoftI2C(scl=..., sda=...) 里的引脚号和接线对不对（scl 接 SCL、sda 接 SDA，不能接反），OLED 的地址是 0x3C。' };
+      if (/ETIMEDOUT/.test(message)) return { title: '传感器没有回应（ETIMEDOUT）', hint: '读不到 DHT11：检查 dht.DHT11(Pin(...)) 里的引脚号和 S 线有没有接对、接牢。' };
       return { title: '硬件或系统操作失败', hint: message || '' };
     case 'MemoryError':
       return { title: '内存不够了', hint: '程序占用的内存太多，试试减少列表 / 字符串的长度。' };

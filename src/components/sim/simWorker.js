@@ -3,8 +3,8 @@
  * “停止”就是主线程 worker.terminate()，不管 Python 在忙等还是在 sleep 都立刻消失。
  *
  * 消息（主线程 → Worker）
- *   { type: 'run', code, config, inputs }   运行已改写的代码
- *   { type: 'input', inputs }               按键 / 光线滑块变化
+ *   { type: 'run', code, config, inputs }   运行已改写的代码（config 是这一课的接线：按钮 / DHT11 / OLED 在哪个脚）
+ *   { type: 'input', inputs }               按键 / 滑块变化
  * 消息（Worker → 主线程）
  *   { type: 'ready' } | { type: 'started' } | { type: 'serial', text }
  *   { type: 'snapshot', snapshot } | { type: 'finished' } | { type: 'error', message }
@@ -43,6 +43,13 @@ const scheduleSnapshot = () => {
   if (!snapshotTimer) snapshotTimer = setTimeout(sendSnapshot, SNAPSHOT_INTERVAL_MS);
 };
 
+// Timer 的回调里出错：和主程序出错一样报给页面（带学生代码的行号）。
+const onTimerError = (error) => {
+  flushSerial();
+  if (session) sendSnapshot();
+  post({ type: 'error', phase: 'run', message: String(error && error.message ? error.message : error) });
+};
+
 async function run({ code, config, inputs }) {
   try {
     session = await createSession({
@@ -51,12 +58,17 @@ async function run({ code, config, inputs }) {
       config,
       inputs: { ...inputs, ...(pendingInputs || {}) },
       onSerial,
+      onTimerError,
     });
     session.board.onChange(scheduleSnapshot);
     started = true;
     post({ type: 'started' });
     sendSnapshot();
     await session.run(code);
+    flushSerial();
+    sendSnapshot();
+    // 脚本写完了但 Timer 还在转：和真板子一样继续跑，直到学生点停止（一次性 Timer 触发完就算结束）。
+    await session.idle();
     flushSerial();
     sendSnapshot();
     post({ type: 'finished' });

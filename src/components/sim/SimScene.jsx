@@ -1,19 +1,8 @@
 import React, { useId } from 'react';
+import ModuleArt, { Glow } from './SimModules';
 
-// 我们自己画的 ESP32 开发板 / HelloSTEM 风格三针模块（小 PCB、G/V/S 丝印、模块名），不使用任何第三方素材。
+// 我们自己画的 ESP32 开发板（模块在 SimModules.jsx），不使用任何第三方素材。
 const ONBOARD_LED = '#4db3ff';
-const MODULE_LED = '#ffd23f';
-
-function Glow({ cx, cy, r, color, level, fid }) {
-  // 亮度 0 时完全看不见；亮度越大，光晕越大越实。
-  if (level <= 0.001) return null;
-  return (
-    <>
-      <circle cx={cx} cy={cy} r={r + 10 * level} fill={color} opacity={0.5 * level} filter={`url(#${fid})`} />
-      <circle cx={cx} cy={cy} r={r} fill={color} opacity={0.15 + 0.85 * level} />
-    </>
-  );
-}
 
 function BootKey({ cx, cy, pressed, handlers }) {
   return (
@@ -56,56 +45,16 @@ function BoardArt({ board, snapshot, bootHandlers, wired, fid }) {
   );
 }
 
-function ModuleArt({ module, snapshot, light, fid }) {
-  const { x, y, w, h, pins, headerHeight } = module;
-  const bodyTop = y + headerHeight;
-  const cx = x + w - 42;
-  const cy = bodyTop + (h - headerHeight) / 2;
-  const pinLevel = module.signalPin !== null && snapshot.pins[module.signalPin] ? snapshot.pins[module.signalPin].brightness : 0;
-  return (
-    <g data-part={module.id}>
-      <rect x={x} y={y} width={w} height={h} rx="8" fill="#0f766e" stroke="#064e48" strokeWidth="2" />
-      {module.lines.map((line, index) => (
-        <text key={line} x={x + w / 2} y={y + 20 + index * 18} textAnchor="middle" className="sim-svg-title">{line}</text>
-      ))}
-      {pins.map((pin) => (
-        <g key={pin.name}>
-          <circle cx={pin.x} cy={pin.y} r="6" fill="#d9b44a" stroke="#7a5f12" strokeWidth="1.5" />
-          <text x={pin.x + 14} y={pin.y} dominantBaseline="central" className="sim-svg-silk">{pin.name}</text>
-        </g>
-      ))}
-      {module.kind === 'led' && (
-        <g data-testid="sim-led-module" data-brightness={pinLevel.toFixed(2)}>
-          <circle cx={cx} cy={cy} r="21" fill="#2a2f2e" stroke="#e6ece9" strokeWidth="2" />
-          <Glow cx={cx} cy={cy} r={17} color={MODULE_LED} level={pinLevel} fid={fid} />
-        </g>
-      )}
-      {module.kind === 'sensor' && (
-        <g data-testid="sim-light-module" data-light={light}>
-          <rect x={cx - 24} y={cy - 16} width="48" height="32" rx="16" fill="#e8d7a8" stroke="#8a6d1d" strokeWidth="1.5" />
-          <polyline points={`${cx - 16},${cy - 8} ${cx + 16},${cy - 8} ${cx - 16},${cy} ${cx + 16},${cy} ${cx - 16},${cy + 8} ${cx + 16},${cy + 8}`} fill="none" stroke="#8a6d1d" strokeWidth="2" />
-          <g opacity={0.2 + 0.8 * (light / 100)} stroke="#ffd23f" strokeWidth="2.5" strokeLinecap="round">
-            <circle cx={cx + 30} cy={cy - 30} r="6" fill="#ffd23f" />
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => {
-              const angle = (index * Math.PI) / 4;
-              return <line key={index} x1={cx + 30 + Math.cos(angle) * 9} y1={cy - 30 + Math.sin(angle) * 9} x2={cx + 30 + Math.cos(angle) * 13} y2={cy - 30 + Math.sin(angle) * 13} />;
-            })}
-          </g>
-        </g>
-      )}
-    </g>
-  );
-}
-
 /** 仿真画面：开发板 + 模块 + 连线。snapshot 来自 simCore 的快照，亮度 / 按键状态都从它画出来。 */
-export default function SimScene({ scene, snapshot, bootHandlers }) {
+export default function SimScene({ scene, snapshot, handlers, oledView }) {
   const fid = `sim-blur-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const light = snapshot.inputs.light;
+  const inputs = snapshot.inputs;
+  const ledPercent = Math.round((snapshot.pins[2] ? snapshot.pins[2].brightness : 0) * 100);
   const summary = scene.wired
-    ? `ESP32 开发板接了光敏模块和 LED 模块的仿真画面。板载 LED 亮度 ${Math.round((snapshot.pins[2] ? snapshot.pins[2].brightness : 0) * 100)}%。`
-    : `ESP32 开发板仿真画面。板载 LED 亮度 ${Math.round((snapshot.pins[2] ? snapshot.pins[2].brightness : 0) * 100)}%。`;
+    ? `ESP32 开发板接了${scene.modules.map((module) => module.label).join('、')}的仿真画面。板载 LED 亮度 ${ledPercent}%。`
+    : `ESP32 开发板仿真画面。板载 LED 亮度 ${ledPercent}%。`;
   return (
-    <svg className="sim-svg" viewBox={`0 0 ${scene.width} ${scene.height}`} role="img" aria-label={summary} style={{ maxWidth: scene.width * 1.4 }}>
+    <svg className="sim-svg" viewBox={`0 0 ${scene.width} ${scene.height + (scene.crowded ? 18 : 0)}`} role="img" aria-label={summary} style={{ maxWidth: scene.width * 1.4 }}>
       <defs>
         <filter id={fid} x="-100%" y="-100%" width="300%" height="300%">
           <feGaussianBlur stdDeviation="5" />
@@ -115,14 +64,15 @@ export default function SimScene({ scene, snapshot, bootHandlers }) {
         {scene.wires.map((wire) => (
           <polyline key={wire.id} className={`wd-wire wd-wire--${wire.role}`} points={wire.points.map((point) => point.join(',')).join(' ')} />
         ))}
-        <BoardArt board={scene.board} snapshot={snapshot} bootHandlers={bootHandlers} wired={scene.wired} fid={fid} />
+        <BoardArt board={scene.board} snapshot={snapshot} bootHandlers={handlers.boot} wired={scene.wired} fid={fid} />
         {scene.board.pins.map((pin) => (
           <g key={pin.name}>
             <circle cx={pin.x} cy={pin.y} r="6" fill="#d9b44a" stroke="#7a5f12" strokeWidth="1.5" />
             <text x={pin.x - 13} y={pin.y} textAnchor="end" dominantBaseline="central" className="sim-svg-pin">{pin.name}</text>
           </g>
         ))}
-        {scene.modules.map((module) => <ModuleArt key={module.id} module={module} snapshot={snapshot} light={light} fid={fid} />)}
+        {scene.crowded && <text x={scene.width / 2} y={scene.height + 8} textAnchor="middle" className="sim-svg-note">各模块的 G 接 GND、V 接 3V3（这两根线已接好，图里省略）</text>}
+        {scene.modules.map((module) => <ModuleArt key={module.id} module={module} snapshot={snapshot} inputs={inputs} fid={fid} oledView={oledView} handlers={handlers} />)}
       </g>
     </svg>
   );

@@ -3,6 +3,8 @@
 @source not "../scripts";
 @source not "../server";
 @source not "../public";
+@source not "./components/sim/pyModules.js"; /* 里面是 MicroPython 源码（oled.invert 之类），不是 CSS 类名 */
+@source not "./components/sim/pyShim.js";
 @source not "./data/gesp/level1";
 @source not "./data/gesp/level2";
 @source not "./data/gesp/level3";

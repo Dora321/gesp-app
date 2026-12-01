@@ -91,3 +91,19 @@
     font-family: var(--mw-font-code, ui-monospace, Menlo, Consolas, monospace); font-size: 0.875rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
 }
 .sim-note { margin: 0; font-size: 0.8125rem; color: var(--wd-ink-2); }
+
+/* 第 4~14 课新增：OLED 放大屏、灯带、温湿度滑块、声音开关 */
+.sim-actions--pages { gap: 6px; }
+.sim-svg-note { fill: var(--wd-ink-2); font-size: 11px; }
+@media (max-width: 899px) { .sim--oled .sim-svg { max-height: 40vh; } } /* 手机：留出放大的 OLED 屏和控件的位置 */
+.sim-oled, .sim-strip { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.sim-oled svg { display: block; width: 100%; max-width: 300px; height: auto; }
+.sim-oled figcaption, .sim-strip figcaption { font-size: 0.8125rem; color: var(--wd-ink-2); }
+.sim-strip svg { display: block; width: 100%; max-width: 560px; height: auto; max-height: 56px; }
+.sim-strip-empty { padding: 10px 12px; border: 1px dashed var(--wd-rule); border-radius: 6px; font-size: 0.875rem; color: var(--wd-ink-2); }
+.sim-controls { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .sim-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sim-warm.is-down { background: #c2410c; border-color: #c2410c; }
+.sim-sound { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.sim-sound input { width: 22px; height: 22px; accent-color: #0f766e; }
+.sim-sound input:focus-visible { outline: 3px solid var(--wd-ground); outline-offset: 2px; }
