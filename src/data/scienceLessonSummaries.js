@@ -114,7 +114,7 @@ export const scienceLessonSummaries = {
         tags: ['含远程演示的路演', '答辩三问', '作品卡③', '第四阶段结业'],
     },
     '/hardware/esp32/28': {
-        summary: '喊一声就能开灯——而且**一个零件都没加**',
+        summary: '喊一声就能开灯——而且一个零件都没加',
         tags: ['语音链四站', '只写第四站', '复用 L20', '90 分钟连堂'],
     },
     '/hardware/esp32/29': {
@@ -122,7 +122,7 @@ export const scienceLessonSummaries = {
         tags: ['树莓派 ＝ 第二颗大脑', '双层架构', '零命令行', '90 分钟连堂'],
     },
     '/hardware/esp32/30': {
-        summary: '照片进去，答案出来——**而且答案是「猜」出来的**',
+        summary: '照片进去，答案出来——而且答案是「猜」出来的',
         tags: ['输入输出模型', '你是裁判', '额度纪律', '90 分钟连堂'],
     },
     '/hardware/esp32/31': {
@@ -130,15 +130,15 @@ export const scienceLessonSummaries = {
         tags: ['两层握手', '先模拟后真实', '分层调试', '90 分钟连堂'],
     },
     '/hardware/esp32/32': {
-        summary: '今天的任务不是让它认对——是**想办法让它认错**',
+        summary: '今天的任务不是让它认对——是想办法让它认错',
         tags: ['刁难三招', '把握分', '红黄绿三档', '90 分钟连堂'],
     },
     '/hardware/esp32/33': {
-        summary: '它不光认识——**它还会聊**',
+        summary: '它不光认识——它还会聊',
         tags: ['标签 vs 话', '裁判两问', '给 AI 提要求', '90 分钟连堂'],
     },
     '/hardware/esp32/34': {
-        summary: '看、认、说、动——四种本事，今天装进**同一个作品**',
+        summary: '看、认、说、动——四种本事，今天装进同一个作品',
         tags: ['植物观察员', '先保底后花样', '硬检查点：两层握手', '90 分钟连堂'],
     },
     '/hardware/esp32/35': {
@@ -214,27 +214,27 @@ export const scienceLessonSummaries = {
         tags: ['一句话课题', '好问题三条线', '查新报告', '七次课攒七样'],
     },
     '/hardware/esp32-contest/C2': {
-        summary: '从「随手改改看」到「**有计划地验证**」',
+        summary: '从「随手改改看」到「有计划地验证」',
         tags: ['一次只改一个', '对照实验', '研究日志', '失败也要记'],
     },
     '/hardware/esp32-contest/C3': {
-        summary: '一张图顶一百句话——**开奖时刻到了**',
+        summary: '一张图顶一百句话——开奖时刻到了',
         tags: ['折线 vs 柱状', '图表三问', '带数字的结论', '和预测对账'],
     },
     '/hardware/esp32-contest/C4': {
-        summary: '一张图讲清整个项目——**让没看过的人三分钟看懂**',
+        summary: '一张图讲清整个项目——让没看过的人三分钟看懂',
         tags: ['说明书六样', 'AI 使用声明', '展板四块', '署名 ＝ 负责'],
     },
     '/hardware/esp32-contest/C5': {
-        summary: '会做还不够——**还要会讲这一件事**',
+        summary: '会做还不够——还要会讲这一件事',
         tags: ['脚本四段', '实机演示是硬通货', '先写再录', '一镜到底'],
     },
     '/hardware/esp32-contest/C6': {
-        summary: '围绕答辩三问反复过招——**练到不慌**',
+        summary: '围绕答辩三问反复过招——练到不慌',
         tags: ['答辩三问', '第③问证据链', '逐字稿', '互当评委'],
     },
     '/hardware/esp32-contest/C7': {
-        summary: '七次产出，**装成一个能上赛场的参赛包**',
+        summary: '七次产出，装成一个能上赛场的参赛包',
         tags: ['材料终审', '模拟答辩录像', '七样成套', '最后一次课'],
     },
     '/innovation-foundation/1': {

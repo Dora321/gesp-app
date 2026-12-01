@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Box, CircuitBoard, Cpu, Lightbulb, Trophy } from 'lucide-react';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import ScienceLearningPath from '../../components/hardware/ScienceLearningPath';
+import { distinctiveLessonTags } from '../../utils/scienceLessonTags';
 import { scienceCourses, scienceLessonLabel } from '../../data/innovationCourseCatalog';
 import { getLessonStatus, LESSON_STATUS_META, readLessonProgress } from '../../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../../utils/learningData';
@@ -43,6 +44,7 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
         };
     }, []);
     const lessonGroups = course.stages || [{ title: null, lessons: course.lessons }];
+    const lessonTags = useMemo(() => distinctiveLessonTags(summaries, course.lessons), [summaries, course.lessons]);
     const firstLesson = course.lessons[0];
     // 电子学 3D 互动课程是入门内容：初阶/Arduino 页放在目录上方作入门引导；
     // 高阶 ESP32 页放到目录之后，与其它外部实验资源排在一起。
@@ -113,9 +115,9 @@ export default function HardwareLanding({ courseId = 'advanced' }) {
                                                 {info?.summary && (
                                                     <span className="mt-1 line-clamp-2 block text-sm leading-6 text-stone-600">{info.summary}</span>
                                                 )}
-                                                {info?.tags?.length > 0 && (
+                                                {lessonTags[lesson.path]?.length > 0 && (
                                                     <span className="mt-2 flex flex-wrap gap-1.5">
-                                                        {info.tags.map((tag) => (
+                                                        {lessonTags[lesson.path].map((tag) => (
                                                             <span key={tag} className="rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-600 ring-1 ring-stone-200">{tag}</span>
                                                         ))}
                                                     </span>

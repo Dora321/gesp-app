@@ -31,6 +31,7 @@ function plainCoverText(assetDirectory, file) {
         .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
         .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
         .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, name) => NAMED_ENTITIES[name])
+        .replace(/\*\*/g, '') // 课件标题页里少量 markdown 加粗记号，提取时已去掉
         .replace(/\s+/g, ' ')
         .trim();
 }

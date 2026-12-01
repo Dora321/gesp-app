@@ -28,7 +28,7 @@ function stripTags(html) {
 }
 
 function normalize(text) {
-    return text.replace(/\s+/g, ' ').trim();
+    return text.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function firstSection(html) {
