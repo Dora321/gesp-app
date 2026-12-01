@@ -14,9 +14,12 @@ import {
   XCircle
 } from 'lucide-react';
 import CppL1LessonSupport from '../../../components/CppL1LessonSupport';
+import { paperData as paper202403 } from '../../../data/gesp/level1/2024-03-l1';
+import { paperData as paper202409 } from '../../../data/gesp/level1/2024-09-l1';
 import LegacyCppLessonShell from '../LegacyCppLessonShell';
 import { MasteryCheck, PredictCheck, TransferCheck } from '../CppLessonShell';
 import { ReadStatsLab } from './Lesson14Activities';
+import { lessonExamQuestion } from './lessonExamQuestion';
 
 // --- 图标组件 ---
 const Icon = ({ name, size = 24, className = "" }) => {
@@ -104,7 +107,7 @@ const OutputPanel = ({ children }) => (
 );
 
 // 作答后才显示解析；选项锁定，避免反复试选。
-const QuizCard = ({ source, badge = '站内真题', question, options, explanation, mono = false }) => {
+const QuizCard = ({ source, badge = '站内真题', question, options, explanation }) => {
   const [selected, setSelected] = useState(null);
   const correctOption = options.find((opt) => opt.isCorrect);
 
@@ -117,7 +120,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
         <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">{source}</span>
       </div>
       <div className="p-6">
-        <h3 className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</h3>
+        <div className="mb-6 whitespace-pre-line text-lg font-medium leading-relaxed text-slate-800">{question}</div>
         <div className="grid grid-cols-1 gap-3">
           {options.map((opt) => {
             const isChosen = selected?.id === opt.id;
@@ -136,7 +139,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
                 className={`relative rounded-lg border-2 p-4 pr-12 text-left transition-all ${stateClass}`}
               >
                 <span className="mr-2 inline-block w-6 font-bold">{opt.id}.</span>
-                <span className={mono ? 'break-all font-mono text-sm' : ''}>{opt.text}</span>
+                <span className="break-words">{opt.text}</span>
                 {selected && opt.isCorrect && <CheckCircle2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" />}
                 {isChosen && !opt.isCorrect && <XCircle className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-red-500" />}
               </button>
@@ -152,7 +155,7 @@ const QuizCard = ({ source, badge = '站内真题', question, options, explanati
             </div>
             <div className="flex items-start gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-900">
               <ArrowRight size={16} className="mt-0.5 shrink-0 text-blue-600" />
-              <p><strong>解析：</strong>{explanation}</p>
+              <div className="min-w-0"><strong>解析：</strong>{explanation}</div>
             </div>
           </div>
         )}
@@ -314,31 +317,7 @@ cout << odd << " " << even << endl;`}</CodePanel>
       </div>
     </div>
 
-    <QuizCard
-      source="2024 年 3 月 GESP C++ 一级第 8 题"
-      question={'下面 C++ 代码执行后的输出是（ ）。\nint tnt = 0;\nfor(int i=0; i<10; i++)\n    if(i%3 && i%7)\n        tnt += i;\ncout << tnt << endl;'}
-      mono
-      options={[
-        { id: 'A', text: '0' },
-        { id: 'B', text: '7' },
-        { id: 'C', text: '18' },
-        { id: 'D', text: '20', isCorrect: true },
-      ]}
-      explanation="i % 3 非 0 即真，表示 i 不是 3 的倍数；i % 7 同理。合起来是“既不是 3 的倍数，也不是 7 的倍数”。0～9 中满足的是 1、2、4、5、8（0 % 3 为 0，0 不算），和为 20。"
-    />
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2023 年 6 月一级第 14 题）"
-      question={'在 C++ 代码中，执行后输出 “147” 的横线处填写：\nfor (int i = 1; i <= 9; i++) {\n if (________) cout << i;\n}'}
-      mono
-      options={[
-        { id: 'A', text: 'i % 2 == 1' },
-        { id: 'B', text: 'i % 3 == 1', isCorrect: true },
-        { id: 'C', text: 'i % 4 == 1' },
-        { id: 'D', text: 'i % 7 == 1' },
-      ]}
-      explanation="1、4、7 除以 3 都余 1，B 正确。A 输出 13579，C 输出 159，D 输出 18。筛选题先把要选出的数列出来，再找它们的共同点。"
-    />
+    <QuizCard {...lessonExamQuestion(paper202403, 8)} />
   </div>
 );
 
@@ -374,20 +353,6 @@ cout << mx << " " << mn << endl;`}</CodePanel>
       correctIndex={1}
       explanation="-5、-3、-8 都不大于 0，mx 一直是 0；最小值依次被换成 -5、-8，mn = -8。输出 0 -8，最大值错了。"
       misconception="以为 0 是“最小的数”，可以当最大值的初值。整数可以是负数。"
-    />
-
-    <QuizCard
-      badge="课堂练习"
-      source="站内题库 · 来源待核（2025 年 9 月一级第 15 题）"
-      question={'下面C++代码用于记录多个输入数中的最大数和最小数（输入 -999 则输入结束），相关说法错误的是（ ）。\ncin >> now_num;\nmin_num = max_num = now_num;\nwhile (now_num != -999){\n    if (max_num < now_num)\n        max_num = now_num;\n    if (min_num > now_num)\n        min_num = now_num;\n    cin >> now_num;\n}\ncout << min_num << \' \' << max_num;'}
-      mono
-      options={[
-        { id: 'A', text: '程序运行时如果第一个数输入 -999 ，则输出将是 -999 -999' },
-        { id: 'B', text: '程序输入过程中，如果输入的第一个数不是 -999 ，则如果待输入的数据中没有 -999 ，则程序能求出已输入整数中的最大数和最小数' },
-        { id: 'C', text: '如果用于输入考试成绩，即成绩中不可能有 -999 ，则程序能求出已输入成绩中的最高成绩和最低成绩' },
-        { id: 'D', text: '可以将 cin >> now_num; 移动到 while (now_num != -999) { 下面，结果不变', isCorrect: true },
-      ]}
-      explanation="这是第 11 课“读到某个值为止”与本课最值的组合：先读一个数作初值，循环里先比较、最后再读下一个，-999 只负责结束循环。第一个就是 -999 时循环不执行，输出 -999 -999（A 对）；B、C 中已输入的每个数都参与了比较（对）。把 cin 移到循环体开头后，读到的 -999 会先参与比较再回到判断，最小值变成 -999，结果改变，D 错误。"
     />
   </div>
 );
@@ -509,6 +474,11 @@ for (int t = 1; t <= T; t++) {
       explanation="cnt 没有在每组开始时清 0：第一组后 cnt = 3，第二组再加 3 变成 6，第三组变成 9。每组都应该输出 3。"
       misconception="以为每组的变量会自动重新开始。变量只在执行到赋值语句时才改变。"
     />
+
+    <p className="w-full text-sm leading-relaxed text-slate-700">
+      有些题把结束标记写在输入里。读到 0 就结束时，先判断这个数是否为 0，再决定是否计数、累加。
+    </p>
+    <QuizCard {...lessonExamQuestion(paper202409, 14)} />
   </div>
 );
 
