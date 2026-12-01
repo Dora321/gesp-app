@@ -1090,7 +1090,10 @@
       ]
     }
   ],
-  "pendingChanges": [
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2025-06-l6.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions-5/2025-06-l6.integration.json",
+  "changeHistory": [
     {
       "id": 9,
       "changes": {
@@ -1101,9 +1104,8 @@
           "a:100, b:01, c:011, d:100, e:00"
         ]
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2025-06-l6.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions-5/2025-06-l6.integration.json"
+  ]
 }

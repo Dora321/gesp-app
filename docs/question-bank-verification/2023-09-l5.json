@@ -1059,36 +1059,41 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2023-09-l5.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions/2023-09-l5.integration.json",
+  "changeHistory": [
     {
       "id": 3,
       "changes": {
         "question": "如果变量a 和b 分别为double类型和int类型，则表达式(a = 6, b = 3 * (7+8) / 2, b += a)的计算结果为（ ）。"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     },
     {
       "id": 12,
       "changes": {
         "question": "下面代码用于归并排序，其中merge()函数被调用次数为（ ）。\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nvoid merge(int * listData, int start, int middle, int end);\nvoid mergeSort(int * listData, int start, int end);\n\nvoid mergeSort(int * listData, int start, int end) {\n    if (start >= end)\n        return;\n    int middle = (start + end) / 2;\n    mergeSort(listData, start, middle);\n    mergeSort(listData, middle + 1, end);\n    merge(listData, start, middle, end);\n}\nvoid merge(int * listData, int start, int middle, int end) {\n    int leftSize = middle - start + 1;\n    int rightSize = end - middle;\n    int * left = new int[leftSize];\n    int * right = new int[rightSize];\n    for (int i = 0; i < leftSize; i++)\n        left[i] = listData[start + i];\n    for (int j = 0; j < rightSize; j++)\n        right[j] = listData[middle + 1 + j];\n    int i = 0, j = 0, k = start;\n    while (i < leftSize && j < rightSize) {\n        if (left[i] <= right[j]) {\n            listData[k] = left[i];\n            i++;\n        } else {\n            listData[k] = right[j];\n            j++;\n        }\n        k++;\n    }\n    while (i < leftSize) {\n        listData[k] = left[i];\n        i++;\n        k++;\n    }\n    while (j < rightSize) {\n        listData[k] = right[j];\n        j++;\n        k++;\n    }\n    delete[] left;\n    delete[] right;\n}\nint main() {\n    int lstA[] = {1, 3, 2, 7, 11, 5, 3};\n    int size = sizeof(lstA) / sizeof(lstA[0]);\n\n    mergeSort(lstA, 0, size - 1);  // 对lstA执行归并排序\n\n    for (int i = 0; i < size; i++)\n        cout << lstA[i] << \" \";\n    cout << endl;\n    return 0;\n}\n```\n"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     },
     {
       "id": 14,
       "changes": {
         "explanation": "**答案：A**\n\n**解析：** 归并排序采用分治思想：先把数组分成两个子数组，分别递归排序，再把两个有序子数组合并成一个有序数组。\n\n- **A 将数组分成两个子数组，分别排序后再合并。**：正确，完整描述归并排序的分解与合并。\n- **B 随机选择一个元素作为枢轴，将数组划分为两个部分。**：这是快速排序的划分思路，不是归并排序。\n- **C 从数组的最后一个元素开始，依次与前一个元素比较并交换位置。**：这是相邻交换类排序（冒泡排序的一种写法），不是归并排序。\n- **D 比较相邻的两个元素，如果顺序错误就交换位置。**：这是冒泡排序，不是归并排序。\n\n**考点：** 归并排序"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     },
     {
       "id": 26,
       "changes": {
         "question": "\n# [GESP202309 五级] 因数分解\n\n## 题目描述\n\n每个正整数都可以分解成素数的乘积，例如： $6=2\\times 3$，$20=2^2\\times5$。\n\n现在，给定一个正整数 $N$，请按要求输出它的因数分解式。\n\n## 输入格式\n\n输入第一行，包含一个正整数 $N$。约定 $2 \\le N \\le 10^{12}$。\n\n## 输出格式\n\n输出一行，为 $N$ 的因数分解式。要求按质因数由小到大排列，乘号用星号 `*` 表示，且左右各空一格。当且仅当一个素数出现多次时，将它们合并为指数形式，用上箭头 `^` 表示，且左右不空格。\n"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2023-09-l5.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions/2023-09-l5.integration.json"
+  ]
 }

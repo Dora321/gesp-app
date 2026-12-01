@@ -1044,7 +1044,10 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2024-03-l7.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions/2024-03-l7.integration.json",
+  "changeHistory": [
     {
       "id": 2,
       "changes": {
@@ -1055,9 +1058,8 @@
           "广度优先搜索"
         ]
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2024-03-l7.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions/2024-03-l7.integration.json"
+  ]
 }

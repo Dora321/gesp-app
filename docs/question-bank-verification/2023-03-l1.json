@@ -1022,12 +1022,11 @@
       "id": 27,
       "resolved": true,
       "dimensions": [
+        "statement",
         "explanation",
         "referenceCode"
       ],
-      "blockedDimensions": [
-        "statement"
-      ],
+      "blockedDimensions": [],
       "sourcePages": [
         13,
         14,
@@ -1037,7 +1036,8 @@
         "原卷 PDF 摘要校验及逐页图片对照",
         "DeepSeek V4.1 Flash max 初核",
         "GLM 5.3 Flash max 独立复核",
-        "g++ 编译及原样例、复核边界用例执行"
+        "g++ 编译及原样例、复核边界用例执行",
+        "2026-12-01 原卷页图独立复核"
       ],
       "evidence": {
         "statement": {
@@ -1053,22 +1053,11 @@
           "review": "与 PDF 第 15 页参考程序等价：网站版 else 分支仅在月份非大月非小月（即 m==2）时执行闰年判断，与 PDF 版 leap 标志逻辑 (y%400==0)||(y%4==0&&y%100!=0) 完全一致；分支覆盖 1..12 全部月份，O(1) 复杂度，2000=闰、2100=平、3000=平校验通过。"
         }
       },
-      "unresolved": [
-        "statement 尚无一致、完整的原卷核验结论"
-      ]
+      "unresolved": [],
+      "integrationNote": "复核原卷第 13–14 页题面、输入输出及两组样例。题库已移除原卷没有的年份和月份范围，保留输入为某个日期的年份与月份。"
     }
   ],
-  "unresolved": [
-    {
-      "id": 27,
-      "dimensions": [
-        "statement"
-      ],
-      "reasons": [
-        "statement 尚无一致、完整的原卷核验结论"
-      ]
-    }
-  ],
+  "unresolved": [],
   "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2023-03-l1.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2023-03-l1.integration.json"

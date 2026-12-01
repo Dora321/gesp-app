@@ -1135,7 +1135,10 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2024-03-l4.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions-2/2024-03-l4.integration.json",
+  "changeHistory": [
     {
       "id": 5,
       "changes": {
@@ -1146,7 +1149,8 @@
           "不确定"
         ]
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     },
     {
       "id": 8,
@@ -1158,9 +1162,8 @@
           "循环"
         ]
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2024-03-l4.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions-2/2024-03-l4.integration.json"
+  ]
 }

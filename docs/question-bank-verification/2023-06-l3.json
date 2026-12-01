@@ -356,12 +356,12 @@
       "id": 9,
       "resolved": true,
       "dimensions": [
-        "statement"
+        "statement",
+        "options",
+        "explanation"
       ],
       "blockedDimensions": [
-        "options",
-        "answer",
-        "explanation"
+        "answer"
       ],
       "sourcePages": [
         4
@@ -390,8 +390,46 @@
         }
       },
       "unresolved": [
-        "修改 options 未获得两模型一致批准，待回流",
-        "options 尚无一致、完整的原卷核验结论"
+        "原卷选 C。严格区分声明与定义时，A 的“必须先定义后使用”也不成立。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go DeepSeek V4.1 Flash",
+        "sourcePages": [
+          4
+        ],
+        "priorBlockedDimensions": [
+          "options",
+          "answer",
+          "explanation"
+        ],
+        "status": "source-defect",
+        "note": "A、C均可判错误；按局部数组教学语境官方为C"
+      },
+      "official": 2,
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 2,
+        "examScoring": "excluded",
+        "defectKind": "multi-answer",
+        "sourcePages": [
+          4
+        ],
+        "note": "原卷选 C。严格区分声明与定义时，A 的“必须先定义后使用”也不成立。"
+      },
+      "appliedFields": [
+        "options",
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -531,13 +569,12 @@
       "id": 13,
       "resolved": true,
       "dimensions": [
-        "options",
-        "answer"
-      ],
-      "blockedDimensions": [
         "statement",
+        "options",
+        "answer",
         "explanation"
       ],
+      "blockedDimensions": [],
       "official": 1,
       "sourcePages": [
         6
@@ -565,26 +602,40 @@
           "review": "修复后核验通过：按官方代码独立推演填B：第5行b=12^24=20，第6行a=12^20=24，第7行b=24^20=12，输出“24 12”；填A三次执行后输出“12 20”、填C输出“36 36”、填D输出“40 12”，均不满足。原解析按网站错误代码位置推演，修复稿与官方第5/6/7行推演一致。"
         }
       },
-      "unresolved": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          6
+        ],
+        "priorBlockedDimensions": [
+          "statement",
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "恢复原卷填空位置及完整输出，B 才能交换 a 和 b。"
+      },
+      "appliedFields": [
+        "question",
+        "code",
+        "options",
+        "explanation"
       ]
     },
     {
       "id": 14,
       "resolved": true,
       "dimensions": [
-        "options",
-        "answer"
-      ],
-      "blockedDimensions": [
         "statement",
+        "options",
+        "answer",
         "explanation"
       ],
+      "blockedDimensions": [],
       "official": 3,
       "sourcePages": [
+        6,
         7
       ],
       "method": [
@@ -610,11 +661,26 @@
           "review": "修复后核验通过：官方数组{3,7,5,2,4}全为正数且min初值为0：填A时0>array[i]恒假，min保持0；填B时0<array[i]恒真，每次执行min=array[i]，最终min=array[4]=4；填C时赋值表达式值非零恒真，最终min同样为4；三种填法都得不到2，故选D。原解析基于网站错误数组，且“条件min<array[i]永远为真，但min不会被更新”自相矛盾，修复稿经独立推演正确。"
         }
       },
-      "unresolved": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          6,
+          7
+        ],
+        "priorBlockedDimensions": [
+          "statement",
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "恢复原卷数组及完整循环，A/B/C 分别输出 0、7、4。"
+      },
+      "appliedFields": [
+        "question",
+        "code",
+        "options",
+        "explanation"
       ]
     },
     {
@@ -1127,39 +1193,10 @@
     {
       "id": 9,
       "dimensions": [
-        "options",
-        "answer",
-        "explanation"
+        "answer"
       ],
       "reasons": [
-        "修改 options 未获得两模型一致批准，待回流",
-        "options 尚无一致、完整的原卷核验结论"
-      ]
-    },
-    {
-      "id": 13,
-      "dimensions": [
-        "statement",
-        "explanation"
-      ],
-      "reasons": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
-      ]
-    },
-    {
-      "id": 14,
-      "dimensions": [
-        "statement",
-        "explanation"
-      ],
-      "reasons": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 C。严格区分声明与定义时，A 的“必须先定义后使用”也不成立。"
       ]
     }
   ],

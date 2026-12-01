@@ -342,13 +342,13 @@
       "dimensions": [
         "statement",
         "options",
-        "answer"
-      ],
-      "blockedDimensions": [
+        "answer",
         "explanation"
       ],
+      "blockedDimensions": [],
       "official": 2,
       "sourcePages": [
+        1,
         3
       ],
       "method": [
@@ -374,24 +374,39 @@
           "review": "原解析 A 项存在事实错误：称加32“可把小写字母转为下一个字母”不成立（加32与下一字母无关），且“大写字母变乱码”脱离本题分支条件（大写字母不会进入 if）。已替换为独立推导版本并核验通过：条件只选中小写字母，'A'=65、'a'=97，应加 -32，'g'+(-32)='G' 验证成立。"
         }
       },
-      "unresolved": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          1,
+          3
+        ],
+        "priorBlockedDimensions": [
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "恢复原卷字符字面量和末尾额外换行。C 将小写字母转成大写。"
+      },
+      "appliedFields": [
+        "question",
+        "code",
+        "explanation"
       ]
     },
     {
       "id": 9,
       "resolved": true,
       "dimensions": [
-        "options",
-        "answer"
-      ],
-      "blockedDimensions": [
         "statement",
+        "options",
+        "answer",
         "explanation"
       ],
+      "blockedDimensions": [],
       "official": 2,
       "sourcePages": [
+        1,
         3,
         4
       ],
@@ -418,11 +433,26 @@
           "review": "原解析称 x=24：与官方字符串长度25不符，也与网站自身单空格题面的长度21不符。已重写为按官方字符串推导：程序统计空格段数（while 跳过段内连续空格），共3段，输出3；修复后核验通过。"
         }
       },
-      "unresolved": [
-        "修改 question 已获一致批准，尚未应用",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          1,
+          3,
+          4
+        ],
+        "priorBlockedDimensions": [
+          "statement",
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "恢复五个连续空格及完整程序。程序计入三个连续空格段，输出 3。"
+      },
+      "appliedFields": [
+        "question",
+        "code",
+        "explanation"
       ]
     },
     {
@@ -1121,40 +1151,19 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "id": 8,
-      "dimensions": [
-        "explanation"
-      ],
-      "reasons": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
-      ]
-    },
-    {
-      "id": 9,
-      "dimensions": [
-        "statement",
-        "explanation"
-      ],
-      "reasons": [
-        "修改 question 已获一致批准，尚未应用",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
-      ]
-    }
-  ],
-  "pendingChanges": [
+  "unresolved": [],
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2024-03-l3.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions-3/2024-03-l3.integration.json",
+  "changeHistory": [
     {
       "id": 9,
       "changes": {
         "question": "假设英文句子由若干词构成。下面 C++ 代码统计输出的词数是（ ）。\n```cpp\nint main() {\n    string str = \"gEsP is Interesting     !\";\n    int x = str.length();\n    int nwords = 0;\n    for (int i = 0; i < x; i++)\n        if (str[i] == ' ') {\n            nwords++;\n            while (str[++i] == ' ');\n        }\n    cout << nwords << endl;\n    return 0;\n}\n```"
       },
-      "status": "approved-not-applied"
+      "status": "superseded",
+      "checkedAt": "2026-12-01",
+      "note": "已重新按原卷复核并采用本题最新裁定字段。"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2024-03-l3.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions-3/2024-03-l3.integration.json"
+  ]
 }

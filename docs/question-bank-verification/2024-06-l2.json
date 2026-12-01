@@ -944,20 +944,21 @@
       "id": 24,
       "resolved": true,
       "dimensions": [
+        "statement",
         "answer",
         "explanation"
       ],
-      "blockedDimensions": [
-        "statement"
-      ],
+      "blockedDimensions": [],
       "official": 0,
       "sourcePages": [
+        6,
         7
       ],
       "method": [
         "原卷 PDF 摘要校验及逐页图片对照",
         "DeepSeek V4.1 Flash max 初核",
-        "GLM 5.3 Flash max 独立复核"
+        "GLM 5.3 Flash max 独立复核",
+        "2026-12-01 原卷页图独立复核"
       ],
       "evidence": {
         "statement": {
@@ -973,10 +974,8 @@
           "review": "解析对 %10 取末位、/=10 去末位的配合推导正确，N=123 走查得 6；「Sum 需初始化为 0」的提醒与官方代码 int N,Sum = 0; 相符，无需修改。"
         }
       },
-      "unresolved": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论"
-      ]
+      "unresolved": [],
+      "integrationNote": "第 7 页判断题第 9 题的 7 行完整代码已与当前题面比对。第 6 页原卷答案为正确。输入 123 时输出 6，输入 0 时输出 0。解析去除了零值不适用的矛盾表述。"
     },
     {
       "id": 25,
@@ -1097,18 +1096,7 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "id": 24,
-      "dimensions": [
-        "statement"
-      ],
-      "reasons": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论"
-      ]
-    }
-  ],
+  "unresolved": [],
   "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2024-06-l2.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2024-06-l2.integration.json"

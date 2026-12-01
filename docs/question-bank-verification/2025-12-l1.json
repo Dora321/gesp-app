@@ -286,21 +286,22 @@
       "id": 7,
       "resolved": true,
       "dimensions": [
+        "statement",
         "options",
         "answer",
         "explanation"
       ],
-      "blockedDimensions": [
-        "statement"
-      ],
+      "blockedDimensions": [],
       "official": 2,
       "sourcePages": [
+        1,
         2
       ],
       "method": [
         "原卷 PDF 摘要校验及逐页图片对照",
         "DeepSeek V4.1 Flash max 初核",
-        "GLM 5.3 Flash max 独立复核"
+        "GLM 5.3 Flash max 独立复核",
+        "2026-12-01 原卷页图独立复核"
       ],
       "evidence": {
         "statement": {
@@ -320,8 +321,10 @@
           "review": "网站解析正确说明%%转义、普通文本照印及%d替换，结论 %(N+M)=30 与官方C一致；补回实参后解析结论不变（该实参不参与输出）。"
         }
       },
-      "unresolved": [
-        "修改 question 未获得两模型一致批准，待回流"
+      "unresolved": [],
+      "integrationNote": "第 2 页原卷第 6 行保留了多出的 int(N+M) 实参。该实参已在题库恢复，格式串只有一个消耗参数的 %d。解析区分原卷选项约定的末条输出与完整程序输出。",
+      "sourceNotes": [
+        "原卷选项 C 只写末条 printf 的输出，代码还会显示两个输入提示。题库解释已明确两种输出口径并维持原裁定。"
       ]
     },
     {
@@ -1142,17 +1145,7 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "id": 7,
-      "dimensions": [
-        "statement"
-      ],
-      "reasons": [
-        "修改 question 未获得两模型一致批准，待回流"
-      ]
-    }
-  ],
+  "unresolved": [],
   "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2025-12-l1.code-checks.json",
   "judgeAnswerKeyVerified": true,

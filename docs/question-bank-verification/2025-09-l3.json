@@ -435,13 +435,14 @@
       "dimensions": [
         "statement",
         "options",
-        "answer"
+        "explanation"
       ],
       "blockedDimensions": [
-        "explanation"
+        "answer"
       ],
       "official": 3,
       "sourcePages": [
+        1,
         3
       ],
       "method": [
@@ -468,8 +469,44 @@
         }
       },
       "unresolved": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 D。以常见 32 位 int 为例，2147483641 更大且反转为 1463847412，未溢出。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          1,
+          3
+        ],
+        "priorBlockedDimensions": [
+          "explanation"
+        ],
+        "status": "source-defect",
+        "note": "在 32 位 int 的通常口径下，2147483641 比 D 大，也能安全反转，原卷没有正确选项。"
+      },
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 3,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          3
+        ],
+        "note": "原卷选 D。以常见 32 位 int 为例，2147483641 更大且反转为 1463847412，未溢出。"
+      },
+      "appliedFields": [
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -633,10 +670,10 @@
       "id": 16,
       "resolved": true,
       "dimensions": [
-        "statement"
+        "statement",
+        "explanation"
       ],
       "blockedDimensions": [
-        "explanation",
         "answer"
       ],
       "sourcePages": [
@@ -662,9 +699,45 @@
         }
       },
       "unresolved": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "answer 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷判错。标准 C++ 的普通字符字面量是 char，sizeof(char) 恒为 1。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go DeepSeek V4.1 Flash",
+        "sourcePages": [
+          4
+        ],
+        "priorBlockedDimensions": [
+          "explanation",
+          "answer"
+        ],
+        "status": "source-defect",
+        "note": "正确（0）",
+        "answerTable": "PDF 第 4 页答案表第 1 格为 ×，由渲染页图读取，文本层缺少该符号。"
+      },
+      "official": 1,
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          4
+        ],
+        "note": "原卷判错。标准 C++ 的普通字符字面量是 char，sizeof(char) 恒为 1。"
+      },
+      "appliedFields": [
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -883,11 +956,10 @@
       "resolved": true,
       "dimensions": [
         "statement",
-        "answer"
-      ],
-      "blockedDimensions": [
+        "answer",
         "explanation"
       ],
+      "blockedDimensions": [],
       "official": 1,
       "sourcePages": [
         4
@@ -911,9 +983,22 @@
           "review": "修复后核验通过：原解析自相矛盾——先承认解析为 a > b ? a : (b = 10)，又称“该右值作为 = 10 的左操作数会产生编译错误”（该解析下并无外层赋值），且“C++ 条件运算符结果总是纯右值”不实（两个分支为同类型左值时结果可为左值）。替换解析（见 changes.explanation）如实说明第三操作数为赋值表达式、解析为 (a > b) ? a : (b = 10)，并按官方答案表判×，已独立复核无误。"
         }
       },
-      "unresolved": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          4
+        ],
+        "priorBlockedDimensions": [
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "按 C++ 条件表达式语法，int 变量可用这个表达式，const b 使赋值不合法，「一定」的判断为假。",
+        "answerTable": "PDF 第 4 页答案表第 8 格为 ×，由渲染页图读取，文本层缺少该符号。"
+      },
+      "appliedFields": [
+        "explanation"
       ]
     },
     {
@@ -1075,46 +1160,23 @@
     {
       "id": 11,
       "dimensions": [
-        "explanation"
+        "answer"
       ],
       "reasons": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 D。以常见 32 位 int 为例，2147483641 更大且反转为 1463847412，未溢出。"
       ]
     },
     {
       "id": 16,
       "dimensions": [
-        "explanation",
         "answer"
       ],
       "reasons": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "answer 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
-      ]
-    },
-    {
-      "id": 23,
-      "dimensions": [
-        "explanation"
-      ],
-      "reasons": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷判错。标准 C++ 的普通字符字面量是 char，sizeof(char) 恒为 1。"
       ]
     }
   ],
-  "pendingChanges": [
-    {
-      "id": 27,
-      "changes": {
-        "question": "# [GESP202509 三级] 日历制作\n\n## 题目描述\n\n小 A 想制作 $2025$ 年每个月的日历。他希望你能编写一个程序，按照格式输出给定月份的日历。\n\n具体来说，第一行需要输出 MON TUE WED THU FRI SAT SUN，分别表示星期一到星期日。接下来若干行中依次输出这个月所包含的日期，日期的个位需要和对应星期几的缩写最后一个字母对齐。例如，$2025$ 年 $9$ 月 $1$ 日是星期一，在输出九月的日历时，$1$ 号的个位 $1$ 就需要与星期一 MON 的最后一个字母 N 对齐。九月的日历输出效果如下:\n\n```\nMON TUE WED THU FRI SAT SUN\n  1   2   3   4   5   6   7\n  8   9  10  11  12  13  14\n 15  16  17  18  19  20  21\n 22  23  24  25  26  27  28\n 29  30\n```\n\n你能帮助小 A 完成日历的制作吗?\n\n## 输入格式\n\n一行，一个正整数 $m$，表示需要按照格式输出 $2025$ 年 $m$ 月的日历。\n\n## 输出格式\n\n输出包含若干行，表示 $2025$ 年 $m$ 月的日历。\n\n## 数据范围\n\n对于所有测试点，保证 $1 \\le m \\le 12$。",
-        "explanation": "**解析：**\n\n**题意：**\n\n输入月份 `m`，输出 2025 年该月的日历。第一行是 `MON TUE WED THU FRI SAT SUN`。后面每行按星期一到星期日输出日期。每个日期占 3 列，相邻日期之间再空 1 格，个位与星期缩写的最后一个字母对齐。1 日若不是星期一，前面每个空星期输出 4 个空格。\n\n`printf(\"% 3d\", i)` 会把 1 到 9 打成 `  1`，把 10 到 31 打成 ` 10`。同一周的日期之间再打 1 个空格；星期日或本月最后一天换行，行末不加空格。\n\n2025 年不是闰年，二月 28 天。每月天数：31、28、31、30、31、30、31、31、30、31、30、31。已知 9 月 1 日是星期一。\n\n**算法步骤：**\n\n1. 读入 `m`，输出标题并换行。令 `d = days[m]`。用 `w` 表示 1 日是星期几，星期一为 1，星期日为 7。一开始 `w = 1`，代表 9 月 1 日。\n2. `m > 9` 时，对 `i` 从 9 到 `m - 1`：`w = (w + days[i] - 1) % 7 + 1`，得到下个月 1 日的星期。\n3. `m < 9` 时，对 `i` 从 8 递减到 `m`：`w = ((w - days[i]) % 7 + 7) % 7`。加 7 是为了避免 C++ 负数取余仍为负。若最终 `w` 变成 0，改成 7，表示星期日。`m = 9` 时 `w` 保持 1。\n4. 先输出 `w - 1` 组 4 个空格，把 1 日对齐到对应星期。\n5. 对 `i` 从 1 到 `d`：输出 `printf(\"% 3d\", i)`，再令 `w = w % 7 + 1`。若 `w == 1` 或 `i == d` 就换行，否则输出 1 个空格。\n\n**样例走查：**\n\n样例一，输入 `9`。`w = 1`，`d = 30`，不用补空位。1 到 7 日排满一周，第 7 日后换行，行内容是 `  1   2   3   4   5   6   7`。8 到 14、15 到 21、22 到 28 各占一行。29 日星期一、30 日星期二，输出 ` 29  30` 后换行。\n\n样例二，输入 `6`。从 9 月往前推：8 月 31 天，`((1 - 31) % 7 + 7) % 7 = 5`，8 月 1 日星期五；7 月 31 天，得到 2，7 月 1 日星期二；6 月 30 天，得到 0，改成 7，6 月 1 日星期日。先打 6 组 4 个空格（24 个），再打 `  1`，随即换行，`1` 对齐 `SUN` 的 `N`。2 日到 8 日是第二行 `  2   3   4   5   6   7   8`。之后每 7 天一行，29 日为星期日。30 日是星期一，也是最后一天，输出 ` 30` 并换行。\n\n**易错提醒：**\n\n- 2025 年不是闰年，二月是 28 天。代码从 9 月 1 日往回减每月天数，`days[2]` 只在求 1 月、2 月时用到。写成 29 只会使这两个月的星期错一位；3 月到 12 月的推算用不到二月，不受影响。\n- 星期从星期一开始。1 日是星期一时空位是 0，不要先打一行空行。\n- 空星期是 4 个空格，日期字段是宽度 3 再加列间 1 格。少空格或在星期日后多一个空格，后面都会错位。\n- 往前推时 `(w - days[i]) % 7` 可能是负数，要写成 `((w - days[i]) % 7 + 7) % 7`，并把 0 改成星期日 7。\n- 最后一天不是星期日时，行末不要补空格；正好是星期日时也只换一次行。"
-      },
-      "status": "approved-not-applied"
-    }
-  ],
+  "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2025-09-l3.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2025-09-l3.integration.json",
   "programmingLimitCheck": {
@@ -1135,5 +1197,16 @@
         "previousMemoryLimit": "128 MB"
       }
     ]
-  }
+  },
+  "changeHistory": [
+    {
+      "id": 27,
+      "changes": {
+        "question": "# [GESP202509 三级] 日历制作\n\n## 题目描述\n\n小 A 想制作 $2025$ 年每个月的日历。他希望你能编写一个程序，按照格式输出给定月份的日历。\n\n具体来说，第一行需要输出 MON TUE WED THU FRI SAT SUN，分别表示星期一到星期日。接下来若干行中依次输出这个月所包含的日期，日期的个位需要和对应星期几的缩写最后一个字母对齐。例如，$2025$ 年 $9$ 月 $1$ 日是星期一，在输出九月的日历时，$1$ 号的个位 $1$ 就需要与星期一 MON 的最后一个字母 N 对齐。九月的日历输出效果如下:\n\n```\nMON TUE WED THU FRI SAT SUN\n  1   2   3   4   5   6   7\n  8   9  10  11  12  13  14\n 15  16  17  18  19  20  21\n 22  23  24  25  26  27  28\n 29  30\n```\n\n你能帮助小 A 完成日历的制作吗?\n\n## 输入格式\n\n一行，一个正整数 $m$，表示需要按照格式输出 $2025$ 年 $m$ 月的日历。\n\n## 输出格式\n\n输出包含若干行，表示 $2025$ 年 $m$ 月的日历。\n\n## 数据范围\n\n对于所有测试点，保证 $1 \\le m \\le 12$。",
+        "explanation": "**解析：**\n\n**题意：**\n\n输入月份 `m`，输出 2025 年该月的日历。第一行是 `MON TUE WED THU FRI SAT SUN`。后面每行按星期一到星期日输出日期。每个日期占 3 列，相邻日期之间再空 1 格，个位与星期缩写的最后一个字母对齐。1 日若不是星期一，前面每个空星期输出 4 个空格。\n\n`printf(\"% 3d\", i)` 会把 1 到 9 打成 `  1`，把 10 到 31 打成 ` 10`。同一周的日期之间再打 1 个空格；星期日或本月最后一天换行，行末不加空格。\n\n2025 年不是闰年，二月 28 天。每月天数：31、28、31、30、31、30、31、31、30、31、30、31。已知 9 月 1 日是星期一。\n\n**算法步骤：**\n\n1. 读入 `m`，输出标题并换行。令 `d = days[m]`。用 `w` 表示 1 日是星期几，星期一为 1，星期日为 7。一开始 `w = 1`，代表 9 月 1 日。\n2. `m > 9` 时，对 `i` 从 9 到 `m - 1`：`w = (w + days[i] - 1) % 7 + 1`，得到下个月 1 日的星期。\n3. `m < 9` 时，对 `i` 从 8 递减到 `m`：`w = ((w - days[i]) % 7 + 7) % 7`。加 7 是为了避免 C++ 负数取余仍为负。若最终 `w` 变成 0，改成 7，表示星期日。`m = 9` 时 `w` 保持 1。\n4. 先输出 `w - 1` 组 4 个空格，把 1 日对齐到对应星期。\n5. 对 `i` 从 1 到 `d`：输出 `printf(\"% 3d\", i)`，再令 `w = w % 7 + 1`。若 `w == 1` 或 `i == d` 就换行，否则输出 1 个空格。\n\n**样例走查：**\n\n样例一，输入 `9`。`w = 1`，`d = 30`，不用补空位。1 到 7 日排满一周，第 7 日后换行，行内容是 `  1   2   3   4   5   6   7`。8 到 14、15 到 21、22 到 28 各占一行。29 日星期一、30 日星期二，输出 ` 29  30` 后换行。\n\n样例二，输入 `6`。从 9 月往前推：8 月 31 天，`((1 - 31) % 7 + 7) % 7 = 5`，8 月 1 日星期五；7 月 31 天，得到 2，7 月 1 日星期二；6 月 30 天，得到 0，改成 7，6 月 1 日星期日。先打 6 组 4 个空格（24 个），再打 `  1`，随即换行，`1` 对齐 `SUN` 的 `N`。2 日到 8 日是第二行 `  2   3   4   5   6   7   8`。之后每 7 天一行，29 日为星期日。30 日是星期一，也是最后一天，输出 ` 30` 并换行。\n\n**易错提醒：**\n\n- 2025 年不是闰年，二月是 28 天。代码从 9 月 1 日往回减每月天数，`days[2]` 只在求 1 月、2 月时用到。写成 29 只会使这两个月的星期错一位；3 月到 12 月的推算用不到二月，不受影响。\n- 星期从星期一开始。1 日是星期一时空位是 0，不要先打一行空行。\n- 空星期是 4 个空格，日期字段是宽度 3 再加列间 1 格。少空格或在星期日后多一个空格，后面都会错位。\n- 往前推时 `(w - days[i]) % 7` 可能是负数，要写成 `((w - days[i]) % 7 + 7) % 7`，并把 0 改成星期日 7。\n- 最后一天不是星期日时，行末不要补空格；正好是星期日时也只换一次行。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    }
+  ]
 }

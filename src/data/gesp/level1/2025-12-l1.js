@@ -199,7 +199,7 @@ export const paperData = {
 - \`(N+M)=\` 是普通文本，照原样输出
 - \`%d\` 被实际参数 \`N+M\`（值为 30）替换
 
-完整输出：\`%(N+M)=30\`
+最后一条输出为 \`%(N+M)=30\`，对应原卷选项 C。程序还会在读取输入前各打印一次提示，整个程序产生的输出依次是 \`第一个数:第二个数:%(N+M)=30\`。
 
 **选项逐项分析：**
 - **A (30=30)**：❌ 错误。该项忽略了 \`%%\` 需要转义输出百分号这一规则。
@@ -217,6 +217,10 @@ printf 格式字符串中 \`%%\` 称为"转义序列"，用于输出字符 \`%\`
 
 **考点：** printf 格式字符串中百分号转义 \`%%\` 与普通文本的区分`,
       tags: [LEVEL1_TAGS.io],
+      reviewedBy: "AI · Codex 原卷复核",
+      reviewedAt: "2026-12-01",
+      sourcePage: 2,
+      reviewedFields: ["explanation","reviewedBy","reviewedAt","sourcePage"],
     },
     {
       id: 8,

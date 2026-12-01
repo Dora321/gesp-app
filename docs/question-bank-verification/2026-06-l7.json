@@ -1109,92 +1109,7 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
-    {
-      "id": 2,
-      "changes": {
-        "explanation": "**答案：A**\n\n`<cmath>` 中 `sqrt` 的返回类型是 `double`，`sqrt(49)` 得到 7.0，可直接参与浮点运算，A 正确。\n\n- B：`log2(32)` 返回 `double`（5.0），不是 `int`。\n- C：`pow(2, 5)` 返回 `double`（32.0），不是 `int`。\n- D：`sin` 的参数单位是弧度，`sin(90)` 表示 90 弧度（约 5156.6°），不是 90°。\n\n**考点：** `<cmath>` 数学库函数的返回类型与弧度制。"
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 16,
-      "changes": {
-        "answer": 1
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 17,
-      "changes": {
-        "answer": 1
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 18,
-      "changes": {
-        "answer": 1
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 19,
-      "changes": {
-        "answer": 0
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 20,
-      "changes": {
-        "answer": 1
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 21,
-      "changes": {
-        "answer": 0
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 22,
-      "changes": {
-        "answer": 0
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 23,
-      "changes": {
-        "answer": 1
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 24,
-      "changes": {
-        "answer": 0
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 25,
-      "changes": {
-        "answer": 0
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 26,
-      "changes": {
-        "description": "小杨同学有一张包含 n 个结点的无向图 G，G 中的结点依次以 1, 2, …, n 编号。\n\n小杨同学发现 G 中每个结点的度数都是 2。显然 G 中恰好有 n 条边。\n\n小杨同学想为 G 中的结点染色，使得任意一条边两端的结点都有不同的颜色。\n\n小杨同学想知道最少需要多少种颜色才能在满足条件的前提下为 G 染色。\n\n## 数据范围\n\n对于 40% 的测试点，保证 $\\sum n \\leq 500$，$\\sum n$ 指每个输入中多组数据的 $n$ 的总和。\n\n对于所有测试点，保证 $1 \\leq t \\leq 100$，$3 \\leq n \\leq 10^5$，$\\sum n \\leq 10^5$。保证 G 中没有重边与自环。"
-      },
-      "status": "approved-not-applied"
-    }
-  ],
+  "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2026-06-l7.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2026-06-l7.integration.json",
   "programmingLimitCheck": {
@@ -1215,5 +1130,103 @@
         "previousMemoryLimit": "128 MB"
       }
     ]
-  }
+  },
+  "changeHistory": [
+    {
+      "id": 2,
+      "changes": {
+        "explanation": "**答案：A**\n\n`<cmath>` 中 `sqrt` 的返回类型是 `double`，`sqrt(49)` 得到 7.0，可直接参与浮点运算，A 正确。\n\n- B：`log2(32)` 返回 `double`（5.0），不是 `int`。\n- C：`pow(2, 5)` 返回 `double`（32.0），不是 `int`。\n- D：`sin` 的参数单位是弧度，`sin(90)` 表示 90 弧度（约 5156.6°），不是 90°。\n\n**考点：** `<cmath>` 数学库函数的返回类型与弧度制。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 16,
+      "changes": {
+        "answer": 1
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 17,
+      "changes": {
+        "answer": 1
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 18,
+      "changes": {
+        "answer": 1
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 19,
+      "changes": {
+        "answer": 0
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 20,
+      "changes": {
+        "answer": 1
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 21,
+      "changes": {
+        "answer": 0
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 22,
+      "changes": {
+        "answer": 0
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 23,
+      "changes": {
+        "answer": 1
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 24,
+      "changes": {
+        "answer": 0
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 25,
+      "changes": {
+        "answer": 0
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 26,
+      "changes": {
+        "description": "小杨同学有一张包含 n 个结点的无向图 G，G 中的结点依次以 1, 2, …, n 编号。\n\n小杨同学发现 G 中每个结点的度数都是 2。显然 G 中恰好有 n 条边。\n\n小杨同学想为 G 中的结点染色，使得任意一条边两端的结点都有不同的颜色。\n\n小杨同学想知道最少需要多少种颜色才能在满足条件的前提下为 G 染色。\n\n## 数据范围\n\n对于 40% 的测试点，保证 $\\sum n \\leq 500$，$\\sum n$ 指每个输入中多组数据的 $n$ 的总和。\n\n对于所有测试点，保证 $1 \\leq t \\leq 100$，$3 \\leq n \\leq 10^5$，$\\sum n \\leq 10^5$。保证 G 中没有重边与自环。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    }
+  ]
 }
