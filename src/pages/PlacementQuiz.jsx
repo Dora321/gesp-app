@@ -5,6 +5,7 @@ import Navigation from '../components/Navigation';
 import { placementQuestions, scorePlacement } from '../data/placementDiagnostic';
 
 const disclaimer = '这是站内选课参考，不代表官方考级评定。';
+const estimatedMinutes = Math.ceil(placementQuestions.length / 2);
 
 function PlacementResult({ result, onRestart, headingRef }) {
   return (
@@ -13,7 +14,7 @@ function PlacementResult({ result, onRestart, headingRef }) {
         <p className="text-sm text-[var(--mw-ink-2)]">答对 {result.correctCount} / {placementQuestions.length} 题</p>
         <h2 ref={headingRef} tabIndex={-1} className="mt-1 text-2xl font-extrabold">建议从 GESP C++ {result.level} 级开始</h2>
         <p className="mt-2 leading-relaxed">
-          {result.firstGap ? `先补「${result.firstGap}」，再试一套本级真题。` : '这组题的基础检查全部通过，可以用一套六级真题检验应用能力。'}
+          {result.firstGap ? `先补「${result.firstGap}」，再试一套本级真题。` : `你答对了所有题，可以用一套 ${result.level} 级真题检验应用能力。`}
         </p>
       </div>
       <div>
@@ -61,7 +62,7 @@ export default function PlacementQuiz() {
       <main className="mx-auto w-full max-w-3xl px-5 pt-24 pb-12 sm:px-8">
         <header className="mb-6">
           <h1 className="text-[length:var(--mw-text-display)] font-extrabold">起点定级诊断</h1>
-          <p className="mt-2 leading-relaxed">约 3 分钟，共 {placementQuestions.length} 道题。从输入输出到树与动态规划，看看哪一级适合作为你的起点。</p>
+          <p className="mt-2 leading-relaxed">约 {estimatedMinutes} 分钟，共 {placementQuestions.length} 道题。覆盖 GESP C++ 一到八级，帮你找到适合的起步等级。</p>
           <p className="mt-1 text-sm text-[var(--mw-ink-2)]">{disclaimer}</p>
         </header>
         <div className="rounded-[var(--mw-radius-m)] border border-[var(--mw-rule)] bg-[var(--mw-surface)] p-4 sm:p-6">

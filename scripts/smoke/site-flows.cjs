@@ -102,6 +102,29 @@ async function checkCourseDirectory(page, baseUrl, route) {
   await assertFits(page, `course directory ${route}`);
 }
 
+async function checkPlacement(page, baseUrl, level) {
+  const { placementQuestions } = await import('../../src/data/placementDiagnostic.js');
+  await page.goto(`${baseUrl}/placement`);
+  for (const [index, question] of placementQuestions.entries()) {
+    await page.getByText(`第 ${index + 1} / ${placementQuestions.length} 题 · ${question.topic}`, { exact: true }).waitFor();
+    const options = page.getByRole('radiogroup');
+    if (level === 7 && question.level === 7) {
+      await options.getByRole('radio', { name: '不确定', exact: true }).check();
+    } else {
+      await options.getByRole('radio').nth(question.answer).check();
+    }
+    if (question.level >= 7) await assertFits(page, `placement ${question.id}`);
+    const button = index + 1 === placementQuestions.length ? '看我的起点' : '下一题';
+    await page.getByRole('button', { name: button, exact: true }).click();
+  }
+  const result = page.getByRole('heading', { name: `建议从 GESP C++ ${level} 级开始`, exact: true });
+  await assertFocused(result);
+  const paper = page.getByRole('link', { name: `2026 年 9 月 GESP C++ ${level} 级真题`, exact: true });
+  assert.ok((await paper.getAttribute('href')).endsWith(`/question-bank/${level}/2026-09-l${level}`));
+  if (level === 8) await page.getByText('你答对了所有题，可以用一套 8 级真题检验应用能力。', { exact: true }).waitFor();
+  await assertFits(page, `placement result ${level}`);
+}
+
 async function checkAnchor(page, baseUrl, label, sectionId, mobile = false) {
   await page.goto(`${baseUrl}/hardware`);
   await page.locator('h1').first().waitFor();
@@ -165,6 +188,11 @@ async function checkSiteFlows(browser, baseUrl) {
           assert.ok(menuCoversSubnav, 'E-Kart subnavigation covers the mobile menu');
           await page.getByRole('button', { name: '关闭导航菜单', exact: true }).click();
         }
+      }
+      if (width === 320 || width === 1440) {
+        const level = width === 320 ? 7 : 8;
+        await checkPlacement(page, baseUrl, level);
+        console.log(`Placement completed with level ${level} at ${width}px`);
       }
     } finally {
       await context.close();

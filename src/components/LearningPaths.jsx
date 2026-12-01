@@ -77,7 +77,7 @@ export default function LearningPaths() {
                     </div>
                     <div className="flex flex-wrap items-center gap-4">
                         <Link to={PLACEMENT_PATH} className="mw-button mw-button--secondary">
-                            3 分钟定级自测 <ArrowRight size={17} aria-hidden="true" />
+                            GESP C++ 定级自测 <ArrowRight size={17} aria-hidden="true" />
                         </Link>
                         <a href="#lesson-catalog" className="mw-text-link">浏览完整课程</a>
                     </div>

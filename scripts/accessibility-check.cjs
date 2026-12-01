@@ -7,6 +7,7 @@ const shouldStartServer = !process.env.A11Y_BASE_URL;
 
 const ROUTES = [
   '/',
+  '/placement',
   '/question-bank',
   '/question-bank/topics/7',
   '/question-bank/review',
