@@ -41,7 +41,8 @@
     "audit:deps": "npm audit --audit-level=high",
     "generate:papers": "node scripts/generate-paper-registry.cjs && node scripts/generate-sitemap.cjs && npm run generate:search-index",
     "generate:sitemap": "node scripts/generate-sitemap.cjs",
-    "generate:search-index": "node scripts/generate-search-index.cjs"
+    "generate:search-index": "node scripts/generate-search-index.cjs",
+    "generate:science-summaries": "node scripts/extract-science-lesson-summaries.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.26",
