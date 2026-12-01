@@ -2,15 +2,18 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ExternalLink } from 'lucide-react';
 import { scienceCourses, innovationLessonUrl, scienceLessonLabel } from '../data/innovationCourseCatalog';
+import { hasScienceExitCheck } from '../data/science-exit-checks/scope';
 import { getLessonStatus, readLessonProgress, recordLessonMastered, recordLessonVisit } from '../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../utils/learningData';
 import { appendReadView, supportsReadMode } from '../utils/innovationReadMode';
 import useInnovationViewMode from '../hooks/useInnovationViewMode';
 import { DeckModeSwitch, ReadModeFrame } from '../components/InnovationReadMode';
+import './InnovationLesson.css';
 
 const AIChat = lazy(() => import('../components/AIChat'));
 const LessonHardwareLoader = lazy(() => import('../components/hardware/LessonHardwareLoader'));
 const Esp32SimLoader = lazy(() => import('../components/sim/Esp32SimLoader'));
+const ExitCheck = lazy(() => import('../components/science/ExitCheck'));
 
 export default function InnovationLesson({ courseId = 'advanced', redirectLegacy = false }) {
     const { id, num } = useParams();
@@ -64,6 +67,7 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
 
     const lessonStatus = getLessonStatus(lesson.path, progress);
     const passed = lessonStatus === 'mastered' || lessonStatus === 'review';
+    const hasExitCheck = hasScienceExitCheck(lesson.path);
     const masteryLabel = lessonStatus === 'mastered'
         ? '已完成本课（再次点击刷新复习时间）'
         : lessonStatus === 'review'
@@ -79,6 +83,9 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
     const next = innovationLessons[index + 1];
     const url = innovationLessonUrl(lesson, courseId);
     const label = scienceLessonLabel(lesson);
+    const masteryActionClass = `inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${passed
+        ? 'bg-emerald-500/15 text-emerald-100 ring-1 ring-emerald-400/40 mw-science-mastery-passed'
+        : 'bg-teal-300 text-slate-950 hover:bg-teal-200'}`;
     return (
         <main className="mw-surface mw-line-maker mw-science-viewer flex min-h-screen flex-col bg-slate-950 text-white">
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
@@ -97,25 +104,38 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                 {canSwitch && <DeckModeSwitch mode={viewMode} onChange={setViewMode} />}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-white/10 bg-slate-900 px-3 pb-3">
-                <button
-                    type="button"
-                    onClick={() => recordLessonMastered(lesson.path)}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${passed
-                        ? 'bg-emerald-500/15 text-emerald-100 ring-1 ring-emerald-400/40 hover:bg-emerald-500/25'
-                        : 'bg-teal-300 text-slate-950 hover:bg-teal-200'}`}
-                >
-                    {passed ? <Check size={18} aria-hidden="true" /> : <CheckCircle2 size={18} aria-hidden="true" />}
-                    {masteryLabel}
-                </button>
+                {hasExitCheck ? (
+                    <a href="#science-exit-check" className={masteryActionClass}>
+                        {passed ? <Check size={18} aria-hidden="true" /> : <CheckCircle2 size={18} aria-hidden="true" />}
+                        去做出门检查
+                    </a>
+                ) : (
+                    <button type="button" onClick={() => recordLessonMastered(lesson.path)} className={masteryActionClass}>
+                        {passed ? <Check size={18} aria-hidden="true" /> : <CheckCircle2 size={18} aria-hidden="true" />}
+                        {masteryLabel}
+                    </button>
+                )}
                 <span className="text-xs text-slate-300">
-                    {passed ? '学习记录已保存，首页目录会显示本课进度。' : '学完这节网页课件后点这里登记，首页目录的「已过关」会同步更新。'}
+                    {hasExitCheck
+                        ? (passed ? '本课已过关，可以再答题复习。' : '学完课件后做题，全部答对即可过关。')
+                        : (passed ? '学习记录已保存，首页目录会显示本课进度。' : '学完这节网页课件后点这里登记，首页目录的「已过关」会同步更新。')}
                 </span>
                 <span className="sr-only" role="status" aria-live="polite">{masteryAnnouncement}</span>
             </div>
-            {reading ? <ReadModeFrame url={url} title={`${label}：${lesson.title}`}><Suspense fallback={null}><AIChat corner /></Suspense></ReadModeFrame> : <div ref={stageRef} className="relative min-h-[55vh] w-full flex-1 overflow-hidden bg-black" style={{ height: 'calc(100dvh - 230px)' }}>
+            {reading ? <ReadModeFrame url={url} title={`${label}：${lesson.title}`}><Suspense fallback={null}><AIChat corner /></Suspense></ReadModeFrame> : <div ref={stageRef} className="relative w-full flex-1 overflow-hidden bg-black" style={{ height: 'calc(100dvh - 230px)', minHeight: '55vh' }}>
                 <iframe ref={frameRef} key={lesson.path} onLoad={() => setLoadedPath(lesson.path)} src={url} title={`${label}：${lesson.title}`} className="absolute left-1/2 top-1/2 border-0" style={{ width: 1280, height: 720, transform: `translate(-50%, -50%) scale(${scale})` }} allow="fullscreen" />
                 <Suspense fallback={null}><AIChat corner /></Suspense>
             </div>}
+            {hasExitCheck && (
+                <section id="science-exit-check" aria-labelledby="science-exit-check-title" tabIndex={-1} className="mx-auto my-4 w-full max-w-3xl px-4">
+                    <div className="rounded-xl border border-slate-700 bg-slate-900 p-4 sm:p-6">
+                        <h2 id="science-exit-check-title" className="text-lg font-bold">出门检查</h2>
+                        <Suspense fallback={<p className="mt-2 text-sm text-slate-200">正在加载出门检查…</p>}>
+                            <ExitCheck key={lesson.path} lessonPath={lesson.path} passed={passed} />
+                        </Suspense>
+                    </div>
+                </section>
+            )}
             {courseId === 'advanced' && <Suspense fallback={null}><LessonHardwareLoader lessonId={lesson.id} lessonLabel={label} /></Suspense>}
             {courseId === 'advanced' && <Suspense fallback={null}><Esp32SimLoader key={lesson.id} lessonId={lesson.id} /></Suspense>}
             <nav aria-label="课件导航" className="flex flex-wrap items-center justify-between gap-3 px-4 pb-16 pt-3 text-sm">

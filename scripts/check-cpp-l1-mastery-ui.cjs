@@ -1,4 +1,6 @@
 const { spawn } = require('child_process');
+const assert = require('node:assert/strict');
+const { verifyScienceExitCheck } = require('./lib/check-science-exit-check.cjs');
 
 const DEFAULT_PORT = 4181;
 const serverMode = process.env.COURSE_MASTERY_SERVER === 'preview' ? 'preview' : 'dev';
@@ -335,13 +337,27 @@ async function run() {
       await verifyRoute(page, routeCase, viewport.name);
     }
 
+    const reading = viewport.name === 'mobile';
+    const scienceRoute = reading ? '/hardware/esp32/8' : '/hardware/arduino/1';
+    await verifyScienceExitCheck(page, baseUrl, scienceRoute, { verifyRetry: true, reading });
+    await assertNoHorizontalOverflow(page, scienceRoute, viewport.name);
+
+    if (!reading) {
+      const fallbackRoute = '/hardware/esp32/16.5';
+      await page.goto(baseUrl + fallbackRoute);
+      await waitForProgressStatus(page, fallbackRoute, 'learning');
+      assert.equal(await page.getByRole('link', { name: '去做出门检查', exact: true }).count(), 0);
+      await page.getByRole('button', { name: '完成本课学习（标记已过关）', exact: true }).click();
+      await waitForProgressStatus(page, fallbackRoute, 'mastered');
+    }
+
     await context.close();
   }
 
   await verifyRealObjectiveOutcome(browser);
   await verifyTransferReviewOutcome(browser);
 
-  console.log(`Cross-course mastery UI checks passed for ${routeCases.length * viewports.length} route/viewport cases, objective grading, and transfer self-review.`);
+  console.log(`Cross-course mastery UI checks passed for ${routeCases.length * viewports.length} route/viewport cases, objective grading, transfer self-review, and science exit checks on desktop and mobile.`);
 }
 
 function stopServer() {

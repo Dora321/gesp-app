@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { readFile } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const { default: AxeBuilder } = require('@axe-core/playwright');
+const { verifyScienceExitCheck } = require('./lib/check-science-exit-check.cjs');
 const base = (process.env.EXPERIENCE_BASE_URL || 'http://127.0.0.1:5173').replace(/\/+$/, '');
 
 const routePath = path => new URL(base + path).pathname;
@@ -160,9 +161,7 @@ async function completeMastery(page, storageKey) {
     await page.getByLabel('迁移练习答案或思路').fill('依次使用枚举、贪心和递归，阶乘需要终止条件。');
     await page.getByRole('button', { name: '我推完了，看解答', exact: true }).click();
     await completeMastery(page, '/python/a1');
-    await page.goto(base + '/hardware/arduino/1');
-    await page.getByRole('button', { name: '完成本课学习（标记已过关）', exact: true }).click();
-    await page.getByText('本课已过关', { exact: true }).waitFor();
+    await verifyScienceExitCheck(page, base, '/hardware/arduino/1');
     await page.goto(base + '/ekart/parent-portal');
     await assertSavedPortal(page);
     const backupPromise = page.waitForEvent('download');

@@ -85,6 +85,12 @@ assertBudget('Initial app graph', entryAssets, { raw: 570 * 1024, gzip: 124 * 10
 const homeAssets = collectStaticAssets(homeKey);
 assertBudget('Home route graph (entry + Home static deps)', new Set([...entryAssets, ...homeAssets]), { raw: 700 * 1024, gzip: 174 * 1024 });
 
+const scienceExitCheckKey = findKey(value => value.src === 'src/components/science/ExitCheck.jsx', 'science exit check');
+const scienceExitCheckAsset = manifest[scienceExitCheckKey].file;
+if (entryAssets.has(scienceExitCheckAsset) || homeAssets.has(scienceExitCheckAsset)) {
+  failures.push(`Science exit questions leaked into the first-paint graph: ${scienceExitCheckAsset}`);
+}
+
 // The markdown/katex families must stay off the first-paint path and must not
 // grow unbounded. Measuring the shipped bytes directly (rather than the size of
 // one specific shared chunk) keeps this budget meaningful even when Rollup
