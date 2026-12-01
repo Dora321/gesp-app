@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, ExternalLink } from 'lucide
 import { scienceCourses, innovationLessonUrl, scienceLessonLabel } from '../data/innovationCourseCatalog';
 import { getLessonStatus, readLessonProgress, recordLessonMastered, recordLessonVisit } from '../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../utils/learningData';
+import { appendReadView, supportsReadMode } from '../utils/innovationReadMode';
+import useInnovationViewMode from '../hooks/useInnovationViewMode';
+import { DeckModeSwitch, ReadModeFrame } from '../components/InnovationReadMode';
 
 const AIChat = lazy(() => import('../components/AIChat'));
 
@@ -13,6 +16,8 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
     const innovationLessons = course.lessons;
     const [loadedPath, setLoadedPath] = useState(null);
     const [progress, setProgress] = useState(() => readLessonProgress());
+    const { mode: viewMode, canSwitch, setMode: setViewMode } = useInnovationViewMode(supportsReadMode(course));
+    const reading = viewMode === 'read';
     const frameRef = useRef(null);
     const stageRef = useRef(null);
     const [scale, setScale] = useState(0.1);
@@ -24,7 +29,7 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
         observer.observe(stage);
         resize();
         return () => observer.disconnect();
-    }, [courseId, id, num, redirectLegacy]);
+    }, [courseId, id, num, redirectLegacy, reading]);
     const controlDeck = (key) => {
         if (key === 'f') {
             if (document.fullscreenElement) document.exitFullscreen?.();
@@ -79,14 +84,15 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                     <ArrowLeft size={16} />课程体系
                 </Link>
                 <h1 className="text-sm font-bold sm:text-base">{course.shortTitle} · {label} · {lesson.title}</h1>
-                <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-teal-200">
+                <a href={reading ? appendReadView(url) : url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-teal-200">
                     独立打开课件<ExternalLink size={16} />
                 </a>
             </header>
             <div className="flex flex-wrap justify-center gap-2 bg-slate-900 px-3 py-2" role="toolbar" aria-label="演示控制">
-                {[['ArrowLeft', '上一页'], ['ArrowRight', '下一页'], ['o', '总览'], ['n', '讲解备注'], ['f', '全屏']].map(([key, label]) => (
+                {[['ArrowLeft', '上一页'], ['ArrowRight', '下一页'], ['o', '总览'], ['n', '讲解备注'], ['f', '全屏']].filter(() => !reading).map(([key, label]) => (
                     <button key={key} type="button" disabled={loadedPath !== lesson.path} onClick={() => controlDeck(key)} className="min-h-11 rounded-lg bg-white/10 px-3 py-2 text-sm hover:bg-white/20 disabled:opacity-40">{label}</button>
                 ))}
+                {canSwitch && <DeckModeSwitch mode={viewMode} onChange={setViewMode} />}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-white/10 bg-slate-900 px-3 pb-3">
                 <button
@@ -104,10 +110,10 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                 </span>
                 <span className="sr-only" role="status" aria-live="polite">{masteryAnnouncement}</span>
             </div>
-            <div ref={stageRef} className="relative min-h-[55vh] w-full flex-1 overflow-hidden bg-black" style={{ height: 'calc(100dvh - 230px)' }}>
+            {reading ? <ReadModeFrame url={url} title={`${label}：${lesson.title}`}><Suspense fallback={null}><AIChat corner /></Suspense></ReadModeFrame> : <div ref={stageRef} className="relative min-h-[55vh] w-full flex-1 overflow-hidden bg-black" style={{ height: 'calc(100dvh - 230px)' }}>
                 <iframe ref={frameRef} key={lesson.path} onLoad={() => setLoadedPath(lesson.path)} src={url} title={`${label}：${lesson.title}`} className="absolute left-1/2 top-1/2 border-0" style={{ width: 1280, height: 720, transform: `translate(-50%, -50%) scale(${scale})` }} allow="fullscreen" />
                 <Suspense fallback={null}><AIChat corner /></Suspense>
-            </div>
+            </div>}
             <nav aria-label="课件导航" className="flex flex-wrap items-center justify-between gap-3 px-4 pb-16 pt-3 text-sm">
                 {previous ? <Link to={previous.path} className="inline-flex items-center gap-2"><ArrowLeft size={16} />{scienceLessonLabel(previous)} · {previous.title}</Link> : <span>课程起点</span>}
                 <span className="text-xs text-slate-400">已收录 {innovationLessons.length} 课 · 手机横屏查看更清晰</span>
