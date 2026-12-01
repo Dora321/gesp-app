@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "file": "public/courseware/arduino/第03课_交通灯.html",
+      "patternId": "series-resistor",
+      "excerptIncludes": "焊",
+      "reason": "在说明交通灯模块上的限流电阻已经由厂家焊好，学生不用再串电阻。"
+    },
+    {
+      "file": "public/courseware/arduino/第11课_自动小夜灯.html",
+      "patternId": "gvs-mismatch",
+      "excerptIncludes": "的 S",
+      "reason": "4 针光敏模块的 AO、VCC、GND 被明确改接到扩展板的 S、V、G，和三针模块一致。"
+    }
+  ]
+}
