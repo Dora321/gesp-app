@@ -295,35 +295,20 @@ UTF-8 设计时向后兼容 ASCII（0x00-0x7F），单字节字符的最高位�
         {
             id: 14,
             type: 'single',
-            question: `想要得到字符串 World，下面程序横线处应该填入的是（ ）\n\`\`\`cpp\n#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n string str = "HelloC++";\n _________________\n _________________\n return 0;\n}\n\`\`\``,
+            question: "想要得到字符串 world，下面程序横线处应该填入的是（ ）。\n\n```cpp\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string str = \"HelloC++\";\n    _________________\n    _________________\n    return 0;\n}\n```",
             options: ['str.insert(4, "World");\ncout << str.substr(4, 4);', 'cout << str.substr(5, 5);', 'str.insert("World");\ncout << str.substr(5, 5);', 'str.insert(5, "World");\ncout << str.substr(5, 5);'],
             answer: 3,
             score: 2,
-            explanation: `**答案：D (str.insert(5, "World"); cout << str.substr(5, 5);)**
-
-**核心解析：**
-1. 原字符串 \`str = "HelloC++"\`。下标：\`H(0) e(1) l(2) l(3) o(4) C(5) +(6) +(7)\`。
-2. 目标输出 \`"World"\`。
-3. 选项 D 的两步操作：
-   - 第一步：\`str.insert(5, "World")\` 在下标 5 处（即 \`C\` 的位置）插入 \`"World"\`，字符串变为 \`"HelloWorldC++"\`。
-   - 第二步：\`str.substr(5, 5)\` 从下标 5 开始截取 5 个字符，结果为 \`"World"\`。
-4. 两步配合精确得到目标输出。
-
-**选项逐项分析：**
-- **A (str.insert(4, "World"); cout << str.substr(4, 4);)**：❌ 错误。insert 在下标 4 插入会得到 \`"HellWorldoC++"\`，substr(4,4) 截取的是 \`"Worl"\`，不对。
-- **B (cout << str.substr(5, 5);)**：❌ 错误。原始字符串 \`"HelloC++"\` 下标 5-9 是 \`"C++"\` 共3个字符，substr(5,5) 会取到越界的部分，结果不是 \`"World"\`。
-- **C (str.insert("World"); cout << str.substr(5, 5);)**：❌ 错误。\`insert\` 方法必须有两个参数（位置和字符串），单参数 \`insert("World")\` 会报错或产生意外行为，编译不通过。
-- **D (str.insert(5, "World"); cout << str.substr(5, 5);)**：✅ 正确。插入后截取，精确得到 \`"World"\`。
-
-**易错提醒：**
-- \`insert\` 必须指定插入位置（第一个参数），不能只传字符串。
-- \`substr\` 的第二个参数是长度，不是结束下标，容易混淆。
-
-**知识延伸：**
-字符串操作中，插入 + 截取的组合是 GESP 三级高频题型，也可以用拼接和 replace 等方式实现，需理解每种方法的副作用（是否修改原字符串）。
-
-**考点：** string 类的 insert() 与 substr() 联合应用`,
+            explanation: "**原卷答案：D。** D 在下标 5 插入 `\"World\"`，得到 `\"HelloWorldC++\"`，再从下标 5 截取 5 个字符，结果为 `\"World\"`。题面要求的是小写 `\"world\"`，因此按原文没有选项满足要求。\n\nA 截取四个字符，得到 `\"Worl\"`。B 的起始位置 5 合法，第二个参数 5 超过剩余长度时只截取到末尾，得到 `\"C++\"`。C 缺少插入位置，找不到匹配的 `insert` 重载。",
             tags: ['位运算', '字符串', 'substr', '逻辑判断'],
+      "sourceIntegrity": "official-source-defect",
+      "examScoring": "excluded",
+      "defectKind": "answer-key-conflict",
+      "integrityNote": "原卷要求小写 world。答案表选 D，但 D 输出大写 World。",
+      "sourcePage": 5,
+      "reviewedBy": "AI · Codex 原卷复核",
+      "reviewedAt": "2026-12-01",
+      "reviewedFields": ["question","sourceIntegrity","examScoring","defectKind","integrityNote","explanation","sourcePage","reviewedBy","reviewedAt"],
         },
         {
             id: 15,
@@ -367,27 +352,16 @@ UTF-8 设计时向后兼容 ASCII（0x00-0x7F），单字节字符的最高位�
             options: ['正确', '错误'],
             answer: 1,
             score: 2,
-            explanation: `**答案：错误**
-
-**判定依据：**
-三角形成立的完整判断条件并非仅有"任意两边之和大于第三边"这一条。具体来说，还必须满足：
-
-1. **边长为正数**：三条边长都必须大于 0。若边长为 0 或负数，即使满足两边之和大于第三边的形式，也不构成合法三角形。
-2. **三角形不等式**：题目所述的"任意两边之和大于第三边"确实是核心条件，但若边长非正，该条件形同虚设。
-
-以反例说明：若三条边为 0、1、2，则满足 0+1>2（不成立），但更根本的问题在于边长 0 本身就不是合法边长。再如边长为 -1、2、3，虽然 -1+2>3 不成立，但"-1 不是合法边长"这一前提已经被违反。
-
-因此，完整的三角形判定需同时满足"边长为正"与"任意两边之和大于第三边"两个条件。题目用"只有"一词排除了边长为正这一必要前提，故该说法错误。
-
-**易错提醒：**
-- 考生容易忽略"边长为正"这一隐含前提，仅记住"两边之和大于第三边"
-- 误以为三角形不等式是唯一条件，忽视了边长有效性的约束
-
-**知识延伸：**
-三角形不等式是平面几何的基础知识，其完整表述为：对于三条边 a、b、c，必须同时满足 a+b>c、a+c>b、b+c>a，且 a、b、c>0。在 GESP 三级考试中，常结合数组下标合法性、多边形顶点坐标等场景考查边界条件判断。
-
-**考点：** 三角形不等式、逻辑条件的完整性`,
+            explanation: "**原卷答案：错误。按题面数学条件判定：正确。** 对三个长度 `a, b, c`，「任意两边之和大于第三边」要求 `a + b > c`、`a + c > b`、`b + c > a` 同时成立。前两个不等式相加得到 `2a > 0`，同理可得 `b > 0`、`c > 0`。这三个严格不等式已经保证边长为正，且足以构成非退化三角形。实现时也可以将三数排序，只检查最小两数之和是否大于最大值。",
             tags: ['数学'],
+      "sourceIntegrity": "official-source-defect",
+      "examScoring": "excluded",
+      "defectKind": "answer-key-conflict",
+      "integrityNote": "原卷判错。「任意两边之和大于第三边」要求三个严格不等式同时成立，已蕴含边长为正。",
+      "sourcePage": 6,
+      "reviewedBy": "AI · Codex 原卷复核",
+      "reviewedAt": "2026-12-01",
+      "reviewedFields": ["sourceIntegrity","examScoring","defectKind","integrityNote","explanation","sourcePage","reviewedBy","reviewedAt"],
         },
         {
             id: 17,

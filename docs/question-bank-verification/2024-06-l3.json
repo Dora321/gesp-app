@@ -249,13 +249,13 @@
       "dimensions": [
         "statement",
         "options",
-        "answer"
-      ],
-      "blockedDimensions": [
+        "answer",
         "explanation"
       ],
+      "blockedDimensions": [],
       "official": 1,
       "sourcePages": [
+        1,
         3
       ],
       "method": [
@@ -281,9 +281,23 @@
           "review": "网站原解析按“n=5、循环 i<2、n=n+5、输出第1次结果10”描述，与 PDF 第3页流程图（双重循环累加 sum）完全不符，属编造逻辑，判需修复；初核提供的修正稿已按流程图逐轮推导（0+1+2+3+4=10），本人独立模拟逐步核对无误，修复后核验通过，故以修正稿替换。"
         }
       },
-      "unresolved": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          1,
+          3
+        ],
+        "priorBlockedDimensions": [
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "恢复原卷流程图。外循环 i=0 至 4，内循环每轮累加 i 次，总和 10。"
+      },
+      "appliedFields": [
+        "question",
+        "explanation"
       ]
     },
     {
@@ -1116,34 +1130,8 @@
       ]
     }
   ],
-  "unresolved": [
-    {
-      "id": 6,
-      "dimensions": [
-        "explanation"
-      ],
-      "reasons": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "explanation 尚无一致、完整的原卷核验结论"
-      ]
-    }
-  ],
-  "pendingChanges": [
-    {
-      "id": 26,
-      "changes": {
-        "question": "# [GESP202406 三级] 移位\n\n## 题目描述\n\n小杨学习了加密技术移位，所有大写字母都向后按照一个固定数目进行偏移。偏移过程会将字母表视作首尾相接的环，例如，当偏移量是 $3$ 的时候，大写字母 A 会替换成 D，大写字母 Z 会替换成 C，总体来看，大写字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZ 会被替换成 DEFGHIJKLMNOPQRSTUVWXYZABC。\n\n注：当偏移量是 $26$ 的倍数时，每个大写字母经过偏移后会恰好回到原来的位置，即大写字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZ 经过偏移后会保持不变。\n\n## 输入格式\n\n第一行包含一个正整数 $n$。\n\n## 输出格式\n\n输出在偏移量为 $n$ 的情况下，大写字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZ 移位替换后的结果。\n\n## 数据范围\n\n对于全部数据，保证有 $1 \\le n \\le 100$。"
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 27,
-      "changes": {
-        "question": "# [GESP202406 三级] 寻找倍数\n\n## 题目描述\n\n小杨有一个包含 $n$ 个正整数的序列 $A=[a_1,a_2,\\dots,a_n]$，他想知道是否存在 $i(1\\leq i\\leq n)$ 使得 $a_i$ 是序列 $A$ 中所有数的倍数。\n\n## 输入格式\n\n第一行包含一个正整数 $t$，代表测试用例组数。\n\n接下来是 $t$ 组测试用例。对于每组测试用例，一共两行。\n\n其中，第一行包含一个正整数 $n$；第二行包含 $n$ 个正整数，代表序列 $A$。\n\n## 输出格式\n\n对于每组测试用例，如果存在 $i(1\\leq i\\leq n)$ ，满足对于所有 $k(1\\leq k\\leq n)$ $a_i$ 是 $a_k$ 的倍数，输出 `Yes`，否则输出 `No`。\n\n## 数据范围\n\n对于全部数据，保证有 $1\\le t\\le 10$，$1\\le n\\le 10^5$，$1\\le a_i\\le 10^9$。"
-      },
-      "status": "approved-not-applied"
-    }
-  ],
+  "unresolved": [],
+  "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2024-06-l3.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2024-06-l3.integration.json",
   "programmingLimitCheck": {
@@ -1164,5 +1152,23 @@
         "previousMemoryLimit": "128 MB"
       }
     ]
-  }
+  },
+  "changeHistory": [
+    {
+      "id": 26,
+      "changes": {
+        "question": "# [GESP202406 三级] 移位\n\n## 题目描述\n\n小杨学习了加密技术移位，所有大写字母都向后按照一个固定数目进行偏移。偏移过程会将字母表视作首尾相接的环，例如，当偏移量是 $3$ 的时候，大写字母 A 会替换成 D，大写字母 Z 会替换成 C，总体来看，大写字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZ 会被替换成 DEFGHIJKLMNOPQRSTUVWXYZABC。\n\n注：当偏移量是 $26$ 的倍数时，每个大写字母经过偏移后会恰好回到原来的位置，即大写字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZ 经过偏移后会保持不变。\n\n## 输入格式\n\n第一行包含一个正整数 $n$。\n\n## 输出格式\n\n输出在偏移量为 $n$ 的情况下，大写字母表 ABCDEFGHIJKLMNOPQRSTUVWXYZ 移位替换后的结果。\n\n## 数据范围\n\n对于全部数据，保证有 $1 \\le n \\le 100$。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 27,
+      "changes": {
+        "question": "# [GESP202406 三级] 寻找倍数\n\n## 题目描述\n\n小杨有一个包含 $n$ 个正整数的序列 $A=[a_1,a_2,\\dots,a_n]$，他想知道是否存在 $i(1\\leq i\\leq n)$ 使得 $a_i$ 是序列 $A$ 中所有数的倍数。\n\n## 输入格式\n\n第一行包含一个正整数 $t$，代表测试用例组数。\n\n接下来是 $t$ 组测试用例。对于每组测试用例，一共两行。\n\n其中，第一行包含一个正整数 $n$；第二行包含 $n$ 个正整数，代表序列 $A$。\n\n## 输出格式\n\n对于每组测试用例，如果存在 $i(1\\leq i\\leq n)$ ，满足对于所有 $k(1\\leq k\\leq n)$ $a_i$ 是 $a_k$ 的倍数，输出 `Yes`，否则输出 `No`。\n\n## 数据范围\n\n对于全部数据，保证有 $1\\le t\\le 10$，$1\\le n\\le 10^5$，$1\\le a_i\\le 10^9$。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    }
+  ]
 }

@@ -200,13 +200,14 @@
       "dimensions": [
         "statement",
         "options",
-        "answer"
+        "explanation"
       ],
       "blockedDimensions": [
-        "explanation"
+        "answer"
       ],
       "official": 3,
       "sourcePages": [
+        1,
         2
       ],
       "method": [
@@ -233,7 +234,44 @@
         }
       },
       "unresolved": [
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 D。按 C++ 的运算符优先级，D 实际求值为 0，B 和 C 均为真值。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          1,
+          2
+        ],
+        "priorBlockedDimensions": [
+          "explanation"
+        ],
+        "status": "source-defect",
+        "note": "按字面 C++ 表达式求值，B 和 C 非零，D 为 0。原卷隐含逐项加括号的数学读法。"
+      },
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 3,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          2
+        ],
+        "note": "原卷选 D。按 C++ 的运算符优先级，D 实际求值为 0，B 和 C 均为真值。"
+      },
+      "appliedFields": [
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -541,15 +579,17 @@
     },
     {
       "id": 13,
-      "resolved": false,
-      "dimensions": [],
-      "blockedDimensions": [
+      "resolved": true,
+      "dimensions": [
         "statement",
         "options",
-        "answer",
         "explanation"
       ],
+      "blockedDimensions": [
+        "answer"
+      ],
       "sourcePages": [
+        1,
         5
       ],
       "method": [
@@ -576,13 +616,50 @@
         }
       },
       "unresolved": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 options 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "options 尚无一致、完整的原卷核验结论",
-        "answer 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 D，但程序从 0 开始枚举，会输出兔子为 0 的方案，违反题干要求。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go DeepSeek V4.1 Flash",
+        "sourcePages": [
+          1,
+          5
+        ],
+        "priorBlockedDimensions": [
+          "statement",
+          "options",
+          "answer",
+          "explanation"
+        ],
+        "status": "source-defect",
+        "note": "无正确选项；D 前三重循环起点是0，输出含非法方案"
+      },
+      "official": 3,
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 3,
+        "examScoring": "excluded",
+        "defectKind": "self-contradictory",
+        "sourcePages": [
+          1,
+          5
+        ],
+        "note": "原卷选 D，但程序从 0 开始枚举，会输出兔子为 0 的方案，违反题干要求。"
+      },
+      "appliedFields": [
+        "question",
+        "options",
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -1078,12 +1155,11 @@
       "id": 27,
       "resolved": true,
       "dimensions": [
+        "statement",
+        "explanation",
         "referenceCode"
       ],
-      "blockedDimensions": [
-        "statement",
-        "explanation"
-      ],
+      "blockedDimensions": [],
       "sourcePages": [
         9,
         10,
@@ -1109,11 +1185,38 @@
           "review": "与 PDF 第 10-11 页参考程序逐行一致（仅空行排版差异）：外层 row=0..4、内层遍历 string 每一位；digit 0/1/2/3 各分支模板与题面点阵一一对应（0 的 row0/4 特判、2 的 row3=.****、3 的 row3=****. 均正确）；输入 '0' 能正常输出 5 行；n ≤ 10^6 最多 7 位，无溢出与性能问题。"
         }
       },
-      "unresolved": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+      "unresolved": [],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          9,
+          10,
+          11
+        ],
+        "priorBlockedDimensions": [
+          "statement",
+          "explanation"
+        ],
+        "status": "verified",
+        "note": "补回 0 ≤ n ≤ 10^6 及数字集合。输入允许 0，按原卷数据范围消解原输入段「正整数」措辞。",
+        "programChecks": {
+          "samples": 1,
+          "boundaries": [
+            "0",
+            "3",
+            "2031",
+            "333333",
+            "1000000"
+          ]
+        }
+      },
+      "sourceNotes": [
+        "原卷输入格式称正整数，数据范围明确从 0 起，站点按数据范围写为非负整数。"
+      ],
+      "appliedFields": [
+        "question",
+        "explanation"
       ]
     }
   ],
@@ -1121,41 +1224,19 @@
     {
       "id": 5,
       "dimensions": [
-        "explanation"
+        "answer"
       ],
       "reasons": [
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 D。按 C++ 的运算符优先级，D 实际求值为 0，B 和 C 均为真值。"
       ]
     },
     {
       "id": 13,
       "dimensions": [
-        "statement",
-        "options",
-        "answer",
-        "explanation"
+        "answer"
       ],
       "reasons": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 options 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "options 尚无一致、完整的原卷核验结论",
-        "answer 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
-      ]
-    },
-    {
-      "id": 27,
-      "dimensions": [
-        "statement",
-        "explanation"
-      ],
-      "reasons": [
-        "修改 question 未获得两模型一致批准，待回流",
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷选 D，但程序从 0 开始枚举，会输出兔子为 0 的方案，违反题干要求。"
       ]
     }
   ],

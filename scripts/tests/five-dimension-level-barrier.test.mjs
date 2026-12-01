@@ -334,21 +334,20 @@ test('loadUserRulings 拒绝 countsAsPassed 或 decidedBy 非法的条目', () =
     }
 });
 
-test('真实用户裁定与 L1 证据收束全部五卷并放行 L2', () => {
+test('真实用户裁定与后续原卷复核收束 L1 并放行 L2', () => {
     const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
     const docs = path.join(root, 'docs/question-bank-verification');
     const rulings = loadUserRulings(path.join(docs, 'user-rulings.json'));
     const ids = ['2023-03-l1', '2023-06-l1', '2023-09-l1', '2025-12-l1', '2026-03-l1'];
-    const papers = Object.fromEntries(ids.map(id => [id, entry('reviewed-with-open-issues')]));
     const evidence = Object.fromEntries(ids.map(id => [
         id, JSON.parse(fs.readFileSync(path.join(docs, `${id}.json`), 'utf8')),
     ]));
+    const papers = Object.fromEntries(ids.map(id => [id, entry(evidence[id].unresolved.length ? 'reviewed-with-open-issues' : 'verified')]));
     for (const id of ids) {
         const inspected = inspectPaper(id, { entry: papers[id], evidence: evidence[id], rulings });
         assert.equal(inspected.complete, true, id);
-        assert.equal(inspected.closedByRuling, true, id);
-        assert.equal(isPaperPassed(papers[id], evidence[id]), false, id);
-        assert.equal(papers[id].status, 'reviewed-with-open-issues', id);
+        assert.equal(Boolean(inspected.closedByRuling), evidence[id].unresolved.length > 0, id);
+        assert.equal(isPaperPassed(papers[id], evidence[id]), evidence[id].unresolved.length === 0, id);
     }
     const barrier = barrierForPaper('2023-03-l2', {
         inventory: [...ids, '2023-03-l2'].map(id => ({ id })),

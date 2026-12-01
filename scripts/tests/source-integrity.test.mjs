@@ -277,26 +277,57 @@ test('user-rulings.json original-paper-dispute entries are well-formed and never
     }
 });
 
-test('real user rulings close every open L1 and L2 paper and release L3, without marking anything passed', () => {
+test('real user rulings and source rechecks close L1 and L2 and release L3', () => {
     const rulings = loadUserRulings(path.join(docs, 'user-rulings.json'));
     const l1 = ['2023-03-l1', '2023-06-l1', '2023-09-l1', '2025-12-l1', '2026-03-l1'];
     const l2 = ['2023-09-l2', '2023-12-l2', '2024-03-l2', '2024-06-l2', '2024-09-l2', '2024-12-l2', '2025-03-l2', '2025-06-l2', '2025-09-l2', '2026-06-l2'];
     const ids = [...l1, ...l2];
     const entry = (status) => ({ status });
-    const papers = Object.fromEntries(ids.map((id) => [id, entry('reviewed-with-open-issues')]));
     const evidence = Object.fromEntries(ids.map((id) => [id, JSON.parse(fs.readFileSync(path.join(docs, `${id}.json`), 'utf8'))]));
+    const papers = Object.fromEntries(ids.map((id) => [id, entry(evidence[id].unresolved.length ? 'reviewed-with-open-issues' : 'verified')]));
     for (const id of ids) {
         const inspected = inspectPaper(id, { entry: papers[id], evidence: evidence[id], rulings });
         assert.equal(inspected.complete, true, id);
-        assert.equal(inspected.closedByRuling, true, id);
-        assert.equal(isPaperPassed(papers[id], evidence[id]), false, id);
-        assert.equal(papers[id].status, 'reviewed-with-open-issues', id);
+        assert.equal(Boolean(inspected.closedByRuling), evidence[id].unresolved.length > 0, id);
+        assert.equal(isPaperPassed(papers[id], evidence[id]), evidence[id].unresolved.length === 0, id);
     }
     const l2Barrier = barrierForPaper('2023-03-l2', { inventory: l1.map((id) => ({ id })).concat([{ id: '2023-03-l2' }]), papers, evidenceFor: evidence, rulings });
     assert.equal(l2Barrier.ready, true);
     const l3Barrier = barrierForPaper('2023-06-l3', { inventory: ids.map((id) => ({ id })).concat([{ id: '2023-06-l3' }]), papers, evidenceFor: evidence, rulings });
     assert.equal(l3Barrier.ready, true);
     assert.deepEqual(l3Barrier.blocked, []);
+});
+
+test('all deferred L3 questions have a final source check and consistent scoring', async () => {
+    const archived = loadUserRulings(path.join(docs, 'user-rulings.json'))
+        .filter(ruling => ruling.resolution === 'recorded-pending');
+    assert.equal(archived.length, 15);
+    const reviewed = [...archived, { paperId: '2024-09-l3', questionId: 12 }];
+    const excluded = [];
+    for (const { paperId, questionId } of reviewed) {
+        const evidence = JSON.parse(fs.readFileSync(path.join(docs, `${paperId}.json`), 'utf8'));
+        const record = evidence.questions.find(item => item.id === questionId);
+        const paper = await getPaper(paperId);
+        const question = [...paper.questions, ...(paper.programmingQuestions || [])].find(item => item.id === questionId);
+        const key = `${paperId}#${questionId}`;
+        assert.ok(record.followUp?.sourcePages.length, key);
+        assert.ok(!evidence.pendingChanges.some(item => item.id === questionId), key);
+        if (record.official !== undefined) assert.equal(question.answer, record.official, key);
+        if (isScoringExcluded(question)) {
+            excluded.push(key);
+            assert.equal(isHiddenFromMockExam(question), true, key);
+            assert.equal(record.editorialRuling?.countsAsPassed, false, key);
+            assert.ok(record.blockedDimensions.includes('answer'), key);
+            assert.equal(scoreExam([question], { [questionId]: question.answer }).objectiveScoreTotal, 0, key);
+        } else {
+            assert.equal(record.followUp.status, 'verified', key);
+            assert.deepEqual(record.blockedDimensions, [], key);
+        }
+    }
+    assert.deepEqual(excluded.sort(), [
+        '2023-06-l3#9', '2024-09-l3#12', '2024-12-l3#13', '2024-12-l3#5',
+        '2025-03-l3#14', '2025-03-l3#16', '2025-09-l3#11', '2025-09-l3#16',
+    ]);
 });
 
 test('L5–L8 editorial decisions match live questions and close the remaining disputes', async () => {

@@ -1032,15 +1032,17 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2026-03-l8.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions/2026-03-l8.integration.json",
+  "changeHistory": [
     {
       "id": 19,
       "changes": {
         "explanation": "**答案：错误**\n\n**解析：**\n条件关系是单向的：“所有边权互不相同 ⇒ MST 唯一”成立，但反过来不成立。存在相同边权、MST 仍然唯一的情形：\n\n- **反例 1**：3 个顶点构成三角形，三边权为 1、1、2。MST 必须选两条权为 1 的边（权和 2），选法唯一，但图中存在相同的边权 1。\n- **反例 2**：3 个顶点、2 条边 1-2(1)、2-3(1)。图本身就是一棵树，生成树只有自身一种，边权却相同。\n\n因此“MST 唯一 ⇒ 所有边权各不相同”不成立，命题错误。\n\n**考点**：MST 唯一性与边权互异之间是充分不必要关系。"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2026-03-l8.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions/2026-03-l8.integration.json"
+  ]
 }

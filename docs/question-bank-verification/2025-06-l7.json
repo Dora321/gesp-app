@@ -1086,7 +1086,10 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-11-07/2025-06-l7.code-checks.json",
+  "revisionChecks": "ai-reviews/2026-11-07-revisions/2025-06-l7.integration.json",
+  "changeHistory": [
     {
       "id": 7,
       "changes": {
@@ -1097,23 +1100,24 @@
           "同一个图分别使用出边邻接表和入边邻接表存储，其边结点个数相同。"
         ]
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     },
     {
       "id": 26,
       "changes": {
         "question": "\n# [GESP202506 七级] 线图\n\n## 题目描述\n\n给定由 $n$ 个结点与 $m$ 条边构成的简单无向图 $G$，结点依次以 $1,2,\\dots,n$ 编号。简单无向图意味着 $G$ 中不包含重边与自环。$G$ 的**线图** $L(G)$ 通过以下方式构建：\n\n- 初始时线图 $L(G)$ 为空。\n\n- 对于无向图 $G$ 中的一条边，在线图 $L(G)$ 中加入与之对应的一个结点。\n\n- 对于无向图 $G$ 中两条不同的边 $(u_1,v_1),(u_2,v_2)$，若存在 $G$ 中的结点同时连接这两条边（即 $u_1,v_1$ 之一与 $u_2,v_2$ 之一相同），则在线图 $L(G)$ 中加入一条无向边，连接 $(u_1,v_1),(u_2,v_2)$ 在线图中对应的结点。\n\n请你求出线图 $L(G)$ 中所包含的无向边的数量。\n\n## 输入格式\n\n第一行，两个正整数 $n,m$，分别表示无向图 $G$ 中的结点数和边数。\n\n接下来 $m$ 行，每行两个正整数 $u_i,v_i$，表示 $G$ 中连接 $u_i,v_i$ 的一条无向边。\n\n## 输出格式\n\n输出共一行，一个整数，表示线图 $L(G)$ 中所包含的无向边的数量。\n\n\n## 数据范围\n\n对于 60% 的测试点，保证 $1\\le n\\le 500$，$1\\le m\\le 500$。\n\n对于所有测试点，保证 $1\\le n\\le 10^5$，$1\\le m\\le 10^5$。"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     },
     {
       "id": 27,
       "changes": {
         "question": "\n# [GESP202506 七级] 调味平衡\n\n## 题目描述\n\n小 A 准备了 $n$ 种食材用来制作料理，这些食材依次以 $1,2,\\dots,n$ 编号，第 $i$ 种食材的酸度为 $a_i$，甜度为 $b_i$。对于每种食材，小 A 可以选择将其放入料理，或者不放入料理。料理的酸度 $A$ 为放入食材的酸度之和，甜度 $B$ 为放入食材的甜度之和。如果料理的酸度和甜度相等，那么料理的调味是**平衡的**。\n\n过于清淡的料理并不好吃，因此小 A 想在满足料理调味平衡的前提下，合理选择食材，最大化料理的酸度与甜度之和。你能帮他求出在调味平衡的前提下，料理酸度与甜度之和的最大值吗？\n\n## 输入格式\n\n第一行，一个正整数 $n$，表示食材种类数量。\n\n接下来 $n$ 行，每行两个正整数 $a_i,b_i$，表示食材的酸度和甜度。\n\n## 输出格式\n\n输出共一行，一个整数，表示在调味平衡的前提下，料理酸度与甜度之和的最大值。\n\n\n## 数据范围\n\n对于 40% 的测试点，保证 $1\\le n\\le 10$，$1\\le a_i,b_i\\le 10$。\n\n对于另外 20% 的测试点，保证 $1\\le n\\le 50$，$1\\le a_i,b_i\\le 10$。\n\n对于所有测试点，保证 $1\\le n\\le 100$，$1\\le a_i,b_i\\le 500$。"
       },
-      "status": "approved-not-applied"
+      "status": "applied",
+      "checkedAt": "2026-12-01"
     }
-  ],
-  "programmingChecks": "ai-reviews/2026-11-07/2025-06-l7.code-checks.json",
-  "revisionChecks": "ai-reviews/2026-11-07-revisions/2025-06-l7.integration.json"
+  ]
 }

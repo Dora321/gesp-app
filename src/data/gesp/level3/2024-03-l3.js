@@ -162,68 +162,32 @@ GESP 三级常考循环变量在嵌套或连续循环中的状态持久性。关
         {
             id: 8,
             type: 'single',
-            question: `在下列代码的横线处填写（ ），可以使得输出是 GESP IS INTERESTING。\n\`\`\`cpp\nint main() {\n string str = "gEsP is Interesting";\n int x = str.length();\n for (int i = 0; i < x; i++)\n if ((str[i] >= "a"[0]) && (str[i] <= "z"[0]))\n ________________________;\n cout << str << endl;\n return 0;\n}\n\`\`\``,
+            question: "在下列代码的横线处填写（ ），可以使得输出是 GESP IS INTERESTING。",
             options: ["str[i] += 'a'-'A'", 'str[i] += 20', "str[i] += 'A'-'a'", '无法实现'],
             answer: 2,
             score: 2,
-            explanation: `**答案：C (str[i] += 'A'-'a')**
-
-**核心解析：**
-1. 目标是将小写字母转为大写字母，同时保留非小写字符不变。
-2. 条件 \`str[i] >= 'a' && str[i] <= 'z'\` 判断是否为小写字母。
-3. 小写字母转大写需要**减少**其 ASCII 码值。已知 ASCII 码中 'A'=65，'a'=97，差值为 32。
-4. \`'A' - 'a' = 65 - 97 = -32\`，将 -32 加到小写字母上，正好得到对应的大写字母。
-5. 非小写字符（'E'、'S'、'P'、空格等）不进入 if 分支，保持原样。
-
-**选项逐项分析：**
-- **A (str[i] += 'a'-'A')**：❌ 错误。\`'a'-'A' = 32\`，加 32 会将大写字母转为更大码值的字符（变成乱码），或把小写字母转为下一个字母，而非大写。
-- **B (str[i] += 20)**：❌ 错误。20 不是正确的大小写转换偏移量，ASCII 码表中大小写字母的差值恒为 32。
-- **C (str[i] += 'A'-'a')**：✅ 正确。\`-32\` 的偏移量准确实现小写转大写。
-- **D (无法实现)**：❌ 错误。代码逻辑清晰，可以实现。
-
-**易错提醒：**
-- 混淆 \`'a'-'A'\`（正值 32）和 \`'A'-'a'\`（负值 -32）的方向：小写转大写需要**减去** 32。
-- 误以为偏移量是 20 或其他数值，忽略了 ASCII 表中字母顺序固定的规律。
-
-**知识延伸：**
-字符的算术运算本质是对 ASCII 码值进行加减。GESP 三级常见考点还包括：字符与整数的混合运算、数字字符 '0'-'9' 与对应数值的转换（'0' + n = 对应数字字符）。
-
-**考点：** ASCII 码表规律与字符加减运算`,
+            explanation: "**答案：C。** 在题目所用的 ASCII 编码下，大小写字母的编码相差 32，且大写字母的编码较小。分支只处理小写字母，加上 `'A' - 'a'`（−32）可转换为相应的大写字母。大写字母和空格保持原样。A 加了 32，方向相反。B 加 20 也无法得到对应字母。第一行输出 `GESP IS INTERESTING`，后一条 `cout << endl;` 另输出一个换行。",
             tags: ['位运算', '循环', '逻辑判断'],
+      "code": "int main()\n{\n    string str = \"gEsP is Interesting\";\n    int x = str.length();\n\n    for (int i = 0; i < x; i++)\n        if ((str[i] >= 'a') && (str[i] <= 'z'))\n            ________________________;\n    cout << str << endl;\n\n    cout << endl;\n    return 0;\n}",
+      "sourcePage": 3,
+      "reviewedBy": "AI · Codex 原卷复核",
+      "reviewedAt": "2026-12-01",
+      "reviewedFields": ["question","code","explanation","sourcePage","reviewedBy","reviewedAt"],
         },
         {
             id: 9,
             type: 'single',
-            question: `假设英文句子由若干词构成。下面 C++ 代码统计输出的词数是（ ）。\n\`\`\`cpp\nint main() {\n string str = "gEsP is Interesting !";\n int x = str.length();\n int nwords = 0;\n for (int i = 0; i < x; i++)\n if (str[i] == " "[0]) {\n nwords++;\n while (str[++i] == " "[0]);\n }\n cout << nwords << endl;\n return 0;\n}\n\`\`\``,
+            question: "假设英文句子由若干词构成。下面 C++ 代码统计输出的词数是（ ）。",
             options: ['1', '2', '3', '4'],
             answer: 2,
             score: 2,
-            explanation: `**答案：C (3)**
-
-**核心解析：**
-1. 字符串 \`"gEsP is Interesting !"\` 的长度 x 为 24（包含空格和感叹号）。
-2. 循环遍历每个字符，当遇到空格时执行：
-   - \`nwords++\`：计数加 1
-   - \`while (str[++i] == " "[0]);\`：跳过所有后续连续空格，将 i 移动到下一个非空格字符之前。
-3. 统计的是**空格段落数**，即连续空格的第一个空格出现一次计一个。
-4. 字符串中的空格分布：第一个空格在 "gEsP" 和 "is" 之间，第二个空格在 "is" 和 "Interesting" 之间，第三个空格在 "Interesting" 和 "!" 之间。共 **3 个**独立空格段落。
-5. 程序输出 nwords = **3**。
-
-**选项逐项分析：**
-- **A (1)**：❌ 错误。只统计了第一个空格，未理解循环会累加计数。
-- **B (2)**：❌ 错误。遗漏了第三个空格（"Interesting" 后的空格）。
-- **C (3)**：✅ 正确。准确统计了三个空格段落。
-- **D (4)**：❌ 错误。该句子有 4 个单词（gEsP、is、Interesting、!），但程序统计的是空格段落数，而非单词数。
-
-**易错提醒：**
-- 误将单词数当作空格数：虽然 4 个单词对应 3 个空格，但程序统计的是空格段落而非单词。
-- 未理解 \`while\` 循环的跳跃机制：遇到一个空格后会跳过其后所有连续空格，避免重复计数。
-
-**知识延伸：**
-统计“独立单词数”通常需要更复杂的逻辑（如判断空格前后是否为字母）。本题的 \`while (str[++i] == " "[0]);\` 技巧常用于跳过连续分隔符，GESP 三级字符串处理题中需注意循环变量在多重跳跃中的位置更新。
-
-**考点：** 字符串处理与多分支跳跃逻辑`,
+            explanation: "**答案：C（3）。** 每遇到一段空格的第一个字符，程序给 `nwords` 加一。随后空循环跳过同一段中剩下的空格，在下一个非空格字符处停止。题给字符串共有三个空格段，最后一段虽然有五个连续空格，也只计一次。程序输出 3。这个程序统计的是空格段，对其他字符串未必等于单词数。",
             tags: ['位运算', '字符与ASCII', '字符串', '循环'],
+      "code": "int main()\n{\n    string str = \"gEsP is Interesting     !\";\n    int x = str.length();\n    int nwords = 0;\n\n    for (int i = 0; i < x; i++)\n        if (str[i] == ' ') {\n            nwords++;\n            while (str[++i] == ' ') ;\n        }\n    cout << nwords << endl;\n\n    cout << endl;\n    return 0;\n}",
+      "sourcePage": 3,
+      "reviewedBy": "AI · Codex 原卷复核",
+      "reviewedAt": "2026-12-01",
+      "reviewedFields": ["question","code","explanation","sourcePage","reviewedBy","reviewedAt"],
         },
         {
             id: 10,

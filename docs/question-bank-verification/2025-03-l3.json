@@ -599,11 +599,11 @@
       "id": 14,
       "resolved": true,
       "dimensions": [
-        "options"
+        "statement",
+        "options",
+        "explanation"
       ],
       "blockedDimensions": [
-        "explanation",
-        "statement",
         "answer"
       ],
       "sourcePages": [
@@ -634,10 +634,48 @@
         }
       },
       "unresolved": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "answer 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷要求小写 world。答案表选 D，但 D 输出大写 World。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go DeepSeek V4.1 Flash",
+        "sourcePages": [
+          1,
+          5
+        ],
+        "priorBlockedDimensions": [
+          "explanation",
+          "statement",
+          "answer"
+        ],
+        "status": "source-defect",
+        "note": "严格无正确选项；D只输出大写World"
+      },
+      "official": 3,
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 3,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          1,
+          5
+        ],
+        "note": "原卷要求小写 world。答案表选 D，但 D 输出大写 World。"
+      },
+      "appliedFields": [
+        "question",
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -685,10 +723,10 @@
       "resolved": true,
       "dimensions": [
         "statement",
-        "answer"
+        "explanation"
       ],
       "blockedDimensions": [
-        "explanation"
+        "answer"
       ],
       "official": 1,
       "sourcePages": [
@@ -714,7 +752,43 @@
         }
       },
       "unresolved": [
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷判错。「任意两边之和大于第三边」要求三个严格不等式同时成立，已蕴含边长为正。"
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex、OpenCode Go GLM 5.3",
+        "sourcePages": [
+          6
+        ],
+        "priorBlockedDimensions": [
+          "explanation"
+        ],
+        "status": "source-defect",
+        "note": "原卷判错。三个严格三角不等式两两相加自动推出三条边均为正，因此是充要条件。",
+        "answerTable": "PDF 第 6 页答案表第 1 格为 ×，由渲染页图读取，文本层缺少该符号。"
+      },
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 1,
+        "examScoring": "excluded",
+        "defectKind": "answer-key-conflict",
+        "sourcePages": [
+          6
+        ],
+        "note": "原卷判错。「任意两边之和大于第三边」要求三个严格不等式同时成立，已蕴含边长为正。"
+      },
+      "appliedFields": [
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote",
+        "explanation"
       ]
     },
     {
@@ -1131,24 +1205,19 @@
     {
       "id": 14,
       "dimensions": [
-        "explanation",
-        "statement",
         "answer"
       ],
       "reasons": [
-        "修改 explanation 未获得两模型一致批准，待回流",
-        "statement 尚无一致、完整的原卷核验结论",
-        "answer 尚无一致、完整的原卷核验结论",
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷要求小写 world。答案表选 D，但 D 输出大写 World。"
       ]
     },
     {
       "id": 16,
       "dimensions": [
-        "explanation"
+        "answer"
       ],
       "reasons": [
-        "explanation 尚无一致、完整的原卷核验结论"
+        "原卷判错。「任意两边之和大于第三边」要求三个严格不等式同时成立，已蕴含边长为正。"
       ]
     }
   ],

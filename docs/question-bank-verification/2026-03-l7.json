@@ -1058,34 +1058,7 @@
     }
   ],
   "unresolved": [],
-  "pendingChanges": [
-    {
-      "id": 2,
-      "changes": {
-        "options": [
-          "如果预处理出 n 以内每个数的最小质因子，那么可以在 O(log n) 时间内完成任意一个不超过 n 的整数的质因数分解。",
-          "线性筛（欧拉筛）能够保证每个合数只被其最小质因子筛掉一次，这一性质依赖于唯一分解定理。",
-          "唯一分解定理保证：若一个数未被任何不超过其平方根的质数筛去，则它一定是质数。",
-          "唯一分解定理是埃氏筛时间复杂度为 O(n log log n) 的根本原因。"
-        ]
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 3,
-      "changes": {
-        "question": "若字符串 A 与字符串 B 的最长公共子序列（LCS）长度为 5，则（ ）。"
-      },
-      "status": "approved-not-applied"
-    },
-    {
-      "id": 9,
-      "changes": {
-        "explanation": "**答案：A（H I D E B J F G C A）**\n\n由先序 A B D H I E C F J G 与中序 H D I B E A F J C G 重建：\n- 根 A；左子树中序 H D I B E、先序 B D H I E，根 B；B 的左子树中序 H D I、先序 D H I，根 D，左 H、右 I；B 的右孩子 E。\n- 右子树中序 F J C G、先序 C F J G，根 C；C 的左子树中序 F J、先序 F J，根 F，J 是 F 的右孩子；C 的右孩子 G。\n\n后序为 H I D E B J F G C A。\n\n**考点：** 先序+中序重建二叉树并求后序。"
-      },
-      "status": "approved-not-applied"
-    }
-  ],
+  "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2026-03-l7.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions/2026-03-l7.integration.json",
   "programmingLimitCheck": {
@@ -1106,5 +1079,36 @@
         "previousMemoryLimit": "128 MB"
       }
     ]
-  }
+  },
+  "changeHistory": [
+    {
+      "id": 2,
+      "changes": {
+        "options": [
+          "如果预处理出 n 以内每个数的最小质因子，那么可以在 O(log n) 时间内完成任意一个不超过 n 的整数的质因数分解。",
+          "线性筛（欧拉筛）能够保证每个合数只被其最小质因子筛掉一次，这一性质依赖于唯一分解定理。",
+          "唯一分解定理保证：若一个数未被任何不超过其平方根的质数筛去，则它一定是质数。",
+          "唯一分解定理是埃氏筛时间复杂度为 O(n log log n) 的根本原因。"
+        ]
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 3,
+      "changes": {
+        "question": "若字符串 A 与字符串 B 的最长公共子序列（LCS）长度为 5，则（ ）。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    },
+    {
+      "id": 9,
+      "changes": {
+        "explanation": "**答案：A（H I D E B J F G C A）**\n\n由先序 A B D H I E C F J G 与中序 H D I B E A F J C G 重建：\n- 根 A；左子树中序 H D I B E、先序 B D H I E，根 B；B 的左子树中序 H D I、先序 D H I，根 D，左 H、右 I；B 的右孩子 E。\n- 右子树中序 F J C G、先序 C F J G，根 C；C 的左子树中序 F J、先序 F J，根 F，J 是 F 的右孩子；C 的右孩子 G。\n\n后序为 H I D E B J F G C A。\n\n**考点：** 先序+中序重建二叉树并求后序。"
+      },
+      "status": "applied",
+      "checkedAt": "2026-12-01"
+    }
+  ]
 }

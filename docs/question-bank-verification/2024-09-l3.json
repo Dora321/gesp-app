@@ -493,10 +493,11 @@
       "dimensions": [
         "statement",
         "options",
-        "answer",
         "explanation"
       ],
-      "blockedDimensions": [],
+      "blockedDimensions": [
+        "answer"
+      ],
       "official": 2,
       "sourcePages": [
         1,
@@ -526,15 +527,51 @@
           "review": "修复后核验通过：独立逐项复核——A 未初始化且 i<=10 越界访问 a[10]；B、D 均因 i<=10 访问 a[10] 越界；C 仅访问 a[0]~a[9] 合法，唯 C 能正确执行；解析中关于第 4 页“um=”印刷缺损的注记与页面图像相符。"
         }
       },
-      "unresolved": [],
+      "unresolved": [
+        "原卷选 C，但 C 第 4 行把 sum 印成 um，原样无法编译。"
+      ],
       "appliedFields": [
         "options",
-        "explanation"
+        "explanation",
+        "sourceIntegrity",
+        "examScoring",
+        "defectKind",
+        "integrityNote"
       ],
       "revisionReviewFiles": [
         "ai-reviews/2026-11-07-revisions/2024-09-l3.deepseek.json",
         "ai-reviews/2026-11-07-revisions/2024-09-l3.glm.json"
-      ]
+      ],
+      "followUp": {
+        "reviewedAt": "2026-12-01",
+        "reviewedBy": "AI · Codex",
+        "sourcePages": [
+          1,
+          3,
+          4
+        ],
+        "priorBlockedDimensions": [],
+        "status": "source-defect",
+        "note": "原卷 C 的 um 未定义，补作 sum 才是合法的数组累加代码。原卷四项均不满足设问。"
+      },
+      "editorialRuling": {
+        "status": "editorial-adjudicated",
+        "decidedBy": "assistant",
+        "decidedAt": "2026-12-01",
+        "countsAsPassed": false,
+        "dimensions": [
+          "answer"
+        ],
+        "officialAnswer": 2,
+        "examScoring": "excluded",
+        "defectKind": "non-compilable",
+        "sourcePages": [
+          1,
+          3,
+          4
+        ],
+        "note": "原卷选 C，但 C 第 4 行把 sum 印成 um，原样无法编译。"
+      }
     },
     {
       "id": 13,
@@ -1087,7 +1124,17 @@
       ]
     }
   ],
-  "unresolved": [],
+  "unresolved": [
+    {
+      "id": 12,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "原卷选 C，但 C 第 4 行把 sum 印成 um，原样无法编译。"
+      ]
+    }
+  ],
   "pendingChanges": [],
   "programmingChecks": "ai-reviews/2026-11-07/2024-09-l3.code-checks.json",
   "revisionChecks": "ai-reviews/2026-11-07-revisions-2/2024-09-l3.integration.json"

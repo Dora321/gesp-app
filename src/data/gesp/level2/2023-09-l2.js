@@ -346,7 +346,36 @@ cout << x;
         {
             id: 14,
             type: 'single',
-            question: `输入行数，约定 1 ≤ lineCount ≤ 9，输出以下图形。应在C++代码横线处填入（ ）。\n\`\`\`cpp\n1  int lineCount = 0;\n2  cout << "请输入行数量:";\n3  cin >> lineCount;\n4  for (int i = 0; i < lineCount; i++) {\n5      for (int j = 0; j < ______; j++)   // 此处填写代码\n6          cout << ' ';\n7      for (int j = 1; j < i + 1; j++)\n8          cout << j << " ";\n9      for (int j = i + 1; j > 0; j--)\n10         cout << j << " ";\n11     cout << endl;\n12 }\n\`\`\``,
+            question: `输入行数，约定 1 ≤ lineCount ≤ 9，输出以下图形。应在C++代码横线处填入（ ）。
+
+输入 9 时，图形如下。
+
+\`\`\`text
+                1
+              1 2 1
+            1 2 3 2 1
+          1 2 3 4 3 2 1
+        1 2 3 4 5 4 3 2 1
+      1 2 3 4 5 6 5 4 3 2 1
+    1 2 3 4 5 6 7 6 5 4 3 2 1
+  1 2 3 4 5 6 7 8 7 6 5 4 3 2 1
+1 2 3 4 5 6 7 8 9 8 7 6 5 4 3 2 1
+\`\`\`
+
+\`\`\`cpp
+1  int lineCount = 0;
+2  cout << "请输入行数量:";
+3  cin >> lineCount;
+4  for (int i = 0; i < lineCount; i++) {
+5      for (int j = 0; j < ______; j++)   // 此处填写代码
+6          cout << ' ';
+7      for (int j = 1; j < i + 1; j++)
+8          cout << j << " ";
+9      for (int j = i + 1; j > 0; j--)
+10         cout << j << " ";
+11     cout << endl;
+12 }
+\`\`\``,
             options: ["(lineCount-i-1) * 2", "(lineCount-i) * 2", "lineCount-i-1", "lineCount-i"],
             answer: 0,
             score: 2,
@@ -379,7 +408,11 @@ cout << x;
 图形打印题的关键是"等差递减/递增"规律。本题空格数随行号递减，数字宽度随行号递增，这种"一减一增"的结构是金字塔的典型特征。GESP 二级图形题常考三角形、菱形、矩形等变形。
 
 **考点：** 二维图形打印、空格宽度计算、等差数列规律`,
-            tags: ['图形绘制']
+            tags: ['图形绘制'],
+            reviewedBy: "AI · Codex 原卷复核",
+            reviewedAt: "2026-12-01",
+            sourcePage: 5,
+            reviewedFields: ["question","reviewedBy","reviewedAt","sourcePage"]
         },
         {
             id: 15,
