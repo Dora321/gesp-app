@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, ExternalLink } from 'lucide
 import { scienceCourses, innovationLessonUrl, scienceLessonLabel } from '../data/innovationCourseCatalog';
 import { getLessonStatus, readLessonProgress, recordLessonMastered, recordLessonVisit } from '../utils/lessonProgress';
 import { LEARNING_DATA_EVENT } from '../utils/learningData';
-import { supportsReadMode } from '../utils/innovationReadMode';
+import { appendReadView, supportsReadMode } from '../utils/innovationReadMode';
 import useInnovationViewMode from '../hooks/useInnovationViewMode';
 import { DeckModeSwitch, ReadModeFrame } from '../components/InnovationReadMode';
 
@@ -84,7 +84,7 @@ export default function InnovationLesson({ courseId = 'advanced', redirectLegacy
                     <ArrowLeft size={16} />课程体系
                 </Link>
                 <h1 className="text-sm font-bold sm:text-base">{course.shortTitle} · {label} · {lesson.title}</h1>
-                <a href={url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-teal-200">
+                <a href={reading ? appendReadView(url) : url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-teal-200">
                     独立打开课件<ExternalLink size={16} />
                 </a>
             </header>
