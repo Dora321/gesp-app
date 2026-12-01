@@ -26,21 +26,21 @@
       "slide": 10,
       "language": "arduino",
       "sha256": "9924db20457242f878e91a272a2684b68d4baf95fb90bcecc4fcc5b3cea4df42",
-      "reason": "needs-review：串口两句照抄，loop 使用 count 但本段没有声明"
+      "reason": "节选：串口两句照抄，count 的声明不在本页（课件按页展示片段，非错误）"
     },
     {
       "file": "arduino/第09课_音乐盒.html",
       "slide": 13,
       "language": "arduino",
       "sha256": "e2caeaf7d3a791ad7047728e0382d2ff61398316a69f3faa3ee6000840484603",
-      "reason": "needs-review：music.ino 第 4–23 行省略了 const int BUZZ，单独编译 BUZZ 未声明"
+      "reason": "节选：music.ino 第 4–23 行，const int BUZZ 在前一页（非错误）"
     },
     {
       "file": "arduino/第11课_自动小夜灯.html",
       "slide": 13,
       "language": "arduino",
       "sha256": "9bebdb9c80e23bb4296397c52a550d76fc57a6e7e6eda843e8f20128e3b1787d",
-      "reason": "needs-review：读代码页使用 LAMP / LIGHT，引脚常量不在本段"
+      "reason": "节选：读代码页使用 LAMP / LIGHT，引脚常量在前面的页（非错误）"
     },
     {
       "file": "arduino/第13课_测距报警.html",

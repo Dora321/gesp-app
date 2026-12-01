@@ -120,7 +120,7 @@ jobs:
       - name: Install Arduino AVR core
         run: |
           arduino-cli core update-index
-          arduino-cli core install arduino:avr
+          arduino-cli core install arduino:avr@1.8.8
 
       - name: Install Arduino libraries
         run: |

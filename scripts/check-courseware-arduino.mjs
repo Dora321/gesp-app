@@ -69,7 +69,7 @@ export function libraryManifestProblems(blocks, libraries) {
 }
 
 export function externalLibraryNames(libraries) {
-  return [...new Set(libraries.filter(item => item.install).map(item => item.name))];
+  return [...new Set(libraries.filter(item => item.install).map(item => (item.version ? `${item.name}@${item.version}` : item.name)))];
 }
 
 function commandOnPath(command) {
