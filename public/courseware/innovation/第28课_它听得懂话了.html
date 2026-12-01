@@ -62,7 +62,7 @@
 <h2 class="ptitle">起步全码 ①-1：备料（只改两处中的第一处）</h2>
 <p class="psub">整段跟 L20 <b>一模一样</b>，只有 <code class="ic">TOPIC</code> 那行是新的</p>
 <div class="pbody"><div class="code"><span class="lab g">起步全码 · 第①-1 步：参数 ＋ 语音主题 ＋ 两个器件</span><pre style="font-size:26px;line-height:1.55"><span class="k">import</span> network, time
-<span class="k">from</span> machine <span class="k">import</span> Pin
+<span class="k">from</span> machine <span class="k">import</span> Pin, PWM
 <span class="k">from</span> umqtt.simple <span class="k">import</span> MQTTClient
 
 WIFI_SSID = "你的WiFi名"
@@ -70,8 +70,8 @@ WIFI_PASS = "你的WiFi密码"
 BEMFA_KEY = "你的巴法云私钥"
 TOPIC = "g1voice01"              <span class="c"># 语音入口主题：老师统一分配（不带 /up）</span>
 led = Pin(2, Pin.OUT)
-buzzer = Pin(13, Pin.OUT)</pre></div><div style="margin-top:18px"><div class="strip c"><code class="ic">TOPIC = "g1voice01"</code> 是<b>老师统一分配</b>的语音入口主题——<b>不带 /up</b>（要推给设备，带了就收不到）</div></div></div>
-<div class="notes"><p>起步全码第①步，前半页。</p><p>（指着代码从上往下）</p><p>导入……参数……跟 L20 <b>一模一样</b>。</p><p>（停顿）</p><p>真的，你们可以把 L20 那份代码翻出来<b>并排看</b>——<b>一个字都没变</b>。</p><p>只有这一行是新的：</p><p><code class="ic">TOPIC = "g1voice01"</code></p><p>这就是「<b>只改两处</b>」里的<b>第一处</b>：<b>语音入口主题</b>。</p><p>（加重）</p><p>这个主题名<b>老师统一分配</b>，你们不能自己起。</p><p>为什么？</p><p>（停顿）</p><p>因为它要和<b>音箱那边的配置对上</b>。音箱把指令往哪个主题送，你就得守在哪个主题上。</p><p>（指黑条）</p><p>还有一条老规矩，今天再查一遍：</p><p><b>它不带 /up。</b></p><p>为什么？——（等答）</p><p>对。<b>/up 是「只存柜、别敲门」</b>，控制类的消息必须<b>推给设备</b>。</p><p>带了 /up，你喊一百声它也不动。</p><p>最后两行：灯在 <b>2 号脚</b>，蜂鸣器在 <b>13 号脚</b>。</p><p>按你自己的作品来。</p></div>
+buzzer = PWM(Pin(13), freq=2000, duty=0)   <span class="c"># 无源蜂鸣器</span></pre></div><div style="margin-top:18px"><div class="strip c"><code class="ic">TOPIC = "g1voice01"</code> 是<b>老师统一分配</b>的语音入口主题——<b>不带 /up</b>（要推给设备，带了就收不到）</div></div></div>
+<div class="notes"><p>起步全码第①步，前半页。</p><p>（指着代码从上往下）</p><p>导入……参数……跟 L20 <b>一模一样</b>。</p><p>（停顿）</p><p>真的，你们可以把 L20 那份代码翻出来<b>并排看</b>——<b>一个字都没变</b>。</p><p>只有这一行是新的：</p><p><code class="ic">TOPIC = "g1voice01"</code></p><p>这就是「<b>只改两处</b>」里的<b>第一处</b>：<b>语音入口主题</b>。</p><p>（加重）</p><p>这个主题名<b>老师统一分配</b>，你们不能自己起。</p><p>为什么？</p><p>（停顿）</p><p>因为它要和<b>音箱那边的配置对上</b>。音箱把指令往哪个主题送，你就得守在哪个主题上。</p><p>（指黑条）</p><p>还有一条老规矩，今天再查一遍：</p><p><b>它不带 /up。</b></p><p>为什么？——（等答）</p><p>对。<b>/up 是「只存柜、别敲门」</b>，控制类的消息必须<b>推给设备</b>。</p><p>带了 /up，你喊一百声它也不动。</p><p>最后两行：灯在 <b>2 号脚</b>，蜂鸣器在 <b>13 号脚</b>。</p><p>按你自己的作品来。</p><p>新东西：我们这个蜂鸣器是<b>无源</b>的——它自己不会响，得有人让它<b>不停地振动</b>才出声。<code class="ic">PWM</code> 就是替它振：<code class="ic">freq=2000</code> 是音高（数字越大越尖），<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="起步全码 ①-2">
@@ -89,7 +89,7 @@ buzzer = Pin(13, Pin.OUT)</pre></div><div style="margin-top:18px"><div class="st
         led.value(0)
     <span class="k">elif</span> cmd == "alarm":         <span class="c"># 警报模式：灯 + 蜂鸣一起动</span>
         led.value(1)
-        buzzer.value(1); time.sleep(1); buzzer.value(0)</pre></div><div style="margin-top:18px"><div class="strip g">两个老坑今天照样在：<b><code class="ic">topic</code> 参数必须留</b>、<b><code class="ic">msg.decode()</code> 先解码</b>——L20 踩过一次，今天别再踩</div></div></div>
+        buzzer.duty(512); time.sleep(1); buzzer.duty(0)</pre></div><div style="margin-top:18px"><div class="strip g">两个老坑今天照样在：<b><code class="ic">topic</code> 参数必须留</b>、<b><code class="ic">msg.decode()</code> 先解码</b>——L20 踩过一次，今天别再踩</div></div></div>
 <div class="notes"><p>第①步后半页：<b>回调</b>。</p><p>这就是 L20 那个「<b>收到就干活</b>」，形状一点没变。</p><p>里面是「只改两处」的<b>第二处</b>：<b>指令词</b>。</p><p><code class="ic">cmd == "on"</code> 亮灯、<code class="ic">cmd == "off"</code> 灭灯、<code class="ic">cmd == "alarm"</code> 警报模式——灯和蜂鸣器一起动。</p><p>（重点）</p><p>这里有一件<b>今天特有</b>的事，我要说清楚：</p><p><b>指令词是音箱认出来的那个词，不是你想写什么就写什么。</b></p><p>（加重）</p><p>你在心里说的是「开灯」，但云送到你这儿的是 <code class="ic">on</code>。</p><p>（停顿）</p><p>所以对接的时候，一定要<b>对着老师给的对照表</b>写——</p><p>「开灯」对应哪个词、「关灯」对应哪个词。</p><p>写错一个字母，<b>喊破喉咙它也不动</b>。</p><p>（指黑条）</p><p>最后，两个老坑今天照样在：</p><p><b><code class="ic">topic</code> 参数必须留着</b>——库固定传两个，少一个就报错。</p><p><b><code class="ic">msg.decode()</code> 先解码</b>——云送来的是字节，不解码永远比不相等。</p><p>（停顿）</p><p>L20 我们踩过一次了。<b>今天别再踩第二次。</b></p></div>
 </section>
 

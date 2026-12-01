@@ -92,19 +92,20 @@ send_wechat("温度高")    <span class="c"># ← 坑3：中文消息，接口�
 </div>
 <h2 class="ptitle">上线版 ①-1：参数 ＋ 器件 ＋ 发微信函数</h2>
 <p class="psub">昨天的最小可跑 <b>＋ L21 的推送</b>，这就是三段合一的第一半</p>
-<div class="pbody"><div class="code"><span class="lab g">上线版 · 第①-1 段</span><pre style="font-size:22px;line-height:1.55"><span class="k">import</span> network, time, dht, urequests
-<span class="k">from</span> machine <span class="k">import</span> Pin
+<div class="pbody"><div class="code"><span class="lab g">上线版 · 第①-1 段</span><pre style="font-size:20px;line-height:1.55"><span class="k">import</span> network, time, dht, urequests
+<span class="k">from</span> machine <span class="k">import</span> Pin, PWM
 <span class="k">from</span> umqtt.simple <span class="k">import</span> MQTTClient
 WIFI_SSID="你的WiFi名"; WIFI_PASS="你的WiFi密码"
 BEMFA_KEY="你的巴法云私钥"
 T_UP="g1temp01/up"; T_LED="g1led01"; LIMIT=28
-sensor=dht.DHT11(Pin(14)); led=Pin(2,Pin.OUT); buzzer=Pin(13,Pin.OUT)
+sensor=dht.DHT11(Pin(14)); led=Pin(2,Pin.OUT)
+buzzer=PWM(Pin(13),freq=2000,duty=0)   <span class="c"># 无源蜂鸣器</span>
 <span class="k">def</span> send_wechat(m):                 <span class="c"># 报警走 HTTP 微信接口</span>
     url=("http://apis.bemfa.com/vb/wechat/v1/wechatAlert?uid="
          +BEMFA_KEY+"&amp;device=ESP32&amp;message="+m+"&amp;group=default")
     try: urequests.get(url).close()
     except Exception as e: print(e)</pre></div><div style="margin-top:18px"><div class="strip a"><b>推送走 HTTP，控制走 MQTT</b>——同一个私钥，在 MQTT 里当<b>账号</b>，在推送接口里当 <b>uid</b></div></div></div>
-<div class="notes"><p>现在补上最后一环：<b>接微信</b>。</p><p>产品会测、会传、会被控——但它<b>还不会找人</b>。</p><p>今天把 L21 的 <code class="ic">send_wechat()</code> 接进来。</p><p>看这一段，跟昨天的最小可跑比，多了什么？</p><p>（等他们找）</p><p>第一行多了 <b><code class="ic">urequests</code></b>；</p><p>参数行多了 <b><code class="ic">LIMIT</code></b>（你的阈值）；</p><p>器件行多了 <b><code class="ic">buzzer</code></b>；</p><p>下面多了整个 <b><code class="ic">send_wechat()</code> 函数</b>。</p><p>就这四处。<b>其余一模一样。</b></p><p>（指黑条，这是今天口径上的重点）</p><p>再强调一遍那条分工：</p><p><b>推送走 HTTP，控制和数据走 MQTT。</b></p><p>两条不同的路。</p><p>有意思的是——<b>它们用的是同一个私钥</b>。</p><p>在 MQTT 那边，私钥当「<b>账号</b>」；在推送接口这边，私钥当「<b>uid</b>」。</p><p>（停顿）</p><p>同一串字符，两个地方用，<b>别写成两个</b>。</p></div>
+<div class="notes"><p>现在补上最后一环：<b>接微信</b>。</p><p>产品会测、会传、会被控——但它<b>还不会找人</b>。</p><p>今天把 L21 的 <code class="ic">send_wechat()</code> 接进来。</p><p>看这一段，跟昨天的最小可跑比，多了什么？</p><p>（等他们找）</p><p>第一行多了 <b><code class="ic">urequests</code></b>；</p><p>参数行多了 <b><code class="ic">LIMIT</code></b>（你的阈值）；</p><p>器件行多了 <b><code class="ic">buzzer</code></b>；</p><p>下面多了整个 <b><code class="ic">send_wechat()</code> 函数</b>。</p><p>就这四处。<b>其余一模一样。</b></p><p>（指黑条，这是今天口径上的重点）</p><p>再强调一遍那条分工：</p><p><b>推送走 HTTP，控制和数据走 MQTT。</b></p><p>两条不同的路。</p><p>有意思的是——<b>它们用的是同一个私钥</b>。</p><p>在 MQTT 那边，私钥当「<b>账号</b>」；在推送接口这边，私钥当「<b>uid</b>」。</p><p>（停顿）</p><p>同一串字符，两个地方用，<b>别写成两个</b>。</p><p>新东西：我们这个蜂鸣器是<b>无源</b>的——它自己不会响，得有人让它<b>不停地振动</b>才出声。<code class="ic">PWM</code> 就是替它振：<code class="ic">freq=2000</code> 是音高（数字越大越尖），<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="上线版 ①-2">
@@ -141,8 +142,8 @@ client.connect(); client.subscribe(T_LED)</pre></div><div style="margin-top:18px
         sensor.measure(); t=sensor.temperature()
         client.publish(T_UP, str(t))   <span class="c"># 能传</span>
         <span class="k">if</span> t&gt;LIMIT <span class="k">and</span> <span class="k">not</span> alarmed:
-            send_wechat("temp_high"); buzzer.value(1)
-            time.sleep(1); buzzer.value(0); alarmed=<span class="k">True</span>
+            send_wechat("temp_high"); buzzer.duty(512)
+            time.sleep(1); buzzer.duty(0); alarmed=<span class="k">True</span>
         <span class="k">if</span> t&lt;LIMIT-1 <span class="k">and</span> alarmed: alarmed=<span class="k">False</span>
         last=time.time()
     time.sleep(1)</pre></div><div style="margin-top:18px"><div class="strip a">看结构：<code class="ic">check_msg</code> <b>每秒都跑</b>（随叫随到）；测量+上传+报警<b>都在计时器里面</b>（30 秒一次）——<b>该勤的勤，该慢的慢</b></div></div></div>

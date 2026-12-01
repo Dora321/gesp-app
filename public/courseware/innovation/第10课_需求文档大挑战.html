@@ -93,7 +93,7 @@
 <p class="psub">照这个格式，把你们组的文档填满</p>
 <div class="pbody">
   <div class="rdgrid grow">
-    <div class="blk a"><h4>五要素</h4><div class="fivelist"><div class="fv"><span class="fk">语言</span><span class="fw">MicroPython</span></div><div class="fv"><span class="fk">硬件</span><span class="fw">ESP32；按钮、LED、蜂鸣器各一个</span></div><div class="fv"><span class="fk">接线</span><span class="fw">按钮 → GPIO14（PULL_UP，<b>按下读 0</b>）；LED → GPIO2；蜂鸣器 → GPIO13</span></div><div class="fv"><span class="fk">效果</span><span class="fw">按下按钮的瞬间：LED 亮起、蜂鸣器响一声（约 0.2 秒）</span></div><div class="fv"><span class="fk">约束</span><span class="fw">松开后 LED 熄灭、蜂鸣器不响，回到等待；只用学过的写法，代码带中文注释</span></div></div></div>
+    <div class="blk a"><h4>五要素</h4><div class="fivelist"><div class="fv"><span class="fk">语言</span><span class="fw">MicroPython</span></div><div class="fv"><span class="fk">硬件</span><span class="fw">ESP32；按钮、LED、无源蜂鸣器各一个</span></div><div class="fv"><span class="fk">接线</span><span class="fw">按钮 → GPIO14（PULL_UP，<b>按下读 0</b>）；LED → GPIO2；蜂鸣器 → GPIO13</span></div><div class="fv"><span class="fk">效果</span><span class="fw">按下按钮的瞬间：LED 亮起、蜂鸣器响一声（约 0.2 秒）</span></div><div class="fv"><span class="fk">约束</span><span class="fw">松开后 LED 熄灭、蜂鸣器不响，回到等待；只用学过的写法，代码带中文注释</span></div></div></div>
     <div class="blk g"><h4>功能步骤清单</h4><div class="sqlist"><div class="sq"><span class="sn">①</span><span class="st">读按钮，判断有没有被按下</span></div><div class="sq"><span class="sn">②</span><span class="st">按下时点亮 GPIO2 的 LED</span></div><div class="sq"><span class="sn">③</span><span class="st">同时让 GPIO13 的蜂鸣器响约 0.2 秒</span></div><div class="sq"><span class="sn">④</span><span class="st">松开时熄灭 LED、停止蜂鸣，回到等待</span></div><div class="sq"><span class="sn">⑤</span><span class="st">用 while 循环一直重复</span></div></div></div>
   </div>
   <div style="margin-top:20px"><div class="strip g">效果要写<b>具体</b>：什么时候、发生什么、持续多久——三样都得有</div></div>
@@ -153,20 +153,20 @@ button = Pin(14, Pin.IN, Pin.PULL_UP)  <span class="c"># 按钮：上拉，按�
 <span class="tslot">60–74 分</span>
 </div>
 <h2 class="ptitle">按下亮灯 ＋ 响一声</h2>
-<div class="pbody"><div class="askline"><b>接着上一步问：</b>「现在 LED 接 GPIO2、蜂鸣器接 GPIO13（有源）。请改成：按下按钮时点亮 LED，并让蜂鸣器响约 0.2 秒。」</div><div class="code"><span class="lab g">第②③步 · 起步全码（完整可跑）</span><pre style="font-size:21px;line-height:1.38"><span class="k">from</span> machine <span class="k">import</span> Pin
+<div class="pbody"><div class="askline"><b>接着上一步问：</b>「现在 LED 接 GPIO2、蜂鸣器接 GPIO13（无源）。请改成：按下按钮时点亮 LED，并让蜂鸣器响约 0.2 秒。」</div><div class="code"><span class="lab g">第②③步 · 起步全码（完整可跑）</span><pre style="font-size:21px;line-height:1.38"><span class="k">from</span> machine <span class="k">import</span> Pin, PWM
 <span class="k">import</span> time
 
 button = Pin(14, Pin.IN, Pin.PULL_UP)  <span class="c"># 和第①步一样</span>
 led = Pin(2, Pin.OUT)                  <span class="c"># LED</span>
-buzzer = Pin(13, Pin.OUT)              <span class="c"># 蜂鸣器</span>
+buzzer = PWM(Pin(13), freq=2000, duty=0) <span class="c"># 无源蜂鸣器</span>
 
 <span class="k">while</span> <span class="k">True</span>:
     <span class="k">if</span> button.value() == 0:            <span class="c"># 0 = 按下</span>
         led.value(1)                   <span class="c"># 灯亮</span>
-        buzzer.value(1)                <span class="c"># 开始响</span>
+        buzzer.duty(512)               <span class="c"># 开始响</span>
         time.sleep(0.2)                <span class="c"># 响 0.2 秒</span>
-        buzzer.value(0)                <span class="c"># 停响</span></pre></div><div style="margin-top:18px"><div class="strip g"><code class="ic">if button.value() == 0:</code> 这个 <b>0</b> 就是文档里那句「按下＝0」——写对了，AI 才不会猜反</div></div></div>
-<div class="notes"><p>第②③步一起做，因为它们都发生在「按下的那一瞬间」。</p><p>提问还是那个套路：<b>在刚才的基础上</b>加新硬件、加新效果，约束不变。注意我把「有源」两个字写进去了——蜂鸣器分有源和无源，有源的用 value(1) 就响，无源的得用 PWM。型号不说清，AI 又得猜。</p><p>看代码里这一行：if button.value() == 0。这个 <b>0</b> 从哪来的？从你们文档的接线栏来的，就是那句「按下＝0」。</p><p>写对了，灯就按下亮；写成 1，一会儿你们就会看到什么叫「全反了」。</p><p>还有一点：if 下面那几行<b>往里缩进四个空格</b>，表示「按下的时候才做这些事」。缩进错了，程序就乱了。</p><p>动手，跑通的组举手。</p></div>
+        buzzer.duty(0)                 <span class="c"># 停响（静音）</span></pre></div><div style="margin-top:18px"><div class="strip g"><code class="ic">if button.value() == 0:</code> 这个 <b>0</b> 就是文档里那句「按下＝0」——写对了，AI 才不会猜反</div></div></div>
+<div class="notes"><p>第②③步一起做，因为它们都发生在「按下的那一瞬间」。</p><p>提问还是那个套路：<b>在刚才的基础上</b>加新硬件、加新效果，约束不变。注意我把「无源」两个字写进去了——蜂鸣器分有源和无源：有源的接上电自己就响，value(1) 就行；我们手里的是<b>无源</b>的，自己不会响，得用 PWM 让它不停地振动才出声。</p><p>要是这两个字没写，AI 很可能按有源写 value(1)，结果你一按，蜂鸣器只「咔」一声，根本不响。型号不说清，AI 又得猜。</p><p>所以代码里蜂鸣器是这样声明的：<code class="ic">PWM(Pin(13), freq=2000, duty=0)</code>——<code class="ic">freq</code> 是音高，<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p><p>看代码里这一行：if button.value() == 0。这个 <b>0</b> 从哪来的？从你们文档的接线栏来的，就是那句「按下＝0」。</p><p>写对了，灯就按下亮；写成 1，一会儿你们就会看到什么叫「全反了」。</p><p>还有一点：if 下面那几行<b>往里缩进四个空格</b>，表示「按下的时候才做这些事」。缩进错了，程序就乱了。</p><p>动手，跑通的组举手。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="第④⑤步 完整代码">
@@ -175,19 +175,19 @@ buzzer = Pin(13, Pin.OUT)              <span class="c"># 蜂鸣器</span>
 <span class="tslot">60–74 分</span>
 </div>
 <h2 class="ptitle">松开复位 ＋ 一直循环</h2>
-<div class="pbody"><div class="askline">接着上一步问：「请加上：松开按钮后熄灭 LED、停止蜂鸣，并用 while 循环让它一直工作。」</div><div class="code"><span class="lab g">第④⑤步 · 完整可运行参考代码（抢答器）</span><pre style="font-size:19px;line-height:1.55"><span class="k">from</span> machine <span class="k">import</span> Pin                <span class="c"># 引脚工具</span>
+<div class="pbody"><div class="askline">接着上一步问：「请加上：松开按钮后熄灭 LED、停止蜂鸣，并用 while 循环让它一直工作。」</div><div class="code"><span class="lab g">第④⑤步 · 完整可运行参考代码（抢答器）</span><pre style="font-size:19px;line-height:1.55"><span class="k">from</span> machine <span class="k">import</span> Pin, PWM           <span class="c"># 引脚工具、PWM</span>
 <span class="k">import</span> time                            <span class="c"># 时间工具</span>
 
 button = Pin(14, Pin.IN, Pin.PULL_UP)  <span class="c"># 按钮：上拉，按下=0</span>
 led = Pin(2, Pin.OUT)                  <span class="c"># LED</span>
-buzzer = Pin(13, Pin.OUT)              <span class="c"># 蜂鸣器</span>
+buzzer = PWM(Pin(13), freq=2000, duty=0) <span class="c"># 无源蜂鸣器</span>
 
 <span class="k">while</span> <span class="k">True</span>:                            <span class="c"># 一直守着</span>
     <span class="k">if</span> button.value() == 0:            <span class="c"># 读到 0 = 有人按下</span>
         led.value(1)                   <span class="c"># 灯亮——抢到了</span>
-        buzzer.value(1)                <span class="c"># 响</span>
+        buzzer.duty(512)               <span class="c"># 响</span>
         time.sleep(0.2)                <span class="c"># 响 0.2 秒</span>
-        buzzer.value(0)                <span class="c"># 停响</span>
+        buzzer.duty(0)                 <span class="c"># 停响（静音）</span>
     <span class="k">else</span>:
         led.value(0)                   <span class="c"># 松开就灭灯，回到等待</span></pre></div></div>
 <div class="notes"><p>最后两步，一句话就问完了：松开后熄灭、停响，并且用 while 循环一直工作。</p><p>看代码，新东西只有两行：<b>else</b>，还有它下面的 led.value(0)。</p><p>else 是什么意思？「否则」——如果按钮<b>没有</b>被按下，就把灯灭掉。</p><p>有同学会问：那前面不是已经有 while True 了吗？对，while True 是「一直守着」，但守着的时候要分两种情况：按下了怎么办，没按下怎么办。if 管第一种，else 管第二种。</p><p>注意 else 要和 if <b>对齐</b>，它下面那行再往里缩进四格。缩进错了，灯就不灭。</p><p>这就是完整的抢答器了。跑起来试试——按住，灯亮、响一声；松开，灯灭。</p></div>

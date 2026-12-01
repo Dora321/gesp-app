@@ -146,7 +146,7 @@ test('第 23 课在布局和文字接线表中标明每条选做连线的档位'
   const data = esp32LessonHardware[23];
   const layout = layoutWiring(data);
   const rows = describeConnections(data);
-  const expected = { dht11: [], button: ['选做', '（选做）'], buzzer: ['挑战', '（挑战档）'], oled: ['再挑战', '（再挑战档）'] };
+  const expected = { dht11: [], led: [], button: ['选做', '（选做）'], buzzer: ['挑战', '（挑战档）'], oled: ['再挑战', '（再挑战档）'] };
   for (const [index, wire] of layout.wires.entries()) {
     const [tier, note = ''] = expected[splitEndpoint(wire.from)[0]];
     assert.equal(wire.optional, tier);

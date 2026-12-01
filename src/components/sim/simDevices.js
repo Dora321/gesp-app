@@ -10,14 +10,16 @@ import { OLED_ADDR, createOled } from './simOled.js';
 
 export const DHT_TEMP_RANGE = [0, 50]; // DHT11 的量程：0~50 ℃、20~90 %RH
 export const DHT_HUMIDITY_RANGE = [20, 90];
-export const ACTIVE_BUZZER_HZ = 2300; // 有源蜂鸣器自带振荡电路，音调固定
+// 课堂上的蜂鸣器是无源的：自己不会振荡，只有 PWM 一直在振它才持续出声；Pin.value(1) 只会让它“咔”一下。
+export const PASSIVE_BUZZER_CLICK_HINT = '无源蜂鸣器只咔了一下：要用 PWM 才会持续响';
 export const MAX_STRIP_LEDS = 300;
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
-export function createDevices({ config, getInputs, changed, pwmState, pinLatch }) {
+export function createDevices({ config, getInputs, changed, pwmState }) {
   const oled = config.oled ? createOled() : null;
   const strips = new Map(); // pin -> { n, rgb: number[] }（rgb 长度 3n）
+  const clicks = new Map(); // pin -> 蜂鸣器脚被直接拉高（没有 PWM）的次数
   let dhtLatched = { temp: 0, humidity: 0, measures: 0 }; // 真驱动里 measure() 之前读 temperature() 得到 0
 
   const i2cWired = (scl, sda) => Boolean(oled) && scl === config.oled.scl && sda === config.oled.sda;
@@ -69,11 +71,12 @@ export function createDevices({ config, getInputs, changed, pwmState, pinLatch }
       changed();
     },
 
-    // ---- 蜂鸣器：Pin 高电平 = 有源蜂鸣器在响；PWM 占空比 > 0 = 无源蜂鸣器按 PWM 频率发声
+    // ---- 无源蜂鸣器：PWM 占空比 > 0 才响，音高 = PWM 频率；没有 PWM 时 Pin.value(1) 只“咔”一下（clicks 记次数），不会持续响
+    buzzerClick(pin) { clicks.set(pin, (clicks.get(pin) || 0) + 1); },
     buzzerState(pin) {
       const wave = pwmState(pin);
-      if (wave) return wave.duty16 > 0 ? { on: true, freq: wave.freq, kind: 'pwm' } : { on: false, freq: wave.freq, kind: 'pwm' };
-      return pinLatch(pin) ? { on: true, freq: ACTIVE_BUZZER_HZ, kind: 'active' } : { on: false, freq: 0, kind: 'active' };
+      if (wave) return { on: wave.duty16 > 0, freq: wave.freq, kind: 'pwm' };
+      return { on: false, freq: 0, kind: 'pin', clicks: clicks.get(pin) || 0 };
     },
 
     deviceSnapshot() {

@@ -66,14 +66,14 @@ THRESHOLD = 1000                   <span class="c"># 决策阈值：低于它算
 </div>
 <h2 class="ptitle">温度组：完整作品</h2>
 <p class="psub">感知（DHT11）→ 决策（超过 30 度）→ 执行（屏显 ＋ 蜂鸣报警）</p>
-<div class="pbody"><div class="code"><span class="lab g">完整全码 · 桌面温度警报器</span><pre style="font-size:16px;line-height:1.38"><span class="k">from</span> machine <span class="k">import</span> Pin, SoftI2C
+<div class="pbody"><div class="code"><span class="lab g">完整全码 · 桌面温度警报器</span><pre style="font-size:16px;line-height:1.38"><span class="k">from</span> machine <span class="k">import</span> Pin, SoftI2C, PWM
 <span class="k">import</span> dht, time
 <span class="k">from</span> ssd1306 <span class="k">import</span> SSD1306_I2C
 
 sensor = dht.DHT11(Pin(14))        <span class="c"># 感知：DHT11</span>
 i2c = SoftI2C(scl=Pin(22), sda=Pin(21))
 oled = SSD1306_I2C(128, 64, i2c)   <span class="c"># 显示：OLED</span>
-buzzer = Pin(13, Pin.OUT)          <span class="c"># 执行：蜂鸣器</span>
+buzzer = PWM(Pin(13), freq=2000, duty=0)  <span class="c"># 执行：无源蜂鸣器</span>
 
 LIMIT = 30                         <span class="c"># 决策阈值：超过 30 度报警</span>
 
@@ -84,12 +84,12 @@ LIMIT = 30                         <span class="c"># 决策阈值：超过 30 �
     oled.text("Temp: " + str(t) + "C", 0, 0)
     <span class="k">if</span> t &gt; LIMIT:                  <span class="c"># 决策：温度过高</span>
         oled.text("ALARM!", 0, 20)
-        buzzer.value(1)            <span class="c"># 执行：报警</span>
+        buzzer.duty(512)           <span class="c"># 执行：报警（响）</span>
     <span class="k">else</span>:
-        buzzer.value(0)            <span class="c"># 否则安静</span>
+        buzzer.duty(0)             <span class="c"># 否则安静（静音）</span>
     oled.show()
     time.sleep(2)</pre></div></div>
-<div class="notes"><p>做温度警报器的组看这一页，完整版。</p><p>结构和主线一样，三段清清楚楚：</p><p><b>感知</b>——DHT11 读温度。</p><p><b>决策</b>——<code class="ic">if t &gt; LIMIT</code>，超过 30 度就报警。</p><p><b>执行</b>——屏幕显示 ALARM，蜂鸣器响。</p><p>注意这里比夜灯多一样：<b>执行段有两件事</b>（屏显和蜂鸣），所以 if 里面有两行、else 里面也要照顾到。</p><p>看 else 那支：<code class="ic">buzzer.value(0)</code>——<b>把蜂鸣器关掉</b>。</p><p>这一行要是少了，蜂鸣器<b>一响就停不下来</b>，整个教室都会恨你。</p><p>还有一个细节：<code class="ic">oled.show()</code> 放在 if/else <b>外面</b>。为什么？</p><p>因为不管报不报警，屏幕都要刷新。把它放在外面，两种情况都能显示。</p><p>这就是组装的功夫——<b>哪一行放在哪一层缩进里，是有讲究的</b>。</p></div>
+<div class="notes"><p>做温度警报器的组看这一页，完整版。</p><p>结构和主线一样，三段清清楚楚：</p><p><b>感知</b>——DHT11 读温度。</p><p><b>决策</b>——<code class="ic">if t &gt; LIMIT</code>，超过 30 度就报警。</p><p><b>执行</b>——屏幕显示 ALARM，蜂鸣器响。</p><p>新东西：我们这个蜂鸣器是<b>无源</b>的——它自己不会响，得有人让它<b>不停地振动</b>才出声。<code class="ic">PWM</code> 就是替它振：<code class="ic">freq=2000</code> 是音高（数字越大越尖），<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p><p>注意这里比夜灯多一样：<b>执行段有两件事</b>（屏显和蜂鸣），所以 if 里面有两行、else 里面也要照顾到。</p><p>看 else 那支：<code class="ic">buzzer.duty(0)</code>——<b>把蜂鸣器关成静音</b>。</p><p>这一行要是少了，蜂鸣器<b>一响就停不下来</b>，整个教室都会恨你。</p><p>还有一个细节：<code class="ic">oled.show()</code> 放在 if/else <b>外面</b>。为什么？</p><p>因为不管报不报警，屏幕都要刷新。把它放在外面，两种情况都能显示。</p><p>这就是组装的功夫——<b>哪一行放在哪一层缩进里，是有讲究的</b>。</p></div>
 </section>
 
 <section class="slide lay-divider" data-title="课间休息">

@@ -291,8 +291,8 @@ export function deviceChecks(kit) {
     await hold(page, button, touchMode);
     await waitFor('按下后 LED 亮', async () => (await brightness(page)) === 1, 3000);
     await waitFor('按下后蜂鸣器响', () => buzzerOn(page), 3000);
-    assert.match(await readoutOf(page, 'sim-read-buzzer'), /正在响 · 频率 2300 Hz/);
-    assert.equal(await attr(page, 'sim-buzzer-module', 'data-freq'), '2300');
+    assert.match(await readoutOf(page, 'sim-read-buzzer'), /正在响 · 频率 2000 Hz/);
+    assert.equal(await attr(page, 'sim-buzzer-module', 'data-freq'), '2000');
     await take(page, `${shots}-lesson10`);
     assert.equal((await audio(page)).contexts, 0, '声音开关没开：蜂鸣器画面在响，但不能发声');
     await release(page, button, touchMode);
@@ -313,7 +313,16 @@ export function deviceChecks(kit) {
     await release(page, button, touchMode);
     await stop(page);
     await noWorkers(page, '停止后 Worker 应被终止');
-    console.log('  第 10 课：按钮按下读 0 / 抢答器亮灯 + 蜂鸣器 / 声音默认静音，开关打开才出声，停响即静音 OK');
+    // 教学点：无源蜂鸣器只用 Pin.value(1) 驱动，只会“咔”一下，画面提示要用 PWM，不会持续响
+    await setCode(page, 'from machine import Pin\nimport time\nbuzzer = Pin(13, Pin.OUT)\nbuzzer.value(1)\ntime.sleep(0.2)\nbuzzer.value(0)\n');
+    await run(page);
+    await waitFor('程序结束', async () => (await statusOf(page)) === 'finished', 6000);
+    assert.equal(await buzzerOn(page), false, '无源蜂鸣器不会因为 value(1) 持续响');
+    await waitFor('画面提示只咔了一下', async () => /只咔了一下：要用 PWM 才会持续响/.test(await page.getByTestId('sim-buzzer-hint').innerText()), 3000);
+    assert.match(await readoutOf(page, 'sim-read-buzzer'), /只咔了一下：要用 PWM 才会持续响/);
+    assert.equal(await attr(page, 'sim-buzzer-module', 'data-click'), '1');
+    await take(page, `${shots}-lesson10-click`);
+    console.log('  第 10 课：按钮按下读 0 / 抢答器亮灯 + 无源蜂鸣器（PWM）/ 声音默认静音，开关打开才出声，停响即静音；value(1) 只咔一下并提示要用 PWM OK');
   }
 
   async function lesson13(page, shots) {

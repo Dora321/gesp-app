@@ -17,7 +17,7 @@ const SINGLE = {
   led: { kind: 'led', label: 'LED 灯模块' },
   dht: { kind: 'dht', label: 'DHT11 温湿度模块' },
   button: { kind: 'button', label: '按钮模块' },
-  buzzer: { kind: 'buzzer', label: '有源蜂鸣器模块' },
+  buzzer: { kind: 'buzzer', label: '无源蜂鸣器模块' },
   strip: { kind: 'strip', label: 'WS2812 灯带模块' },
 };
 
@@ -153,7 +153,7 @@ export const SIM_LESSONS = {
   7: lesson(7, {
     title: '温度播报员',
     requires: ['dht', 'oled'],
-    intro: 'DHT11 的 S 接 GPIO14，OLED 接 GPIO22 / GPIO21。运行后拖温度滑块，或者按住「用手捂」让温度一点点升高：超过 30 度屏幕出现 ALARM，板载 LED 亮。',
+    intro: 'DHT11 的 S 接 GPIO14，OLED 接 GPIO22 / GPIO21。运行后拖温度滑块，或者按住「用手捂」让温度一点点升高：超过 30 度屏幕出现 ALARM，LED 模块亮。',
     controls: { climate: true },
   }),
   8: lesson(8, {
@@ -171,7 +171,7 @@ export const SIM_LESSONS = {
   10: lesson(10, {
     title: '需求文档大挑战',
     requires: ['button', 'buzzer'],
-    intro: '按钮模块的 S 接 GPIO14（按下读到 0），蜂鸣器模块接 GPIO13，板载 LED 接 GPIO2。按住「按钮」运行课件里的抢答器；想听声音就打开声音开关（默认静音）。',
+    intro: '按钮模块的 S 接 GPIO14（按下读到 0），LED 模块接 GPIO2，无源蜂鸣器模块接 GPIO13。按住「按钮」运行课件里的抢答器；蜂鸣器要用 PWM 才会持续响（只用 Pin.value(1) 只会“咔”一下）；想听声音就打开声音开关（默认静音）。',
     controls: { button: true, sound: true },
     pageLabels: { 10: '第 10 页：只打印按钮值', 11: '第 11 页：按下亮灯 + 响', 12: '第 12 页：完整抢答器' },
   }),
@@ -185,7 +185,7 @@ export const SIM_LESSONS = {
   14: lesson(14, {
     title: '搭积木（下）：决策与组装',
     requires: ['light', 'dht', 'oled', 'buzzer'],
-    intro: '默认是第 3 页：光线暗于阈值就亮灯；第 4 页是温度超过 30 度时 OLED 显示 ALARM 并让蜂鸣器响（想听声音打开声音开关，默认静音）。',
+    intro: '默认是第 3 页：光线暗于阈值就亮灯；第 4 页是温度超过 30 度时 OLED 显示 ALARM 并让无源蜂鸣器（PWM）响（想听声音打开声音开关，默认静音）。',
     controls: { light: true, climate: true, sound: true },
     pageLabels: { 3: '第 3 页：天黑亮灯', 4: '第 4 页：温度报警' },
   }),

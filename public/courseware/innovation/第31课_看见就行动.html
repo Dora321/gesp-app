@@ -71,7 +71,7 @@
 <span class="tslot">20–40 分</span>
 </div>
 <h2 class="ptitle">起步全码 ①-1：接球手的家当</h2>
-<p class="psub">三件东西：<b>屏</b>（OLED）、<b>灯带</b>（8 颗）、<b>一个识别主题</b></p>
+<p class="psub">三件东西：<b>屏</b>（OLED）、<b>灯带</b>（10 颗）、<b>一个识别主题</b></p>
 <div class="pbody"><div class="code"><span class="lab g">起步全码 · 第①-1 步：导入 ＋ 参数 ＋ 三个器件</span><pre style="font-size:22px;line-height:1.55"><span class="k">from</span> machine <span class="k">import</span> Pin, SoftI2C
 <span class="k">import</span> network, time, neopixel, ssd1306
 <span class="k">from</span> umqtt.simple <span class="k">import</span> MQTTClient
@@ -83,8 +83,8 @@ TOPIC = "g1vision01"             <span class="c"># 识别结果主题：树莓�
 
 i2c = SoftI2C(scl=Pin(22), sda=Pin(21))
 oled = ssd1306.SSD1306_I2C(128, 64, i2c)
-np = neopixel.NeoPixel(Pin(5), 8)    <span class="c"># WS2812 灯带接 GPIO5，共 8 颗</span></pre></div><div style="margin-top:18px"><div class="strip a">OLED 还是 <b>SoftI2C(scl=22, sda=21)</b>——跟 L9 那节课<b>一模一样</b>，老接线别改</div></div></div>
-<div class="notes"><p>起步全码第①步，前半页：<b>家当</b>。</p><p>（从上往下）</p><p>导入里有两个新朋友：<code class="ic">neopixel</code>（灯带）和 <code class="ic">ssd1306</code>（OLED）。</p><p>（停顿）</p><p>不过说是「新朋友」，其实<b>你们都用过</b>——</p><p>OLED 是 <b>L9</b> 用的，灯带也是 L9 那节课的。</p><p>参数四行，老样子。第四行是今天的：</p><p><code class="ic">TOPIC = "g1vision01"</code> —— <b>识别结果主题</b>，树莓派认出的词会发到这里。</p><p>（指器件三行）</p><p>下面三行把家当备齐：</p><p><code class="ic">i2c = SoftI2C(scl=Pin(22), sda=Pin(21))</code> —— （指黑条）<b>跟 L9 一模一样</b>，老接线别改。</p><p><code class="ic">oled = ...</code> —— 128×64 的屏。</p><p><code class="ic">np = neopixel.NeoPixel(Pin(5), 8)</code> —— 灯带接 <b>5 号脚</b>，<b>8 颗灯</b>。</p><p>（停顿）</p><p>注意那个 <code class="ic">8</code>：<b>你有几颗灯就写几</b>。写错了，后面的灯不亮，或者报错。</p><p>（停顿）</p><p>这一页跑完，你的「接球手」<b>手套戴好了</b>，还没开始接球。</p></div>
+np = neopixel.NeoPixel(Pin(5), 10)   <span class="c"># WS2812 灯带接 GPIO5，共 10 颗</span></pre></div><div style="margin-top:18px"><div class="strip a">OLED 还是 <b>SoftI2C(scl=22, sda=21)</b>——跟 L9 那节课<b>一模一样</b>，老接线别改</div></div></div>
+<div class="notes"><p>起步全码第①步，前半页：<b>家当</b>。</p><p>（从上往下）</p><p>导入里有两个新朋友：<code class="ic">neopixel</code>（灯带）和 <code class="ic">ssd1306</code>（OLED）。</p><p>（停顿）</p><p>不过说是「新朋友」，其实<b>你们都用过</b>——</p><p>OLED 是 <b>L9</b> 用的，灯带也是 L9 那节课的。</p><p>参数四行，老样子。第四行是今天的：</p><p><code class="ic">TOPIC = "g1vision01"</code> —— <b>识别结果主题</b>，树莓派认出的词会发到这里。</p><p>（指器件三行）</p><p>下面三行把家当备齐：</p><p><code class="ic">i2c = SoftI2C(scl=Pin(22), sda=Pin(21))</code> —— （指黑条）<b>跟 L9 一模一样</b>，老接线别改。</p><p><code class="ic">oled = ...</code> —— 128×64 的屏。</p><p><code class="ic">np = neopixel.NeoPixel(Pin(5), 10)</code> —— 灯带数据线 DIN 接 <b>5 号脚</b>，<b>10 颗灯</b>；供电 VCC 接 <b>5V</b>，跟 L9 一样。</p><p>（停顿）</p><p>注意那个 <code class="ic">10</code>：<b>你有几颗灯就写几</b>。写错了，后面的灯不亮，或者报错。</p><p>（停顿）</p><p>这一页跑完，你的「接球手」<b>手套戴好了</b>，还没开始接球。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="起步全码 ①-2">
@@ -95,7 +95,7 @@ np = neopixel.NeoPixel(Pin(5), 8)    <span class="c"># WS2812 灯带接 GPIO5，
 <h2 class="ptitle">起步全码 ①-2：两个函数——点灯 ＋ 照词办事</h2>
 <p class="psub"><code class="ic">show(word)</code> 就是<b>今天的主角</b>：<b>给它一个词，它就照做</b></p>
 <div class="pbody"><div class="code"><span class="lab g">起步全码 · 第①-2 步：light() ＋ show()</span><pre style="font-size:19px;line-height:1.38"><span class="k">def</span> light(r, g, b):              <span class="c"># 整条灯带点同一个颜色</span>
-    <span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(8):
+    <span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(10):
         np[i] = (r, g, b)
     np.write()
 
@@ -112,7 +112,7 @@ np = neopixel.NeoPixel(Pin(5), 8)    <span class="c"># WS2812 灯带接 GPIO5，
         light(0, 0, 40)          <span class="c"># 蓝</span>
     <span class="k">else</span>:
         light(30, 30, 30)        <span class="c"># 其他：白（兜底分支，别漏）</span></pre></div></div>
-<div class="notes"><p>两个函数。</p><p><b>第一个 <code class="ic">light(r, g, b)</code>：整条灯带点同一个颜色。</b></p><p>里面是个 <code class="ic">for</code> 循环，把 8 颗灯<b>挨个</b>设成同一个颜色，最后 <code class="ic">np.write()</code> 送出去。</p><p>（提醒）</p><p><code class="ic">np.write()</code> <b>千万别漏</b>——不写这一句，你设了颜色，<b>灯不会变</b>。</p><p>（L9 踩过这个坑）</p><p><b>第二个 <code class="ic">show(word)</code>，今天的主角。</b></p><p>（放慢）</p><p>看它的形状：<b>给它一个词，它就照做。</b></p><p>先 OLED：清屏、写「I SEE:」、写那个词、<code class="ic">show()</code> 推上屏。</p><p>然后看词变色：<code class="ic">plant</code> 绿、<code class="ic">person</code> 黄、<code class="ic">cup</code> 蓝。</p><p>（指最后两行，重点）</p><p>最后这个 <code class="ic">else</code> —— <b>「其他：白」</b>。</p><p>（加重）</p><p><b>兜底分支，别漏。</b></p><p>刚才讲词表的时候说过：AI 发回来的词，<b>多半不在你的表里</b>。</p><p>没有这一支，<b>它就什么都不做</b>。</p><p>（停顿）</p><p>（收一收）</p><p>现在体会一下 <code class="ic">show()</code> 这个函数的位置：</p><p>（放慢）</p><p><b>它是整个系统里「翻译」的那一层</b>——</p><p>把一个<b>词</b>，翻译成<b>一个动作</b>。</p><p>（停顿）</p><p>上面是眼睛看见的世界，下面是手脚做的事。</p><p><b>中间这一层，是你写的。</b></p></div>
+<div class="notes"><p>两个函数。</p><p><b>第一个 <code class="ic">light(r, g, b)</code>：整条灯带点同一个颜色。</b></p><p>里面是个 <code class="ic">for</code> 循环，把 10 颗灯<b>挨个</b>设成同一个颜色，最后 <code class="ic">np.write()</code> 送出去。</p><p>（提醒）</p><p><code class="ic">np.write()</code> <b>千万别漏</b>——不写这一句，你设了颜色，<b>灯不会变</b>。</p><p>（L9 踩过这个坑）</p><p><b>第二个 <code class="ic">show(word)</code>，今天的主角。</b></p><p>（放慢）</p><p>看它的形状：<b>给它一个词，它就照做。</b></p><p>先 OLED：清屏、写「I SEE:」、写那个词、<code class="ic">show()</code> 推上屏。</p><p>然后看词变色：<code class="ic">plant</code> 绿、<code class="ic">person</code> 黄、<code class="ic">cup</code> 蓝。</p><p>（指最后两行，重点）</p><p>最后这个 <code class="ic">else</code> —— <b>「其他：白」</b>。</p><p>（加重）</p><p><b>兜底分支，别漏。</b></p><p>刚才讲词表的时候说过：AI 发回来的词，<b>多半不在你的表里</b>。</p><p>没有这一支，<b>它就什么都不做</b>。</p><p>（停顿）</p><p>（收一收）</p><p>现在体会一下 <code class="ic">show()</code> 这个函数的位置：</p><p>（放慢）</p><p><b>它是整个系统里「翻译」的那一层</b>——</p><p>把一个<b>词</b>，翻译成<b>一个动作</b>。</p><p>（停顿）</p><p>上面是眼睛看见的世界，下面是手脚做的事。</p><p><b>中间这一层，是你写的。</b></p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="起步全码 ②">

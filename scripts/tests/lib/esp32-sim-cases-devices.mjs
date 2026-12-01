@@ -321,14 +321,25 @@ export async function lesson10Buzzer() {
   assert.equal(serial.join(''), '0\n1\n');
   session.board.setInput('button', true);
   await runSource(session, finite(pages[10][11], 2, 0.03));
-  assert.ok(states.some((state) => state.on && state.freq === 2300 && state.kind === 'active'), '按下按钮：有源蜂鸣器响');
-  assert.equal(session.board.buzzerState(13).on, false, '响完停响');
+  assert.ok(states.some((state) => state.on && state.freq === 2000 && state.kind === 'pwm'), '按下按钮：课件的无源蜂鸣器（PWM freq=2000）响');
+  assert.deepEqual(session.board.buzzerState(13), { on: false, freq: 2000, kind: 'pwm' }, '响完 duty(0) 停响');
   assert.equal(session.board.brightness(2), 1, '页 11 的程序按下后灯一直亮');
   // 无源蜂鸣器：PWM 频率就是音调
   await runSource(session, 'from machine import Pin, PWM\nbz = PWM(Pin(13), freq=440, duty=512)\n');
   assert.deepEqual(session.board.snapshot().buzzers[13], { on: true, freq: 440, kind: 'pwm' });
   await runSource(session, 'bz.freq(880)\nbz.duty(0)\n');
   assert.deepEqual(session.board.snapshot().buzzers[13], { on: false, freq: 880, kind: 'pwm' });
+}
+
+/** 第 10 课的教学点：把无源蜂鸣器当有源的用（Pin.value(1)），只会“咔”一下，不会持续响。 */
+export async function lesson10BuzzerClick() {
+  const serial = [];
+  const session = await newSession({ serial, config: configOf(10), inputs: { button: true } });
+  const states = [];
+  session.board.onChange(() => states.push(session.board.buzzerState(13)));
+  await runSource(session, 'from machine import Pin\nimport time\nbuzzer = Pin(13, Pin.OUT)\nbuzzer.value(1)\ntime.sleep(0.05)\nbuzzer.value(0)\n');
+  assert.ok(states.every((state) => !state.on), '没有 PWM，蜂鸣器从头到尾不会持续响');
+  assert.deepEqual(session.board.buzzerState(13), { on: false, freq: 0, kind: 'pin', clicks: 1 }, '只咔了一下');
 }
 
 /** 每一课的课件默认代码在 wasm 里都能跑；第 5 课默认就是出错的版本。 */

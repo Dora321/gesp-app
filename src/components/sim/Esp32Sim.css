@@ -51,6 +51,7 @@
 .sim-status { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--wd-ink-2); }
 .sim[data-status="running"] .sim-status { color: var(--wd-signal); }
 .sim-error { padding: 10px 12px; border-left: 5px solid #b3261e; border-radius: 4px; background: var(--wd-box); font-size: 0.9375rem; }
+.sim-hint { margin: 0; padding: 10px 12px; border-left: 5px solid #b26a00; border-radius: 4px; background: var(--wd-box); font-size: 0.9375rem; }
 .sim-error strong { display: block; color: #b3261e; }
 @media (prefers-color-scheme: dark) {
     .wd:not([data-theme="light"]) .sim-error strong { color: #ff8a80; }

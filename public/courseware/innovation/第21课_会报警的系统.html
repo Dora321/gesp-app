@@ -90,14 +90,15 @@
 <h2 class="ptitle">起步全码 ①-1：先把料备齐</h2>
 <p class="psub">导入 ＋ 四个参数 ＋ 两个器件——<b>照抄，只改引号里的字</b></p>
 <div class="pbody"><div class="code"><span class="lab g">起步全码 · 第①-1 步：备料</span><pre style="font-size:27px;line-height:1.55"><span class="k">import</span> network, time, dht, urequests
-<span class="k">from</span> machine <span class="k">import</span> Pin
+<span class="k">from</span> machine <span class="k">import</span> Pin, PWM
 
 WIFI_SSID = "你的WiFi名"
 WIFI_PASS = "你的WiFi密码"
 BEMFA_KEY = "你的巴法云私钥"       <span class="c"># 当微信接口的 uid</span>
 LIMIT = 28                        <span class="c"># 阈值：来自你 L19 报告</span>
-sensor = dht.DHT11(Pin(14)); buzzer = Pin(13, Pin.OUT)</pre></div><div style="margin-top:18px"><div class="strip a"><code class="ic">LIMIT = 28</code> 这一行<b>每组都不一样</b>——把你 L19 报告里那个数填进去，<b>别抄别组的</b></div></div></div>
-<div class="notes"><p>起步全码第①步，我分两页给你们，先看<b>备料</b>这一半。</p><p>第一行 import 比以前多了两样：<code class="ic">dht</code>（读温湿度，L19 用过）和 <b><code class="ic">urequests</code></b>（今天的新朋友，<b>发网络请求</b>用的）。</p><p>中间四行是<b>参数</b>：WiFi 名、WiFi 密码、巴法云私钥、<b>阈值</b>。</p><p>这四行就是全部要你改的地方，<b>下面的代码一个字都不用动</b>。</p><p>（重点，指 BEMFA_KEY 那行）</p><p>注意这行注释：「<b>当微信接口的 uid</b>」。</p><p>同一个私钥，L18 上传的时候当「<b>账号</b>」用，今天推微信的时候当「<b>uid</b>」用——<b>是同一串字符，别写两个</b>。</p><p>（指 LIMIT）</p><p>再看 <code class="ic">LIMIT = 28</code>。</p><p>这一行，<b>每组都不一样</b>。</p><p>我写 28 是个例子，你要填<b>你自己 L19 报告里那个数</b>。</p><p>（停顿）</p><p>为什么不能抄别组的？因为<b>别组测的不是你的房间</b>。</p><p>他们的窗户朝南，你的朝北；他们靠着暖气，你靠着窗。</p><p><b>你的岗哨，站你自己的岗。</b></p><p>最后一行把 DHT11 挂在 <b>14 号脚</b>、蜂鸣器挂在 <b>13 号脚</b>——跟前面几课一样，没变。</p></div>
+sensor = dht.DHT11(Pin(14))
+buzzer = PWM(Pin(13), freq=2000, duty=0)   <span class="c"># 无源蜂鸣器：PWM 振动才出声</span></pre></div><div style="margin-top:18px"><div class="strip a"><code class="ic">LIMIT = 28</code> 这一行<b>每组都不一样</b>——把你 L19 报告里那个数填进去，<b>别抄别组的</b></div></div></div>
+<div class="notes"><p>起步全码第①步，我分两页给你们，先看<b>备料</b>这一半。</p><p>第一行 import 比以前多了两样：<code class="ic">dht</code>（读温湿度，L19 用过）和 <b><code class="ic">urequests</code></b>（今天的新朋友，<b>发网络请求</b>用的）。</p><p>中间四行是<b>参数</b>：WiFi 名、WiFi 密码、巴法云私钥、<b>阈值</b>。</p><p>这四行就是全部要你改的地方，<b>下面的代码一个字都不用动</b>。</p><p>（重点，指 BEMFA_KEY 那行）</p><p>注意这行注释：「<b>当微信接口的 uid</b>」。</p><p>同一个私钥，L18 上传的时候当「<b>账号</b>」用，今天推微信的时候当「<b>uid</b>」用——<b>是同一串字符，别写两个</b>。</p><p>（指 LIMIT）</p><p>再看 <code class="ic">LIMIT = 28</code>。</p><p>这一行，<b>每组都不一样</b>。</p><p>我写 28 是个例子，你要填<b>你自己 L19 报告里那个数</b>。</p><p>（停顿）</p><p>为什么不能抄别组的？因为<b>别组测的不是你的房间</b>。</p><p>他们的窗户朝南，你的朝北；他们靠着暖气，你靠着窗。</p><p><b>你的岗哨，站你自己的岗。</b></p><p>最后一行把 DHT11 挂在 <b>14 号脚</b>、蜂鸣器挂在 <b>13 号脚</b>——跟前面几课一样，没变。</p><p>新东西：我们这个蜂鸣器是<b>无源</b>的——它自己不会响，得有人让它<b>不停地振动</b>才出声。<code class="ic">PWM</code> 就是替它振：<code class="ic">freq=2000</code> 是音高（数字越大越尖），<code class="ic">duty=0</code> 是静音；<code class="ic">buzzer.duty(512)</code> 就响，<code class="ic">buzzer.duty(0)</code> 就停。</p></div>
 </section>
 
 <section class="slide lay-codefull" data-title="第①-2 步 发微信函数">
@@ -135,7 +136,7 @@ wlan.connect(WIFI_SSID, WIFI_PASS)
     sensor.measure(); t = sensor.temperature()
     <span class="k">if</span> t &gt; LIMIT <span class="k">and</span> <span class="k">not</span> alarmed:
         send_wechat("temp_high")   <span class="c"># 英文消息</span>
-        buzzer.value(1); time.sleep(1); buzzer.value(0)
+        buzzer.duty(512); time.sleep(1); buzzer.duty(0)
         alarmed = <span class="k">True</span>             <span class="c"># 挂旗</span>
     <span class="k">if</span> t &lt; LIMIT - 1 <span class="k">and</span> alarmed:  <span class="c"># 降回才收旗</span>
         alarmed = <span class="k">False</span>
