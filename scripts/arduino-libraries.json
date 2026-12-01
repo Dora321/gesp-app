@@ -1,0 +1,11 @@
+{
+  "libraries": [
+    {
+      "include": "Servo.h",
+      "name": "Servo",
+      "install": true,
+      "note": "arduino:avr 1.8.8 does not ship Servo.h. CI installs the Library Manager library named Servo.",
+      "version": "1.3.0"
+    }
+  ]
+}

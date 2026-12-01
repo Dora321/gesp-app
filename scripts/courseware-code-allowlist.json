@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "file": "innovation/第05课_AI错了.html",
+      "slide": 6,
+      "language": "micropython",
+      "sha256": "0920355bd5f461d09b7ff26f61dde53b250d37b3aecfa116374abcc891514050",
+      "reason": "教学故意：while True 漏了英文冒号，用来演示 SyntaxError（第05课 Bug 1）"
+    },
+    {
+      "file": "arduino/第02课_SOS灯语.html",
+      "slide": 6,
+      "language": "arduino",
+      "sha256": "a2624bb9021dd7651042723ca5d7588e294f80095ef32a61d4f3f9b9eb845bec",
+      "reason": "教学故意：演示删掉分号；课件只展示 sos.ino 前 10 行，loop 的 } 也不在这一页"
+    },
+    {
+      "file": "arduino/第02课_SOS灯语.html",
+      "slide": 22,
+      "language": "arduino",
+      "sha256": "9d236acc57de5dcd3b28ef1be71510850775bedb3888bb54397b2eeba67311b1",
+      "reason": "教学故意：三错 Blink（漏分号、digitalwrite 小写、少结尾 }）"
+    },
+    {
+      "file": "arduino/第04课_串口计数器.html",
+      "slide": 10,
+      "language": "arduino",
+      "sha256": "9924db20457242f878e91a272a2684b68d4baf95fb90bcecc4fcc5b3cea4df42",
+      "reason": "节选：串口两句照抄，count 的声明不在本页（课件按页展示片段，非错误）"
+    },
+    {
+      "file": "arduino/第09课_音乐盒.html",
+      "slide": 13,
+      "language": "arduino",
+      "sha256": "e2caeaf7d3a791ad7047728e0382d2ff61398316a69f3faa3ee6000840484603",
+      "reason": "节选：music.ino 第 4–23 行，const int BUZZ 在前一页（非错误）"
+    },
+    {
+      "file": "arduino/第11课_自动小夜灯.html",
+      "slide": 13,
+      "language": "arduino",
+      "sha256": "9bebdb9c80e23bb4296397c52a550d76fc57a6e7e6eda843e8f20128e3b1787d",
+      "reason": "节选：读代码页使用 LAMP / LIGHT，引脚常量在前面的页（非错误）"
+    },
+    {
+      "file": "arduino/第13课_测距报警.html",
+      "slide": 12,
+      "language": "arduino",
+      "sha256": "53ad01cde305b6ad70ceb541bf916b2ea1fa2e59c958f19916a8151010d35339",
+      "reason": "教学故意：readDistance 是老师黑盒，本段只展示调用"
+    },
+    {
+      "file": "arduino/第14课_找茬课.html",
+      "slide": 4,
+      "language": "arduino",
+      "sha256": "5f98d63dece31a121fc7c20e84cc0b01e40d56435e0975056ec23d9e3f04f7f5",
+      "reason": "教学故意：else 少了 }，用来演示红字行号不是犯错处"
+    },
+    {
+      "file": "arduino/第14课_找茬课.html",
+      "slide": 12,
+      "language": "arduino",
+      "sha256": "24a3447f4cfc1a65cba8ad5f9cd85f86b59d694824692a39eb0a299ee59773ac",
+      "reason": "教学故意：serial 应写成 Serial"
+    },
+    {
+      "file": "arduino/第14课_找茬课.html",
+      "slide": 13,
+      "language": "arduino",
+      "sha256": "bc206360d6b1e345a76b42b7e29e8c3bdadcb60e7d182cbbfbab408bf6370e11",
+      "reason": "教学故意：analogRead 后用了中文分号"
+    }
+  ]
+}

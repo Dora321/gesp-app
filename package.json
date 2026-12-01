@@ -27,6 +27,7 @@
     "validate:programming:run": "node scripts/validate-programming-questions.js --run",
     "validate:bank:update-baseline": "node scripts/validate-question-bank.js --update-code-baseline",
     "check": "npm run check:course-flow && npm run check:links && npm run check:explanations",
+    "check:hardware-code": "node scripts/check-courseware-micropython.mjs && node scripts/check-courseware-arduino.mjs",
     "check:explanations": "node scripts/audit-explanation-quality.mjs --check",
     "check:course-flow": "node scripts/check-course-flow.cjs",
     "check:links": "node scripts/check-internal-links.cjs",
