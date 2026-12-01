@@ -127,7 +127,14 @@
 .mw-lab-empty { padding-block: 32px; }
 .mw-lab-stages { list-style: none; padding: 0; }
 .mw-lab-step { display: block; color: var(--mw-brand-mustard); font-size: 13px; margin-bottom: 12px; }
+.mw-lab-record-group { border-top: 1px solid var(--mw-night-rule); padding-top: 12px; }
+.mw-lab-record-group + .mw-lab-record-group { margin-top: 8px; }
+.mw-lab-record-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 4px; }
+.mw-lab-record-group-heading h3 { font-weight: 700; }
+.mw-lab-record-group-heading p, .mw-lab-record-empty p { font-size: 14px; }
+.mw-lab-record-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
 .mw-lab-records li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 0; border-top: 1px solid var(--mw-night-rule); }
-.mw-lab-records a { color: var(--mw-brand-mustard); min-height: 44px; display: inline-flex; align-items: center; }
+.mw-lab-records a { color: var(--mw-brand-mustard); min-height: 44px; max-width: 100%; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+.mw-lab-records a:hover { text-decoration: underline; }
 .mw-lab-records span { color: var(--mw-on-night-2); align-self: center; font-size: 13px; }
 @media (max-width: 480px) { .mw-lab-page { padding: 32px 16px 48px; } .mw-lab-card { padding: 20px; } }
