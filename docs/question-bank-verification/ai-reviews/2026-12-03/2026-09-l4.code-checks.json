@@ -1,0 +1,113 @@
+{
+  "executedAt": "2026-12-03T01:02:13.407Z",
+  "compiler": "g++ -std=c++17 -O2",
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "codeChecks": [
+    {
+      "id": 26,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "input": "2",
+          "output": "7",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "7\n",
+          "passed": true
+        },
+        {
+          "input": "3",
+          "output": "21",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "21\n",
+          "passed": true
+        },
+        {
+          "name": "直接按盘状态 BFS 求最短路，n=1",
+          "input": "1",
+          "output": "2",
+          "kind": "boundary",
+          "actual": "2\n",
+          "passed": true
+        },
+        {
+          "name": "直接按盘状态 BFS 求最短路，n=4",
+          "input": "4",
+          "output": "59",
+          "kind": "boundary",
+          "actual": "59\n",
+          "passed": true
+        },
+        {
+          "name": "直接按盘状态 BFS 求最短路，n=5",
+          "input": "5",
+          "output": "163",
+          "kind": "boundary",
+          "actual": "163\n",
+          "passed": true
+        },
+        {
+          "name": "最大盘数，用消去 f 后的递推 g[n]=2g[n-1]+2g[n-2]+3 算期望",
+          "input": "20",
+          "output": "578272255",
+          "kind": "boundary",
+          "actual": "578272255\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "4a52b82c69fb7b655149b420756d428a29d1df3f948225b986dc0a6175875bb8"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 3,
+      "tests": [
+        {
+          "input": "3 2\n6 5\n4 3\n2 1",
+          "output": "1 2\n3 4\n5 6",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "1 2\n3 4\n5 6\n",
+          "passed": true
+        },
+        {
+          "input": "3 4\n1 3 2 5\n6 2 4 4\n5 4 1 3",
+          "output": "1 2 3 5\n1 3 4 5\n2 4 4 6",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "1 2 3 5\n1 3 4 5\n2 4 4 6\n",
+          "passed": true
+        },
+        {
+          "name": "最小网格，数值两端与重复值",
+          "input": "2 2\n100 1\n100 1",
+          "output": "1 100\n1 100",
+          "kind": "boundary",
+          "actual": "1 100\n1 100\n",
+          "passed": true
+        },
+        {
+          "name": "非方阵，各行反序且列中包含重复值",
+          "input": "2 4\n8 1 1 5\n2 2 1 4",
+          "output": "1 1 2 4\n1 2 5 8",
+          "kind": "boundary",
+          "actual": "1 1 2 4\n1 2 5 8\n",
+          "passed": true
+        },
+        {
+          "name": "最大 10×10 网格，输入 100…1",
+          "input": "10 10\n100 99 98 97 96 95 94 93 92 91\n90 89 88 87 86 85 84 83 82 81\n80 79 78 77 76 75 74 73 72 71\n70 69 68 67 66 65 64 63 62 61\n60 59 58 57 56 55 54 53 52 51\n50 49 48 47 46 45 44 43 42 41\n40 39 38 37 36 35 34 33 32 31\n30 29 28 27 26 25 24 23 22 21\n20 19 18 17 16 15 14 13 12 11\n10 9 8 7 6 5 4 3 2 1",
+          "output": "1 2 3 4 5 6 7 8 9 10\n11 12 13 14 15 16 17 18 19 20\n21 22 23 24 25 26 27 28 29 30\n31 32 33 34 35 36 37 38 39 40\n41 42 43 44 45 46 47 48 49 50\n51 52 53 54 55 56 57 58 59 60\n61 62 63 64 65 66 67 68 69 70\n71 72 73 74 75 76 77 78 79 80\n81 82 83 84 85 86 87 88 89 90\n91 92 93 94 95 96 97 98 99 100",
+          "kind": "boundary",
+          "actual": "1 2 3 4 5 6 7 8 9 10\n11 12 13 14 15 16 17 18 19 20\n21 22 23 24 25 26 27 28 29 30\n31 32 33 34 35 36 37 38 39 40\n41 42 43 44 45 46 47 48 49 50\n51 52 53 54 55 56 57 58 59 60\n61 62 63 64 65 66 67 68 69 70\n71 72 73 74 75 76 77 78 79 80\n81 82 83 84 85 86 87 88 89 90\n91 92 93 94 95 96 97 98 99 100\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "7b78f11bf12391ebbcff458a55dbf72e5aacf21c681e2e064e82fe9883a27e2b"
+    }
+  ]
+}
