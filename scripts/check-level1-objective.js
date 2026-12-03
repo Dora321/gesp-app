@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'fs';
 import path from 'path';
+import process from 'node:process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -23,6 +24,8 @@ const expectedPapers = [
   ['2025-09-l1', 11],
   ['2025-12-l1', 12],
   ['2026-03-l1', 13],
+  ['2026-06-l1', 14],
+  ['2026-09-l1', 15],
 ];
 
 const issues = [];

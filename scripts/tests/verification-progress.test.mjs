@@ -30,6 +30,29 @@ test('missing or mismatched source hashes cannot certify an evidence document', 
   }
 });
 
+test('official PDF evidence requires a matching SHA-256 and an explicit verification flag', () => {
+  const officialSha256 = 'a'.repeat(64);
+  const officialSource = { officialSha256, shaVerified: true };
+  const buildOfficial = (source, paperId = paper.id) => build({
+    source: { officialSha256 },
+    evidence: { ...evidence, paperId, source },
+  });
+
+  const matching = buildOfficial(officialSource);
+  assert.equal(matching.evidence, true);
+  assert.equal(matching.dimensions.answer, 'verified');
+
+  for (const source of [
+    { ...officialSource, officialSha256: 'b'.repeat(64) },
+    { ...officialSource, shaVerified: false },
+  ]) {
+    const rejected = buildOfficial(source);
+    assert.equal(rejected.evidence, false);
+    assert.equal(rejected.dimensions.answer, 'unverified');
+  }
+  assert.equal(buildOfficial(officialSource, '2026-09-l8').evidence, false);
+});
+
 test('answer conflicts, retained risk flags and unresolved issues prevent complete certification', () => {
   const conflict = build({ evidence: { ...evidence, questions: [{ id: 1, official: 'C' }] } });
   assert.deepEqual(conflict.conflicts, [1]);

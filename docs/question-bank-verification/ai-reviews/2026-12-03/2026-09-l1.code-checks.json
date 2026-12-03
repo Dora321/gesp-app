@@ -1,0 +1,125 @@
+{
+  "executedAt": "2026-12-03T01:02:06.838Z",
+  "compiler": "g++ -std=c++17 -O2",
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "codeChecks": [
+    {
+      "id": 26,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 3,
+      "tests": [
+        {
+          "input": "20.0\n100.0\n11.0",
+          "output": "turtle\n21.00",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "turtle\n21.00\n",
+          "passed": true
+        },
+        {
+          "input": "20.0\n100.0\n9.0",
+          "output": "rabbit\n19.00",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "rabbit\n19.00\n",
+          "passed": true
+        },
+        {
+          "name": "数学上精确平局",
+          "input": "20.0\n100.0\n10.0",
+          "output": "tie\n20.00",
+          "kind": "boundary",
+          "actual": "tie\n20.00\n",
+          "passed": true
+        },
+        {
+          "name": "速度取最小正值，两个时间输入取上界",
+          "input": "1000.0\n0.1\n1000.0",
+          "output": "turtle\n11000.00",
+          "kind": "boundary",
+          "actual": "turtle\n11000.00\n",
+          "passed": true
+        },
+        {
+          "name": "速度取上界，睡眠取最小正值",
+          "input": "1.2\n1000.0\n0.1",
+          "output": "rabbit\n1.10",
+          "kind": "boundary",
+          "actual": "rabbit\n1.10\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "2be14188f87cc4a676b1ded8d3e2c08af91ca966e49c2982f8c5c16ad58b6d66"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 3,
+      "tests": [
+        {
+          "input": "3",
+          "output": "7",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "7\n",
+          "passed": true
+        },
+        {
+          "input": "10",
+          "output": "1023",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "1023\n",
+          "passed": true
+        },
+        {
+          "name": "n=1 的等比和",
+          "input": "1",
+          "output": "1",
+          "kind": "boundary",
+          "actual": "1\n",
+          "passed": true
+        },
+        {
+          "name": "n=11 的等比和",
+          "input": "11",
+          "output": "2047",
+          "kind": "boundary",
+          "actual": "2047\n",
+          "passed": true
+        },
+        {
+          "name": "n=30 的等比和",
+          "input": "30",
+          "output": "1073741823",
+          "kind": "boundary",
+          "actual": "1073741823\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "b845802a07260435cd818fa75a6f4522f78c06a741de801380d62a61f48dfe83"
+    }
+  ],
+  "counterexamples": [
+    {
+      "id": 26,
+      "name": "先按精确有理数比较：兔子慢 1/24390，原程序误判平局",
+      "input": "804.4\n243.9\n800.3",
+      "output": "turtle\n804.40",
+      "kind": "boundary",
+      "actual": "tie\n804.40\n",
+      "reproduced": true
+    },
+    {
+      "id": 26,
+      "name": "兔子用时约 1049.504950495，原程序错舍入到 1049.51",
+      "input": "1000.0\n20.2\n1000.0",
+      "output": "turtle\n1049.50",
+      "kind": "boundary",
+      "actual": "turtle\n1049.51\n",
+      "reproduced": true
+    }
+  ]
+}

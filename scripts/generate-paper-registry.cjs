@@ -87,8 +87,10 @@ function countPlaceholderMarkers(content) {
   return markers.reduce((total, marker) => total + (content.match(marker) || []).length, 0);
 }
 
+const propertyPattern = (key) => `(?:\\b${key}|'${key}'|"${key}")\\s*:\\s*`;
+
 function extractObjectBlock(content, key) {
-  const match = new RegExp(`${key}\\s*:\\s*\\{`).exec(content);
+  const match = new RegExp(`${propertyPattern(key)}\\{`).exec(content);
   if (!match) return '';
 
   let depth = 0;
@@ -111,7 +113,7 @@ function extractObjectBlock(content, key) {
 }
 
 function getStringField(content, key) {
-  return content.match(new RegExp(`${key}\\s*:\\s*(['\"\`])([^'\"\`\\n]+)\\1`))?.[2] || '';
+  return content.match(new RegExp(`${propertyPattern(key)}(['\"\`])([^'\"\`\\n]+)\\1`))?.[2] || '';
 }
 
 function jsString(value) {

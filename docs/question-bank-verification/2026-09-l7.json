@@ -1,0 +1,985 @@
+{
+  "paperId": "2026-09-l7",
+  "reviewedAt": "2026-12-03",
+  "dimensionScopedUnresolved": true,
+  "reviewedBy": {
+    "type": "AI",
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
+  },
+  "source": {
+    "officialUrl": "https://gesp.ccf.org.cn/101/attach/1767258888077344.pdf",
+    "mirrorUrl": null,
+    "officialSha256": "82c1514d69579928d0b5310bbac60c5c8d751cae173970e1e83f13c61b9a5b43",
+    "officialBytes": 742997,
+    "shaVerified": true,
+    "pages": 9
+  },
+  "reviewFiles": {
+    "review": "ai-reviews/2026-12-03/2026-09-l7.code-checks.json"
+  },
+  "inputSha256": "15240819f8ebab1f3e5c045d3953c65f912c272bf621b2f1c2eae0c5a5767534",
+  "inputSha256Scope": "最终提交版本 JS 模块导出的 JSON.stringify(paperData)",
+  "answerTable": {
+    "content": {
+      "single": "CDCBABADCBADDBC",
+      "judge": "√××√√×√×√×"
+    },
+    "sourcePages": {
+      "single": 1,
+      "judge": 4
+    },
+    "method": "单选答案表对照文本层与页图；判断答案表为矢量符号，逐格读取 200 dpi 第 4 页。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 a=5、b=3 及带括号的位与、位或输出代码。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 6 ／ B. 7 ／ C. 8 ／ D. 9"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 8。与独立推导一致。g++ 实测输出 \"8\"。"
+        },
+        "explanation": {
+          "review": "5 与 3 按位与为 1，按位或为 7，总和为 8。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 2,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 cmath/math.h 及四个整数实参的函数调用。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. pow(2, 3) 的返回值类型为 int ／ B. sin(30) 的参数 30 表示 30 度 ／ C. sqrt(4) 的返回值类型为 int ／ D. log(1) 的返回值为 0.0，且类型为 double"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 log(1) 的返回值为 0.0，且类型为 double。与独立推导一致。g++ 实测输出 \"0\"。"
+        },
+        "explanation": {
+          "review": "整数实参的 pow、sqrt 和 log 对应 double，log(1)=0；sin 使用弧度。另编译验证三个返回类型。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 3,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对四个频率 1、2、3、4，所问字符的频率为 1。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 1 ／ B. 2 ／ C. 3 ／ D. 4"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 3。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "依次合并 1+2、3+3、4+6，频率 1 的叶到根经过三条边，编码长 3。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 4,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 4×5 个点以及向右或向下的限制，D 项在下一页。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 20 ／ B. 35 ／ C. 70 ／ D. 126"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 35。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "点阵有 3 段竖向和 4 段横向间隔，排列 C(7,3)=35。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 5,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "answer"
+      ],
+      "official": 0,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对普通二叉排序树，题干询问平均及最坏时间且未指定分布。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. O(log n)、O(n) ／ B. O(n)、O(log n) ／ C. O(log n)、O(log n) ／ D. O(1)、O(n)"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 O(log n)、O(n)。独立推导所需的前提见未决记录。"
+        },
+        "explanation": {
+          "review": "随机插入模型给出期望 Θ(log n)，最坏 Θ(n)。仅查询均匀时，固定链的平均比较次数为 (n+1)/2；解析明确写出原卷答案的随机建树前提。"
+        }
+      },
+      "unresolved": [
+        "官方答案 A 采用随机插入的平均分析。原卷未指定树形或输入分布，一棵固定退化链的均匀成功查找平均需 (n+1)/2 次比较。保留 A 并说明适用前提。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 6,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对石子 1、2、3、4，相邻合并且代价为两堆之和。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 17 ／ B. 19 ／ C. 20 ／ D. 23"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 19。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "最后一次合并的三个分割给出 24、20、19。先合并 1+2，再合并 3+3，最后与 4 合并。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 7,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对无权图、dist[v]=dist[u]+1 及起点距离 0。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 起点到结点 v 的最少边数 ／ B. 结点 v 的度数 ／ C. 从起点到结点 v 的路径上经过的最大边权 ／ D. 包含结点 v 的连通块大小"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 起点到结点 v 的最少边数。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "按 BFS 分层，每个可达点的首次发现层号等于从起点到它的最少边数。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 8,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对网格泛洪、避免深递归和非递归实现要求。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 使用哈希表记录每个格子被访问的次数 ／ B. 使用快速排序预处理网格 ／ C. 使用二分查找定位边界 ／ D. 使用队列实现 BFS 或使用显式栈模拟 DFS"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 使用队列实现 BFS 或使用显式栈模拟 DFS。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "队列按层传播，显式栈按深度传播，两者都能完成连通区域填充且无需函数递归。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 9,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对哈希表题面以及 B 项的 O(1)。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 只要哈希函数选择合适，就可以完全避免冲突 ／ B. 在链地址法中，查找一个元素的时间复杂度一定为 O(1) ／ C. 开放定址法发生冲突后，会在表内寻找下一个可用位置 ／ D. 哈希表的查找速度与表中元素个数无关"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 开放定址法发生冲突后，会在表内寻找下一个可用位置。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "开放定址沿表内探测序列找空槽；链地址的期望查找量取决于装载因子，最坏可达线性。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 10,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对跨页的 inc(int &x) 代码，a 初值 3 且只调用一次。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 3 ／ B. 4 ／ C. 5 ／ D. 编译错误"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 4。与独立推导一致。g++ 实测输出 \"4\"。"
+        },
+        "explanation": {
+          "review": "引用绑定同一个 a，执行一次自增得到 4。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 11,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 s₁、s₂、前缀定义和零起下标。按原卷恢复末尾条件 s₁[i−1]=s₂[j−1]。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. dp[i][j] = dp[i - 1][j - 1] + 1 ／ B. dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]) ／ C. dp[i][j] = dp[i - 1][j] + 1 ／ D. dp[i][j] = dp[i][j - 1]"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 dp[i][j] = dp[i - 1][j - 1] + 1。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "末项匹配时在两个各短一项的前缀的 LCS 后加一项。只缩减一个前缀后加 1 可能把另一序列末项重复计入。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "question",
+        "explanation"
+      ]
+    },
+    {
+      "id": 12,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 dp[9] 初始化、w=3、v=5、W=8 及 c 的递减方向。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 0 ／ B. 1 ／ C. 3 ／ D. 5"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 5。与独立推导一致。g++ 实测输出 \"5\"。"
+        },
+        "explanation": {
+          "review": "更新 dp[8] 时 dp[5] 仍为 0，唯一物品最多装一次，结果 5。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 13,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对相等元素相对顺序须保持的要求。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 冒泡排序 ／ B. 插入排序 ／ C. 归并排序 ／ D. 快速排序"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 快速排序。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "标准快排划分中的交换可颠倒同键元素，另三种排序可用通常的稳定实现。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 14,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        3,
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对跨页代码 s+=i+j、j 从 1 开始且每轮增加 i。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. O(n) ／ B. O(n log n) ／ C. O(n²) ／ D. O(n√n)"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 O(n log n)。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "固定 i 内层执行 ceil(n/i) 次，求和处于 nH(n) 与 nH(n)+n 之间，紧确量级 Θ(n log n)。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 15,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对数组六元素、p=a+1 和 *(p+3)。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 5 ／ B. 7 ／ C. 9 ／ D. 11"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 9。与独立推导一致。g++ 实测输出 \"9\"。"
+        },
+        "explanation": {
+          "review": "先偏移 1 再偏移 3，访问 a[4]=9。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 16,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 exp(0) 的数值与类型判断。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。g++ 实测输出 \"1\"。"
+        },
+        "explanation": {
+          "review": "e⁰=1，整数实参的 exp 重载返回 double；已用 static_assert 编译验证。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 17,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对开放定址删除后能否直接置空。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "先发生冲突的键位于更后方，在其探测链上直接清空会导致查找提前停止；墓碑维持探测。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 18,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对哈夫曼叶频率更高是否保证深度严格更小。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "权重 1 和 2 可先合并为兄弟，二者深度相同，反驳“总是更小”。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 19,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对有向图全体顶点的入度和出度之和。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "每条有向边对两种总和各贡献 1，均等于边数。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 20,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 BFS 配队列、DFS 配栈或递归的说法。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "先进先出维持 BFS 分层，后进先出保存 DFS 的回溯次序。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 21,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对快速排序平均、最坏均写 O(n log n)。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "连续划分为 0 和 n−1 时，比较量叠加为 Θ(n²)，与所写最坏界不符。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 22,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对一维 0/1 背包容量循环从大到小。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "处理正重量物品时，逆序使 dp[c−w] 保持上一轮状态，同件物品最多进入一次。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 23,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对遍历邻接表中单点邻边与总顶点数的关系。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "扫描成本随该点的邻接条目数变化，孤立点的扫描量不会随图的顶点数增长。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 24,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对编号起点 1、i>1 和父结点编号 ⌊i/2⌋。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "父结点 k 的孩子编号 2k、2k+1，整除 2 得 k。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 25,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 int arr[10] 及“总是等价”的断言。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "arr 的原始类型为 int[10]，&arr[0] 为 int*；sizeof 保留数组类型，直接取地址也能区分。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 26,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "编译执行原卷程序和本站参考代码，并以独立算法对拍"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对有向边、度数定义、无孤立点、存在合法路径、输出数量 k 和第二行条件。第 5 页图片的九条路径均收录。两组样例输出 2/4 5、0。40% 为 n≤100、m≤200，全部为 n≤1000、m≤2000，下界均为 1。时限 1.0 s，内存 512.0 MB。"
+        },
+        "explanation": {
+          "review": "禁用单点后，只从原图零入度点出发，只把原图零出度点认作终点。存在绕行恰好说明该点不必经。每次多源 BFS 为 O(n+m)，共 O(n(n+m))。"
+        },
+        "referenceCode": {
+          "review": "第 7 页原程序与本站仅排版和注释不同。N=1005、E=2005 足以容纳题设的点边编号；访问标记保证含环时每点至多一次入队。本站通过 2 组原样例、5 组边界及 120 个枚举合法路径求交集的随机图。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "description",
+        "outputFormat",
+        "template"
+      ]
+    },
+    {
+      "id": 27,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        7,
+        8,
+        9
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "编译执行原卷程序和本站参考代码，并以独立算法对拍"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对按下标区分子序列、合法括号的三条定义、空串与模 10⁹。两组原样例长度 6、34，输出 3、333606220。40% 为 1≤n≤400，全部为 1≤n≤2000。时限 1.0 s，内存 512.0 MB。"
+        },
+        "explanation": {
+          "review": "逐字符选或跳过。已选序列每个前缀余额非负，最后余额归零。空串由 f[0][0]=1 开始；17 对同向分段括号可用 C(34,17) 独立校对。"
+        },
+        "referenceCode": {
+          "review": "第 9 页程序一致。每个状态把至多两个已取模的值相加，上界 1,999,999,998，可用 int。2005×2005 表足够覆盖下标并满足内存限制。通过 2 组原样例、4 组边界和 120 个枚举下标子集的随机串。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "template"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 5,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "官方答案 A 采用随机插入的平均分析。原卷未指定树形或输入分布，一棵固定退化链的均匀成功查找平均需 (n+1)/2 次比较。保留 A 并说明适用前提。"
+      ]
+    }
+  ],
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-12-03/2026-09-l7.code-checks.json"
+}

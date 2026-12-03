@@ -4,6 +4,7 @@
 //   officialUrl - a direct link on gesp.ccf.org.cn. Null when we do not have
 //                 one; it is never guessed, because CCF attachment ids are
 //                 opaque and a fabricated link is worse than an absent one.
+//                 officialSha256 and officialBytes pin the CCF file when recorded.
 //   mirrorUrl   - a copy in the Dora321/gesp-official-pdfs repo, kept as a
 //                 fallback. mirrorSha is that blob's git object id, so a
 //                 silent change to the mirrored file can be detected.
@@ -12,7 +13,7 @@
 // content against it. Review state lives in each paper's verification field
 // (see verificationModel.js) and must not be inferred from a link existing.
 //
-// Regenerate hashes with: npm run check:sources -- --refresh
+// Regenerate mirror hashes with: npm run check:sources -- --refresh
 
 export const paperSources = {
   '2023-03-l1': {
@@ -718,34 +719,50 @@ export const paperSources = {
   },
   '2026-09-l1': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258592378912.pdf',
+    officialSha256: 'feff8889e5aff94cd3e2cc13e6e9e0e54043afe8952509d362f845269c537cdd',
+    officialBytes: 879692,
     mirrorUrl: null,
   },
   '2026-09-l2': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258655293472.pdf',
+    officialSha256: 'e632ef90317edef777d5693ea4e8e71aaf8b811136da69d84d44012c2fa73993',
+    officialBytes: 922617,
     mirrorUrl: null,
   },
   '2026-09-l3': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258728693792.pdf',
+    officialSha256: 'f01b3c1a9fa6f4f51a374e01476a912750402c14066bce3322a64fba40c2a2f4',
+    officialBytes: 937752,
     mirrorUrl: null,
   },
   '2026-09-l4': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258770636832.pdf',
+    officialSha256: '5445f36569d169e36e1fb8748a635735d49489ed330f6ccde0ca47b153c840e9',
+    officialBytes: 924273,
     mirrorUrl: null,
   },
   '2026-09-l5': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258833551392.pdf',
+    officialSha256: '9b6f3e718719039fcf8c57abec4cb2749126461cc77a98e9c43af4c2bff0ff2f',
+    officialBytes: 921068,
     mirrorUrl: null,
   },
   '2026-09-l6': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258862911520.pdf',
+    officialSha256: '8f1c97f101d6315a0152170323eea4fdd8a21a320d8069731f7af5a0eaf15c8c',
+    officialBytes: 916187,
     mirrorUrl: null,
   },
   '2026-09-l7': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258888077344.pdf',
+    officialSha256: '82c1514d69579928d0b5310bbac60c5c8d751cae173970e1e83f13c61b9a5b43',
+    officialBytes: 742997,
     mirrorUrl: null,
   },
   '2026-09-l8': {
     officialUrl: 'https://gesp.ccf.org.cn/101/attach/1767258921631776.pdf',
+    officialSha256: 'd4c6db20aad1b15a040d930421846091dc162b47fae9ce81eace6f244a753513',
+    officialBytes: 733721,
     mirrorUrl: null,
   },
 };

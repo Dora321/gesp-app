@@ -7,6 +7,7 @@ import test from 'node:test';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 import { getPaper } from '../../src/data/gesp/index.js';
+import { paperData as septemberLevel2 } from '../../src/data/gesp/level2/2026-09-l2.js';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const EXPECTED_OFFICIAL_QUESTION_COUNT = 2916;
@@ -129,6 +130,33 @@ test('explicit full-paper verification is not downgraded by question corrections
     assert.equal(meta.reviewedBy, '本站校订');
     assert.equal(meta.reviewedAt, '2026-07-04');
     assert.equal(meta.reviewScope, '题面、代码、选项与答案');
+  } finally {
+    await rm(outputDir, { recursive: true, force: true });
+  }
+});
+
+test('registry preserves double-quoted verification metadata', async () => {
+  const outputDir = await mkdtemp(path.join(tmpdir(), 'gesp-quoted-review-registry-'));
+  const registryFile = path.join(outputDir, '_generated.mjs');
+
+  try {
+    execFileSync(process.execPath, ['scripts/generate-paper-registry.cjs'], {
+      cwd: root,
+      env: {
+        ...process.env,
+        GESP_REGISTRY_OUTPUT_FILE: registryFile,
+        GESP_REGISTRY_STATS_OUTPUT_FILE: path.join(outputDir, '_stats.mjs'),
+      },
+      encoding: 'utf8',
+    });
+
+    const { paperMeta } = await import(pathToFileURL(registryFile));
+    const meta = paperMeta[septemberLevel2.id];
+    const review = septemberLevel2.verification;
+    assert.equal(meta.reviewStatus, review.status);
+    assert.equal(meta.reviewedBy, 'AI-Codex');
+    assert.equal(meta.reviewedAt, review.reviewedAt);
+    assert.equal(meta.reviewScope, review.scope);
   } finally {
     await rm(outputDir, { recursive: true, force: true });
   }

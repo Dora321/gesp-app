@@ -1,0 +1,179 @@
+{
+  "paperId": "2026-09-l5",
+  "executedAt": "2026-12-03T01:03:46.521Z",
+  "compiler": "g++ -std=c++17 -O2",
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "codeChecks": [
+    {
+      "id": 26,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 3,
+      "tests": [
+        {
+          "output": "1",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "1\n",
+          "passed": true,
+          "input": "4"
+        },
+        {
+          "output": "2",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "2\n",
+          "passed": true,
+          "input": "10"
+        },
+        {
+          "name": "相同质数只计一次",
+          "output": "1",
+          "oracle": "唯一分解是 3 + 3。",
+          "kind": "boundary",
+          "actual": "1\n",
+          "passed": true,
+          "input": "6"
+        },
+        {
+          "name": "排除补数为合数的候选",
+          "output": "3",
+          "oracle": "逐个检查不大于 13 的质数，仅 3 + 23、7 + 19、13 + 13 成立。",
+          "kind": "boundary",
+          "actual": "3\n",
+          "passed": true,
+          "input": "26"
+        },
+        {
+          "name": "数据上限",
+          "output": "5402",
+          "oracle": "用逐个试除到整数平方根的独立判质方法枚举 2 到 n/2，统计 p 和 n-p 均为质数的项。",
+          "kind": "boundary",
+          "actual": "5402\n",
+          "passed": true,
+          "input": "1000000"
+        }
+      ],
+      "codeSha256": "82874c802d2bf21f3eaaecef3d167741e2ce321677403aafc3ae94f4d9a176e3",
+      "officialReference": {
+        "codeSha256": "24a7e7d8e1576071dca286fa2b7e79db8b5959fd7386f169786ee580813b098d",
+        "passed": true,
+        "sampleCount": 2,
+        "boundaryCount": 3,
+        "sameOutputs": true
+      }
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "output": "14.667",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "14.667\n",
+          "passed": true,
+          "input": "4 2\n6 1\n5 2\n8 5\n1 0"
+        },
+        {
+          "output": "0.000",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "0.000\n",
+          "passed": true,
+          "input": "2 5\n3 4\n5 3"
+        },
+        {
+          "name": "最少原料及最低目标值",
+          "output": "1.000",
+          "oracle": "唯一原料甜度已经满足目标，取全量 1 升。",
+          "kind": "boundary",
+          "actual": "1.000\n",
+          "passed": true,
+          "input": "1 0\n1 0"
+        },
+        {
+          "name": "最高目标值与单侧混合",
+          "output": "100.000",
+          "oracle": "任何甜度低于 200 的加入量都会令平均值低于目标，故只能取满甜度等于 200 的原料。",
+          "kind": "boundary",
+          "actual": "100.000\n",
+          "passed": true,
+          "input": "2 200\n100 200\n100 199"
+        },
+        {
+          "name": "总体偏淡且需要部分取用",
+          "output": "2.167",
+          "oracle": "取满甜度 6 和 7 共 2 升。剩余 1 克糖分盈余，只能混入 1/6 升甜度 0 的原料。",
+          "kind": "boundary",
+          "actual": "2.167\n",
+          "passed": true,
+          "input": "3 6\n10 0\n1 6\n1 7"
+        },
+        {
+          "name": "原料种类、库存和糖分上限",
+          "output": "200000.000",
+          "oracle": "所有原料均为目标甜度，可全部加入，总体积 2000 × 100 升。",
+          "kind": "boundary",
+          "actual": "200000.000\n",
+          "passed": true,
+          "inputSpec": "第一行 2000 200，随后恰好 2000 行 100 200。",
+          "inputBytes": 16008,
+          "inputSha256": "627212ee64e0a75b5dafad9374559ee1c923d6a1e645605e717533636027ab8b"
+        }
+      ],
+      "codeSha256": "fc4d0180d978b0aa5a1e1b03b23481e719027ea5d2468e9715d82950adb1f777",
+      "officialReference": {
+        "codeSha256": "80a8a0b98b172987b4513e034546929cbbd8cc32faef127b7d436ceda592fd7b",
+        "passed": true,
+        "sampleCount": 2,
+        "boundaryCount": 4,
+        "sameOutputs": true
+      }
+    }
+  ],
+  "objectiveChecks": [
+    {
+      "id": 4,
+      "kind": "output",
+      "expected": "15",
+      "actual": "15",
+      "passed": true,
+      "note": "调用原题 gcd(105,45)。"
+    },
+    {
+      "id": 8,
+      "kind": "output",
+      "expected": "10",
+      "actual": "10",
+      "passed": true,
+      "note": "调用原题 f(4)。"
+    },
+    {
+      "id": 14,
+      "kind": "output",
+      "expected": "7",
+      "actual": "7",
+      "passed": true,
+      "note": "传入原题数组。"
+    },
+    {
+      "id": 20,
+      "kind": "output",
+      "expected": "1\n2\n4\n8\n16\n",
+      "actual": "1\n2\n4\n8\n16\n",
+      "passed": true,
+      "note": "代入 n=16，逐行核实循环输出与次数。"
+    },
+    {
+      "id": 25,
+      "kind": "output",
+      "expected": "119",
+      "actual": "119",
+      "passed": true,
+      "note": "给原程序提供 100-1 的低位在前数组，记录原程序的错误结果。"
+    }
+  ]
+}

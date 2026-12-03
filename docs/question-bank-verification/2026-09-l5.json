@@ -1,0 +1,1056 @@
+{
+  "paperId": "2026-09-l5",
+  "reviewedAt": "2026-12-03",
+  "dimensionScopedUnresolved": true,
+  "reviewedBy": {
+    "type": "AI",
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
+  },
+  "source": {
+    "officialUrl": "https://gesp.ccf.org.cn/101/attach/1767258833551392.pdf",
+    "mirrorUrl": null,
+    "officialSha256": "9b6f3e718719039fcf8c57abec4cb2749126461cc77a98e9c43af4c2bff0ff2f",
+    "officialBytes": 921068,
+    "shaVerified": true,
+    "pages": 11
+  },
+  "reviewFiles": {
+    "review": "ai-reviews/2026-12-03/2026-09-l5.code-checks.json"
+  },
+  "inputSha256": "8e72a7565fd65e007008c341c5e6134d0a6d9b87cffeab9043fd882fe2d7a1fd",
+  "inputHashScope": "最终站内试卷模块 paperData.questions 的 JSON.stringify UTF-8 字节",
+  "answerTable": {
+    "location": "单选第 1 页，判断第 6 页",
+    "content": {
+      "single": "ACBCDBADCBDADCC",
+      "judge": "√×√√×√×√××"
+    },
+    "method": "单选对照文本层与页图，判断逐格读取 200 dpi 页图中的矢量符号。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 1 页逐页对照。 非空单链表、已知 head 与 tail，考查表尾插入，Node 定义和两指针齐全。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 1 页按 A 到 D 核对。 O(1) / O(log n) / O(n) / O(n log n)",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 1 格为 A，与站内记录一致。",
+          "review": "不必遍历即可连上新结点和更新 tail。初始化新结点的 next 并进行两次指针赋值，操作数固定。"
+        },
+        "explanation": {
+          "initial": "不必遍历即可连上新结点和更新 tail。初始化新结点的 next 并进行两次指针赋值，操作数固定。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 2,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 1、2 页逐页对照。 双向链表无哨兵且 p 非首尾，Node 含 prev/next，D 跨页。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 1、2 页按 A 到 D 核对。 A 改 p 的两字段，B 让前驱和后继仍指向 p，C 接合前后邻居，D 断开前驱的 next。",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 2 格为 C，与站内记录一致。",
+          "review": "只在 C 中，前驱的 next 与后继的 prev 在释放 p 前分别指向对方。A、B 留下悬空指针，D 将正向链截断。"
+        },
+        "explanation": {
+          "initial": "只在 C 中，前驱的 next 与后继的 prev 在释放 p 前分别指向对方。A、B 留下悬空指针，D 将正向链截断。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 3,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 2 页逐页对照。 核对 middle 的两个非空条件、slow 每次走一步、循环内的空格及 return slow。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 2 页按 A 到 D 核对。 fast->next / fast->next->next / slow->next / head->next，四项均赋给 fast。",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 3 格为 B，与站内记录一致。",
+          "review": "每轮 slow 前进一步、fast 前进两步，四结点时 slow 落到第三个结点。D 在至少三结点时反复把 fast 放回第二个结点，最终会让 slow 空指针访问。"
+        },
+        "explanation": {
+          "initial": "每轮 slow 前进一步、fast 前进两步，四结点时 slow 落到第三个结点。D 在至少三结点时反复把 fast 放回第二个结点，最终会让 slow 空指针访问。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 4,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 2 页逐页对照。 gcd 的终止分支为 b == 0 ? a，并用 gcd(b, a % b) 递归，实参为 (105, 45)。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 2 页按 A 到 D 核对。 3 / 5 / 15 / 45",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 4 格为 C，与站内记录一致。",
+          "review": "余数依次为 15、0，最后返回 15。编译原题函数的实测与推导一致。"
+        },
+        "explanation": {
+          "initial": "余数依次为 15、0，最后返回 15。编译原题函数的实测与推导一致。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=4。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 5,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 2 页逐页对照。 isPrime 先拒绝小于 2 的数，循环从 i=2 开始，在 n % i == 0 时返回 false。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 2 页按 A 到 D 核对。 i < n / i <= n / 2 / i * i < n / (long long) i * i <= n",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 5 格为 D，与站内记录一致。",
+          "review": "合数必有不大于平方根的质因子。25 验证需要等号，乘法开始前用 long long 可在 int 上限附近安全计算 i 的平方。"
+        },
+        "explanation": {
+          "initial": "合数必有不大于平方根的质因子。25 验证需要等号，乘法开始前用 long long 可在 int 上限附近安全计算 i 的平方。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 6,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3 页逐页对照。 linearSieve 先检查 i*p 上界，再标记 composite[i*p]，空格是随后决定退出的条件。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3 页按 A 到 D 核对。 p % i == 0 / i % p == 0 / i == p / i * p == n",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 6 格为 B，与站内记录一致。",
+          "review": "p 按升序枚举，首次整除 i 时恰为 i 的最小质因子。继续会重复标记，例如 18 会同时被 6×3 和 9×2 标记。"
+        },
+        "explanation": {
+          "initial": "p 按升序枚举，首次整除 i 时恰为 i 的最小质因子。继续会重复标记，例如 18 会同时被 6×3 和 9×2 标记。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 7,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3 页逐页对照。 页图核实整数 756 和质因数分解要求，文本层丢失该公式。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3 页按 A 到 D 核对。 2² × 3³ × 7 / 2³ × 3² × 7 / 2² × 3² × 21 / 2 × 3³ × 14",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 7 格为 A，与站内记录一致。",
+          "review": "756 连除以两个 2、三个 3 后余 7，均为质数。B 数值为 504，C 和 D 分别含合数 21 和 14。"
+        },
+        "explanation": {
+          "initial": "756 连除以两个 2、三个 3 后余 7，均为质数。B 数值为 504，C 和 D 分别含合数 21 和 14。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 8,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3 页逐页对照。 递归出口 n == 1 返回 1，其余返回 n + f(n - 1)，实参为 4。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3 页按 A 到 D 核对。 4 / 7 / 9 / 10",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 8 格为 D，与站内记录一致。",
+          "review": "依次累加 1、2、3、4，f(4)=10。实测一致。"
+        },
+        "explanation": {
+          "initial": "依次累加 1、2、3、4，f(4)=10。实测一致。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=8。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 9,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        3,
+        4
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3、4 页逐页对照。 题干在第 3 页，代码和选项在第 4 页。升序数组目标为首个严格大于 x 的位置，右端初值为数组长度。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3、4 页按 A 到 D 核对。 a[mid] < x / a[mid] >= x / a[mid] <= x / a[mid] > x",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 9 格为 C，与站内记录一致。",
+          "review": "a[mid]<=x 时整段左侧均可排除。重复值仍须跳过，例如 [1,2,2,3] 查 2 时返回下标 3。"
+        },
+        "explanation": {
+          "initial": "a[mid]<=x 时整段左侧均可排除。重复值仍须跳过，例如 [1,2,2,3] 查 2 时返回下标 3。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 10,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 4 页逐页对照。 按原顺序、每天连续运输，check 判断能否在限定天数内完成，二分初值为最大单箱重量与总重。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 4 页按 A 到 D 核对。 A 可行升左界、否则降右界；B 可行令 r=mid、否则 l=mid+1；C 可行 r=mid-1、否则 l=mid；D 可行 l=mid、否则 r=mid-1。",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 10 格为 B，与站内记录一致。",
+          "review": "载重可行性随载重单调。若 mid 可行则它仍可能最小，保留之。若不可行，所有不超过 mid 的值一并排除。"
+        },
+        "explanation": {
+          "initial": "载重可行性随载重单调。若 mid 可行则它仍可能最小，保留之。若不可行，所有不超过 mid 的值一并排除。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 11,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 4 页逐页对照。 升序合并稳定性，代码先尝试取左区间的头，再取右区间的头。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 4 页按 A 到 D 核对。 a[i] < a[j] / a[i] > a[j] / a[i] >= a[j] / a[i] <= a[j]",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 11 格为 D，与站内记录一致。",
+          "review": "等值时左侧元素本来更早，必须优先取左。小于条件漏掉相等，大于和大于等于会优先拿较大值。"
+        },
+        "explanation": {
+          "initial": "等值时左侧元素本来更早，必须优先取左。小于条件漏掉相等，大于和大于等于会优先拿较大值。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 12,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5 页逐页对照。 原代码 pivot=a[right]，i=left-1，j<right，结尾与 i+1 交换并返回。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 5 页按 A 到 D 核对。 a[j] <= pivot / a[j] > pivot / a[i] <= pivot / a[right] < a[j]",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 12 格为 A，与站内记录一致。",
+          "review": "填 A 时维持 [left,i] 内的元素都不大于枢轴。B、D 等价且方向相反，C 首轮可能读到 a[-1]。"
+        },
+        "explanation": {
+          "initial": "填 A 时维持 [left,i] 内的元素都不大于枢轴。B、D 等价且方向相反，C 首轮可能读到 a[-1]。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 13,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5 页逐页对照。 一个教室安排最多活动，Activity 仅含 start、end。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 5 页按 A 到 D 核对。 最早开始 / 最短持续 / 最少参与人 / 结束时间升序后取兼容活动。",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 13 格为 D，与站内记录一致。",
+          "review": "将某个最优解的第一场替换成最早结束的活动不会影响其余场次；对剩余活动重复。最短策略反例为 [0,3)、[2,4)、[3,6)。"
+        },
+        "explanation": {
+          "initial": "将某个最优解的第一场替换成最早结束的活动不会影响其余场次；对剩余活动重复。最短策略反例为 [0,3)、[2,4)、[3,6)。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 14,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5 页逐页对照。 核对数组 {-2, 3, -1, 5, -6, 2}、current 更新和 best 返回。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 5 页按 A 到 D 核对。 5 / 6 / 7 / 8",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 14 格为 C，与站内记录一致。",
+          "review": "current 轨迹为 -2,3,2,7,1,3，最大值 7 来自 [3,-1,5]。实测返回 7。"
+        },
+        "explanation": {
+          "initial": "current 轨迹为 -2,3,2,7,1,3，最大值 7 来自 [3,-1,5]。实测返回 7。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=14。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 15,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        5,
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5、6 页逐页对照。 低位在前。第 6 页代码将 sum % 10 写入 c，之后是待填 carry，循环后输出可能剩下的进位。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 5、6 页按 A 到 D 核对。 carry = sum % 10 / carry = sum / carry = sum / 10 / carry = c[i] / 10",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 15 格为 C，与站内记录一致。",
+          "review": "正确 carry 是十位，最大列和为 19。以 19+1 为例，若把 10 整体当进位，下一列个位会变成 1，而正确数字是 2。"
+        },
+        "explanation": {
+          "initial": "正确 carry 是十位，最大列和为 19。以 19+1 为例，若把 10 整体当进位，下一列个位会变成 1，而正确数字是 2。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 16,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6 页逐页对照。 已知 p，在 p 后插入 s，页图为 O(1)；两条赋值的顺序与网站一致。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 1 格为 √，与站内记录一致。",
+          "review": "s 先保留 p 的原后继，再把 p 的后继改为 s。常数次写指针即可完成。"
+        },
+        "explanation": {
+          "initial": "s 先保留 p 的原后继，再把 p 的后继改为 s。常数次写指针即可完成。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 17,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6 页逐页对照。 头结点删除的关键顺序是 Node *p = head、delete p、head = p->next。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 2 格为 ×，与站内记录一致。",
+          "review": "释放后读取结点成员是未定义行为。修正示例先判 head 非空，再更新 head 后释放。"
+        },
+        "explanation": {
+          "initial": "释放后读取结点成员是未定义行为。修正示例先判 head 非空，再更新 head 后释放。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 18,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6 页逐页对照。 正整数 a、b，可为 a>b 或 a<b。循环用余数更新 (a,b) 并在 b=0 后返回 a。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 3 格为 √，与站内记录一致。",
+          "review": "若 0<a<b，首轮 a%b=a，迭代变成原参数对调。之后每轮保持最大公因数不变且第二参数严格减小。"
+        },
+        "explanation": {
+          "initial": "若 0<a<b，首轮 a%b=a，迭代变成原参数对调。之后每轮保持最大公因数不变且第二参数严格减小。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 19,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6,
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6、7 页逐页对照。 核对 i*i 前已有更小质因子标记，跨页代码含 (long long)i*i 和 isPrime[i]。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 4 格为 √，与站内记录一致。",
+          "review": "若合数倍数 i*k<i²，则 2≤k<i，k 的质因子小于 i。因此 i*k 在处理 i 前已经排除。"
+        },
+        "explanation": {
+          "initial": "若合数倍数 i*k<i²，则 2≤k<i，k 的质因子小于 i。因此 i*k 在处理 i 前已经排除。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 20,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "answer"
+      ],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 题干只写 O(n)，未要求紧确上界，原代码用 int i 自 1 起反复乘 2。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 5 格为 ×，与站内记录一致。",
+          "review": "原卷的 O(n) 在严格大 O 定义下可作为较宽松的上界。题目未要求紧确上界，官方 × 与数学定义存在歧义，且 n 达到 2³⁰ 时 32 位 int 翻倍可能溢出。保留 CCF 答案及原题面。"
+        },
+        "explanation": {
+          "initial": "无溢出时循环次数为 floor(log₂n)+1。严格大 O 下 O(n) 也成立，官方 × 只能由紧确量级惯例解释。n≥2³⁰ 时，32 位 int 翻倍还可能溢出。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=20。"
+        }
+      },
+      "unresolved": [
+        "原卷的 O(n) 在严格大 O 定义下可作为较宽松的上界。题目未要求紧确上界，官方 × 与数学定义存在歧义，且 n 达到 2³⁰ 时 32 位 int 翻倍可能溢出。保留 CCF 答案及原题面。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 21,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 升序数组、末个 ≤x 的下标、无解返回 -1，核对 ans 的初始化和更新分支。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 6 格为 √，与站内记录一致。",
+          "review": "可行时记住 mid 并查右边，不可行时只查左边。重复的 x 会继续右移，空数组或全大于 x 则从未更新 ans。"
+        },
+        "explanation": {
+          "initial": "可行时记住 mid 并查右边，不可行时只查左边。重复的 x 会继续右移，空数组或全大于 x 则从未更新 ans。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 22,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 题干为首元素作枢轴、输入已升序，比较 O(n log n)。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 7 格为 ×，与站内记录一致。",
+          "review": "每次枢轴均为最小元素，普通两路划分仅缩短 1，工作量是递减的线性项之和 Θ(n²)。"
+        },
+        "explanation": {
+          "initial": "每次枢轴均为最小元素，普通两路划分仅缩短 1，工作量是递减的线性项之和 Θ(n²)。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 23,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 页图核对 T(n)=2T(n/2)+O(n) 与 O(n log n)。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 8 格为 √，与站内记录一致。",
+          "review": "递归树 log n 层，合并每层 O(n)，故题中上界成立。标准合并每层处理 n 个元素，紧确量级为 Θ(n log n)。"
+        },
+        "explanation": {
+          "initial": "递归树 log n 层，合并每层 O(n)，故题中上界成立。标准合并每层处理 n 个元素，紧确量级为 Θ(n log n)。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 24,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 任意面值集合，原程序按面值从大到小更新 count 和 money。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 9 格为 ×，与站内记录一致。",
+          "review": "面值 4、3、1 凑 6，贪心得到 4+1+1，最优为 3+3，足以否定任意集合的断言。"
+        },
+        "explanation": {
+          "initial": "面值 4、3、1 凑 6，贪心得到 4+1+1，最优为 3+3，足以否定任意集合的断言。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 25,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 a≥b、低位在前，原式是 a[i]-b[i]+borrow。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 10 格为 ×，与站内记录一致。",
+          "review": "正借位应从下一列减去 1。编译原片段核实 100−1 得 119，应为 99。"
+        },
+        "explanation": {
+          "initial": "正借位应从下一列减去 1。编译原片段核实 100−1 得 119，应为 99。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=25。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 26,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        8,
+        9
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 8、9 页逐页对照。 核对 4、6、8、10 的分解、无序去重、输入输出、4→1 和 10→2、40% 的 4≤n≤100、全量 4≤n≤10⁶、1.0 s/512.0 MB。",
+          "review": "与当前题面对应。核验内容包括题意、公式、输入输出、样例、数据范围及时间和内存限制。"
+        },
+        "explanation": {
+          "initial": "筛出质数后只枚举 p≤n/2 并检查 n−p。每个无序对有唯一较小项，相等的一对仍被计入。",
+          "review": "已核对实际参考程序的状态转移、样例与复杂度。"
+        },
+        "referenceCode": {
+          "initial": "对照 PDF 第 9 页参考程序。 官方从 2p 筛，站内从 p² 筛，较小合数倍数已有更小质因子。官方循环条件的乘积至多 n+p≤2×10⁶，站内从 1LL*p*p 量级起算避免溢出。时间 O(n log log n)，空间 O(n)。",
+          "review": "官方参考程序和当前参考代码均经 g++ -std=c++17 -O2 编译运行。本题 2 组官方样例及 3 组独立边界用例全部通过，实际输出一致。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "template"
+      ]
+    },
+    {
+      "id": 27,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        9,
+        10,
+        11
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 9、10、11 页逐页对照。 核对体积 k_i 在 [0,v_i] 内、加权平均甜度、输出三位小数、两组样例、40% 的 n=2、n≤2000，v_i≤100、t 与 s_i 在 [0,200]、1.0 s/512.0 MB。",
+          "review": "与当前题面对应。核验内容包括题意、公式、输入输出、样例、数据范围及时间和内存限制。"
+        },
+        "explanation": {
+          "initial": "总体偏甜时可保留所有偏淡与等甜原料，再按单位体积超额糖分从小到大取偏甜原料；偏淡对称。严格越过目标才需要用线性方程部分取用。",
+          "review": "已核对实际参考程序的状态转移、样例与复杂度。"
+        },
+        "referenceCode": {
+          "initial": "对照 PDF 第 11 页参考程序。 双向扫描与官方一致。触发部分取用时 cs−t 必非零，体积最多 200000，糖量及目标乘积最多 40000000，32 位有符号数安全。double 计算单次分数后按原程序输出三位小数。时间 O(n log n)，空间 O(n)。",
+          "review": "官方参考程序和当前参考代码均经 g++ -std=c++17 -O2 编译运行。本题 2 组官方样例及 4 组独立边界用例全部通过，实际输出一致。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "description",
+        "template",
+        "explanation"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 20,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "原卷的 O(n) 在严格大 O 定义下可作为较宽松的上界。题目未要求紧确上界，官方 × 与数学定义存在歧义，且 n 达到 2³⁰ 时 32 位 int 翻倍可能溢出。保留 CCF 答案及原题面。"
+      ]
+    }
+  ],
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-12-03/2026-09-l5.code-checks.json"
+}

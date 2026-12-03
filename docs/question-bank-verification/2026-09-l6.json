@@ -1,0 +1,1091 @@
+{
+  "paperId": "2026-09-l6",
+  "reviewedAt": "2026-12-03",
+  "dimensionScopedUnresolved": true,
+  "reviewedBy": {
+    "type": "AI",
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
+  },
+  "source": {
+    "officialUrl": "https://gesp.ccf.org.cn/101/attach/1767258862911520.pdf",
+    "mirrorUrl": null,
+    "officialSha256": "8f1c97f101d6315a0152170323eea4fdd8a21a320d8069731f7af5a0eaf15c8c",
+    "officialBytes": 916187,
+    "shaVerified": true,
+    "pages": 12
+  },
+  "reviewFiles": {
+    "review": "ai-reviews/2026-12-03/2026-09-l6.code-checks.json"
+  },
+  "inputSha256": "981c4b42783d15aa63f0e528e4fcded90df9809b64c1261c8a525b279d29ce50",
+  "inputHashScope": "最终站内试卷模块 paperData.questions 的 JSON.stringify UTF-8 字节",
+  "answerTable": {
+    "location": "单选第 1 页，判断第 6 页",
+    "content": {
+      "single": "BACBCBADCBBCBCA",
+      "judge": "×××√√√√×√×"
+    },
+    "method": "单选对照文本层与页图，判断逐格读取 200 dpi 页图中的矢量符号。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 1 页逐页对照。 Animal::speak 为虚函数，Cat::speak 写有 override，Animal 析构为默认虚析构；基类指针经由 new Cat 得到。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 1 页按 A 到 D 核对。 Animal / Cat / Animal Cat / 编译错误",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 1 格为 B，与站内记录一致。",
+          "review": "动态分派执行 Cat::speak，虚析构不打印。编译运行原程序得到 Cat 及尾随空格。"
+        },
+        "explanation": {
+          "initial": "动态分派执行 Cat::speak，虚析构不打印。编译运行原程序得到 Cat 及尾随空格。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=1。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 2,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 1、2 页逐页对照。 第一页题干；第二页 Machine(string s) 与 Robot 初始化列表，横线在 level(n) 前。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 1、2 页按 A 到 D 核对。 Machine(s) / Machine::id(s) / super(s) / id(s)",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 2 格为 A，与站内记录一致。",
+          "review": "Machine 没有无参构造，Robot 必须用 Machine(s) 初始化基类子对象。id 是继承自基类的受保护成员，不能由派生构造函数在初始化列表中直接初始化。"
+        },
+        "explanation": {
+          "initial": "Machine 没有无参构造，Robot 必须用 Machine(s) 初始化基类子对象。id 是继承自基类的受保护成员，不能由派生构造函数在初始化列表中直接初始化。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 3,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 2 页逐页对照。 核对 Base 的构造和虚析构输出、Derived 的构造和析构，以及通过基类指针 delete。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 2 页按 A 到 D 核对。 B D ~B ~D / D B ~D ~B / B D ~D ~B / B D ~B",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 3 格为 C，与站内记录一致。",
+          "review": "构造按基类到派生类，析构反向。实测输出 B D ~D ~B 及尾随空格。"
+        },
+        "explanation": {
+          "initial": "构造按基类到派生类，析构反向。实测输出 B D ~D ~B 及尾随空格。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=3。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 4,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 2、3 页逐页对照。 第 2 页题干，第 3 页代码。栈和队列依次 push 2、4、6 后各 pop 一次。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 2、3 页按 A 到 D 核对。 2 4 / 4 4 / 4 6 / 6 2",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 4 格为 B，与站内记录一致。",
+          "review": "栈弹出最后进的 6，队列弹出最先进的 2，两个容器接下来都读出 4。实测输出 4 4。"
+        },
+        "explanation": {
+          "initial": "栈弹出最后进的 6，队列弹出最先进的 2，两个容器接下来都读出 4。实测输出 4 4。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=4。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 5,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3 页逐页对照。 MAXN=8，front、rear 初始均为 0，采用留一格的循环队列。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3 页按 A 到 D 核对。 rear == front / (front+1)%MAXN == rear / (rear+1)%MAXN == front / rear == MAXN-1",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 5 格为 C，与站内记录一致。",
+          "review": "rear 指向下一可写位置，若再前进一步会与 front 重合，则只剩保留空格。例如 front=2、rear=1 时已满。"
+        },
+        "explanation": {
+          "initial": "rear 指向下一可写位置，若再前进一步会与 front 重合，则只剩保留空格。例如 front=2、rear=1 时已满。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 6,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3 页逐页对照。 visit 空指针先返回，递归左子树后打印 root->val，最后递归右子树。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3 页按 A 到 D 核对。 前序 / 中序 / 后序 / 层序",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 6 格为 B，与站内记录一致。",
+          "review": "访问根的位置夹在两次递归间，即左、根、右。"
+        },
+        "explanation": {
+          "initial": "访问根的位置夹在两次递归间，即左、根、右。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 7,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 3 页逐页对照。 先序 A B D E C F；中序 D B E A C F；询问后序。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 3 页按 A 到 D 核对。 D E B F C A / D B E F C A / E D B F C A / D E B C F A",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 7 格为 A，与站内记录一致。",
+          "review": "以 A 为根，左子树以 B 为根，左 D 右 E；右子树以 C 为根，右 F。按左、右、根依次为 D E B F C A。"
+        },
+        "explanation": {
+          "initial": "以 A 为根，左子树以 B 为根，左 D 右 E；右子树以 C 为根，右 F。按左、右、根依次为 D E B F C A。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 8,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 4 页逐页对照。 空树高度为 0，两个递归调用分别求 leftH 和 rightH。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 4 页按 A 到 D 核对。 leftH + rightH / min(leftH,rightH)+1 / max(leftH,rightH) / max(leftH,rightH)+1",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 8 格为 D，与站内记录一致。",
+          "review": "最长根到叶路径依赖较高子树且须计入根这一层。叶结点返回 1，排除漏加当前层的式子。"
+        },
+        "explanation": {
+          "initial": "最长根到叶路径依赖较高子树且须计入根这一层。叶结点返回 1，排除漏加当前层的式子。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 9,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 4 页逐页对照。 迭代 DFS 用栈，弹出立即打印 node->value，空格在循环中。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 4 页按 A 到 D 核对。 A 右左不判空；B 左右不判空；C 右左且检查非空；D 左右且检查非空。",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 9 格为 C，与站内记录一致。",
+          "review": "为让左孩子先被弹出，须先压右后压左。叶结点的两个空孩子都不能入栈。"
+        },
+        "explanation": {
+          "initial": "为让左孩子先被弹出，须先压右后压左。叶结点的两个空孩子都不能入栈。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 10,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4,
+        5
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 4、5 页逐页对照。 空树或命中则返回根；x<root->val 递归左树；横线处理 x 大于根的情形。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 4、5 页按 A 到 D 核对。 向左递归 / 向右递归 / 同一根查 x+1 / 直接返回右孩子",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 10 格为 B，与站内记录一致。",
+          "review": "BST 中值大于根的目标只可能在右树，因此仍需递归。直接返回右孩子不能处理更深的命中或未找到。"
+        },
+        "explanation": {
+          "initial": "BST 中值大于根的目标只可能在右树，因此仍需递归。直接返回右孩子不能处理更深的命中或未找到。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 11,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5 页逐页对照。 视觉核对 5 个频率为 2、4、5、9、12；问题是最小 WPL。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 5 页按 A 到 D 核对。 68 / 69 / 71 / 73",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 11 格为 B，与站内记录一致。",
+          "review": "最小权合并代价依次为 6、11、20、32，和为 69。相应深度为 4、4、3、2、1，按权重乘深度复算也为 69。"
+        },
+        "explanation": {
+          "initial": "最小权合并代价依次为 6、11、20、32，和为 69。相应深度为 4、4、3、2、1，按权重乘深度复算也为 69。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 12,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5 页逐页对照。 初始表为 0、1，倒序复制到末尾，然后对原有元素加 0 前缀。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 5 页按 A 到 D 核对。 ans[i] + \"1\" / \"0\" + ans[i] / \"1\" + ans[i] / ans[oldSize-i-1]",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 12 格为 C，与站内记录一致。",
+          "review": "第二半必须为前级编码倒序后加 1 前缀，交界处只差其首位。填 A 的实测 00、01、11、01 产生重复。"
+        },
+        "explanation": {
+          "initial": "第二半必须为前级编码倒序后加 1 前缀，交界处只差其首位。填 A 的实测 00、01、11、01 产生重复。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=12。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 13,
+      "resolved": true,
+      "dimensions": [
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "statement"
+      ],
+      "official": 1,
+      "sourcePages": [
+        5,
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 5、6 页逐页对照。 每次走 1 或 2 级，ways 返回 int，初值 dp[1]=1、dp[2]=2，未限制 n。B-D 跨页。",
+          "review": "原卷未给 n 的上限。即使选择正确递推 B，n=46 时结果 2971215073，超过 32 位 int。编译加入未定义行为检查后确认溢出。保留原题面和选项。"
+        },
+        "options": {
+          "initial": "PDF 第 5、6 页按 A 到 D 核对。 dp[i-1]+1 / dp[i-1]+dp[i-2] / dp[i-2]+2 / 2*dp[i-1]",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 13 格为 B，与站内记录一致。",
+          "review": "按最后一步将方案分成从 i−1 和从 i−2 出发的两类。B 给出正确递推，使用原卷 int 时 n=46 的计算会溢出。"
+        },
+        "explanation": {
+          "initial": "按最后一步将方案分成从 i−1 和从 i−2 出发的两类。B 给出正确递推，使用原卷 int 时 n=46 的计算会溢出。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=13。"
+        }
+      },
+      "unresolved": [
+        "原卷未给 n 的上限。即使选择正确递推 B，n=46 时结果 2971215073，超过 32 位 int。编译加入未定义行为检查后确认溢出。保留原题面和选项。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 14,
+      "resolved": true,
+      "dimensions": [
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "statement"
+      ],
+      "official": 2,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6 页逐页对照。 数组元素非负，允许跳过元素，maxSum 为 int，dp 也使用 int；题干无范围。",
+          "review": "原卷只要求非负元素，未保证最优和在 int 范围内。即使选择正确转移 C，输入 [2147483647,0,1] 也会溢出。编译加入未定义行为检查后确认溢出。保留原题面和选项。"
+        },
+        "options": {
+          "initial": "PDF 第 6 页按 A 到 D 核对。 dp[i-1]+a[i] / dp[i-2]+a[i] / max(dp[i-1],dp[i-2]+a[i]) / max(dp[i-1],a[i])",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 14 格为 C，与站内记录一致。",
+          "review": "不取当前项时继承 dp[i−1]，取时加到 dp[i−2]，C 的转移覆盖两类。用 [2147483647,0,1] 实测触发原卷 int 溢出。"
+        },
+        "explanation": {
+          "initial": "不取当前项时继承 dp[i−1]，取时加到 dp[i−2]，C 的转移覆盖两类。用 [2147483647,0,1] 实测触发原卷 int 溢出。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=14。"
+        }
+      },
+      "unresolved": [
+        "原卷只要求非负元素，未保证最优和在 int 范围内。即使选择正确转移 C，输入 [2147483647,0,1] 也会溢出。编译加入未定义行为检查后确认溢出。保留原题面和选项。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 15,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6 页逐页对照。 一维 0/1 背包，容量从 W 降至 weight[i]，核对 O(n) 印在 C。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "options": {
+          "initial": "PDF 第 6 页按 A 到 D 核对。 每件最多一次 / 按重量从大到小选 / 降至 O(n) / 防止 dp 越界",
+          "review": "四项与站内选项顺序一致，代码中的条件符号和边界经页图复核。"
+        },
+        "answer": {
+          "initial": "PDF 第 1 页答案表第 15 格为 A，与站内记录一致。",
+          "review": "在处理容量 w 时较小的 w−weight[i] 尚属上一轮，当前物品只能加一次。上下界用于索引安全，方向用于防止重复取。"
+        },
+        "explanation": {
+          "initial": "在处理容量 w 时较小的 w−weight[i] 尚属上一轮，当前物品只能加一次。上下界用于索引安全，方向用于防止重复取。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 16,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        6,
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 6、7 页逐页对照。 题干在第 6 页，代码在第 7 页；类仅声明 Student(int)，main 声明 Student s。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 1 格为 ×，与站内记录一致。",
+          "review": "用户声明了带参构造就不会隐式声明默认构造，实测报无匹配构造。"
+        },
+        "explanation": {
+          "initial": "用户声明了带参构造就不会隐式声明默认构造，实测报无匹配构造。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=16。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 17,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 Base::value 是 private，Child 公开继承但 get() 直接 return value。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 2 格为 ×，与站内记录一致。",
+          "review": "公开继承不放宽对基类 private 的访问权限。实测编译报私有成员访问。"
+        },
+        "explanation": {
+          "initial": "公开继承不放宽对基类 private 的访问权限。实测编译报私有成员访问。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=17。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 18,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 队列依次插入 10、20、30，弹出一次后打印队头，题面断言输出 30。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 3 格为 ×，与站内记录一致。",
+          "review": "FIFO 弹掉 10，队头成为 20。编译运行得到 20。"
+        },
+        "explanation": {
+          "initial": "FIFO 弹掉 10，队头成为 20。编译运行得到 20。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=18。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 19,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 完全二叉树按层、从左到右顺序填入从 1 开始的数组，问左孩子 2*i。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 4 格为 √，与站内记录一致。",
+          "review": "按层展开时满树位置符合 2i 和 2i+1。完全二叉树只截断最末层右侧，已存在的左孩子仍保持 2i。"
+        },
+        "explanation": {
+          "initial": "按层展开时满树位置符合 2i 和 2i+1。完全二叉树只截断最末层右侧，已存在的左孩子仍保持 2i。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 20,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7 页逐页对照。 题干为中序得到非递减关键字序列，代码依次访问左、根、右。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 5 格为 √，与站内记录一致。",
+          "review": "左子树元素至多等于根，右子树元素至少等于根。对每棵子树归纳，连接后仍非递减。"
+        },
+        "explanation": {
+          "initial": "左子树元素至多等于根，右子树元素至少等于根。对每棵子树归纳，连接后仍非递减。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 21,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7,
+        8
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 7、8 页逐页对照。 从 start 首次到达时边数最小，代码用队列，入队前标已访问并更新 dist。已恢复站内代码的函数体缩进。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 6 格为 √，与站内记录一致。",
+          "review": "队列按层扩展，从 dist=d 的点只发现 d+1 层。树上还可依赖两点唯一路径验证结论。"
+        },
+        "explanation": {
+          "initial": "队列按层扩展，从 dist=d 的点只发现 d+1 层。树上还可依赖两点唯一路径验证结论。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "question"
+      ]
+    },
+    {
+      "id": 22,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        8
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 8 页逐页对照。 哈夫曼以贪心构造，比较严格更高频与更低频字符的码长。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 7 格为 √，与站内记录一致。",
+          "review": "若高频字符码更长，互换两个叶子的字符会减少 WPL，减少量为频率差乘深度差，违反最优性。"
+        },
+        "explanation": {
+          "initial": "若高频字符码更长，互换两个叶子的字符会减少 WPL，减少量为频率差乘深度差，违反最优性。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 23,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        8
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 8 页逐页对照。 页图确认为 n 位格雷码和任取两项相差一位的断言。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 8 格为 ×，与站内记录一致。",
+          "review": "取 2 位格雷码 00、01、11、10。相邻项差一位，00 与 11 差两位。"
+        },
+        "explanation": {
+          "initial": "取 2 位格雷码 00、01、11、10。相邻项差一位，00 与 11 差两位。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 24,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        8
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 8 页逐页对照。 容量从 weight[i] 正向枚举至 W，状态转移包含当前物品价值。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 9 格为 √，与站内记录一致。",
+          "review": "较小容量在本轮可能已含第 i 种物品，再用它转移可重复取该物品。例如重量 2 的物品可由容量 2 转移到容量 4。"
+        },
+        "explanation": {
+          "initial": "较小容量在本轮可能已含第 i 种物品，再用它转移可重复取该物品。例如重量 2 的物品可由容量 2 转移到容量 4。",
+          "review": "已核对解析中的结论、推导及反例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 25,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        8
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 8 页逐页对照。 fib 的出口 n<=1，两个递归分支；题面同时断言时间和空间均为 O(n)。",
+          "review": "与当前题面对应。核验内容包括题干措辞及题内的运算、条件和代码位置。"
+        },
+        "answer": {
+          "initial": "PDF 第 6 页答案表第 10 格为 ×，与站内记录一致。",
+          "review": "递归调用数随斐波那契递推指数增长，为 Θ(φⁿ)；最大调用栈深度为 O(n)。原代码在 32 位 int 下还无法表示 fib(47)。"
+        },
+        "explanation": {
+          "initial": "递归调用数随斐波那契递推指数增长，为 Θ(φⁿ)；最大调用栈深度为 O(n)。原代码在 32 位 int 下还无法表示 fib(47)。",
+          "review": "独立推导与网站解析相符。另见编译实测记录 objectiveChecks 中 id=25。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 26,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        8,
+        9,
+        10
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 8、9、10 页逐页对照。 核对连续非空子段、平方和双重求和的内层上限 m_i、两个样例、40% 的 0≤a_i≤50、全量 1≤n≤2000、−100≤a_i≤100、1.0 s/512.0 MB。",
+          "review": "与当前题面对应。核验内容包括题意、公式、输入输出、样例、数据范围及时间和内存限制。"
+        },
+        "explanation": {
+          "initial": "每个划分存在唯一最后断点 j。枚举 j，用前缀和求段和，再与前 j 项最优值相加。样例 1 的 [1]、[2]、[−3,4] 给出 6，样例 2 总和为 0。",
+          "review": "已核对实际参考程序的状态转移、样例与复杂度。"
+        },
+        "referenceCode": {
+          "initial": "对照 PDF 第 10 页参考程序。 站内与官方均以 long long 计算平方与 DP 值，最大片段和绝对值 200000、候选平方 40000000000；int 存前缀和仍安全。时间 O(n²)、空间 O(n)。",
+          "review": "官方参考程序和当前参考代码均经 g++ -std=c++17 -O2 编译运行。本题 2 组官方样例及 4 组独立边界用例全部通过，实际输出一致。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "description",
+        "template"
+      ]
+    },
+    {
+      "id": 27,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        10,
+        11,
+        12
+      ],
+      "method": [
+        "官方 PDF 哈希和字节数校验，文本层与 200 dpi 页图对照",
+        "独立推演并核对站内内容",
+        "g++ 编译及实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "PDF 第 10、11、12 页逐页对照。 核对连通块结点数之差取绝对值、n−1 条边、样例输出 0 与 2、40% 的 2≤n≤500、全量 2≤n≤2×10⁴、1.0 s/512.0 MB。",
+          "review": "与当前题面对应。核验内容包括题意、公式、输入输出、样例、数据范围及时间和内存限制。"
+        },
+        "explanation": {
+          "initial": "每条边对应一个非根子树，删父边后两块为 sz 与 n−sz。根额外给出差 n，真实割边均严格小于 n，故无害。",
+          "review": "已核对实际参考程序的状态转移、样例与复杂度。"
+        },
+        "referenceCode": {
+          "initial": "对照 PDF 第 12 页参考程序。 官方与站内用邻接表和后序 DFS。双向边共 2(n−1) 条，32 位 int 存节点数和差都足够。时间 O(n)，邻接表和调用栈占 O(n)，最大链测试核验 20000 层递归。",
+          "review": "官方参考程序和当前参考代码均经 g++ -std=c++17 -O2 编译运行。本题 2 组官方样例及 5 组独立边界用例全部通过，实际输出一致。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "inputFormat",
+        "template"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 13,
+      "dimensions": [
+        "statement"
+      ],
+      "reasons": [
+        "原卷未给 n 的上限。即使选择正确递推 B，n=46 时结果 2971215073，超过 32 位 int。编译加入未定义行为检查后确认溢出。保留原题面和选项。"
+      ]
+    },
+    {
+      "id": 14,
+      "dimensions": [
+        "statement"
+      ],
+      "reasons": [
+        "原卷只要求非负元素，未保证最优和在 int 范围内。即使选择正确转移 C，输入 [2147483647,0,1] 也会溢出。编译加入未定义行为检查后确认溢出。保留原题面和选项。"
+      ]
+    }
+  ],
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-12-03/2026-09-l6.code-checks.json"
+}

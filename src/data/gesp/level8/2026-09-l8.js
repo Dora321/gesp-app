@@ -21,18 +21,18 @@ export const paperData = {
     notes: '全卷依据 CCF 官网 PDF 逐题转录；Q1 数字集合、Q2 人数、Q10 边集、J1/J10 数字、编程题数据范围等公式图片均渲染核对。',
   },
   verification: {
-    "status": "verified",
-    "reviewedBy": "AI-Codex",
-    "reviewedAt": "2026-11-06",
-    "scope": "全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。",
-    "notes": "AI-Codex 对照官方PDF 1767258921631776.pdf全卷文本及第1/2/4/5/7/8/9页渲染图。单选BCBABBCDABAACDD，判断√√×√×√√×√√。补Q27跨页行驶时间范围，Q26将官方DFS改为等价显式栈，修复本机10万链栈溢出。3个官方样例编译运行及边界、独立穷举核对。本次为AI核验。",
-    "dimensions": {
-      "statement": "verified",
-      "options": "verified",
-      "answer": "verified",
-      "explanation": "verified",
-      "referenceCode": "verified"
-    }
+    status: 'partial',
+    reviewedBy: 'AI-Codex',
+    reviewedAt: '2026-12-03',
+    scope: '全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。',
+    notes: '已对照官方 PDF 的 9 页渲染图并重新推导客观题。逐题证据及编译实测见题库核验记录。',
+    dimensions: {
+      statement: 'verified',
+      options: 'verified',
+      answer: 'partial',
+      explanation: 'verified',
+      referenceCode: 'partial',
+    },
   },
   confidence: {
     answer: 1.0,
@@ -122,7 +122,7 @@ export const paperData = {
 
 非负整数指数b可写成二进制各位之和。逐位扫描时维护a、a²、a⁴等值，只在当前指数位为1时乘入答案，每轮把指数右移一位，总共O(log b)次乘法。迭代实现使用常数个变量，辅助空间O(1)。
 
-这种方法不要求模数为质数。负指数若在模运算中使用，需要底数存在模逆元，条件与底数和模数是否互质有关，不能保证任意负指数都可处理。b=0时直接返回乘法单位元1。`,
+这种方法不要求模数为质数。模运算中的负指数要求底数与模数互质，此时才能用模逆元计算。b=0 时结果是乘法单位元。计算模 M 的结果时，输出 1 mod M。`,
     },
     {
       id: 6,
@@ -213,7 +213,7 @@ Kruskal 按权从小到大扫描，用并查集判连通（n = 5，需选 4 条�
 第 3 条被选入的是 **(2,3,3)**。
 
 **选项分析：**
-- **A**：(1,2,5) 权值最大之一，且被扫时两端已连通。
+- **A**：扫描到 (1,2,5) 时，两端已连通。
 - **B（正确）**：扫描顺序第 3 条入树。
 - **C**：(3,4,2) 是第 2 条入树的边。
 - **D**：(4,5,7) 权最大，从未被选（5 经 (3,5,6) 连入）。`,
@@ -253,7 +253,7 @@ Kruskal 按权从小到大扫描，用并查集判连通（n = 5，需选 4 条�
       explanation: `**答案：A**
 
 **核心解析：**
-Floyd 的动态规划语义：完成第 k 轮外层循环后，d[i][j] 表示"只允许经过编号 1..k 的顶点作为中间点时，i 到 j 的最短路"。第 k 轮的更新 d[i][j] = min(d[i][j], d[i][k] + d[k][j]) 正是考虑"是否经由顶点 k 中转"这一决策。k 依次取遍所有顶点后得到任意点对的最短路。
+在没有负权环的图中，完成 Floyd 的第 k 轮后，d[i][j] 是只允许编号 1 至 k 的顶点作中间点时的最短距离。令 d[i][j] = min(d[i][j], d[i][k] + d[k][j])，即可比较加入 k 作中间点前后的距离。k 取遍所有顶点后，得到任意点对的最短距离。
 
 **选项分析：**
 - **A（正确）**：k 是"允许的中间顶点集合的最大编号"。
@@ -278,7 +278,7 @@ Floyd 的动态规划语义：完成第 k 轮外层循环后，d[i][j] 表示"�
 **核心解析：**
 渐近增长速度（慢→快）：
 
-O(log n) < O(n) < O(n log n) < O(n²)
+log n、n、n log n、n²
 
 对数增长最慢，线性次之，线性对数介于线性和平方之间，平方最快。
 
@@ -304,7 +304,7 @@ O(log n) < O(n) < O(n log n) < O(n²)
 **选项分析：**
 - **A**：O(mn) 是不用差分、每次暴力扫区间的复杂度。
 - **B / C**：log 因子无来源，差分与前缀和都不需要分治或排序。
-- **D（正确）**：m 次单点修改 O(m) + 一次前缀和 O(n)。`,
+- **D（正确）**：m 次区间操作各修改至多两个差分位置，共 O(m)。初始化与前缀和还原共 O(n)。`,
     },
     {
       id: 15,
@@ -356,7 +356,7 @@ int main() {
       type: 'judge',
       question: `从 4 本不同的书中选出 3 本，分别分给甲、乙、丙 3 人，每人至多 1 本，共有 P(4, 3) = 24 种不同分法。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['排列组合'],
       explanation: `**答案：√**
@@ -369,7 +369,7 @@ int main() {
       type: 'judge',
       question: `对任意正整数 n，二项式 (a + b)ⁿ 的展开式中，按项序从第 0 项起计数，奇数项系数之和等于偶数项系数之和。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['组合数学', '二项式定理'],
       explanation: `**答案：√**
@@ -382,7 +382,7 @@ int main() {
       type: 'judge',
       question: `若一个连通无向图的最小生成树中存在权值相同的边，则最小生成树一定不唯一。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['生成树', '图论'],
       explanation: `**答案为错误。**
@@ -396,34 +396,34 @@ int main() {
       type: 'judge',
       question: `使用邻接表存储图时，Dijkstra 算法的朴素实现（不使用堆优化）的时间复杂度为 O(V²)，其中 V 为结点数。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['最短路', 'Dijkstra'],
       explanation: `**答案为正确，按通常简单图的复杂度分析。**
 
 朴素Dijkstra每轮线性扫描全部顶点，选择未确定顶点中距离最小者，V轮合计O(V²)。邻接表中每条边参与松弛的总成本为O(E)，所以更完整的写法为O(V²+E)。
 
-在简单图中E=O(V²)，可化简为O(V²)。这里需要的是边数的上界，不能用连通图E>=V-1这个下界来作化简依据。如果允许不受限制的重边，保留O(V²+E)更准确。`,
+在简单图中 E=O(V²)，可化简为 O(V²)，这也是原卷答案采用的前提。原题没有限制重边。例如两个顶点之间可以有任意多条并行边，线性扫描邻接表的成本会随 E 增长，此时完整的复杂度仍为 O(V²+E)。`,
     },
     {
       id: 20,
       type: 'judge',
       question: `堆排序是一种稳定的排序算法。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['排序算法', '堆'],
       explanation: `**答案：×**
 
 **解析：**
-堆排序**不稳定**。建堆与调整过程中的父子交换跨越很远的下标位置，相等元素的相对顺序很容易被破坏。经典反例：数组 (2a, 2b, 1)（两个相等的 2 加一个 1），建大根堆后 2a 与 1 交换，排序结果 2b 排在 2a 之前，相对顺序颠倒。稳定排序的典型代表是冒泡、插入、归并排序。`,
+以 (2a, 2b, 1) 为例，其中 2a、2b 的排序键都为 2。若下沉时相等不交换，建大根堆后仍是原顺序。第一次取堆顶把 2a 换到末尾，再将 2b 上移。排序结果为 (1, 2b, 2a)，两个相等元素的相对顺序颠倒。`,
     },
     {
       id: 21,
       type: 'judge',
       question: `每个大于 1 的整数都可以唯一地分解为若干个质因数的乘积（不考虑因子顺序）。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['数论', '唯一分解定理'],
       explanation: `**答案：√**
@@ -436,7 +436,7 @@ int main() {
       type: 'judge',
       question: `循环队列通过牺牲一个存储单元，可以区分队空和队满两种状态。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['队列', '循环队列'],
       explanation: `**答案：√**
@@ -449,7 +449,7 @@ int main() {
       type: 'judge',
       question: `在 C++ 语言的私有继承中，基类的 public 成员在派生类中仍为 public 成员。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['面向对象', '继承'],
       explanation: `**答案：×**
@@ -462,7 +462,7 @@ int main() {
       type: 'judge',
       question: `使用滚动数组优化动态规划时，通常只能降低空间复杂度，不能降低时间复杂度。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['动态规划'],
       explanation: `**答案：√**
@@ -475,7 +475,7 @@ int main() {
       type: 'judge',
       question: `一个三角形的三条边的边长分别为 5、12、13，则它的面积为 30。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['数学'],
       explanation: `**答案：√**
@@ -516,7 +516,7 @@ int main() {
 
 时间限制：1.0 s，内存限制：512.0 MB。`,
       tags: ['图论', 'DFS', '生成树'],
-      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> graph(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        graph[u].push_back(v);\n        graph[v].push_back(u);\n    }\n\n    // TODO: 统计不同生成树的数量，并对 998244353 取模\n    long long answer = 0;\n\n    cout << answer % 998244353 << '\\n';\n    return 0;\n}",
+      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> graph(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        graph[u].push_back(v);\n        graph[v].push_back(u);\n    }\n\n    // 找出每个简单环，将环长相乘并对 998244353 取模\n    long long answer = 0;\n\n    cout << answer % 998244353 << '\\n';\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <vector>\nusing namespace std;\nconst int N = 100005;\nconst int E = 200010;\nconst int MOD = 998244353;\nint head[N], to[E], nextEdge[E], edgeCount;\nint depth[N], parent[N], cursor[N];\nvoid addEdge(int u, int v) {\n    to[++edgeCount] = v;\n    nextEdge[edgeCount] = head[u];\n    head[u] = edgeCount;\n}\nint main() {\n    int n, m;\n    scanf(\"%d%d\", &n, &m);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        scanf(\"%d%d\", &u, &v);\n        addEdge(u, v);\n        addEdge(v, u);\n    }\n    long long answer = 1;\n    vector<int> path;\n    depth[1] = 1;\n    cursor[1] = head[1];\n    path.push_back(1);\n    while (!path.empty()) {\n        int u = path.back();\n        int edge = cursor[u];\n        if (edge == 0) {\n            path.pop_back();\n            continue;\n        }\n        cursor[u] = nextEdge[edge];\n        int v = to[edge];\n        if (v == parent[u]) continue;\n        if (depth[v] == 0) {\n            parent[v] = u;\n            depth[v] = depth[u] + 1;\n            cursor[v] = head[v];\n            path.push_back(v);\n        } else if (depth[v] < depth[u]) {\n            answer = answer * (depth[u] - depth[v] + 1) % MOD;\n        }\n    }\n    printf(\"%lld\\n\", answer);\n    return 0;\n}\n",
       explanation: `**解题思路**
 
@@ -524,7 +524,7 @@ int main() {
 
 无向图DFS中跳过父边。遇到已访问且深度更小的非父结点v时，发现一条返祖边，与DFS树路径组成长度depth[u]-depth[v]+1的环。反向扫描时深度条件不成立，因此每个环只乘一次。题目保证无重边，跳过父结点即可区分父边。
 
-当前参考程序用显式栈保存DFS路径，并为每个结点保留下一条待扫描边，等价模拟原卷递归程序，适应10万节点链的深度。时间O(n+m)，空间O(n+m)。样例1两个环长为3和4，答案12，样例2无环，答案1。`,
+参考程序用显式栈保存 DFS 路径，并为每个结点保留下一条待扫描边，等价模拟原卷递归程序。十万结点链可使原卷程序的调用栈耗尽，本站实现可处理这一深度。时间 O(n+m)，空间 O(n+m)。样例 1 的两个环分别长 3 和 4，答案为 12。样例 2 无环，答案为 1。`,
     },
     {
       id: 27,
@@ -560,7 +560,7 @@ int main() {
 
 时间限制：1.0 s，内存限制：512.0 MB。`,
       tags: ['最短路', 'Dijkstra', '图论'],
-      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m, q;\n    cin >> n >> m >> q;\n    for (int i = 0; i < m; ++i) {\n        int u, v, l, t;\n        cin >> u >> v >> l >> t;\n        // TODO: 记录地铁线路的起点、终点与时刻信息\n    }\n    for (int i = 0; i < q; ++i) {\n        int x, y, s;\n        cin >> x >> y >> s;\n        // TODO: 判断能否到达，并输出 Yes 或 No\n    }\n    return 0;\n}",
+      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m, q;\n    cin >> n >> m >> q;\n    for (int i = 0; i < m; ++i) {\n        int u, v, l, t;\n        cin >> u >> v >> l >> t;\n        // 在此按终点记录入边及其发车上限和行驶时间\n    }\n    for (int i = 0; i < q; ++i) {\n        int x, y, s;\n        cin >> x >> y >> s;\n        // 在此比较出发时间与可达终点的最晚时刻，输出 Yes 或 No\n    }\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <algorithm>\n#include <queue>\nusing namespace std;\nconst int N = 505;\nconst int E = 1005;\nconst int oo = 1e9;\nint n, m;\nint h[N], to[E], nx[E], l[E], t[E];\nint d[N][N];\npriority_queue<pair<int, int> > q;\nvoid calc(int u, int d[]) {\n    for (int i = 1; i <= n; i++)\n        d[i] = -oo;\n    d[u] = oo;\n    q.push(make_pair(d[u], u));\n    while (!q.empty()) {\n        pair<int, int> p = q.top();\n        q.pop();\n        if (d[p.second] != p.first)\n            continue;\n        int u = p.second;\n        for (int i = h[u]; i; i = nx[i]) {\n            int v = to[i];\n            int w = min(d[u] - t[i], l[i]);\n            if (w < 0)\n                continue;\n            if (w > d[v]) {\n                d[v] = w;\n                q.push(make_pair(d[v], v));\n            }\n        }\n    }\n}\nint main() {\n    int q;\n    scanf(\"%d%d%d\", &n, &m, &q);\n    for (int i = 1; i <= m; i++) {\n        int u, v;\n        scanf(\"%d%d%d%d\", &u, &v, &l[i], &t[i]);\n        to[i] = u;          // 反向存边：到达 v 后可查\"从哪来\"\n        nx[i] = h[v];\n        h[v] = i;\n    }\n    for (int i = 1; i <= n; i++)\n        calc(i, d[i]);\n    while (q--) {\n        int u, v, s;\n        scanf(\"%d%d%d\", &u, &v, &s);\n        if (s <= d[v][u])\n            printf(\"Yes\\n\");\n        else\n            printf(\"No\\n\");\n    }\n    return 0;\n}\n",
       explanation: `**解题思路**
 
@@ -568,7 +568,7 @@ int main() {
 
 以终点的d[y]=正无穷开始，用大根堆每次处理当前最晚时刻最大的站。由于行驶时间为正，反向延伸不能把时刻变得更晚，这与Dijkstra的贪心确定过程对应。每个终点计算一次后，询问(x,y,s)只需判断s<=best[y][x]。x=y时已处于终点，也能直接回答Yes。
 
-预处理时间O(n(n+m)log n)，存储O(n²+m)，每次询问O(1)。样例(1,3,2)可在时刻2乘车到2，时刻5换乘到3。(2,1,3)到3已是时刻5，错过最晚时刻4的3→1线路，因此不能到达。边界时刻相等仍允许乘车或换乘。`,
+对每个终点，初始化 O(n)，每条反向边最多松弛一次，堆最多接收 O(m) 个新条目。预处理时间 O(n² + nm log(m+1))，空间 O(n² + m)，每次询问 O(1)。样例(1,3,2)可在时刻2乘车到2，时刻5换乘到3。(2,1,3)到3已是时刻5，错过最晚时刻4的3→1线路，因此不能到达。边界时刻相等仍允许乘车或换乘。`,
     },
   ],
 };

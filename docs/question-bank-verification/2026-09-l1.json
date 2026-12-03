@@ -1,0 +1,1113 @@
+{
+  "paperId": "2026-09-l1",
+  "reviewedAt": "2026-12-03",
+  "dimensionScopedUnresolved": true,
+  "reviewedBy": {
+    "type": "AI",
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
+  },
+  "source": {
+    "officialUrl": "https://gesp.ccf.org.cn/101/attach/1767258592378912.pdf",
+    "mirrorUrl": null,
+    "officialSha256": "feff8889e5aff94cd3e2cc13e6e9e0e54043afe8952509d362f845269c537cdd",
+    "officialBytes": 879692,
+    "shaVerified": true,
+    "pages": 9
+  },
+  "reviewFiles": {
+    "review": "ai-reviews/2026-12-03/2026-09-l1.code-checks.json"
+  },
+  "inputSha256": "961272b64d4661978657841c5a18860b60f92b925af4a39b08f74a7efe7f1011",
+  "answerTable": {
+    "location": "单选答案表 p.1 顶部；判断答案表 p.5「2 判断题」标题下方（200 dpi 渲染逐格读出矢量符号）",
+    "content": {
+      "single": "CDAABCDACDDBAAD",
+      "judge": "√××√√√√×××"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 1 页 文本层，核对了机器人方阵的控制程序及 IDE 的功能，题目要求找错误项。",
+          "review": "对照 第 1 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝可以提供代码自动补全，提高编程效率；B＝可以提供辅助信息，帮助排查程序逻辑错误；C＝可以直接控制机器人电机转动；D＝支持语法高亮，使代码更易阅读。",
+          "review": "复核 第 1 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 1 格为 C，对应站点索引 2。",
+          "review": "IDE 提供自动补全、调试辅助和语法高亮。控制程序通过硬件接口驱动电机。"
+        },
+        "explanation": {
+          "initial": "用开发阶段和运行阶段的操作区分 C 与其余三个选项。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 C。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 2,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 1 页 文本层，核对了电子管到大规模集成电路的四个时代及对应年份。",
+          "review": "对照 第 1 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝运算速度；B＝存储容量；C＝体积大小；D＝核心元器件。",
+          "review": "复核 第 1 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 2 格为 D，对应站点索引 3。",
+          "review": "分期依次更换电子管、晶体管及不同集成规模的集成电路，分类依据是核心元器件。"
+        },
+        "explanation": {
+          "initial": "区分分类依据与速度、容量、体积等随之改变的指标。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 D。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 3,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 1 页 文本层，核对了变量以 4 + -2 * 3 初始化并输出。",
+          "review": "对照 第 1 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝-2；B＝6；C＝18；D＝输出错误提示信息。",
+          "review": "复核 第 1 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 3 格为 A，对应站点索引 0。",
+          "review": "一元负号先得到 -2，乘以 3 后为 -6，再加 4 得 -2。 C++17 编译或运行核对结果为 \"-2\"。"
+        },
+        "explanation": {
+          "initial": "正确说明一元负号和乘加的先后次序。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 A。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 4,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 1 页 文本层，核对了比较 2 * -2 % 3 和四种括号位置。",
+          "review": "对照 第 1 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝(2 * - 2) % 3；B＝2 * (- 2 % 3)；C＝2 * - (2 % 3)；D＝2 % - 2 * 3。",
+          "review": "复核 第 1 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 4 格为 A，对应站点索引 0。",
+          "review": "乘法与取余同层左结合，原式和 A 均为 -1，其余依次为 -4、-4、0。 C++17 编译或运行核对结果为 \"-1 -1 -4 -4 0\"。"
+        },
+        "explanation": {
+          "initial": "余数的符号取决于被除数，不能用非负模的规则算本题。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 A。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 5,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 2 页 文本层，核对了printf 的两个整数和格式串中的 # 与换行，D 是两行 3 和 4。",
+          "review": "对照 第 2 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝3 4；B＝3#4；C＝3 # 4；D＝```text ↵ 3 ↵ 4 ↵ ```。",
+          "review": "复核 第 2 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 5 格为 B，对应站点索引 1。",
+          "review": "格式化结果为 3#4 后跟换行。 C++17 编译或运行核对结果为 \"3#4\"。"
+        },
+        "explanation": {
+          "initial": "对照 A、C 的空格和 D 的中间换行，解析区分了文字分隔符与换行符。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 B。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 6,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 2 页 文本层，核对了8 和 10 的整数余数、整数除法及浮点除法。",
+          "review": "对照 第 2 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝8 0.8 0；B＝0 0.8 0；C＝8 0 0.8；D＝0 0 0.8。",
+          "review": "复核 第 2 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 6 格为 C，对应站点索引 2。",
+          "review": "三个表达式依次得到 8、0、0.8。 C++17 编译或运行核对结果为 \"8 0 0.8\"。"
+        },
+        "explanation": {
+          "initial": "指出 1 是 int 而 1.0 是 double，并跟踪输出间隔。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 C。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 7,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 2 页 文本层，核对了b 初值为 8，语句为 ++b *= 2 + 1。",
+          "review": "对照 第 2 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝18；B＝17；C＝19；D＝27。",
+          "review": "复核 第 2 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 7 格为 D，对应站点索引 3。",
+          "review": "前置自增把 b 变成 9 且产生左值，乘法复合赋值后为 27。 C++17 编译或运行核对结果为 \"27\"。"
+        },
+        "explanation": {
+          "initial": "指出 += 与 *= 的区别以及前置自增发生的位置。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 D。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 8,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 2 页 文本层，核对了从 0 到 9 的计数循环，输出 i 和 cnt。",
+          "review": "对照 第 2 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝10 10；B＝9 9；C＝10 9；D＝9 10。",
+          "review": "复核 第 2 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 8 格为 A，对应站点索引 0。",
+          "review": "十轮后两者都是 10。 C++17 编译或运行核对结果为 \"10 10\"。"
+        },
+        "explanation": {
+          "initial": "解析分别计算计数次数和退出时循环变量的值。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 A。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 9,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 2、3 页 文本层，核对了从 -10 起循环计数，最后输出 i * cnt，选项跨页。",
+          "review": "对照 第 2、3 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝-10；B＝-9；C＝0；D＝9。",
+          "review": "复核 第 2、3 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 9 格为 C，对应站点索引 2。",
+          "review": "i 离开循环时为 0，cnt 为 10，乘积为 0。 C++17 编译或运行核对结果为 \"0\"。"
+        },
+        "explanation": {
+          "initial": "正确区分 i 的初值和循环后的值。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 C。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 10,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 3 页 文本层，核对了循环含 continue、break，并在循环后打印 END*。",
+          "review": "对照 第 3 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝1-1；B＝1 - 1 END*；C＝1+1-2-2END*；D＝1-1END*。",
+          "review": "复核 第 3 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 10 格为 D，对应站点索引 3。",
+          "review": "i=1 立即走 else，输出 1- 并跳出；尾部打印 1END*。 C++17 编译或运行核对结果为 \"1-1END*\"。"
+        },
+        "explanation": {
+          "initial": "跟踪 break 前没有执行步进或插入额外空格。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 D。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 11,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 3 页 文本层，核对了循环递减 N 并打印 N#，结尾输出 tot-END，题目找错误说法。",
+          "review": "对照 第 3 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝如果输入 3，输出是:3#2#1#3-END；B＝如果输入 -10，输出是:0-END；C＝如果输入 0，输出是:0-END；D＝如果输入 1，输出是:1#0-END。",
+          "review": "复核 第 3 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 11 格为 D，对应站点索引 3。",
+          "review": "输入 1 时输出 1#1-END，其余三个给定输入对应输出均成立。 C++17 编译或运行核对结果为 \"3#2#1#3-END\"、\"0-END\"、\"0-END\"、\"1#1-END\"。"
+        },
+        "explanation": {
+          "initial": "逐项核对输入 3、-10、0、1 和 tot 的计数逻辑。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 D。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 12,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        3,
+        4
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 3、4 页 文本层，核对了输入 35 的四行倒序图、printf 填空及十个一换行的条件。",
+          "review": "对照 第 3、4 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝\"%3d\", N；B＝\"%3d\", N - i；C＝N - i；D＝N。",
+          "review": "复核 第 3、4 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 12 格为 B，对应站点索引 1。",
+          "review": "只有 B 同时打印 N-i 和三字符宽右对齐，并由已有条件换行。 C++17 编译或运行核对结果为 \"35 34 33 32 31 30 29 28 27 26\\n 25 24 23 22 21 20 19 18 17 16\\n 15 14 13 12 11 10  9  8  7  6\\n  5  4  3  2  1\"。"
+        },
+        "explanation": {
+          "initial": "解释 %3d 为最小字段宽度，并指出 C、D 将整数当成格式串。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 B。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 13,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 4 页 文本层，核对了while 中先把 k 加 2 再 continue。",
+          "review": "对照 第 4 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝FINISH；B＝2#4#6#FINISH；C＝2#4#FINISH；D＝2#4#6#8#FINISH。",
+          "review": "复核 第 4 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 13 格为 A，对应站点索引 0。",
+          "review": "k 经过 2、4、6、8 后退出，中途打印不可达，只输出 FINISH。 C++17 编译或运行核对结果为 \"FINISH\"。"
+        },
+        "explanation": {
+          "initial": "说明 while 的 continue 返回条件判断，后续 break 同样不执行。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 A。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 14,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "answer"
+      ],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 4 页 文本层，核对了从右边取第 M 位，N 和 M 为正，M10 每轮乘 10。",
+          "review": "对照 第 4 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝N / M10 % 10；B＝N / M10 / 10；C＝N % M10 % 10；D＝N % M10 / 10。",
+          "review": "复核 第 4 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 14 格为 A，对应站点索引 0。",
+          "review": "在第 M 位存在且位权可表示时，A 以除法去掉低位，再取余得到目标位。 C++17 编译或运行核对结果为 \"8\"。 原题只限制 N、M 为正整数，未约束 M 不超过 N 的位数。32 位 int 下，N=1、M=11 时，按原题代码执行触发有符号溢出检查（1000000000×10）。A 仅在题目预期的位数和位权范围内成立。"
+        },
+        "explanation": {
+          "initial": "补明 M 的必要范围和 N=1、M=11 时的 int 溢出。",
+          "review": "已修订本站解析，逐项检查所用前提及推导。 解析对应原卷答案 A。 原卷答案的适用限制已写入解析。"
+        }
+      },
+      "unresolved": [
+        "原题只限制 N、M 为正整数，未约束 M 不超过 N 的位数。32 位 int 下，N=1、M=11 时，按原题代码执行触发有符号溢出检查（1000000000×10）。A 仅在题目预期的位数和位权范围内成立。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 15,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 5 页 文本层，核对了鸡兔同笼枚举的 L1 边界及 L2 的无解判断。",
+          "review": "对照 第 5 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "options": {
+          "initial": "原卷 A–D 顺序读得 A＝能求解鸡兔同笼。；B＝ji_tou 没有初始化，在 L1 行代码前增加 ji_tou = 0; 即可求解鸡兔同笼。；C＝将 L1 行的 tu_tou < tou + 1 改为 tu_tou < tou 即可求解鸡兔同笼。；D＝将 L2 行的 tu_tou == tou 改为 tu_tou == tou + 1 即可求解鸡兔同笼。。",
+          "review": "复核 第 5 页 的四个选项，选项标签、顺序、选项中的格式符、代码或公式均与站点对应。"
+        },
+        "answer": {
+          "initial": "原卷第 1 页答案表第 15 格为 D，对应站点索引 3。",
+          "review": "兔数枚举 0 至 tou。找到时 break，无解时终值为 tou+1，所以 D 才能正确区分。 C++17 编译或运行核对结果为 \"兔的数量=1,鸡的数量=0\"、\"无解\"。"
+        },
+        "explanation": {
+          "initial": "用 1 个头、4 只脚核对全兔解，并解释 B 与 C 的问题。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 D。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 16,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 5 页 文本层，核对了cin 或 scanf 通常经键盘等设备输入。",
+          "review": "对照 第 5 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 1 格为 √，对应站点索引 0。",
+          "review": "常见交互环境中的标准输入连接到键盘，允许重定向。"
+        },
+        "explanation": {
+          "initial": "解析正确保留“通常”的限定。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 √。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 17,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 5 页 文本层，核对了判断三位数 n % 100 是否能取百位。",
+          "review": "对照 第 5 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 2 格为 ×，对应站点索引 1。",
+          "review": "123 % 100 得 23，123 / 100 才得 1。 C++17 编译或运行核对结果为 \"23\"。"
+        },
+        "explanation": {
+          "initial": "以取余和整除分别解释低两位及百位。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 ×。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 18,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 5 页 文本层，核对了i 由 0 以 3 递增直至 i < 20 为假。",
+          "review": "对照 第 5 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 3 格为 ×，对应站点索引 1。",
+          "review": "最后一轮为 18、退出时为 21，因而不会输出 20。 C++17 编译或运行核对结果为 \"21\"。"
+        },
+        "explanation": {
+          "initial": "检查每个循环值均整除 3，continue 从未进入。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 ×。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 19,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        5
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 5 页 文本层，核对了N 和 M 都输入 10，程序是否打印 10小于10。",
+          "review": "对照 第 5 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 4 格为 √，对应站点索引 0。",
+          "review": "相等时大于关系为假，else 确实输出该字样。 C++17 编译或运行核对结果为 \"10小于10\"。"
+        },
+        "explanation": {
+          "initial": "区分实际输出字符串与数学大小关系。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 √。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 20,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "answer"
+      ],
+      "official": 0,
+      "sourcePages": [
+        5,
+        6
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 5、6 页 文本层，核对了N 为正，while 内先累加再减一。",
+          "review": "对照 第 5、6 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 5 格为 √，对应站点索引 0。",
+          "review": "代表范围内逐项加至 1；32 位 int 下 N=65536 时数学结果为 2147516416。 C++17 编译或运行核对结果为 \"15\"。 题干仅限正整数。N=65536 是合法的 32 位 int 输入，但数学和 2147516416 超出 int。实测在累加 2147483520+256 时触发有符号溢出检查，原卷的无条件判定不能成立。"
+        },
+        "explanation": {
+          "initial": "修正无条件求和的说法，保留原卷判定并指出溢出。",
+          "review": "已修订本站解析，逐项检查所用前提及推导。 解析对应原卷答案 √。 原卷答案的适用限制已写入解析。"
+        }
+      },
+      "unresolved": [
+        "题干仅限正整数。N=65536 是合法的 32 位 int 输入，但数学和 2147516416 超出 int。实测在累加 2147483520+256 时触发有符号溢出检查，原卷的无条件判定不能成立。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 21,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 6 页 文本层，核对了比较 2 % 2 和 (-2) % 2。",
+          "review": "对照 第 6 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 6 格为 √，对应站点索引 0。",
+          "review": "都整除 2，余数均为 0。 C++17 编译或运行核对结果为 \"0 0\"。"
+        },
+        "explanation": {
+          "initial": "区分负数余数的一般规则和无余数的情形。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 √。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 22,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 6 页 文本层，核对了float z 除以 4，随后自减及输出 z++。",
+          "review": "对照 第 6 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 7 格为 √，对应站点索引 0。",
+          "review": "z 依次为 12、3、2；输出取旧值，默认格式显示 2。 C++17 编译或运行核对结果为 \"2\"。"
+        },
+        "explanation": {
+          "initial": "按后置运算的取值时机分析，并核对默认流格式。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 √。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 23,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "answer"
+      ],
+      "official": 1,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 6 页 文本层，核对了变量名 __ 与 ____，询问是否可能因下划线数不同导致重定义。",
+          "review": "对照 第 6 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 8 格为 ×，对应站点索引 1。",
+          "review": "两个拼写在词法上不同，但双下划线保留给实现，用户程序无法保证诊断行为。 双下划线是实现保留标识符。两者词法拼写不同，但标准不要求对用户使用保留名给出诊断，不能排除特定实现中的名字冲突。原卷“可能”的措辞混淆了词法区别和使用保留名的后果。参见 C++17 [lex.name] https://timsong-cpp.github.io/cppwp/n4659/lex.name。"
+        },
+        "explanation": {
+          "initial": "补充 C++17 标准保留名规则，并解释原题“可能”造成的歧义。",
+          "review": "已修订本站解析，逐项检查所用前提及推导。 解析对应原卷答案 ×。 原卷答案的适用限制已写入解析。"
+        }
+      },
+      "unresolved": [
+        "双下划线是实现保留标识符。两者词法拼写不同，但标准不要求对用户使用保留名给出诊断，不能排除特定实现中的名字冲突。原卷“可能”的措辞混淆了词法区别和使用保留名的后果。参见 C++17 [lex.name] https://timsong-cpp.github.io/cppwp/n4659/lex.name。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 24,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 6 页 文本层，核对了double X 接收 27 % 12 的结果。",
+          "review": "对照 第 6 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 9 格为 ×，对应站点索引 1。",
+          "review": "整型取余得到 3，再转换为 double 的 3.0。 C++17 编译或运行核对结果为 \"3\"。"
+        },
+        "explanation": {
+          "initial": "解释目标变量类型不会改变取余运算的操作数类型。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 ×。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 25,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "原卷答案表逐格核对及独立推演",
+        "C++17 编译或运行实测"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 6 页 文本层，核对了idx 从 1 到 7 步进 2，跳过 5，并在平方超过 30 时退出。",
+          "review": "对照 第 6 页 200 dpi 渲染，题意、字词及随题代码、数值或图示的位置和内容与站点一致。"
+        },
+        "answer": {
+          "initial": "原卷第 5 页答案表第 10 格为 ×，对应站点索引 1。",
+          "review": "累加 1、3，跳过 5，在 7 时退出，结果为 4。 C++17 编译或运行核对结果为 \"4\"。"
+        },
+        "explanation": {
+          "initial": "逐轮跟踪 continue 与 break，明确 7 未计入。",
+          "review": "已核对本站解析中的推导步骤及结论。 解析对应原卷答案 ×。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 26,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "referenceCode"
+      ],
+      "sourcePages": [
+        6,
+        7,
+        8
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "独立预期的官方样例及边界用例经 C++17 编译执行"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 6、7、8 页 文本层，核对了新龟兔赛跑，定距 1000.0，三项输入均为一位小数的正数且≤1000.0，胜负词与第二行两位小数。",
+          "review": "对照渲染核回题名、公式、输入输出、2 组样例和数据范围，时限 1.0 s、内存 512.0 MB。"
+        },
+        "explanation": {
+          "initial": "补两个实测反例及十分之一单位的有理数比较。保留两个官方样例及睡眠、单位说明。",
+          "review": "精确用时可化为 (100000+B×C)/(10×B)，据此比较和舍入；float 原程序分别误判平局和进位。 已将适用条件纳入本站解析。"
+        },
+        "referenceCode": {
+          "initial": "逐行核对第 8 页参考程序。对照文本与渲染，去掉 PDF 行号与空白差异后，程序与本站一致。",
+          "review": "g++ -std=c++17 -O2 完成编译，2 个官方样例及 3 个独立边界通过（数学上精确平局；速度取最小正值，两个时间输入取上界；速度取上界，睡眠取最小正值）。官方 float 参考程序在两组合法输入上失败。804.4、243.9、800.3 应为 turtle，实测为 tie；1000.0、20.2、1000.0 的兔子耗时应舍入为 1049.50，实测为 1049.51。输入、期望与实际输出见本卷 code-checks 文件。"
+        }
+      },
+      "unresolved": [
+        "官方 float 参考程序在两组合法输入上失败。804.4、243.9、800.3 应为 turtle，实测为 tie；1000.0、20.2、1000.0 的兔子耗时应舍入为 1049.50，实测为 1049.51。输入、期望与实际输出见本卷 code-checks 文件。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 27,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        8,
+        9
+      ],
+      "method": [
+        "原卷 SHA-256 与字节数校验",
+        "逐页 pdftotext -layout 提取及 pdftoppm 200 dpi PNG 渲染核对",
+        "独立预期的官方样例及边界用例经 C++17 编译执行"
+      ],
+      "evidence": {
+        "statement": {
+          "initial": "逐段对照 第 8、9 页 文本层，核对了棋盘上的奖赏，第 i 格翻倍，40% 测试点 n≤10，全部 1≤n≤30。",
+          "review": "对照渲染核回题名、公式、输入输出、2 组样例和数据范围，时限 1.0 s、内存 512.0 MB。"
+        },
+        "explanation": {
+          "initial": "全局 ans 初始为 0，先累加再倍增，n=30 的最大答案是 1073741823。",
+          "review": "前 n 格是从 1 起的等比数列，和为 2^n−1。"
+        },
+        "referenceCode": {
+          "initial": "逐行核对第 9 页参考程序。对照文本与渲染，去掉 PDF 行号与空白差异后，程序与本站一致。",
+          "review": "g++ -std=c++17 -O2 完成编译，2 个官方样例及 3 个独立边界通过（n=1 的等比和；n=11 的等比和；n=30 的等比和）。"
+        }
+      },
+      "unresolved": []
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 14,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "原题只限制 N、M 为正整数，未约束 M 不超过 N 的位数。32 位 int 下，N=1、M=11 时，按原题代码执行触发有符号溢出检查（1000000000×10）。A 仅在题目预期的位数和位权范围内成立。"
+      ]
+    },
+    {
+      "id": 20,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "题干仅限正整数。N=65536 是合法的 32 位 int 输入，但数学和 2147516416 超出 int。实测在累加 2147483520+256 时触发有符号溢出检查，原卷的无条件判定不能成立。"
+      ]
+    },
+    {
+      "id": 23,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "双下划线是实现保留标识符。两者词法拼写不同，但标准不要求对用户使用保留名给出诊断，不能排除特定实现中的名字冲突。原卷“可能”的措辞混淆了词法区别和使用保留名的后果。参见 C++17 [lex.name] https://timsong-cpp.github.io/cppwp/n4659/lex.name。"
+      ]
+    },
+    {
+      "id": 26,
+      "dimensions": [
+        "referenceCode"
+      ],
+      "reasons": [
+        "官方 float 参考程序在两组合法输入上失败。804.4、243.9、800.3 应为 turtle，实测为 tie；1000.0、20.2、1000.0 的兔子耗时应舍入为 1049.50，实测为 1049.51。输入、期望与实际输出见本卷 code-checks 文件。"
+      ]
+    }
+  ],
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-12-03/2026-09-l1.code-checks.json"
+}

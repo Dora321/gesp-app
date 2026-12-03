@@ -1,0 +1,995 @@
+{
+  "paperId": "2026-09-l8",
+  "reviewedAt": "2026-12-03",
+  "dimensionScopedUnresolved": true,
+  "reviewedBy": {
+    "type": "AI",
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
+  },
+  "source": {
+    "officialUrl": "https://gesp.ccf.org.cn/101/attach/1767258921631776.pdf",
+    "mirrorUrl": null,
+    "officialSha256": "d4c6db20aad1b15a040d930421846091dc162b47fae9ce81eace6f244a753513",
+    "officialBytes": 733721,
+    "shaVerified": true,
+    "pages": 9
+  },
+  "reviewFiles": {
+    "review": "ai-reviews/2026-12-03/2026-09-l8.code-checks.json"
+  },
+  "inputSha256": "fbcae9d870e8bd600682d349256c2bc54d042748d4b7dc58e9846bfa8b1fab61",
+  "inputSha256Scope": "最终提交版本 JS 模块导出的 JSON.stringify(paperData)",
+  "answerTable": {
+    "content": {
+      "single": "BCBABBCDABAACDD",
+      "judge": "√√×√×√√×√√"
+    },
+    "sourcePages": {
+      "single": 1,
+      "judge": 4
+    },
+    "method": "单选答案表对照文本层与页图；判断答案表为矢量符号，逐格读取 200 dpi 第 4 页。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对数字 0 至 5，三位数、无重复及被 3 整除。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 36 ／ B. 40 ／ C. 44 ／ D. 48"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 40。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "三个余数类各取一个；不含 0 的 4 组各 6 排列，含 0 的 4 组各 4 排列，共 40。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 2,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对六人、圆桌旋转等同、保留时针方向及甲乙相邻。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 24 ／ B. 36 ／ C. 48 ／ D. 120"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 48。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "甲乙合为一组，五组有 4! 种圆排列，组内有两种顺序，得 48。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 3,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对石子数 1、2、3、4 及仅合并相邻堆。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 17 ／ B. 19 ／ C. 20 ／ D. 23"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 19。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "按最后一次合并的三个位置划分，代价分别为 24、20、19，最小 19。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 4,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对先序 A B D E C F G 与中序 D B E A F C G。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. D E B F G C A ／ B. D B E F G C A ／ C. D E B G F C A ／ D. D E B F C G A"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 D E B F G C A。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "A 分开左右子树，左子树后序 D E B，右子树 F G C，最后访问 A。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 5,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对快速幂 A 项在第 1 页、B—D 在第 2 页。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 快速幂可以处理任意负指数的情况 ／ B. 快速幂将指数按二进制拆分，能够把乘法次数从朴素乘幂时的 O(b) 优化为 O(log b) ／ C. 快速幂只能在模数为质数时使用 ／ D. 快速幂的空间复杂度通常为 O(b)"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 快速幂将指数按二进制拆分，能够把乘法次数从朴素乘幂时的 O(b) 优化为 O(log b)。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "正指数 b 按二进制位减半，乘法次数为对数量级；迭代仅需常数状态，对合数模同样适用。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 6,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对下标从 0 开始的第 7 行第 3 项。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 21 ／ B. 35 ／ C. 42 ／ D. 56"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 35。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "由杨辉三角递推或组合数得 C(7,3)=35。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 7,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对长宽比 3、周长 48，问题求面积。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 72 ／ B. 96 ／ C. 108 ／ D. 144"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 108。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "宽 48/8=6，长 18，面积 108。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 8,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 x+y=7、x−y=1，要求 xy。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 7 ／ B. 8 ／ C. 10 ／ D. 12"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 12。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "两式相加得 x=4，代回 y=3，乘积 12。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 9,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对最小生成树四项所比较的算法、边集和存储方式。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. Prim 算法适用于稠密图，Kruskal 算法适用于稀疏图 ／ B. Prim 算法和 Kruskal 算法得到的最小生成树边集一定完全相同 ／ C. Kruskal 算法必须使用邻接矩阵存储图 ／ D. Prim 算法只能处理有向图"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 Prim 算法适用于稠密图，Kruskal 算法适用于稀疏图。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "矩阵 Prim 可在 Θ(V²) 扫描稠密图；Kruskal 排边后用并查集适合稀疏图。同权图的最优树边集可以不同。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 10,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "逐条核对七个带权三元组、扫描方向和“第 3 条被选入”。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. (1,2,5) ／ B. (2,3,3) ／ C. (3,4,2) ／ D. (4,5,7)"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 B，对应选项 (2,3,3)。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "依次接纳 (1,3,1)、(3,4,2)、(2,3,3)，第三条接入尚未连通的顶点 2。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 11,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对小根堆优化的 Dijkstra 及所问元素字段。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 顶点编号和该顶点当前的最短距离 ／ B. 边的权值和边的终点 ／ C. 顶点的入度 ／ D. 父结点编号和边权"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 顶点编号和该顶点当前的最短距离。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "堆以累计距离估计值作为优先级，记录顶点编号并允许丢弃过时的条目。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 12,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对循环次序 for(k) for(i) for(j) 与所问外层 k。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. 当前允许作为中间顶点的最大编号（即只允许编号不超过 k 的顶点作为中间点） ／ B. 当前起点 ／ C. 当前终点 ／ D. 当前最短路径的长度"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 A，对应选项 当前允许作为中间顶点的最大编号（即只允许编号不超过 k 的顶点作为中间点）。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "完成第 k 轮后允许编号 1 至 k 作中间点，比较原路径与经 k 的路径。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 13,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对四种渐近量级及各选项顺序。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. O(n²)、O(n log n)、O(n)、O(log n) ／ B. O(log n)、O(n)、O(n²)、O(n log n) ／ C. O(log n)、O(n)、O(n log n)、O(n²) ／ D. O(n log n)、O(log n)、O(n)、O(n²)"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 C，对应选项 O(log n)、O(n)、O(n log n)、O(n²)。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "相邻量级的比值趋于 0：log n/n、1/log n、log n/n，顺序为 log n、n、n log n、n²。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 14,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对长度 n、m 次区间加以及最后的一次前缀和。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. O(mn) ／ B. O((n + m) log n) ／ C. O(n log m) ／ D. O(n + m)"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 O(n + m)。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "每次区间加更新至多两个差分边界，共 Θ(m)。初始化和还原共 Θ(n)。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 15,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        3
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表",
+        "g++ 编译执行原题代码或其表达式测试驱动"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 B 公开继承 A、构造析构的字符和 main 中的局部 B 对象。"
+        },
+        "options": {
+          "review": "按页图核对四项内容与顺序。A. BA~A~B ／ B. BA~B~A ／ C. AB~A~B ／ D. AB~B~A"
+        },
+        "answer": {
+          "review": "第 1 页答案表为 D，对应选项 AB~B~A。与独立推导一致。g++ 实测输出 \"AB~B~A\"。"
+        },
+        "explanation": {
+          "review": "先构造基类再构造派生类，离开作用域逆序析构，输出 AB~B~A。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 16,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 4 本书、3 人、每人至多 1 本以及 P(4,3)=24。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "每个人恰分到一本，依次从 4、3、2 本里选，得 24。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 17,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对正整数 n、(a+b)ⁿ 和从第 0 项开始计数。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "代入 a=1、b=−1，偶项系数和减奇项系数和为 (1−1)ⁿ=0。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 18,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对“最小生成树中有等权边则一定不唯一”。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "连通图本身为一条全等权路径时，所有边必选，故最小生成树唯一。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 19,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "answer"
+      ],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对邻接表、Dijkstra 不使用堆及时间 O(V²)。题干未排除重边。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。独立推导所需的前提见未决记录。"
+        },
+        "explanation": {
+          "review": "线性选点累计 O(V²)，松弛累计 O(E)。简单图的 E=O(V²) 时可化简；存在任意多重边时无法这样化简。本站解析已写明前提。"
+        }
+      },
+      "unresolved": [
+        "官方判 √ 只在 E=O(V²) 的前提下成立。题干未排除任意多条重边，邻接表的完整时间上界为 O(V²+E)。保留答案表及解释。"
+      ],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 20,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对“堆排序稳定”的判断。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "大根堆 (2a,2b,1) 首次取顶将 2a 放到末尾，最终 (1,2b,2a)，等键相对顺序反转。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": 21,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对大于 1 的整数及不计因子顺序。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "算术基本定理给出质因数分解的存在性与唯一性；质数本身也可视为单个因子。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 22,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对循环队列保留一个存储单元以区分两种状态。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "front=rear 对应空，(rear+1) mod N=front 对应满，有效容量为 N−1。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 23,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对 C++ 私有继承及基类 public 成员的访问级别。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 ×，对应本站选项“错误”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "私有继承使基类 public 和 protected 成员通过派生类以 private 方式访问。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 24,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对滚动数组通常影响的是空间而非时间复杂度。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "重复利用已无后续依赖的状态存储，仍按原有状态数和转移规则计算。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 25,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "逐格核对原卷答案表"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对边长 5、12、13 及题设面积 30。"
+        },
+        "answer": {
+          "review": "第 4 页答案表为 √，对应本站选项“正确”。与独立推导一致。"
+        },
+        "explanation": {
+          "review": "平方相加 25+144=169，成立直角三角形，面积 5×12/2=30。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 26,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation"
+      ],
+      "blockedDimensions": [
+        "referenceCode"
+      ],
+      "sourcePages": [
+        4,
+        5,
+        6
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "编译执行原卷程序和本站参考代码，并以独立算法对拍"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对连通、无向、无重边自环且每边至多一环，模为 998244353。样例输出 12、1。40% 为 n≤8、m≤10，60% 为 n,m≤2000，全部为 n,m≤10⁵，顶点合法编号。时限 1.0 s，内存 512.0 MB。"
+        },
+        "explanation": {
+          "review": "桥全部保留；每个简单环独立删除一边。无向 DFS 的返祖边与树路径组成一个基本环，仙人掌图中每环恰计一次，取环长乘积即可。显式栈保持相同遍历次序及 O(n+m) 时空。"
+        },
+        "referenceCode": {
+          "review": "第 6 页官方代码使用递归 DFS，本站使用显式栈。乘前提升到长整型，中间乘积小于 10¹⁴。本站代码通过 2 样例、4 边界、120 个枚举生成树对拍，十万结点链在默认栈和 1 MiB 栈上均输出 1。原卷程序在上述两种栈限制下均收到 SIGSEGV。"
+        }
+      },
+      "unresolved": [
+        "原卷第 6 页递归 DFS 在合法的十万结点链上，默认 8176 KiB 栈与 1024 KiB 栈均触发 SIGSEGV。本站现有显式栈版两次均输出 1。评测环境的栈上限未在原卷公布。"
+      ],
+      "appliedFields": [
+        "template",
+        "explanation"
+      ]
+    },
+    {
+      "id": 27,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "method": [
+        "使用 SHA-256 核对官方 PDF，以 200 dpi 页图和版式文本逐题对照",
+        "独立推导并核对本站解析",
+        "编译执行原卷程序和本站参考代码，并以独立算法对拍"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "核对单向列车每分钟发车、允许同刻换乘、五条样例输出 Yes/Yes/No/Yes/No。40% 的 q≤100。全部 n≤500、m≤1000、q≤5×10⁵，站点编号在 1 至 n、lᵢ 与 sᵢ 为 0 至 10⁵；第 8 页的 1≤tᵢ≤10⁴ 已收录。时限 1.0 s，内存 512.0 MB。"
+        },
+        "explanation": {
+          "review": "取每个目的地的最晚可出发时刻，沿反向边松弛 min(d[v]−t,l)。这个函数单调且不会增大沿途时刻，允许用大根堆确定；每个查询只比较起始时刻与阈值。"
+        },
+        "referenceCode": {
+          "review": "第 9 页代码仅注释和排版有别。整数计算的哨兵、车程及发车上界远小于 int 极限；允许并行线路和不可达。本站通过 1 组官方样例、4 组边界和 120 组按分钟显式搜索的随机网络。"
+        }
+      },
+      "unresolved": [],
+      "appliedFields": [
+        "template",
+        "explanation"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": 19,
+      "dimensions": [
+        "answer"
+      ],
+      "reasons": [
+        "官方判 √ 只在 E=O(V²) 的前提下成立。题干未排除任意多条重边，邻接表的完整时间上界为 O(V²+E)。保留答案表及解释。"
+      ]
+    },
+    {
+      "id": 26,
+      "dimensions": [
+        "referenceCode"
+      ],
+      "reasons": [
+        "原卷第 6 页递归 DFS 在合法的十万结点链上，默认 8176 KiB 栈与 1024 KiB 栈均触发 SIGSEGV。本站现有显式栈版两次均输出 1。评测环境的栈上限未在原卷公布。"
+      ]
+    }
+  ],
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-12-03/2026-09-l8.code-checks.json"
+}

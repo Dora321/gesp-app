@@ -1,0 +1,241 @@
+{
+  "paperId": "2026-09-l6",
+  "executedAt": "2026-12-03T01:03:53.473Z",
+  "compiler": "g++ -std=c++17 -O2",
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "codeChecks": [
+    {
+      "id": 26,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "output": "6",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "6\n",
+          "passed": true,
+          "input": "4\n1 2 -3 4"
+        },
+        {
+          "output": "0",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "0\n",
+          "passed": true,
+          "input": "6\n-1 -1 4 -5 -1 4"
+        },
+        {
+          "name": "最短数组和最小元素",
+          "output": "10000",
+          "oracle": "只有一个非空段，代价 (-100)²。",
+          "kind": "boundary",
+          "actual": "10000\n",
+          "passed": true,
+          "input": "1\n-100"
+        },
+        {
+          "name": "相邻正负抵消",
+          "output": "1",
+          "oracle": "仅有两种划分。整段为 1，拆开为 19801。",
+          "kind": "boundary",
+          "actual": "1\n",
+          "passed": true,
+          "input": "2\n100 -99"
+        },
+        {
+          "name": "全零退化结构",
+          "output": "0",
+          "oracle": "任意划分的每段和均为 0。",
+          "kind": "boundary",
+          "actual": "0\n",
+          "passed": true,
+          "input": "5\n0 0 0 0 0"
+        },
+        {
+          "name": "最大输入与中间项超过 32 位",
+          "output": "20000000",
+          "oracle": "同号正数分段只会降低平方代价，最优为全部单独成段。整段候选代价为 40,000,000,000，最优代价为 20,000,000。",
+          "kind": "boundary",
+          "actual": "20000000\n",
+          "passed": true,
+          "inputSpec": "第一行 2000，第二行恰好 2000 个 100，以空格连接。",
+          "inputBytes": 8004,
+          "inputSha256": "e0b605bf04b1dc6d4874b2145524aff0bed1bfed9ef2aa415f56189744800131"
+        }
+      ],
+      "codeSha256": "11e49fe01c1940b28f7b029ab7d4a74d6445bd407d90a8481149ae202c6792ff",
+      "officialReference": {
+        "codeSha256": "b3f33502d5b235bd318740e5aec4733ad850bcf916460cc90f5009334dcafaf4",
+        "passed": true,
+        "sampleCount": 2,
+        "boundaryCount": 4,
+        "sameOutputs": true
+      }
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 5,
+      "tests": [
+        {
+          "output": "0",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "0\n",
+          "passed": true,
+          "input": "4\n1 2\n2 3\n3 4"
+        },
+        {
+          "output": "2",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "2\n",
+          "passed": true,
+          "input": "6\n1 2\n1 3\n1 4\n1 5\n5 6"
+        },
+        {
+          "name": "最小两结点树",
+          "output": "0",
+          "oracle": "唯一边将树分成 1 和 1。",
+          "kind": "boundary",
+          "actual": "0\n",
+          "passed": true,
+          "input": "2\n2 1"
+        },
+        {
+          "name": "奇数结点链",
+          "output": "1",
+          "oracle": "割去中间一条边得到 2 和 3，差至少为 1。",
+          "kind": "boundary",
+          "actual": "1\n",
+          "passed": true,
+          "input": "5\n1 2\n2 3\n3 4\n4 5"
+        },
+        {
+          "name": "任意截断均为 1 对其余结点",
+          "output": "5",
+          "oracle": "每条边连接中心与叶子，断边后结点数为 1 和 6。",
+          "kind": "boundary",
+          "actual": "5\n",
+          "passed": true,
+          "input": "7\n1 2\n1 3\n1 4\n1 5\n1 6\n1 7"
+        },
+        {
+          "name": "最大输入及最深递归链",
+          "output": "0",
+          "oracle": "割去 10000 与 10001 的边得到两个各 10000 个结点的连通块。",
+          "kind": "boundary",
+          "actual": "0\n",
+          "passed": true,
+          "inputSpec": "第一行 20000。随后第 i 行边为 i i+1，i 从 1 到 19999。",
+          "inputBytes": 217785,
+          "inputSha256": "0bd6d826da0628fe8cad5bdc18f909ab3d5c7cae738c950c94a369049503f710"
+        },
+        {
+          "name": "最大输入及最大度数星形树",
+          "output": "19998",
+          "oracle": "任意割边只分离一个叶子，得到 1 与 19999。",
+          "kind": "boundary",
+          "actual": "19998\n",
+          "passed": true,
+          "inputSpec": "第一行 20000。随后每行一条边 1 i，i 从 2 到 20000。",
+          "inputBytes": 148895,
+          "inputSha256": "52cc84e8378d02a9de84a3021950394a49e8c218c890bfdcab227e97b8f41f11"
+        }
+      ],
+      "codeSha256": "4e7664c2dcac5865fb02b511915bc90d674797711702eb16179e2b56229f1bb9",
+      "officialReference": {
+        "codeSha256": "ce84cec89964f39b040d995fd4e75e9944cfca29e6d5d40ebbac92d8fcd67306",
+        "passed": true,
+        "sampleCount": 2,
+        "boundaryCount": 5,
+        "sameOutputs": true
+      }
+    }
+  ],
+  "objectiveChecks": [
+    {
+      "id": 1,
+      "kind": "output",
+      "expected": "Cat ",
+      "actual": "Cat ",
+      "passed": true,
+      "note": "原程序补齐标准库头文件，保留末尾空格。"
+    },
+    {
+      "id": 3,
+      "kind": "output",
+      "expected": "B D ~D ~B ",
+      "actual": "B D ~D ~B ",
+      "passed": true,
+      "note": "原程序补齐标准库头文件，保留末尾空格。"
+    },
+    {
+      "id": 4,
+      "kind": "output",
+      "expected": "4 4",
+      "actual": "4 4",
+      "passed": true,
+      "note": "将原代码置于 main 中。"
+    },
+    {
+      "id": 12,
+      "kind": "output",
+      "expected": "00 01 11 01 ",
+      "actual": "00 01 11 01 ",
+      "passed": true,
+      "note": "填入 A 后生成 2 位编码，观察到 01 重复。"
+    },
+    {
+      "id": 13,
+      "kind": "overflow",
+      "expected": "signed integer overflow",
+      "diagnostic": "signed integer overflow: 1836311903 + 1134903170 cannot be represented in type 'value_type' (aka 'int')",
+      "passed": true,
+      "note": "填入 B 后调用 ways(46)，开启未定义行为检查。"
+    },
+    {
+      "id": 14,
+      "kind": "overflow",
+      "expected": "signed integer overflow",
+      "diagnostic": "signed integer overflow: 2147483647 + 1 cannot be represented in type 'value_type' (aka 'int')",
+      "passed": true,
+      "note": "填入 C 后传入 [2147483647, 0, 1]，开启未定义行为检查。"
+    },
+    {
+      "id": 16,
+      "kind": "compile-error",
+      "expected": "no matching constructor",
+      "diagnostic": "no matching constructor for initialization of 'Student'",
+      "passed": true,
+      "note": "编译原卷代码，检查 Student s 无可用无参构造。"
+    },
+    {
+      "id": 17,
+      "kind": "compile-error",
+      "expected": "private member",
+      "diagnostic": "'value' is a private member of 'Base'",
+      "passed": true,
+      "note": "编译原卷代码，检查 Child::get 对父类 private 成员的访问。"
+    },
+    {
+      "id": 18,
+      "kind": "output",
+      "expected": "20",
+      "actual": "20",
+      "passed": true,
+      "note": "把原队列代码置于 main 中，核实实际队头。"
+    },
+    {
+      "id": 25,
+      "kind": "output",
+      "expected": "55",
+      "actual": "55",
+      "passed": true,
+      "note": "在 int 可表示范围内核实递推值，时间量级另用递归调用次数推导。"
+    }
+  ]
+}

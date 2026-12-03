@@ -21,18 +21,18 @@ export const paperData = {
     notes: '全卷依据 CCF 官网 PDF 逐题转录；Q1/Q2 选项、Q7 分解数、判断题复杂度记号、编程题数据范围均渲染核对。',
   },
   verification: {
-    "status": "verified",
-    "reviewedBy": "AI-Codex",
-    "reviewedAt": "2026-11-06",
-    "scope": "全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。",
-    "notes": "AI-Codex 对照官方PDF 1767258833551392.pdf全卷文本及第1/3/6/8/10/11页渲染图。单选ACBCDBADCBDADCC，判断√×√√×√×√××。补正Q7指数与Q19代码，Q27恢复原卷参考程序，修复提前停止错误。参考代码编译、官方样例和针对性反例运行核对。AI核验。",
-    "dimensions": {
-      "statement": "verified",
-      "options": "verified",
-      "answer": "verified",
-      "explanation": "verified",
-      "referenceCode": "verified"
-    }
+    status: 'partial',
+    reviewedBy: 'AI-Codex',
+    reviewedAt: '2026-12-03',
+    scope: '全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。',
+    notes: '依据 CCF 官方 PDF 逐题核对文本和 200 dpi 页图，编译验证客观题代码及编程题参考程序。判断题第 5 题的官方答案沿用紧确量级惯例，原卷大 O 记号存在歧义。',
+    dimensions: {
+      statement: 'verified',
+      options: 'verified',
+      answer: 'partial',
+      explanation: 'verified',
+      referenceCode: 'verified',
+    },
   },
   confidence: {
     answer: 1.0,
@@ -151,7 +151,7 @@ Node *middle(Node *head) {
 - **A**：fast 每次也走 1 步，与 slow 同速，\`slow == fast\` 恒成立，循环会在链尾正常结束但 slow 走到最后一个结点而不是中点。
 - **B（正确）**：fast 每次走两步，循环条件保证了 fast 和 fast->next 都非空，两次解引用安全。
 - **C**：fast 变成跟随 slow 之后再走一步，两指针互相纠缠，不再是"快慢"关系，无法定位中点。
-- **D**：fast 每次都从 head 出发走一步，永远在第二个结点附近徘徊；只要该结点存在，\`fast->next != nullptr\` 长期为真而 slow 不断前进，很快发生非法访问或死循环。`,
+- **D**：fast 每次都从 head 出发走一步，永远在第二个结点附近徘徊；如果链表至少有三个结点，第二个结点有后继，循环条件会一直成立，slow 最终会在空指针上访问 next。`,
     },
     {
       id: 4,
@@ -393,13 +393,13 @@ int partition(int a[], int left, int right) {
       explanation: `**答案：A**
 
 **核心解析：**
-Lomuto 划分：i 维护"<= pivot 区域"的右边界，j 扫描全表。凡 a[j] <= pivot 就把这个元素换到前面（区域扩一格）。最后把枢轴换到 i+1 位置，返回它的最终下标。题目明确要求"不大于枢轴的元素在左侧"，条件就是 \`a[j] <= pivot\`。
+Lomuto 划分：i 维护"<= pivot 区域"的右边界，j 扫描从 left 到 right - 1 的元素。凡 a[j] <= pivot 就把这个元素换到前面（区域扩一格）。最后把枢轴换到 i+1 位置，返回它的最终下标。题目明确要求"不大于枢轴的元素在左侧"，条件就是 \`a[j] <= pivot\`。
 
 **选项分析：**
 - **A（正确）**：小于等于枢轴的都划到左侧，与题目要求和 swap(a[i+1], a[right]) 的收尾逻辑一致。
 - **B**：方向颠倒，大于枢轴的元素被换到前面，划分语义完全相反。
-- **C**：条件里用的是 i 而不是 j——i 是边界指针，a[i] 在循环里是已划分区域的尾巴，用它判断会漏掉对 j 位置新元素的考察，划分逻辑崩溃。
-- **D**：a[right] 就是 pivot 自身，a[j] > pivot 才不动？不对——此条件为真时执行交换，等价于把**大于**枢轴的元素换到前面，同样颠倒了语义。`,
+- **C**：条件读取的是边界位置 i，首次迭代时 i 为 left - 1，甚至可能访问数组之前的位置。
+- **D**：a[right] 是枢轴，因此这个条件与 B 等价，都会把**大于**枢轴的元素换到前面。`,
     },
     {
       id: 13,
@@ -501,7 +501,7 @@ vector<int> add(const vector<int> &a, const vector<int> &b) {
 
 **选项分析：**
 - **A**：sum % 10 是本位数字，当作进位会把刚写进 c 的值再重复一遍，进位丢失。
-- **B**：直接把 sum（可能 19）整个当下一位的加数，下一轮 sum 会出现 20+，push 进 c 的 sum % 10 虽然还对，但 carry 累计失真，最终 if(carry) 的收尾也存了过大的值。
+- **B**：直接把 sum（可能 19）整个当下一位的加数，从下一位起就可能算错。例如 19 + 1 的个位和为 10，下一位应加 1。若误加 10，十位会写成 1，应有的十位数字是 2。
 - **C（正确）**：sum / 10 正确提取进位。
 - **D**：c[i] 是本位数字（0~9），除以 10 恒为 0，进位永远丢失。`,
     },
@@ -514,7 +514,7 @@ s->next = p->next;
 p->next = s;
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['链表'],
       explanation: `**答案：√**
@@ -532,18 +532,20 @@ delete p;
 head = p->next;
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['链表', '指针'],
       explanation: `**答案：×**
 
 **解析：**
-顺序错误：\`delete p\` 之后 p 指向的内存已归还系统，第三行 \`head = p->next\` 是**访问已释放的内存**，属于未定义行为。正确写法必须先保存后继再释放：
+顺序错误：\`delete p\` 之后 p 原来指向的结点已被释放，第三行 \`head = p->next\` 是**访问已释放的内存**，属于未定义行为。可以先判空，然后保存后继再释放：
 
 \`\`\`cpp
-Node *p = head;
-head = p->next;   // 先接管后继
-delete p;         // 最后释放
+if (head != nullptr) {
+    Node *p = head;
+    head = p->next;
+    delete p;
+}
 \`\`\``,
     },
     {
@@ -561,7 +563,7 @@ int gcd(int a, int b) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['数论'],
       explanation: `**答案：√**
@@ -583,7 +585,7 @@ for (int i = 2; (long long)i * i <= n; i++) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['筛法'],
       explanation: `**答案为正确。**
@@ -602,14 +604,14 @@ for (int i = 1; i <= n; i *= 2) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['时间复杂度'],
-      explanation: `**答案为错误，按本题要求的紧确增长量级判断。**
+      explanation: `**官方答案为错误。**
 
 i从1开始每轮翻倍，在不发生整型溢出的通常复杂度分析范围内，执行floor(log₂n)+1次，所以紧确量级为Θ(log n)，通常写作O(log n)。
 
-大O在数学上表示上界，O(n)也是较宽松的上界。本题沿用考试中给出紧确量级的惯例，官方判错。每轮加固定步长也不能脱离循环上下界，直接断言任何此类循环都是O(n)。`,
+严格来说，大 O 表示渐近上界，O(n) 也是一个成立但较宽松的上界。原卷没有要求紧确量级。另请注意，若 n 达到 2³⁰，32 位 int 的下一次翻倍会产生有符号溢出，此时上述循环次数分析不再适用。`,
     },
     {
       id: 21,
@@ -632,7 +634,7 @@ int findLastLE(const vector<int> &a, int x) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['二分查找'],
       explanation: `**答案：√**
@@ -645,7 +647,7 @@ int findLastLE(const vector<int> &a, int x) {
       type: 'judge',
       question: `快速排序中如果选取区间第一个元素作为枢轴。当输入数组已经升序排列时，其最坏时间复杂度仍为 O(n log n)。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['快速排序', '时间复杂度'],
       explanation: `**答案为错误。**
@@ -659,13 +661,13 @@ int findLastLE(const vector<int> &a, int x) {
       type: 'judge',
       question: `归并排序的递推式为 T(n) = 2T(n/2) + O(n)，对应的时间复杂度为 O(n log n)。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['归并排序', '时间复杂度'],
       explanation: `**答案：√**
 
 **解析：**
-归并排序把数组分成两半递归排序（2T(n/2)），再花 O(n) 合并两个有序区间。由主定理：a = 2, b = 2, f(n) = O(n) = O(n^(log_b a)) = O(n¹)，属于第二种情形，解得 T(n) = O(n log n)。展开来看共 log n 层，每层合并总代价 O(n)，同样得到 O(n log n)。`,
+归并排序把数组分成两半递归处理。标准归并要把所有元素写入合并后的区间，单次合并的代价为 Θ(n)。每一层的子区间总长度为 n，合并总代价为 Θ(n)，而递归有 Θ(log n) 层，因此总时间为 Θ(n log n)，自然也是 O(n log n)。`,
     },
     {
       id: 24,
@@ -679,13 +681,13 @@ for (int coin : coins) { // coins 按面值从大到小排列
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['贪心'],
       explanation: `**答案：×**
 
 **解析：**
-贪心对"标准币制"（如人民币 1、5、10、50）有效，但对任意面值集合会失灵。经典反例：面值 {1, 3, 4}，money = 6。贪心先取 4（剩 2），再取两个 1，共 3 枚；而最优解是 3 + 3，只用 2 枚。贪心只看当前最大面值，不做全局权衡，不保证最优。要严格正确需要动态规划逐个金额求最少枚数。`,
+贪心对"标准币制"（如人民币 1、5、10、50）有效，但对任意面值集合会失灵。经典反例：面值 {1, 3, 4}，money = 6。贪心先取 4（剩 2），再取两个 1，共 3 枚；而最优解是 3 + 3，只用 2 枚。贪心只看当前最大面值，不做全局权衡，不保证最优。可用动态规划逐个金额求最少枚数。`,
     },
     {
       id: 25,
@@ -705,7 +707,7 @@ for (int i = 0; i < len; ++i) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['高精度'],
       explanation: `**答案为错误。**
@@ -745,7 +747,7 @@ borrow=1表示上一位向当前位借走了1，因此当前位应计算a[i]-b[i
 
 时间限制：1.0 s，内存限制：512.0 MB。`,
       tags: ['筛法', '数论'],
-      template: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // TODO: 在此编写代码\n    return 0;\n}",
+      template: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // 在此完成计算并输出结果\n    return 0;\n}",
       referenceCode: "#include <cstdio>\nconst int N = 1000005;\nbool not_prime[N];\nint primes[500000], pcnt;\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 2; i <= n; ++i) {\n        if (!not_prime[i]) {\n            primes[pcnt++] = i;\n            for (long long j = (long long)i * i; j <= n; j += i)\n                not_prime[j] = true;\n        }\n    }\n    int ans = 0;\n    for (int i = 0; i < pcnt && primes[i] <= n / 2; ++i)\n        if (!not_prime[n - primes[i]])\n            ans++;\n    printf(\"%d\\n\", ans);\n    return 0;\n}\n",
       explanation: `**解题思路**
 
@@ -762,9 +764,9 @@ borrow=1表示上一位向当前位借走了1，因此当前位应计算a[i]-b[i
       score: 25,
       description: `你想调制一份甜度恰到好处的饮品给你的朋友们品尝。
 
-有 n 种原料可供用于调制饮品。第 i 种原料存量有 v_i 升，每升含有 s_i 克糖分。你可以自由选择原料加入饮品，但每种原料的使用量不得超过其剩余存量。也就是说，假设第 i 种原料选用 x_i 升，应当有 0 <= x_i <= v_i，x_i 可以取 0 到 v_i 之间的任何数字（包括小数）。
+有 n 种原料可供用于调制饮品。第 i 种原料存量有 v_i 升，每升含有 s_i 克糖分。你可以自由选择原料加入饮品，但每种原料的使用量不得超过其剩余存量。也就是说，假设第 i 种原料选用 k_i 升，应当有 0 <= k_i <= v_i，k_i 可以取 0 到 v_i 之间的任何数字（包括小数）。
 
-一份甜度恰到好处的饮品需要保证甜度恰好为 t。最终你调制得到的饮品甜度将为 (Σ s_i × x_i) / (Σ x_i)。为了让更多的朋友喝到饮品，请问最多能调制出多少升甜度恰到好处的饮品？如果无法调制出甜度恰到好处的饮品，则认为答案是 0。`,
+一份甜度恰到好处的饮品需要保证甜度恰好为 t。最终你调制得到的饮品甜度将为 (Σ k_i × s_i) / (Σ k_i)。为了让更多的朋友喝到饮品，请问最多能调制出多少升甜度恰到好处的饮品？如果无法调制出甜度恰到好处的饮品，则认为答案是 0。`,
       inputFormat: `第一行，两个整数 n, t，分别表示原料种类数量，恰到好处的甜度。
 
 接下来 n 行，每行两个整数 v_i, s_i，分别表示第 i 种原料的存量体积，每升含有的糖分质量。`,
@@ -779,13 +781,13 @@ borrow=1表示上一位向当前位借走了1，因此当前位应计算a[i]-b[i
 
 时间限制：1.0 s，内存限制：512.0 MB。`,
       tags: ['贪心'],
-      template: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, t;\n    cin >> n >> t;\n    vector<int> v(n), s(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> v[i] >> s[i];\n    }\n    // TODO: 在此编写代码\n    return 0;\n}",
+      template: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, t;\n    cin >> n >> t;\n    vector<int> v(n), s(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> v[i] >> s[i];\n    }\n    // 在此完成计算并输出结果\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <algorithm>\nusing namespace std;\nconst int N = 2005;\nint n, t;\nint v[N], s[N], p[N];\ndouble ans;\nbool cmp(int x, int y) {\n    return s[x] < s[y];\n}\nint main() {\n    scanf(\"%d%d\", &n, &t);\n    for (int i = 1; i <= n; i++) {\n        scanf(\"%d%d\", &v[i], &s[i]);\n        p[i] = i;\n    }\n    sort(p + 1, p + n + 1, cmp);\n    int ss = 0, sv = 0;\n    for (int i = 1; i <= n; i++) {\n        int cv = v[p[i]], cs = s[p[i]];\n        if (ss + cs * cv > t * (sv + cv)) {\n            double k = (double)(t * sv - ss) / (cs - t);\n            ans = max(ans, sv + k);\n            break;\n        }\n        ss += cs * cv;\n        sv += cv;\n    }\n    if (ss == sv * t) ans = max(ans, (double)sv);\n    sv = ss = 0;\n    for (int i = n; i >= 1; i--) {\n        int cv = v[p[i]], cs = s[p[i]];\n        if (ss + cs * cv < t * (sv + cv)) {\n            double k = (double)(t * sv - ss) / (cs - t);\n            ans = max(ans, sv + k);\n            break;\n        }\n        ss += cs * cv;\n        sv += cv;\n    }\n    if (ss == sv * t) ans = max(ans, (double)sv);\n    printf(\"%.3lf\\n\", ans);\n    return 0;\n}\n",
       explanation: `**解题思路**
 
 按甜度从小到大排序，累计已加入原料的糖量ss与体积sv。只有加入当前原料的全部存量后会令总体甜度超过t，才需要只取一部分并停止。设当前甜度cs、可用体积cv，解ss+cs*k=t*(sv+k)，得k=(t*sv-ss)/(cs-t)。未越界时应整份加入并继续扫描。
 
-升序扫描得到全体原料总体偏甜时的最优方案。所有偏淡原料都可用来抵消糖分，偏甜原料优先取最接近t的品种，每消耗相同的抵消额度可保留更多体积。总体偏淡时，对称地做降序扫描。总体恰好为t时全部加入。两次取最大值，排序耗时O(n log n)，扫描O(n)。
+升序扫描得到全体原料总体偏甜时的最优方案。所有偏淡原料都可用来抵消糖分，偏甜原料优先取最接近t的品种，每消耗相同的抵消额度可保留更多体积。总体偏淡时，对称地做降序扫描。总体恰好为t时全部加入。两次取最大值，排序耗时 O(n log n)，扫描耗时 O(n)，下标数组占 O(n) 空间。
 
 样例1先取1升甜度0、6升甜度1和5升甜度2，共12升、16克糖。再取甜度5的原料k=(2*12-16)/(5-2)=8/3升，总体积为14.666…，输出14.667。样例2全都低于5且没有甜度等于5的原料，输出0.000。`,
     },

@@ -1,0 +1,197 @@
+{
+  "paperId": "2026-09-l8",
+  "executedAt": "2026-12-03T01:02:37.106Z",
+  "compiler": "g++ -std=c++17 -O2",
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "codeChecks": [
+    {
+      "id": 26,
+      "passed": true,
+      "sampleCount": 2,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "input": "7 8\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 7\n7 4",
+          "output": "12",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "12\n",
+          "passed": true
+        },
+        {
+          "input": "5 4\n1 2\n1 3\n2 4\n2 5",
+          "output": "1",
+          "name": "原样例 2",
+          "kind": "sample",
+          "actual": "1\n",
+          "passed": true
+        },
+        {
+          "name": "最小合法无向图",
+          "input": "2 1\n1 2\n",
+          "output": "1",
+          "reason": "m 至少为 1，单条边必选。",
+          "kind": "boundary",
+          "actual": "1\n",
+          "passed": true
+        },
+        {
+          "name": "单个三角环",
+          "input": "3 3\n1 2\n2 3\n3 1\n",
+          "output": "3",
+          "reason": "任删一条边。",
+          "kind": "boundary",
+          "actual": "3\n",
+          "passed": true
+        },
+        {
+          "name": "两环共享一个顶点",
+          "input": "5 6\n1 2\n2 3\n3 1\n3 4\n4 5\n5 3\n",
+          "output": "9",
+          "reason": "每个三角各删一边，两个选择独立。",
+          "kind": "boundary",
+          "actual": "9\n",
+          "passed": true
+        },
+        {
+          "name": "22 个三角共享割点",
+          "input": "45 66\n1 2\n2 3\n3 1\n1 4\n4 5\n5 1\n1 6\n6 7\n7 1\n1 8\n8 9\n9 1\n1 10\n10 11\n11 1\n1 12\n12 13\n13 1\n1 14\n14 15\n15 1\n1 16\n16 17\n17 1\n1 18\n18 19\n19 1\n1 20\n20 21\n21 1\n1 22\n22 23\n23 1\n1 24\n24 25\n25 1\n1 26\n26 27\n27 1\n1 28\n28 29\n29 1\n1 30\n30 31\n31 1\n1 32\n32 33\n33 1\n1 34\n34 35\n35 1\n1 36\n36 37\n37 1\n1 38\n38 39\n39 1\n1 40\n40 41\n41 1\n1 42\n42 43\n43 1\n1 44\n44 45\n45 1\n",
+          "output": "435484666",
+          "reason": "3²² 超过模数和 32 位整数上限，用 Python 整数模幂计算。",
+          "kind": "boundary",
+          "actual": "435484666\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "371136bc1fe2fbb65a8e0c38f01ecf6a9eca9060e1f74c69f9f5ddc36d6295c0",
+      "independentChecks": {
+        "count": 120,
+        "passed": 120,
+        "seed": 20261203,
+        "method": "枚举 n-1 条边的子集并检查连通性"
+      },
+      "officialProgram": {
+        "page": 6,
+        "matchesSiteIgnoringWhitespaceAndLineComments": false,
+        "codeSha256": "1f43a89502fa15434c9056cd86211de400781bb51b50432bb09d5b2f6897b3a7",
+        "sampleCount": 2,
+        "boundaryCount": 4,
+        "passed": true
+      },
+      "stress": {
+        "name": "十万结点链",
+        "inputRule": "首行 100000 99999，随后对 i=1..99999 输出 i i+1。",
+        "inputSha256": "d0cfeab6968065660418b4eaa01afa42d8c57b69e2218638f99346fb6a9cd551",
+        "output": "1",
+        "runs": [
+          {
+            "stackKiB": 8176,
+            "site": {
+              "status": 0,
+              "signal": null,
+              "actual": "1\n",
+              "passed": true
+            },
+            "official": {
+              "status": null,
+              "signal": "SIGSEGV",
+              "actual": "",
+              "passed": false
+            }
+          },
+          {
+            "stackKiB": 1024,
+            "site": {
+              "status": 0,
+              "signal": null,
+              "actual": "1\n",
+              "passed": true
+            },
+            "official": {
+              "status": null,
+              "signal": "SIGSEGV",
+              "actual": "",
+              "passed": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "sampleCount": 1,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "input": "3 4 5\n1 2 3 3\n2 3 5 2\n3 1 4 1\n1 3 0 6\n1 3 2\n2 1 2\n2 1 3\n3 2 2\n3 2 3",
+          "output": "Yes\nYes\nNo\nYes\nNo",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "Yes\nYes\nNo\nYes\nNo\n",
+          "passed": true
+        },
+        {
+          "name": "第 0 分钟发车及反向不可达",
+          "input": "2 1 3\n1 2 0 1\n1 2 0\n1 2 1\n2 1 0\n",
+          "output": "Yes\nNo\nNo",
+          "reason": "唯一班次从 1 单向开往 2，出发时刻等于发车上限可乘车。",
+          "kind": "boundary",
+          "actual": "Yes\nNo\nNo\n",
+          "passed": true
+        },
+        {
+          "name": "换乘时刻刚好相等",
+          "input": "3 2 3\n1 2 10 2\n2 3 4 1\n1 3 2\n1 3 3\n2 3 4\n",
+          "output": "Yes\nNo\nYes",
+          "reason": "时刻 2 出发在 4 到站可换乘，时刻 3 出发无法换乘。",
+          "kind": "boundary",
+          "actual": "Yes\nNo\nYes\n",
+          "passed": true
+        },
+        {
+          "name": "最早出发仍错过末班",
+          "input": "3 2 2\n1 2 10 6\n2 3 5 1\n1 3 0\n2 3 0\n",
+          "output": "No\nYes",
+          "reason": "反推第一站时间为 -1，应丢弃这条候选。",
+          "kind": "boundary",
+          "actual": "No\nYes\n",
+          "passed": true
+        },
+        {
+          "name": "并行线路、孤立站和最大时刻",
+          "input": "3 2 5\n1 2 100000 10000\n1 2 0 1\n1 2 100000\n1 3 0\n3 1 0\n3 3 100000\n2 2 100000\n",
+          "output": "Yes\nNo\nNo\nYes\nYes",
+          "reason": "同起终点已到达；孤立站没有通往其他站的线路；末班发车时间上限可取到。",
+          "kind": "boundary",
+          "actual": "Yes\nNo\nNo\nYes\nYes\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "96002e7760d0f97a9252137389e7e346a01be0d853cc6c815d9a5f5ff3bc4adb",
+      "independentChecks": {
+        "count": 120,
+        "passed": 120,
+        "seed": 20261203,
+        "method": "按分钟遍历时刻扩展图，显式模拟等待、乘车和到站"
+      },
+      "officialProgram": {
+        "page": 9,
+        "matchesSiteIgnoringWhitespaceAndLineComments": true,
+        "codeSha256": "af3f1e61f6f1a9f16a093dddfd1b015278f1adf24274cc2c18f1e0751f7e217f",
+        "sampleCount": 1,
+        "boundaryCount": 4,
+        "passed": true
+      }
+    }
+  ],
+  "objectiveChecks": [
+    {
+      "id": 15,
+      "method": "执行原题完整代码",
+      "expected": "AB~B~A",
+      "actual": "AB~B~A",
+      "passed": true
+    }
+  ]
+}

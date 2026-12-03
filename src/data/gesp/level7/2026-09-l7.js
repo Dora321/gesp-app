@@ -21,18 +21,18 @@ export const paperData = {
     notes: '全卷依据 CCF 官网 PDF 逐题转录；Q3 频率、Q4 网格规模、Q6 石子数、J6/J9 记号、编程题数据范围等公式图片均渲染核对。',
   },
   verification: {
-    "status": "verified",
-    "reviewedBy": "AI-Codex",
-    "reviewedAt": "2026-11-06",
-    "scope": "全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。",
-    "notes": "AI-Codex 对照官方PDF 1767258888077344.pdf全卷文本及第1/2/4/5/6/8/9页渲染图。单选CDCBABADCBADDBC，判断√××√√×√×√×。补Q26官方示例图与路径，修复哈夫曼反例、括号下标等解析。两份参考代码与原卷算法一致，4个样例编译运行通过。本次为AI核验。",
-    "dimensions": {
-      "statement": "verified",
-      "options": "verified",
-      "answer": "verified",
-      "explanation": "verified",
-      "referenceCode": "verified"
-    }
+    status: 'partial',
+    reviewedBy: 'AI-Codex',
+    reviewedAt: '2026-12-03',
+    scope: '全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。',
+    notes: '已对照官方 PDF 的 9 页渲染图并重新推导客观题。逐题证据及编译实测见题库核验记录。',
+    dimensions: {
+      statement: 'verified',
+      options: 'verified',
+      answer: 'partial',
+      explanation: 'verified',
+      referenceCode: 'verified',
+    },
   },
   confidence: {
     answer: 1.0,
@@ -137,13 +137,9 @@ sin使用弧度作为参数单位，所以sin(30)计算的是30弧度的正弦�
       explanation: `**答案：A**
 
 **核心解析：**
-随机形态的 BST 高度期望为 O(log n)，查找平均比较 O(log n) 次；最坏情况树退化成一条链（例如按升序依次插入），高度为 n，查找需要 O(n)。
+按原卷预期，以随机插入顺序为平均分析模型，平均查找耗时 Θ(log n)。普通二叉排序树可能退化成链，例如依次插入升序键。查找链尾需要 Θ(n) 次比较。
 
-**选项分析：**
-- **A（正确）**：平均 O(log n)、最坏 O(n)。
-- **B**：平均与最坏写反。
-- **C**：最坏也是 O(log n) 只有平衡 BST（如 AVL、红黑树）才成立；普通 BST 不保证平衡。
-- **D**：BST 查找必须沿一条路径比较，平均不可能是 O(1)（那是理想哈希的量级）。`,
+原题未指定树形的概率分布。即使查询均匀分布在所有键上，一棵固定的链也要平均比较 (n+1)/2 次。因此 A 对应常用的随机建树模型。`,
     },
     {
       id: 6,
@@ -182,7 +178,7 @@ BFS 按距离分层扩展：先访问距起点 0 条边的点，再 1 条边，�
 **选项分析：**
 - **A（正确）**：BFS 首次到达即最短。
 - **B**：度数是邻接边数，与 BFS 的 dist 无关。
-- **C**：最大边权是"瓶颈路"问题，需要 Dijkstra 变体或最小生成树，与 BFS 无关（何况无权图边权为 1）。
+- **C**：这一定义中的 dist 每经过一条边就加 1，记录的是边数。题目没有为边设置不同的权值。
 - **D**：连通块大小需要统计整个分量，dist 只记录距离。`,
     },
     {
@@ -228,8 +224,8 @@ BFS 按距离分层扩展：先访问距起点 0 条边的点，再 1 条边，�
 开放定址法（线性探测、二次探测等）在冲突发生后按探测序列在**表内**寻找下一个可用槽位存放元素。这正是开放定址法的定义。
 
 **选项分析：**
-- **A**：鸽笼原理——元素数超过表长时冲突必然发生，任何哈希函数都不能"完全避免"冲突（完美哈希仅在静态、已知键集合下可能）。
-- **B**：链地址法查找是 O(1 + 装载因子)，冲突多时链表长，最坏 O(n)，"一定 O(1)"不成立。
+- **A**：若可能的键多于表中槽位，固定的哈希函数无法保证任意两个不同的键总落在不同槽位。
+- **B**：在均匀散列假设下，链地址法的期望查找时间为 O(1 + 装载因子)，最坏 O(n)，"一定 O(1)"不成立。
 - **C（正确）**：开放定址法的标准行为。
 - **D**：元素越多冲突越频繁，查找速度明显受元素个数（装载因子）影响。`,
     },
@@ -263,7 +259,7 @@ int main() {
     {
       id: 11,
       type: 'single',
-      question: `用动态规划求两个序列 s₁ 和 s₂ 的最长公共子序列长度，若 dp[i][j] 表示 s₁ 前 i 个元素与 s₂ 前 j 个元素的 LCS 长度。当 s₁[i] = s₂[j] 时，正确的状态转移是（ ）。`,
+      question: `用动态规划求两个序列 s₁ 和 s₂ 的最长公共子序列长度，若 dp[i][j] 表示 s₁ 前 i 个元素与 s₂ 前 j 个元素的 LCS 长度。当 s₁[i − 1] = s₂[j − 1] 时，正确的状态转移是（ ）。`,
       options: [
         'dp[i][j] = dp[i - 1][j - 1] + 1',
         'dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])',
@@ -276,13 +272,13 @@ int main() {
       explanation: `**答案：A**
 
 **核心解析：**
-末尾元素相等时，这个公共元素一定可以作为公共子序列的末尾：dp[i][j] = dp[i−1][j−1] + 1。相等时不取 max 分支是因为匹配上末尾总不会更差（可证 dp[i−1][j−1] + 1 ≥ max(dp[i−1][j], dp[i][j−1])）。
+序列下标从 0 开始，前 i、j 个元素的末尾分别是 s₁[i−1]、s₂[j−1]。这两项相等时，可以把它们配成同一个公共元素：dp[i][j] = dp[i−1][j−1] + 1。相等时不取 max 分支是因为匹配上末尾总不会更差（可证 dp[i−1][j−1] + 1 ≥ max(dp[i−1][j], dp[i][j−1])）。
 
 **选项分析：**
 - **A（正确）**：相等时的标准转移。
 - **B**：这是**不相等**时的转移方程，相等时用它会漏掉"两端配对"这一最优选择。
-- **C**：只消掉 s₁ 的末尾却凭空 +1，LCS 长度不增的原则被破坏。
-- **D**：只消掉 s₂ 的末尾，同样无依据。`,
+- **C**：dp[i−1][j] 可能已经使用 s₂ 的末尾元素，再加 1 会把该元素重复计入。
+- **D**：dp[i][j−1] 忽略了 s₂ 的末尾，可能漏掉最优匹配。`,
     },
     {
       id: 12,
@@ -383,7 +379,7 @@ p = a + 1 指向 a[1]。p + 3 指向 a[1 + 3] = a[4]，其值为 9。等价写�
       type: 'judge',
       question: `使用 cmath 或 math.h 中的函数，表达式 exp(0) 的结果值为 1.0，且类型为 double。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['基础语法', '函数库'],
       explanation: `**答案为正确。**
@@ -397,20 +393,20 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `采用开放定址法处理冲突的哈希表中，删除一个元素后可以直接将该位置置空，不会影响后续查找。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['哈希表'],
       explanation: `**答案：×**
 
 **解析：**
-开放定址法的探测序列是连续的：查找时沿探测序列逐格比较，遇到空位才认定"元素不存在"。若把删除位置直接置空，探测序列在此被截断——本应继续向后找到的目标元素会被误判为不存在。正确做法是做**懒惰删除**：标记为"已删除"（墓碑标记），查找时跳过、插入时可复用。`,
+开放定址沿固定的探测规则查找，遇到从未使用的槽位即可停止。若两个键落在同一个初始槽位，第二个键会被放到后续探测位置。删除第一个键后若把槽位恢复为从未使用的状态，查找第二个键就可能提前停止。可以标记为“已删除”，查找时继续探测，插入时可复用该槽位。`,
     },
     {
       id: 18,
       type: 'judge',
       question: `在哈夫曼树中，出现次数更多的叶子结点，其深度总是更小。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['哈夫曼树'],
       explanation: `**答案为错误。**
@@ -424,7 +420,7 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `在一个有向图中，所有顶点的入度之和总是等于所有顶点的出度之和。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['图论'],
       explanation: `**答案：√**
@@ -437,7 +433,7 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `广度优先搜索通常借助队列实现，深度优先搜索通常借助栈或递归实现。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['BFS', 'DFS'],
       explanation: `**答案：√**
@@ -450,7 +446,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `快速排序的平均时间复杂度为 O(n log n)，最坏时间复杂度也为 O(n log n)。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['快速排序', '时间复杂度'],
       explanation: `**答案为错误。**
@@ -464,7 +460,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `为解决 0/1 背包问题，使用一维数组优化时，内层容量循环应从大到小枚举。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['动态规划', '背包'],
       explanation: `**答案：√**
@@ -477,7 +473,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `使用邻接表存储图时，遍历某个顶点的所有邻边所需时间与图中顶点数成正比。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['图论', '邻接表'],
       explanation: `**答案：×**
@@ -490,7 +486,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `在按层序从 1 开始对结点编号的完全二叉树中，编号为 i（i > 1）的结点的父结点编号为 ⌊i/2⌋。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['树与二叉树', '完全二叉树'],
       explanation: `**答案：√**
@@ -503,7 +499,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `在定义了数组 int arr[10]; 后，表达式 arr 和表达式 &arr[0] 总是等价的。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['指针', '数组与内存'],
       explanation: `**答案为错误。**
@@ -519,11 +515,11 @@ arr声明为含10个int的数组，&arr[0]的类型为int*。多数表达式中a
       score: 25,
       timeLimit: '1.0 s',
       memoryLimit: '512.0 MB',
-      description: `给定一张有 n 个结点 m 条边的有向图 G，G 中的结点依次以 1, 2, ..., n 编号。第 i 条边 (uᵢ, vᵢ) 从结点 uᵢ 指向结点 vᵢ。
+      description: `给定一张有 n 个结点 m 条边的有向图 G，G 中的结点依次以 1, 2, ..., n 编号。第 i 条边（1 ≤ i ≤ m）(uᵢ, vᵢ) 从结点 uᵢ 指向结点 vᵢ。
 
 G 中任一入度为 0 的结点可以作为合法起点，任一出度为 0 的结点可以作为合法终点。
 
-如果 G 中所有可能的从合法起点到合法终点的路径都会经过结点 x，则称 x 是必经点。注意必经点可以为合法起点或合法终点。
+如果 G 中所有可能的从合法起点到合法终点的路径都会经过结点 u，则称 u 是必经点。注意必经点可以为合法起点或合法终点。
 
 请你求出 G 中所有必经点的编号。
 
@@ -535,7 +531,7 @@ G 中任一入度为 0 的结点可以作为合法起点，任一出度为 0 的
 接下来 m 行，每行两个正整数 u, v，表示一条从结点 u 指向结点 v 的有向边。
 
 保证 G 中至少有一个合法起点，至少有一个合法终点，且至少存在一条从一个合法起点到一个合法终点的路径，同时不存在孤立点（即出度和入度都为 0 的点）。`,
-      outputFormat: `第一行，一个整数，表示必经点的数量 cnt。
+      outputFormat: `第一行，一个整数，表示必经点的数量 k。
 
 如果存在必经点，则第二行从小到大输出 G 中所有必经点的编号。`,
       samples: [
@@ -548,7 +544,7 @@ G 中任一入度为 0 的结点可以作为合法起点，任一出度为 0 的
 
 时间限制：1.0 s，内存限制：512.0 MB。`,
       tags: ['图论', 'BFS'],
-      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> graph(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        graph[u].push_back(v);\n        // TODO: 记录本条有向边的方向信息\n    }\n\n    // TODO: 求出图中所有必经点\n    vector<int> answer;\n\n    cout << answer.size() << '\\n';\n    if (!answer.empty()) {\n        // TODO: 按编号从小到大输出所有必经点\n    }\n    return 0;\n}",
+      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> graph(n + 1);\n    for (int i = 0; i < m; ++i) {\n        int u, v;\n        cin >> u >> v;\n        graph[u].push_back(v);\n        // 在此统计起点的出度和终点的入度\n    }\n\n    // 逐个禁用候选点，检查原图的合法起点还能否到达合法终点\n    vector<int> answer;\n\n    cout << answer.size() << '\\n';\n    if (!answer.empty()) {\n        // 按编号从小到大输出所有必经点\n    }\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <algorithm>\nusing namespace std;\nconst int N = 1005;\nconst int E = 2005;\nint n, m;\nint h[N], to[E], nx[E], et;\nint id[N], od[N];\nbool vis[N];\nint q[N], ql, qr;\nint ans[N], cnt;\nbool chk(int ban) {\n    ql = qr = 0;\n    for (int i = 1; i <= n; i++) {\n        vis[i] = (i == ban);\n        if (!vis[i] && !id[i]) {\n            q[++qr] = i;\n            vis[i] = 1;\n        }\n    }\n    while (ql < qr) {\n        int u = q[++ql];\n        for (int i = h[u]; i; i = nx[i]) {\n            int v = to[i];\n            if (vis[v]) continue;\n            if (!od[v]) return 0;   // 绕过 ban 到达合法终点\n            q[++qr] = v;\n            vis[v] = 1;\n        }\n    }\n    return 1;                        // 所有路径都被 ban 封锁\n}\nint main() {\n    scanf(\"%d%d\", &n, &m);\n    for (int i = 1; i <= m; i++) {\n        int u, v;\n        scanf(\"%d%d\", &u, &v);\n        to[++et] = v;\n        nx[et] = h[u];\n        h[u] = et;\n        od[u]++;\n        id[v]++;\n    }\n    for (int i = 1; i <= n; i++)\n        if (chk(i))\n            ans[++cnt] = i;\n    printf(\"%d\\n\", cnt);\n    for (int i = 1; i <= cnt; i++)\n        printf(\"%d%c\", ans[i], \" \\n\"[i == cnt]);\n    return 0;\n}\n",
       explanation: `**解题思路**
 
@@ -594,7 +590,7 @@ G 中任一入度为 0 的结点可以作为合法起点，任一出度为 0 的
 
 时间限制：1.0 s，内存限制：512.0 MB。`,
       tags: ['动态规划', '计数DP'],
-      template: "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    string s;\n    cin >> n >> s;\n\n    // TODO: 统计 s 的合法括号子序列数量，过程中对 1000000000 取模\n    long long answer = 0;\n\n    cout << answer % 1000000000 << '\\n';\n    return 0;\n}",
+      template: "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    string s;\n    cin >> n >> s;\n\n    // 按未匹配左括号数统计合法子序列，转移时对 1000000000 取模\n    long long answer = 0;\n\n    cout << answer % 1000000000 << '\\n';\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <algorithm>\nusing namespace std;\nconst int N = 2005;\nconst int mod = 1e9;\nint n;\nchar s[N];\nint f[N][N];\nint main() {\n    scanf(\"%d\", &n);\n    scanf(\"%s\", s + 1);\n    f[0][0] = 1;\n    for (int i = 1; i <= n; i++)\n        for (int j = 0; j <= n; j++) {\n            f[i][j] = f[i - 1][j];\n            if (s[i] == '(' && j)\n                f[i][j] = (f[i][j] + f[i - 1][j - 1]) % mod;\n            if (s[i] == ')' && j < n)\n                f[i][j] = (f[i][j] + f[i - 1][j + 1]) % mod;\n        }\n    printf(\"%d\\n\", f[n][0]);\n    return 0;\n}\n",
       explanation: `**解题思路**
 

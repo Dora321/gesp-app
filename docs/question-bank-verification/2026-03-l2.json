@@ -1,19 +1,29 @@
 {
   "paperId": "2026-03-l2",
-  "reviewedAt": "2026-10-30",
+  "reviewedAt": "2026-12-03",
+  "dimensionScopedUnresolved": true,
   "reviewedBy": {
     "type": "AI",
-    "executor": "agy gemini-3.8-flash-medium + Grok/executor 校对",
-    "session": "verify/explanations-2026-03-l2"
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
   },
   "source": {
+    "officialUrl": "https://gesp.ccf.org.cn/101/attach/1734124601606176.pdf",
     "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2026%E5%B9%B43%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
+    "mirrorFile": "2026年3月-C++2级.pdf",
     "mirrorSha": "24589cb322fcd8388ef3269c1709455411c3289d",
+    "mirrorBytes": 1076213,
     "shaVerified": true,
-    "fetchedAt": "2026-10-24"
+    "sha256": "baa3fd95cff964df3ce0b4d93dae70bc4dc4363ab6692fa2a8cd2a917136d9bb",
+    "pages": 10
   },
+  "reviewFiles": {
+    "review": "ai-reviews/2026-12-03/2026-03-l2.code-checks.json",
+    "previous": "ai-reviews/2026-12-03/2026-03-l2.previous-evidence.json"
+  },
+  "inputSha256": "0ce365ba889166a78c4812f53bd2a87de0b051284b1af45beb33dd1aff9f882d",
   "answerTable": {
-    "location": "单选答案表 p.1 顶部；判断答案表 p.6「2 判断题」标题下方",
+    "location": "第 1 页单选题红色答案行第 1–15 格；第 6 页判断题红色矢量答案行第 1–10 格，对应全卷第 16–25 题。",
     "content": {
       "single": "BDDCBAACCABCBAA",
       "judge": "√××√√√√××√"
@@ -22,382 +32,998 @@
   "questions": [
     {
       "id": 1,
-      "type": "single",
-      "official": "B",
-      "bank": 1,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        1
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q1 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 1 页《武 BOT》节目情境，题问机器人各部件中哪一项不能作为输入设备。"
+        },
+        "options": {
+          "review": "A 检测重心的重力传感器、B 预装的 AI 算法程序、C 接收动作指令的遥控器、D 拍摄其他机器人的摄像头。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 1 格为 B，运行时索引 1 一致。预装算法是软件。其余三项各提供传感、遥控信号或图像输入。"
+        },
+        "explanation": {
+          "review": "按系统输入和数据处理的功能区分，解答与选项 B 的描述相符。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 2,
-      "type": "single",
-      "official": "D",
-      "bank": 3,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        1
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 1 页给出找 N 个正整数中最大值的代码，L1 是 if(val > max)。"
+        },
+        "options": {
+          "review": "A 圆形框、B 椭圆形框、C 平行四边形框、D 菱形框。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 2 格为 D，运行时索引 3 一致。比较结果控制“更新 max”和“跳过更新”两条路径，判定画在菱形框内。"
+        },
+        "explanation": {
+          "review": "区分判断、输入输出、处理、起止和连接符。验证输入 3、8、9、2 时求得最大值 9。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "修正把圆形连接符和椭圆形终止符一概视为起止框的说法。"
+      ]
     },
     {
       "id": 3,
-      "type": "single",
-      "official": "D",
-      "bank": 3,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 3,
+      "sourcePages": [
+        1,
+        2
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 1–2 页题干代码 double PI=3.1415926，随后 cout << (PI)。"
+        },
+        "options": {
+          "review": "A 声称 PI 与 pi 效果相同、B 仅将使用处改为 Pi、C 禁用 PI 作变量名、D 全部改成 Pai。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 3 格为 D，运行时索引 3 一致。C++ 标识符区分大小写，声明与引用一并改名后作用域绑定不变。原程序和 D 均实测 3.14159。"
+        },
+        "explanation": {
+          "review": "区分语法和常量命名约定，指出仅改引用处会引用未声明标识符。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 4,
-      "type": "single",
-      "official": "C",
-      "bank": 2,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options"
+      ],
+      "blockedDimensions": [
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "official": 2,
+      "sourcePages": [
+        2
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q4 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 2 页原表达式 !(x > 5 && y <= 10)，未写明 x、y 的类型或取值范围。"
+        },
+        "options": {
+          "review": "A x <= 5 && y > 10、B x > 5 || y <= 10、C x <= 5 || y > 10、D ! x > 5 && ! y <= 10。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 4 格为 C，运行时索引 2 一致。整数对照符合 C；x 为 IEEE 754 NaN、y=0 时实测原式 1、C 为 0。原卷未排除这种取值，所以一般 C++ 语义下四项均无法保证等价。"
+        },
+        "explanation": {
+          "review": "分开验证德·摩根定律以及比较运算符的替换前提。解析保留原卷 C 并列出其类型范围缺口。"
+        }
+      },
+      "unresolved": [
+        "原卷选 C，但 x、y 未限定为整数或排除 NaN。g++ 实测 x 为浮点 NaN、y=0 时原式输出 1，C 输出 0，其余选项也有普通整数反例。"
+      ],
+      "fixedInReview": [
+        "补上整数条件和浮点 NaN 反例，保留原卷选项及答案。"
+      ]
     },
     {
       "id": 5,
-      "type": "single",
-      "official": "B",
-      "bank": 1,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        2
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q5 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 2 页原式 cout << ((0.1 + 0.2) == 0.3)，题示输出 0。"
+        },
+        "options": {
+          "review": "A 加号运算符有错误、B 三个数的二进制浮点近似导致差值、C == 不支持浮点数、D 数学结果不相等。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 5 格为 B，运行时索引 1 一致。实测比较输出 0，B 正确解释了常见二进制浮点实现的舍入差异。"
+        },
+        "explanation": {
+          "review": "说明两边在典型 IEEE 754 binary64 下为不同的相邻近似值，区分机器近似与数学相等。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "纠正浮点舍入及浮点数值相等判断的说明。"
+      ]
     },
     {
       "id": 6,
-      "type": "single",
-      "official": "A",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        2
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 2 页 tnt=0，内层从 j=0 开始，条件 j<i；每轮外层结束输出 tnt 和 #，最后额外输出 tnt。"
+        },
+        "options": {
+          "review": "A 0#1#3#6#10#10、B 1#2#3#4#5#6#7#8#9#10#10、C 10#10、D 10。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 6 格为 A，运行时索引 0 一致。外层逐次增加 0、1、2、3、4，实测 0#1#3#6#10#10。"
+        },
+        "explanation": {
+          "review": "按花括号和单语句循环体厘清输出的归属，首轮仍打印 0#。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 7,
-      "type": "single",
-      "official": "A",
-      "bank": 0,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        2
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q7 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 2 页循环 i 从 -2 到 1，原式明确为 not i % 3，输出 i 和 #。"
+        },
+        "options": {
+          "review": "A 0#、B -2#-1#1#、C -1#0#、D -2#0#1#。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 7 格为 A，运行时索引 0 一致。not 优先于 %，只有 i=0 使 (!i)%3 非零，实测 0#。"
+        },
+        "explanation": {
+          "review": "说明在给定循环范围内错误加括号也会巧合地给出同一结果。补测 i=3 时正确解析为 0，错误括号版本为 1。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 8,
-      "type": "single",
-      "official": "C",
-      "bank": 2,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        2,
+        3
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q8 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 2–3 页代码中的 break 位于内层循环之后、外层循环内部。末尾条件 i>=5。"
+        },
+        "options": {
+          "review": "A 0#0#1#0#1#2#0#1#2#3#12、B 0#0#1#0#1#2#0#1#2#3#、C 0#、D 1#。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 8 格为 C，运行时索引 2 一致。外层仅执行 i=1 一轮，内层打印 j=0 后外层退出，实测 0#。"
+        },
+        "explanation": {
+          "review": "内层无大括号，仅含 cout；外层 break 时不执行 i++，所以末尾条件为假。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 9,
-      "type": "single",
-      "official": "C",
-      "bank": 2,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        3
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q9 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 3 页 count=0，i 从 1 到 3，j 从 1 到 4。先判断 j==3 继续，再判断 i==2 跳出。"
+        },
+        "options": {
+          "review": "A 2、B 4、C 6、D 8。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 9 格为 C，运行时索引 2 一致。三轮贡献 3、0、3，实测 6。"
+        },
+        "explanation": {
+          "review": "continue 跳过内层的一个 j，break 终止当前内层，不影响 i 进入下一轮。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 10,
-      "type": "single",
-      "official": "A",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        3,
+        4
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 3–4 页基准 while 使用 i=0、i<5、先输出再加 1。"
+        },
+        "options": {
+          "review": "A 0 起、<5；B 1 起、<5；C 0 起、<6；D 1 起、<6。四项均用 i++、cout << i。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 10 格为 A，运行时索引 0 一致。基准和 A 实测 01234；B、C、D 分别为 1234、012345、12345。"
+        },
+        "explanation": {
+          "review": "对比起点、循环上界、循环结束时的 i，并准确区分 5 字符的 D 与 6 字符的 C。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "更正 C、D 字符数的对照推导。"
+      ]
     },
     {
       "id": 11,
-      "type": "single",
-      "official": "B",
-      "bank": 1,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q11 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 4 页 n=10，循环中先减 1，3 的倍数 continue，再检查 n==5 来 break。"
+        },
+        "options": {
+          "review": "A 0、B 5、C 6、D 7。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 11 格为 B，运行时索引 1 一致。检查过 9、8、7、6 后在 5 处 break，实测 5。"
+        },
+        "explanation": {
+          "review": "解析逐轮检查继续与跳出规则，解释为何 9、6 虽触发 continue，n 仍能递减。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 12,
-      "type": "single",
-      "official": "C",
-      "bank": 2,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 2,
+      "sourcePages": [
+        4
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 4 页外层 i=0 至 4，体内两次取反，中间的内层从 j=i 到 j<-i。"
+        },
+        "options": {
+          "review": "A 5、B 15、C 20、D 30。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 12 格为 C，运行时索引 2 一致。外层取 k 时内层枚举 [−k,k)，共 2k 项，实测 20。"
+        },
+        "explanation": {
+          "review": "外层在步进前恢复原值；内层穿过 0，并且不包括上界，因此次数为 0+2+4+6+8。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 13,
-      "type": "single",
-      "official": "B",
-      "bank": 1,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        4,
+        5
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q13 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 4–5 页题干用 123455 示范校验码，代码分离末位，五轮累加后检查余数。"
+        },
+        "options": {
+          "review": "A 累加 order_num/10 并用 tnt/10 比较、B 两处均用 %10、C 累加 order_num/10 后用 tnt%10 比较、D 覆盖 tnt 后用 tnt/10 比较。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 13 格为 B，运行时索引 1 一致。B 每轮取个位并累加、用和的个位校验。123455 与 123454 分别实测通过、不通过。"
+        },
+        "explanation": {
+          "review": "区分求商去位、求余取位和 += 累加，一一对应两个空。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 14,
-      "type": "single",
-      "official": "A",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "options",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        5,
+        6
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 5–6 页外层 i=1 至 4、内层 j=1 至 i，每行输出结束后换行。"
+        },
+        "options": {
+          "review": "A 1/12/123/1234、B 1/22/333/4444、C 1/21/321/4321、D 4/34/234/1234，逐行核对。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 14 格为 A，运行时索引 0 一致。每行打印 1 到 i，实际四行与 A 完全一致。"
+        },
+        "explanation": {
+          "review": "指出 D 首行已经不同，B、C 可由第二行排除。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "更正 D 第一行是 4 的读图结果。"
+      ]
     },
     {
       "id": 15,
-      "type": "single",
-      "official": "A",
-      "bank": 0,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "options",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q15 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 6 页 8 人、0~10 分、至少 5 个 ≥6 时输出总分，文字另称超过 5 个低于 6 时为 0。原题代码为 high_count>=5 时输出总分、else 输出 0。"
+        },
+        "options": {
+          "review": "A 总分加 score、人数加 1；B 两者都加 score；C 两个累加语句位置互换；D 两处用乘法赋值。"
+        },
+        "answer": {
+          "review": "第 1 页答案表第 15 格为 A，运行时索引 0 一致。A 唯一实现完整累加与计数。实测恰好 5 人达标输出 45；4 人、3 人、1 人达标均进入给定代码的 else 输出 0。"
+        },
+        "explanation": {
+          "review": "注明题面文字未规定恰有 4 或 5 人低于 6 的分支，给出的不可编辑 else 明确到 0。其余选项在文字已明示的情形也各有反例，选择仍唯一。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "注明文字遗漏的两种人数，与原程序 else 分支对照。"
+      ]
     },
     {
       "id": 16,
-      "type": "judge",
-      "official": "√",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        6
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 6 页说电话手表可以看时间、打电话和收发信息，据此推测有特定操作系统。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 1 格为 √，运行时索引 0 一致。结合典型嵌入式设备的软件分工，该推测合理，对应 √。"
+        },
+        "explanation": {
+          "review": "区别具备多种功能时的合理推测与“这些功能必然需要操作系统”的绝对断言。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "移除可收发消息和通话就必然装有操作系统的错误推断。"
+      ]
     },
     {
       "id": 17,
-      "type": "judge",
-      "official": "×",
-      "bank": 1,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页代码 cout << ('4' % '2' == '2' * '2' % 2)，陈述输出 1。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 2 格为 ×，运行时索引 1 一致。ASCII 下左边 52%50=2，右边 2500%2=0，实测输出 0。"
+        },
+        "explanation": {
+          "review": "字符编码值参与算术，乘法和取余同级且左结合，最终比较在默认布尔格式下输出 0。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "注明字符算术采用的 ASCII 兼容环境。"
+      ]
     },
     {
       "id": 18,
-      "type": "judge",
-      "official": "×",
-      "bank": 1,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页 bool a=true 与整数 10 相加，题干称类型不同因此执行时报错。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 3 格为 ×，运行时索引 1 一致。bool 提升为 int，a 参与算术时为 1，实测成功编译并输出 11。"
+        },
+        "explanation": {
+          "review": "按整型提升解释，区分 int 的求和值与布尔输出。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 19,
-      "type": "judge",
-      "official": "√",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页 i 从 0 到 9，原条件 if(i % 3) continue，输出 i 后跟 -。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 4 格为 √，运行时索引 0 一致。保留 i=0、3、6、9，实测 0-3-6-9-。"
+        },
+        "explanation": {
+          "review": "非零余数触发 continue；0 是 3 的倍数，末尾还有一个连字符。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 20,
-      "type": "judge",
-      "official": "√",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页读入基本类型 N，while(N) 的体内只有 cout<<(N)。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 5 格为 √，运行时索引 0 一致。按题目已正常执行的前提，条件为假时零次，条件为真时没有改变 N 的语句。用 int 的 0 和受控五轮 7 实测。"
+        },
+        "explanation": {
+          "review": "声明读入成功和流运算有效的前提，说明循环能否退出取决于固定不变的条件。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "明确读入成功且流运算有效的前提，移除对失败输入的笼统断言。"
+      ]
     },
     {
       "id": 21,
-      "type": "judge",
-      "official": "√",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页 for(i=0;i<10;i++)，循环体 i+=1 后以 continue 结束。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 6 格为 √，运行时索引 0 一致。保留与删除 continue 均进入 for 的步进表达式，实测两种都输出 10。"
+        },
+        "explanation": {
+          "review": "每轮净增 2，五轮后停止。继续语句位于循环体末尾，无其他语句可跳过。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "修正普遍化的 continue 和 break 删除结论。"
+      ]
     },
     {
       "id": 22,
-      "type": "judge",
-      "official": "√",
-      "bank": 0,
-      "modified": false
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "answer",
+        "explanation"
+      ],
+      "blockedDimensions": [],
+      "official": 0,
+      "sourcePages": [
+        7
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页原卷给出 1 到 20 有 2 个 3、1 到 40 有 14 个 3，问 while(i!=0) 换成 while(abs(i))。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 7 格为 √，运行时索引 0 一致。i 在该循环的有定义执行中始终非负，两条件等价。两种写法实测均输出题示的 2、14。"
+        },
+        "explanation": {
+          "review": "个位、十位独立计数，并说明从正整数逐次除以 10 到 0 的整个条件序列相同。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "纠正负数条件必然分歧的错误，按该题可达状态证明等价。"
+      ]
     },
     {
       "id": 23,
-      "type": "judge",
-      "official": "×",
-      "bank": 1,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q23 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7 页双层循环中 j 从 0 开始，满足 i*j%10==0 则执行 break，题干断言没有输出。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 8 格为 ×，运行时索引 1 一致。break 只退出内层，i 最终为 10、j 为 0，第一个外层后续判断成立，实测输出 0。"
+        },
+        "explanation": {
+          "review": "输出数值 0 就是有输出，不能与跳过输出语句混为一谈。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 24,
-      "type": "judge",
-      "official": "×",
-      "bank": 1,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement",
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "blockedDimensions": [],
+      "official": 1,
+      "sourcePages": [
+        7,
+        8
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q24 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 7–8 页题干声称输出 1#4#9#16#16。代码内层 j 从 1 开始，至 j<i+1，按乘积对 10 的余数判断 break。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 9 格为 ×，运行时索引 1 一致。i=1 至 4 时内层没有触发 break，终止 j=i+1，实测 2#6#12#20#25。"
+        },
+        "explanation": {
+          "review": "先按正常内层退出确定 j 的终值，再算最终 i=j=5 的外层后输出。"
+        }
+      },
+      "unresolved": []
     },
     {
       "id": 25,
-      "type": "judge",
-      "official": "√",
-      "bank": 0,
-      "modified": false,
+      "resolved": true,
       "dimensions": [
+        "statement"
+      ],
+      "blockedDimensions": [
+        "answer",
         "explanation"
       ],
-      "resolved": true,
-      "method": [
-        "官方答案对照",
-        "解析质量审校",
-        "Gemini 3.8 Flash 草稿校对落地"
+      "official": 0,
+      "sourcePages": [
+        8
       ],
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + 校对",
-      "reviewedAt": "2026-10-30",
-      "evidence": "官方答案表/解析审校；答案未改",
-      "note": "Q25 explanation 升级；答案未改"
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "与原卷答案表逐格比对",
+        "g++ 编译执行客观题代码或对照用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 8 页保留左右两张图在注释中的布局，左图一位数格宽 2、两位数格宽 3；右图个位对齐且间距 4 个字符。题干仍写 %3d。"
+        },
+        "answer": {
+          "review": "第 6 页答案表第 10 格为 √，运行时索引 0 一致。第 8 页 200 DPI 渲染图中右图第 1 行各个位起点的间距约 53–54 像素，是 4 个等宽字符。编译实测 %3d 只给 3 字符宽，%4d 才匹配原卷右图列距；第 6 页表仍印 √。"
+        },
+        "explanation": {
+          "review": "区分“可以使列对齐”与“能产生原卷右图的固定列距”，用首行 1、2 之间空格数复核。"
+        }
+      },
+      "unresolved": [
+        "原卷判断第 10 题判 √，右图每格 4 字符宽，而 %3d 实测只输出 3 字符宽。原卷未声明可以忽略列距差异。"
+      ],
+      "fixedInReview": [
+        "恢复原卷右图的四字符列距，在解析中如实披露 %3d 的输出与原图尺寸不符。"
+      ]
+    },
+    {
+      "id": 26,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        8,
+        9
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "比对官方参考程序并编译运行各原样例和独立边界用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 8–9 页「数数」，1.0 s、512.0 MB。数字 2 恰好出现三次，核对正反例 24122、132、212322，输入 L、R 两行，闭区间输出美丽数个数。页图范围 1≤L≤R≤10⁶，样例 2221/2223→2。"
+        },
+        "explanation": {
+          "review": "分别用 %10、/10 分离数位，只在计数等于 3 时累加。样例 2221、2223 计入，2222 排除；闭区间两端均处理。"
+        },
+        "referenceCode": {
+          "review": "第 9 页 3.1.7 的遍历、临时变量 t、数字计数与输出逐行一致。O((R−L+1)·log R) 时间、O(1) 额外空间，int 可容纳上界及计数。g++ 实测通过 1 组原样例和 4 组独立边界用例。"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "id": 27,
+      "resolved": true,
+      "dimensions": [
+        "statement",
+        "explanation",
+        "referenceCode"
+      ],
+      "blockedDimensions": [],
+      "sourcePages": [
+        9,
+        10
+      ],
+      "method": [
+        "校验 PDF git blob SHA-1 与 SHA-256，逐页比对文本层和 200 DPI 页图",
+        "与 getPaper 运行时内容对照并独立推导",
+        "比对官方参考程序并编译运行各原样例和独立边界用例"
+      ],
+      "evidence": {
+        "statement": {
+          "review": "第 9–10 页「画画」，1.0 s、512.0 MB。页图确认 3≤n≤100，输出 n×n，顶点 +、水平边 -、竖直边 |、内部 *。原样例 n=5，对照五行与原卷一致。"
+        },
+        "explanation": {
+          "review": "把单元格分为四个互斥位置类型，最小 n=3 仍有一格内部。验证所有边界行列的字符选择与换行。"
+        },
+        "referenceCode": {
+          "review": "第 10 页按列是否为边界，再按行区分四种字符，代码相符。O(n²) 时间、O(1) 额外空间，n=100 时 10000 个图案字符和 99 个换行。g++ 实测通过 1 组原样例和 3 组独立边界用例。"
+        }
+      },
+      "unresolved": [],
+      "fixedInReview": [
+        "更正图形字符总数与换行符的计数和分支顺序的适用前提。"
+      ]
     }
   ],
-  "notes": [
-    "题库 25 题题面与原卷一一对应，单选与判断答案全部一致，无修改。"
+  "unresolved": [
+    {
+      "id": 4,
+      "dimensions": [
+        "answer",
+        "explanation"
+      ],
+      "reasons": [
+        "原卷选 C，但 x、y 未限定为整数或排除 NaN。g++ 实测 x 为浮点 NaN、y=0 时原式输出 1，C 输出 0，其余选项也有普通整数反例。"
+      ]
+    },
+    {
+      "id": 25,
+      "dimensions": [
+        "answer",
+        "explanation"
+      ],
+      "reasons": [
+        "原卷判断第 10 题判 √，右图每格 4 字符宽，而 %3d 实测只输出 3 字符宽。原卷未声明可以忽略列距差异。"
+      ]
+    }
   ],
-  "unresolved": [],
-  "judgeAnswerAudit": {
-    "executedAt": "2026-10-25",
-    "executor": "WorkBuddy",
-    "method": "下载官方 PDF（mirrorUrl）后用 pypdfium2 提取文本层定位判断题答案表页，按「题号/答案」表头文本坐标裁剪该页并 4 倍渲染读图（√/× 为矢量图形，文本层只有表头）。题面顺序经 PDF 判断题 10 段题面与题库 dice 相似度校验，对角线最优（offdiag=0）后才按 qid=15+i 套用。洛谷答案仅作疑点雷达，不作为答案来源。",
-    "officialSequence": "判断题第1-10题 = √ × × √ √ √ √ × × √（对应题库 Q16-Q25）",
-    "items": [
-      {
-        "qid": 16,
-        "bankAnswerBefore": "√",
-        "luoguAnswer": "×（B）",
-        "officialAnswer": "√",
-        "derivation": "电话手表需操作系统支撑通话与信息收发，推断成立",
-        "changed": false,
-        "verdict": "洛谷错，题库正确，不改"
-      },
-      {
-        "qid": 18,
-        "bankAnswerBefore": "×",
-        "luoguAnswer": "√（A）",
-        "officialAnswer": "×",
-        "derivation": "bool 会整型提升为 int，10+true=11 不报错，故\"将报错\"为假",
-        "changed": false,
-        "verdict": "洛谷错，题库正确，不改"
-      },
-      {
-        "qid": 22,
-        "bankAnswerBefore": "√",
-        "luoguAnswer": "×（B）",
-        "officialAnswer": "√",
-        "derivation": "i 始终非负，abs(i) 与 i 等价，两条件执行结果相同",
-        "changed": false,
-        "verdict": "洛谷错，题库正确，不改"
-      },
-      {
-        "qid": 24,
-        "bankAnswerBefore": "×",
-        "luoguAnswer": "√（A）",
-        "officialAnswer": "×",
-        "derivation": "代码实际输出与题干断言不符（官方答案表记为 ×，与题库一致）",
-        "changed": false,
-        "verdict": "洛谷错，题库正确，不改"
-      }
-    ]
-  }
+  "pendingChanges": [],
+  "programmingChecks": "ai-reviews/2026-12-03/2026-03-l2.code-checks.json"
 }
