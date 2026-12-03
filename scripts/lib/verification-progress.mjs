@@ -58,9 +58,11 @@ export function buildVerificationProgress({ paper, legacy = {}, evidence, source
     if (state === 'partial') partial.add(key);
   }
 
-  const usable = evidence?.paperId === paper.id && evidence.source?.shaVerified === true
-    && /^[a-f0-9]{40}$/i.test(evidence.source.mirrorSha || '')
-    && evidence.source.mirrorSha === source?.mirrorSha;
+  const { mirrorSha, officialSha256, shaVerified } = evidence?.source || {};
+  const usable = evidence?.paperId === paper.id && shaVerified === true && (
+    (/^[a-f0-9]{40}$/i.test(mirrorSha || '') && mirrorSha === source?.mirrorSha)
+    || (/^[a-f0-9]{64}$/i.test(officialSha256 || '') && officialSha256 === source?.officialSha256)
+  );
   if (usable) {
     const recordAnswer = (id, value) => {
       const q = byId.get(Number(id));

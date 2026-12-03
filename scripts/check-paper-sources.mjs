@@ -4,8 +4,8 @@
 // Every official paper must have a recorded source it can be checked against.
 // Offline (default, CI-safe) this asserts the registry is complete and internally
 // consistent. With --online it additionally confirms each URL still resolves and
-// that mirrored PDFs still hash to the recorded git blob id, which is how we
-// notice a source silently changing or disappearing.
+// checks mirrored PDFs against the recorded git blob id and official PDFs against
+// their recorded SHA-256 when available.
 //
 // Usage:
 //   node scripts/check-paper-sources.mjs             # structural checks
@@ -34,6 +34,15 @@ for (const id of paperIds) {
   if (!entry) {
     errors.push(`${id}: missing from paperSources registry`);
     continue;
+  }
+  if (Object.hasOwn(entry, 'officialSha256')) {
+    if (typeof entry.officialSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(entry.officialSha256)) {
+      errors.push(`${id}: officialSha256 must be 64 lowercase hexadecimal characters`);
+    }
+    if (!entry.officialUrl) errors.push(`${id}: officialSha256 recorded without officialUrl`);
+  }
+  if (Object.hasOwn(entry, 'officialBytes') && (!Number.isInteger(entry.officialBytes) || entry.officialBytes <= 0)) {
+    errors.push(`${id}: officialBytes must be a positive integer`);
   }
   if (paperMeta[id].unofficial) {
     if (entry.officialUrl || entry.mirrorUrl) {
@@ -68,6 +77,7 @@ const gitBlobSha = (buffer) => crypto
 
 if (online) {
   const targets = paperIds.filter((id) => !paperMeta[id].unofficial);
+  let officialChecked = 0;
   let checked = 0;
   const updates = new Map();
 
@@ -77,8 +87,25 @@ if (online) {
       const entry = paperSources[id];
       if (entry.officialUrl) {
         try {
-          const res = await fetch(entry.officialUrl, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(30000) });
-          if (!res.ok) errors.push(`${id}: officialUrl unreachable (HTTP ${res.status})`);
+          const hasHash = Object.hasOwn(entry, 'officialSha256');
+          const res = await fetch(entry.officialUrl, {
+            method: hasHash ? 'GET' : 'HEAD',
+            redirect: 'follow',
+            signal: AbortSignal.timeout(hasHash ? 60000 : 30000),
+          });
+          if (!res.ok) {
+            errors.push(`${id}: officialUrl unreachable (HTTP ${res.status})`);
+          } else if (hasHash) {
+            const buffer = Buffer.from(await res.arrayBuffer());
+            const sha = crypto.createHash('sha256').update(buffer).digest('hex');
+            if (sha !== entry.officialSha256) {
+              errors.push(`${id}: official PDF changed — recorded ${entry.officialSha256}, now ${sha}`);
+            }
+            if (Object.hasOwn(entry, 'officialBytes') && buffer.length !== entry.officialBytes) {
+              errors.push(`${id}: official PDF size changed — recorded ${entry.officialBytes}, now ${buffer.length}`);
+            }
+            officialChecked++;
+          }
         } catch (e) {
           errors.push(`${id}: officialUrl request failed — ${e.message}`);
         }
@@ -106,6 +133,7 @@ if (online) {
       }
     }));
   }
+  console.log(`Online check: ${officialChecked} official PDF(s) downloaded and hashed.`);
   console.log(`Online check: ${checked} mirrored PDF(s) downloaded and hashed.`);
 
   if (refresh && updates.size > 0) {

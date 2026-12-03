@@ -46,11 +46,9 @@ for p in r.pages:
 sys.stdout.write('\\n'.join(out))
 `;
 
-const extractText = (pdfPath) => {
-  const scriptPath = path.join(cacheDir, '_extract.py');
-  fs.writeFileSync(scriptPath, EXTRACT, 'utf8');
-  return execFileSync(python, [scriptPath, pdfPath], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-};
+const extractText = (pdfPath) => execFileSync(python, ['-c', EXTRACT, pdfPath], {
+  encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+});
 
 // Page 1 carries: "题号 1 2 ... 15" then "答案 B D D ...". Only the single-choice
 // table has letters in its 答案 row; the judge table's row is empty in the text
@@ -59,7 +57,8 @@ const parseAnswerTable = (text) => {
   const results = [];
   // Use explicit horizontal whitespace: \s would swallow the newline that
   // separates the 题号 row from the 答案 row.
-  const re = /题号((?:[ \t]+\d+)+)[ \t]*\r?\n[ \t]*答案((?:[ \t]+[A-DTF√×✓✗对错])+)/g;
+  // Some PDFs' text layers insert spaces inside the row labels.
+  const re = /题[ \t]*号((?:[ \t]+\d+)+)[ \t]*\r?\n[ \t]*答[ \t]*案((?:[ \t]+[A-DTF√×✓✗对错])+)/g;
   let m;
   while ((m = re.exec(text)) !== null) {
     const nums = m[1].trim().split(/\s+/).map(Number);
