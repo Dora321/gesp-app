@@ -379,7 +379,7 @@ p = a + 1 指向 a[1]。p + 3 指向 a[1 + 3] = a[4]，其值为 9。等价写�
       type: 'judge',
       question: `使用 cmath 或 math.h 中的函数，表达式 exp(0) 的结果值为 1.0，且类型为 double。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['基础语法', '函数库'],
       explanation: `**答案为正确。**
@@ -393,7 +393,7 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `采用开放定址法处理冲突的哈希表中，删除一个元素后可以直接将该位置置空，不会影响后续查找。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['哈希表'],
       explanation: `**答案：×**
@@ -406,7 +406,7 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `在哈夫曼树中，出现次数更多的叶子结点，其深度总是更小。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['哈夫曼树'],
       explanation: `**答案为错误。**
@@ -420,7 +420,7 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `在一个有向图中，所有顶点的入度之和总是等于所有顶点的出度之和。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['图论'],
       explanation: `**答案：√**
@@ -433,7 +433,7 @@ exp(x)计算自然常数e的x次幂，因此exp(0)=e^0=1。这里实参0是整�
       type: 'judge',
       question: `广度优先搜索通常借助队列实现，深度优先搜索通常借助栈或递归实现。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['BFS', 'DFS'],
       explanation: `**答案：√**
@@ -446,7 +446,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `快速排序的平均时间复杂度为 O(n log n)，最坏时间复杂度也为 O(n log n)。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['快速排序', '时间复杂度'],
       explanation: `**答案为错误。**
@@ -460,7 +460,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `为解决 0/1 背包问题，使用一维数组优化时，内层容量循环应从大到小枚举。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['动态规划', '背包'],
       explanation: `**答案：√**
@@ -473,7 +473,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `使用邻接表存储图时，遍历某个顶点的所有邻边所需时间与图中顶点数成正比。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['图论', '邻接表'],
       explanation: `**答案：×**
@@ -486,7 +486,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `在按层序从 1 开始对结点编号的完全二叉树中，编号为 i（i > 1）的结点的父结点编号为 ⌊i/2⌋。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['树与二叉树', '完全二叉树'],
       explanation: `**答案：√**
@@ -499,7 +499,7 @@ BFS 按"先进先出"逐层扩展，队列是其自然载体；DFS 沿一条路�
       type: 'judge',
       question: `在定义了数组 int arr[10]; 后，表达式 arr 和表达式 &arr[0] 总是等价的。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['指针', '数组与内存'],
       explanation: `**答案为错误。**

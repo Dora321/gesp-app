@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-05T18:10:24.779Z",
+  "generatedAt": "2026-12-03T01:17:19.708Z",
   "papers": [
     {
       "paperId": "2023-03-l1",
@@ -13,7 +13,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1536716611518496.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B43%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -21,12 +21,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -54,20 +54,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1553039792013344.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B46%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -95,20 +95,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1570611155435552.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B49%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -136,20 +136,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1585703601307680.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B412%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -177,7 +177,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1602047004639264.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B43%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -185,12 +185,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -218,7 +218,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1621071329493024.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B46%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -226,12 +226,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -259,7 +259,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1633835940839456.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B49%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -267,12 +267,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -302,7 +302,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1652740757389344.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B412%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -310,12 +310,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
+        "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -343,20 +343,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1669256632598560.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B43%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -384,20 +384,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1687195805024288.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B46%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -431,20 +431,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1703972987469856.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B49%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -479,20 +479,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1723012510384160.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B412%E6%9C%88-C%2B%2B1%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -525,26 +525,30 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "verified",
+        "statement": "partial",
+        "options": "partial",
+        "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "7": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -566,15 +570,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -609,13 +613,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
-        "referenceCode": "verified"
+        "referenceCode": "partial"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "AI-Codex",
-      "reviewedAt": "2026-11-05",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -643,20 +647,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/cms/api/news/downloadFile?id=1725198644543520",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B43%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · Grok Bot executor + Grok CLI 校对编排",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -684,20 +688,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1553039846539296.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B46%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
         "explanation": "verified",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -725,20 +729,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1570611195281440.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B49%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -766,20 +770,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1601261860290592.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B412%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -809,20 +813,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1613037396033568.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B43%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -850,20 +854,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1621071434350624.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B46%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -893,7 +897,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1633836163137568.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B49%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -905,8 +909,8 @@
         "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -941,7 +945,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1650239656165408.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B412%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -953,8 +957,8 @@
         "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -986,7 +990,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1669256796176416.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B43%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -998,8 +1002,8 @@
         "referenceCode": "partial"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1027,7 +1031,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1687195838578720.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B46%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -1039,8 +1043,8 @@
         "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1075,7 +1079,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1703973006344224.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B49%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -1087,8 +1091,8 @@
         "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1126,20 +1130,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1723012535549984.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B412%E6%9C%88-C%2B%2B2%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
-        "explanation": "verified",
+        "answer": "partial",
+        "explanation": "partial",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1174,13 +1178,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
-        "explanation": "verified",
+        "answer": "partial",
+        "explanation": "partial",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1213,15 +1217,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1256,13 +1260,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
-        "referenceCode": "verified"
+        "referenceCode": "partial"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1336,26 +1340,30 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "verified",
+        "statement": "partial",
+        "options": "partial",
+        "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "9": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -1377,15 +1385,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1418,15 +1426,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1459,15 +1467,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1500,15 +1508,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -1547,22 +1555,26 @@
         "options": "partial",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "12": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -1584,26 +1596,33 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
+        "statement": "partial",
         "options": "partial",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 2,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "5": [
+            "sourceIntegrity:official-source-defect"
+          ],
+          "13": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -1625,26 +1644,33 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "verified",
+        "statement": "partial",
+        "options": "partial",
+        "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 2,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "14": [
+            "sourceIntegrity:official-source-defect"
+          ],
+          "16": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -1666,15 +1692,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1707,26 +1733,33 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "verified",
+        "statement": "partial",
+        "options": "partial",
+        "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 2,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "11": [
+            "sourceIntegrity:official-source-defect"
+          ],
+          "16": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -1748,15 +1781,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -1791,15 +1824,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1832,15 +1865,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "verified",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1873,15 +1906,15 @@
         "mirrorShaVerified": "absent"
       },
       "dimensions": {
-        "statement": "verified",
+        "statement": "partial",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1909,20 +1942,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1553241699516448.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B46%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1955,15 +1988,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -1996,15 +2029,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2032,20 +2065,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1602047134662688.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B43%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2073,20 +2106,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1621071528722464.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B46%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2117,20 +2150,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/cms/api/news/downloadFile?id=1634204225896480",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B49%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2165,20 +2198,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1650239710691360.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B412%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2209,20 +2242,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1669256863285280.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B43%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2250,20 +2283,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1687195991670816.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B46%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2293,20 +2326,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1703973044092960.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B49%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2334,20 +2367,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1723012925620256.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B412%E6%9C%88-C%2B%2B4%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2380,15 +2413,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2421,15 +2454,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2464,13 +2497,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -2503,15 +2536,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -2553,14 +2586,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
+        "options": "partial",
+        "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -2577,12 +2610,15 @@
         ]
       },
       "gaps": {
-        "integrityFlagged": 1,
+        "integrityFlagged": 2,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
         "perQuestion": {
           "5": [
+            "sourceIntegrity:official-source-defect"
+          ],
+          "7": [
             "sourceIntegrity:official-source-defect"
           ]
         }
@@ -2607,15 +2643,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -2648,20 +2684,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1621071558082592.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B46%E6%9C%88-C%2B%2B5%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2691,20 +2727,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1633836261703712.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B49%E6%9C%88-C%2B%2B5%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
+        "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2734,31 +2770,35 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1733577765027904.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B412%E6%9C%88-C%2B%2B5%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
+        "statement": "partial",
+        "options": "partial",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "15": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -2780,15 +2820,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -2826,14 +2866,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "options": "partial",
+        "answer": "partial",
+        "explanation": "partial",
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-06",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -2882,15 +2922,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -2931,12 +2971,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
+        "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -2975,15 +3015,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-06",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -3019,15 +3059,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -3062,13 +3102,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -3102,14 +3142,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "options": "partial",
+        "answer": "partial",
+        "explanation": "partial",
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-06",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -3150,15 +3190,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-06",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -3167,7 +3207,6 @@
           3,
           4,
           6,
-          7,
           9,
           10
         ]
@@ -3200,14 +3239,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
+        "options": "verified",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -3223,7 +3262,7 @@
         "boilerplate": 0,
         "perQuestion": {
           "23": [
-            "sourceIntegrity:answer-key-conflict"
+            "sourceIntegrity:official-source-defect"
           ]
         }
       },
@@ -3247,15 +3286,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-06",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -3292,15 +3331,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -3342,15 +3381,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3385,15 +3424,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -3433,14 +3472,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
-        "answer": "unverified",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "options": "partial",
+        "answer": "partial",
+        "explanation": "partial",
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-06",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-08-25",
@@ -3482,15 +3521,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3528,15 +3567,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -3577,14 +3616,14 @@
       },
       "dimensions": {
         "statement": "verified",
-        "options": "partial",
+        "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
+        "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -3622,15 +3661,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -3663,15 +3702,15 @@
         "mirrorShaVerified": "absent"
       },
       "dimensions": {
-        "statement": "verified",
+        "statement": "partial",
         "options": "verified",
         "answer": "verified",
         "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -3699,20 +3738,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1584918444376096.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B412%E6%9C%88-C%2B%2B7%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -3740,20 +3779,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1602047231131680.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B43%E6%9C%88-C%2B%2B7%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-07-04",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -3786,15 +3825,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3830,14 +3869,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
+        "options": "partial",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3846,11 +3885,15 @@
         ]
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "14": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -3872,15 +3915,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3915,15 +3958,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3960,15 +4003,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -3977,15 +4020,11 @@
         ]
       },
       "gaps": {
-        "integrityFlagged": 1,
+        "integrityFlagged": 0,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {
-          "18": [
-            "sourceIntegrity:answer-key-conflict"
-          ]
-        }
+        "perQuestion": {}
       },
       "priority": "P2",
       "processingState": "pending"
@@ -4007,15 +4046,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -4045,20 +4084,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1723013022089248.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B412%E6%9C%88-C%2B%2B7%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4086,20 +4125,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1734447340716064.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2026%E5%B9%B43%E6%9C%88-C%2B%2B7%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4132,15 +4171,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4175,13 +4214,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4209,36 +4248,33 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1584918480027680.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2023%E5%B9%B412%E6%9C%88-C%2B%2B8%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
         "statement": "partial",
-        "options": "partial",
+        "options": "verified",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 2,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
         "perQuestion": {
-          "19": [
-            "sourceIntegrity:answer-key-conflict"
-          ],
           "24": [
-            "sourceIntegrity:answer-key-conflict"
+            "sourceIntegrity:official-source-defect"
           ]
         }
       },
@@ -4257,36 +4293,33 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1602047270977568.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B43%E6%9C%88-C%2B%2B8%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
         "statement": "partial",
-        "options": "partial",
+        "options": "verified",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 2,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
         "perQuestion": {
-          "19": [
-            "sourceIntegrity:answer-key-conflict"
-          ],
           "21": [
-            "sourceIntegrity:answer-key-conflict"
+            "sourceIntegrity:official-source-defect"
           ]
         }
       },
@@ -4305,7 +4338,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1621071654551584.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2024%E5%B9%B46%E6%9C%88-C%2B%2B8%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -4314,22 +4347,29 @@
         "options": "partial",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 2,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "5": [
+            "sourceIntegrity:official-source-defect"
+          ],
+          "10": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -4352,14 +4392,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "unverified",
-        "answer": "verified",
+        "options": "partial",
+        "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -4368,11 +4408,15 @@
         ]
       },
       "gaps": {
-        "integrityFlagged": 0,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {}
+        "perQuestion": {
+          "15": [
+            "sourceIntegrity:official-source-defect"
+          ]
+        }
       },
       "priority": "P2",
       "processingState": "pending"
@@ -4394,15 +4438,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-10",
@@ -4442,14 +4486,14 @@
       },
       "dimensions": {
         "statement": "partial",
-        "options": "partial",
+        "options": "verified",
         "answer": "partial",
         "explanation": "partial",
-        "referenceCode": "unverified"
+        "referenceCode": "verified"
       },
       "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": "2026-07-14",
@@ -4458,16 +4502,13 @@
         ]
       },
       "gaps": {
-        "integrityFlagged": 2,
+        "integrityFlagged": 1,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
         "perQuestion": {
           "22": [
-            "sourceIntegrity:answer-key-conflict"
-          ],
-          "25": [
-            "sourceIntegrity:answer-key-conflict"
+            "sourceIntegrity:official-source-defect"
           ]
         }
       },
@@ -4486,35 +4527,31 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1687196088139808.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B46%E6%9C%88-C%2B%2B8%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
         "questionIds": []
       },
       "gaps": {
-        "integrityFlagged": 1,
+        "integrityFlagged": 0,
         "explanationPlaceholder": 0,
         "referenceCodePlaceholder": 0,
         "boilerplate": 0,
-        "perQuestion": {
-          "25": [
-            "sourceIntegrity:answer-key-conflict"
-          ]
-        }
+        "perQuestion": {}
       },
       "priority": "P2",
       "processingState": "pending"
@@ -4536,15 +4573,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": true,
         "reviewedAt": null,
@@ -4574,20 +4611,20 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1723013038866464.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2025%E5%B9%B412%E6%9C%88-C%2B%2B8%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "partial",
-        "options": "partial",
-        "answer": "partial",
-        "explanation": "partial",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-25",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4615,7 +4652,7 @@
       },
       "official": true,
       "sourceRegistry": {
-        "officialUrl": null,
+        "officialUrl": "https://gesp.ccf.org.cn/101/attach/1734124729532448.pdf",
         "mirrorUrl": "https://raw.githubusercontent.com/Dora321/gesp-official-pdfs/main/pdfs/2026%E5%B9%B43%E6%9C%88-C%2B%2B8%E7%BA%A7.pdf",
         "mirrorShaVerified": "registered"
       },
@@ -4623,12 +4660,12 @@
         "statement": "verified",
         "options": "verified",
         "answer": "verified",
-        "explanation": "partial",
+        "explanation": "verified",
         "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "AI · agy gemini-3.8-flash-medium + Grok/executor 校对",
-      "reviewedAt": "2026-10-31",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4661,15 +4698,15 @@
         "mirrorShaVerified": "registered"
       },
       "dimensions": {
-        "statement": "unverified",
-        "options": "unverified",
-        "answer": "partial",
-        "explanation": "unverified",
-        "referenceCode": "unverified"
+        "statement": "verified",
+        "options": "verified",
+        "answer": "verified",
+        "explanation": "verified",
+        "referenceCode": "verified"
       },
-      "overallStatus": "partial",
-      "reviewedBy": "本站校订",
-      "reviewedAt": "2026-10-30",
+      "overallStatus": "verified",
+      "reviewedBy": "AI · DeepSeek V4.1 Flash（max）初核 → GLM 5.3 Flash（max）独立复核",
+      "reviewedAt": "2026-11-07",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,
@@ -4704,13 +4741,13 @@
       "dimensions": {
         "statement": "verified",
         "options": "verified",
-        "answer": "verified",
+        "answer": "partial",
         "explanation": "verified",
-        "referenceCode": "verified"
+        "referenceCode": "partial"
       },
-      "overallStatus": "verified",
-      "reviewedBy": "",
-      "reviewedAt": "",
+      "overallStatus": "partial",
+      "reviewedBy": "AI · Codex (gpt-6.2-sol) 原卷逐页五维复核",
+      "reviewedAt": "2026-12-03",
       "correctionsOverlay": {
         "present": false,
         "reviewedAt": null,

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   getBrokenPresentationErrors,
+  getObjectiveAnswerTypeErrors,
   getUniformJudgeAnswerErrors,
   getUnrecoverableAdmissionErrors,
   getDroppedFormulaErrors,
@@ -301,4 +302,23 @@ test('no official paper ships an unflagged uniform judge answer key', async () =
     offenders.push(...getUniformJudgeAnswerErrors(paper, paperId));
   }
   assert.deepEqual(offenders, [], `整卷判断题答案同值：\n${offenders.join('\n')}`);
+});
+
+test('objective answers must be integer option indexes (never boolean)', async () => {
+  assert.equal(getObjectiveAnswerTypeErrors({ id: 16, type: 'judge', answer: true }, 16).length, 1);
+  assert.equal(getObjectiveAnswerTypeErrors({ id: 17, type: 'judge', answer: false }, 17).length, 1);
+  assert.deepEqual(getObjectiveAnswerTypeErrors({ id: 16, type: 'judge', answer: 0 }, 16), []);
+  assert.deepEqual(getObjectiveAnswerTypeErrors({ id: 17, type: 'judge', answer: 1 }, 17), []);
+  assert.equal(getObjectiveAnswerTypeErrors({ id: 1, type: 'single', options: ['A', 'B', 'C', 'D'], answer: 4 }, 1).length, 1);
+
+  const offenders = [];
+  for (const paperId of paperIds) {
+    if (paperMeta[paperId]?.unofficial) continue;
+    const paper = await getPaper(paperId);
+    for (const question of paper.questions || []) {
+      const errs = getObjectiveAnswerTypeErrors(question, question.id);
+      if (errs.length) offenders.push(`${paperId}: ${errs.join('; ')}`);
+    }
+  }
+  assert.deepEqual(offenders, [], `存在非整数索引的客观题答案：\n${offenders.join('\n')}`);
 });

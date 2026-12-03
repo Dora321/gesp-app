@@ -4,8 +4,8 @@
   "dimensionScopedUnresolved": true,
   "reviewedBy": {
     "type": "AI",
-    "executor": "Codex",
-    "coordinator": "本机题库核验与编译实测"
+    "executor": "Codex (gpt-6.2-sol) 原卷逐页五维复核",
+    "coordinator": "主线程任务调度、自动校验与集成"
   },
   "source": {
     "officialUrl": "https://gesp.ccf.org.cn/101/attach/1767258862911520.pdf",
@@ -18,7 +18,7 @@
   "reviewFiles": {
     "review": "ai-reviews/2026-12-03/2026-09-l6.code-checks.json"
   },
-  "inputSha256": "c9ef14aab7a312e42b070ab86511b2eb7ab8cada141503f7aabb20e069e24098",
+  "inputSha256": "981c4b42783d15aa63f0e528e4fcded90df9809b64c1261c8a525b279d29ce50",
   "inputHashScope": "最终站内试卷模块 paperData.questions 的 JSON.stringify UTF-8 字节",
   "answerTable": {
     "location": "单选第 1 页，判断第 6 页",

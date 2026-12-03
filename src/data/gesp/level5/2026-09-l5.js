@@ -514,7 +514,7 @@ s->next = p->next;
 p->next = s;
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['链表'],
       explanation: `**答案：√**
@@ -532,7 +532,7 @@ delete p;
 head = p->next;
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['链表', '指针'],
       explanation: `**答案：×**
@@ -563,7 +563,7 @@ int gcd(int a, int b) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['数论'],
       explanation: `**答案：√**
@@ -585,7 +585,7 @@ for (int i = 2; (long long)i * i <= n; i++) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['筛法'],
       explanation: `**答案为正确。**
@@ -604,7 +604,7 @@ for (int i = 1; i <= n; i *= 2) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['时间复杂度'],
       explanation: `**官方答案为错误。**
@@ -634,7 +634,7 @@ int findLastLE(const vector<int> &a, int x) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['二分查找'],
       explanation: `**答案：√**
@@ -647,7 +647,7 @@ int findLastLE(const vector<int> &a, int x) {
       type: 'judge',
       question: `快速排序中如果选取区间第一个元素作为枢轴。当输入数组已经升序排列时，其最坏时间复杂度仍为 O(n log n)。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['快速排序', '时间复杂度'],
       explanation: `**答案为错误。**
@@ -661,7 +661,7 @@ int findLastLE(const vector<int> &a, int x) {
       type: 'judge',
       question: `归并排序的递推式为 T(n) = 2T(n/2) + O(n)，对应的时间复杂度为 O(n log n)。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['归并排序', '时间复杂度'],
       explanation: `**答案：√**
@@ -681,7 +681,7 @@ for (int coin : coins) { // coins 按面值从大到小排列
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['贪心'],
       explanation: `**答案：×**
@@ -707,7 +707,7 @@ for (int i = 0; i < len; ++i) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['高精度'],
       explanation: `**答案为错误。**

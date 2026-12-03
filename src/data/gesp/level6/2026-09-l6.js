@@ -538,7 +538,7 @@ int main() {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['面向对象', '构造函数'],
       explanation: `**答案：×**
@@ -563,7 +563,7 @@ class Child : public Base {
 };
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['面向对象', '访问控制'],
       explanation: `**答案为错误。**
@@ -585,7 +585,7 @@ q.pop();
 cout << q.front();
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['队列'],
       explanation: `**答案：×**
@@ -598,7 +598,7 @@ cout << q.front();
       type: 'judge',
       question: `一棵完全二叉树按照从上到下、从左到右的顺序，将节点依次存储在数组 tree[1]、tree[2]、...... 中。若节点 tree[i] 存在左孩子，则其左孩子存储在 tree[2 * i] 中。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['二叉树', '完全二叉树'],
       explanation: `**答案：√**
@@ -620,7 +620,7 @@ void inorder(TreeNode *root) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['二叉搜索树', '遍历'],
       explanation: `**答案：√**
@@ -655,7 +655,7 @@ void search(int start) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['BFS', '图论'],
       explanation: `**答案：√**
@@ -668,7 +668,7 @@ void search(int start) {
       type: 'judge',
       question: `哈夫曼编码的生成过程基于贪心算法，出现频率越高的字符，其编码长度一定不会比出现频率更低的字符更长。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['哈夫曼树', '贪心'],
       explanation: `**答案为正确。**
@@ -682,7 +682,7 @@ void search(int start) {
       type: 'judge',
       question: `在 n 位格雷码中，任意两个编码之间都只相差一个二进制位。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['格雷码', '编码'],
       explanation: `**答案为错误。**
@@ -703,7 +703,7 @@ for (int i = 0; i < n; ++i) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['动态规划', '背包'],
       explanation: `**答案：√**
@@ -723,7 +723,7 @@ int fib(int n) {
 }
 \`\`\``,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['递归', '时间复杂度'],
       explanation: `**答案为错误。**

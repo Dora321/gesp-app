@@ -232,6 +232,20 @@ export const getUniformJudgeAnswerErrors = (paper, paperId = paper?.id || '?') =
   ];
 };
 
+export const getObjectiveAnswerTypeErrors = (question, qId = question?.id ?? '?') => {
+  if (question?.type === 'single') {
+    const max = Array.isArray(question.options) ? question.options.length : 4;
+    if (!Number.isInteger(question.answer) || question.answer < 0 || question.answer >= max) {
+      return [`[ERROR] Q${qId}: Single choice answer must be integer 0..${max - 1}, got ${JSON.stringify(question.answer)}`];
+    }
+  } else if (question?.type === 'judge') {
+    if (question.answer !== 0 && question.answer !== 1) {
+      return [`[ERROR] Q${qId}: Judge answer must be integer 0 (正确) or 1 (错误), got ${JSON.stringify(question.answer)}`];
+    }
+  }
+  return [];
+};
+
 export const getObjectiveStemIntegrityErrors = (question, questionId = question?.id || '?') => {
   if (!['single', 'judge'].includes(question?.type) || question.sourceIntegrity) return [];
 
@@ -613,6 +627,7 @@ async function validateFile(filePath, cfg) {
         errors.push(`[ERROR] Q${qId}: Judge must have 2 options`);
       }
     }
+    errors.push(...getObjectiveAnswerTypeErrors(q, qId));
   });
 
   // 现有遍历只检查 paper.questions；新字段校验同时覆盖上机题集合。

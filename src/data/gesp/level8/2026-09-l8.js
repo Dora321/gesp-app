@@ -356,7 +356,7 @@ int main() {
       type: 'judge',
       question: `从 4 本不同的书中选出 3 本，分别分给甲、乙、丙 3 人，每人至多 1 本，共有 P(4, 3) = 24 种不同分法。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['排列组合'],
       explanation: `**答案：√**
@@ -369,7 +369,7 @@ int main() {
       type: 'judge',
       question: `对任意正整数 n，二项式 (a + b)ⁿ 的展开式中，按项序从第 0 项起计数，奇数项系数之和等于偶数项系数之和。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['组合数学', '二项式定理'],
       explanation: `**答案：√**
@@ -382,7 +382,7 @@ int main() {
       type: 'judge',
       question: `若一个连通无向图的最小生成树中存在权值相同的边，则最小生成树一定不唯一。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['生成树', '图论'],
       explanation: `**答案为错误。**
@@ -396,7 +396,7 @@ int main() {
       type: 'judge',
       question: `使用邻接表存储图时，Dijkstra 算法的朴素实现（不使用堆优化）的时间复杂度为 O(V²)，其中 V 为结点数。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['最短路', 'Dijkstra'],
       explanation: `**答案为正确，按通常简单图的复杂度分析。**
@@ -410,7 +410,7 @@ int main() {
       type: 'judge',
       question: `堆排序是一种稳定的排序算法。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['排序算法', '堆'],
       explanation: `**答案：×**
@@ -423,7 +423,7 @@ int main() {
       type: 'judge',
       question: `每个大于 1 的整数都可以唯一地分解为若干个质因数的乘积（不考虑因子顺序）。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['数论', '唯一分解定理'],
       explanation: `**答案：√**
@@ -436,7 +436,7 @@ int main() {
       type: 'judge',
       question: `循环队列通过牺牲一个存储单元，可以区分队空和队满两种状态。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['队列', '循环队列'],
       explanation: `**答案：√**
@@ -449,7 +449,7 @@ int main() {
       type: 'judge',
       question: `在 C++ 语言的私有继承中，基类的 public 成员在派生类中仍为 public 成员。`,
       options: ['正确', '错误'],
-      answer: false,
+      answer: 1,
       score: 2,
       tags: ['面向对象', '继承'],
       explanation: `**答案：×**
@@ -462,7 +462,7 @@ int main() {
       type: 'judge',
       question: `使用滚动数组优化动态规划时，通常只能降低空间复杂度，不能降低时间复杂度。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['动态规划'],
       explanation: `**答案：√**
@@ -475,7 +475,7 @@ int main() {
       type: 'judge',
       question: `一个三角形的三条边的边长分别为 5、12、13，则它的面积为 30。`,
       options: ['正确', '错误'],
-      answer: true,
+      answer: 0,
       score: 2,
       tags: ['数学'],
       explanation: `**答案：√**
