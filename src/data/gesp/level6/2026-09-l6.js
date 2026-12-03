@@ -21,18 +21,18 @@ export const paperData = {
     notes: '全卷依据 CCF 官网 PDF 逐题转录；Q11 哈夫曼频率、J8 位数、J10 记号、编程题数据范围等公式图片均渲染核对。',
   },
   verification: {
-    "status": "verified",
-    "reviewedBy": "AI-Codex",
-    "reviewedAt": "2026-11-06",
-    "scope": "全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。",
-    "notes": "AI-Codex 对照官方PDF 1767258862911520.pdf全卷文本、第5/6/7/8/9/11页图像及参考程序。单选BACBCBADCBBCBCA，判断×××√√√√×√×。补Q15复杂度选项、Q17/Q20/Q21代码，重写错误解析。两份代码与原卷一致，4个官方样例编译运行通过。本次为AI核验。",
-    "dimensions": {
-      "statement": "verified",
-      "options": "verified",
-      "answer": "verified",
-      "explanation": "verified",
-      "referenceCode": "verified"
-    }
+    status: 'partial',
+    reviewedBy: 'AI-Codex',
+    reviewedAt: '2026-12-03',
+    scope: '全卷27题的题面、选项、答案、解析，以及两道编程题的样例、数据范围与参考代码。',
+    notes: '依据 CCF 官方 PDF 逐题核对文本和 200 dpi 页图，编译验证客观题代码及编程题参考程序。单选第 13、14 题的原卷未声明避免 int 溢出的取值条件。',
+    dimensions: {
+      statement: 'partial',
+      options: 'verified',
+      answer: 'verified',
+      explanation: 'verified',
+      referenceCode: 'verified',
+    },
   },
   confidence: {
     answer: 1.0,
@@ -74,7 +74,7 @@ int main() {
 \`speak()\` 是虚函数，基类指针 p 实际指向 Cat 对象。通过基类指针调用虚函数时发生**动态绑定**，执行的是对象实际类型（Cat）的版本，输出 "Cat "。
 
 **选项分析：**
-- **A**：只有当 speak 不是虚函数（静态绑定按指针类型 Animal 解析）时才会输出 Animal。
+- **A**：若改用静态绑定，例如显式调用 p->Animal::speak()，才会在这次调用中输出 Animal。
 - **B（正确）**：虚函数 + 基类指针指向派生类对象 → 调用 Cat::speak。
 - **C**：只会调用一次 speak，不会两个版本都输出。
 - **D**：语法完全合法，override 正确匹配基类虚函数，无编译错误。`,
@@ -107,7 +107,7 @@ class Robot : public Machine {
 
 **选项分析：**
 - **A（正确）**：C++ 在初始化列表中调用基类构造函数的语法就是 \`基类名(实参)\`。
-- **B**：Machine::id(s) 是试图直接给基类私有/受保护成员赋值的写法，且 id 的初始化属于基类的职责，派生类不能在初始化列表中直接初始化基类成员。
+- **B**：id 是 Machine 的受保护成员。Robot 可以在函数体里访问它，但不能在初始化列表中直接初始化它。
 - **C**：super(s) 是 Java 的语法，C++ 没有 super 关键字。
 - **D**：id(s) 是在派生类初始化列表中初始化基类成员，非法——基类成员只能由基类构造函数初始化。`,
     },
@@ -182,7 +182,7 @@ cout << s.top() << " " << q.front();
 - **A**：误以为栈 pop 弹出的是最先进去的 2（那是队列的行为）。
 - **B（正确）**：栈弹 6 剩 4，队弹 2 剩 4。
 - **C**：q.front() 误取为最后进入的 6（那是栈顶的取值逻辑）。
-- **D**：把两者都当成了"弹出最先进的"并且取值也错，s.top() 弹出 6 后不可能是 6。`,
+- **D**：6 和 2 分别是原栈顶和原队头，正好是已被弹出的两个值。`,
     },
     {
       id: 5,
@@ -242,7 +242,7 @@ void visit(TreeNode *root) {
 - **A**：前序是"根—左—右"，输出语句应放在第一次递归之前。
 - **B（正确）**：输出夹在左右递归之间，中序。
 - **C**：后序是"左—右—根"，输出语句应放在最后一次递归之后。
-- **D**：层序需借助队列按层访问，不是这种递归结构。`,
+- **D**：层序遍历按深度逐层访问，而题中函数会递归访问完整的左子树之后再访问根。`,
     },
     {
       id: 7,
@@ -265,7 +265,7 @@ void visit(TreeNode *root) {
 **选项分析：**
 - **A（正确）**：与推导一致。
 - **B**：把左子树后序写成 D B E（那是其中序），中序后序混淆。
-- **C**：E D B 顺序错误，D 是叶子必须先于 E 输出。
+- **C**：D 是 B 的左孩子，E 是 B 的右孩子。后序遍历先处理左子树，因此 D 在 E 之前。
 - **D**：右子树部分写成 C F 而非 F C，根 C 应在右孩子 F 之后输出。`,
     },
     {
@@ -370,12 +370,12 @@ TreeNode *searchBST(TreeNode *root, int x) {
       explanation: `**答案：B**
 
 **核心解析：**
-二叉搜索树性质：左子树所有值 < 根 < 右子树所有值。x > root->val（前两个分支都没命中）时，目标只可能在右子树，递归查找右子树。
+二叉搜索树性质：左子树的值至多等于根，右子树的值至少等于根。x > root->val（前两个分支都没命中）时，目标只可能在右子树，递归查找右子树。
 
 **选项分析：**
 - **A**：与上一分支重复，x 更大却往左找，逻辑错误。
 - **B（正确）**：x 比根大就去右子树。
-- **C**：修改查找目标值 x+1 是无意义的操作，且会无限递归（root 始终同一结点，x 永远大于 root->val）。
+- **C**：修改查找目标值 x+1 是无意义的操作，root 始终停在原处，递归无法在树上推进，继续递增 x 还可能引发有符号溢出。
 - **D**：直接返回右孩子指针而不是"在右子树中查找"，x 不一定恰好是右孩子的值，还放弃了继续递归。`,
     },
     {
@@ -419,10 +419,10 @@ vector<string> gray(int n) {
 反射法：n 位格雷码 = 旧表（前缀 0，正序）+ 旧表**倒序**（前缀 1）。代码里倒序循环 push_back 新元素，前 2^(bit-1) 个稍后统一加前缀 "0"。新添加的（倒序部分的）元素应加前缀 **"1"**，即 \`"1" + ans[i]\`。
 
 **选项分析：**
-- **A**：后缀加 "1" 不是格雷码反射法的前缀操作。
-- **B**：加前缀 "0" 会让新旧两半相同，编码数量翻倍但出现重复。
+- **A**：后缀加 "1" 会出错。以 2 位为例，原表加前缀得到 00、01，反向加后缀得到 11、01，重复了 01。
+- **B**：加前缀 "0" 会把第一半的编码原样反序重复，缺少以 1 开头的编码。
 - **C（正确）**：倒序镜像部分加前缀 1，相邻编码（镜像交界处）恰只差一位。
-- **D**：不加任何前缀直接复制，直接产生重复编码。`,
+- **D**：直接复制的后半部分仍然只有 bit - 1 位，未达到要求的编码长度。`,
     },
     {
       id: 13,
@@ -447,7 +447,7 @@ int ways(int n) {
       explanation: `**答案：B**
 
 **核心解析：**
-最后一步要么从第 i-1 级走 1 步，要么从第 i-2 级走 2 步，两类方案不重不漏，因此 dp[i] = dp[i-1] + dp[i-2]（斐波那契递推）。
+最后一步要么从第 i-1 级走 1 步，要么从第 i-2 级走 2 步，两类方案不重不漏，因此 dp[i] = dp[i-1] + dp[i-2]（斐波那契递推）。原卷未给 n 的范围，32 位 int 只能表示到 n = 45 时的结果。n = 46 时有 2,971,215,073 种方案，代码中的加法会溢出。
 
 **选项分析：**
 - **A**：只统计了"从 i-1 走一步"的方案数，且凭空 +1 而不是加上完整子问题。
@@ -485,7 +485,7 @@ int maxSum(vector<int> &a) {
       tags: ['动态规划'],
       explanation: `**答案为C。**
 
-dp[i]表示下标0到i范围的最大合法和。若不选择a[i]，答案继承dp[i-1]。若选择a[i]，则不能选a[i-1]，可接在dp[i-2]后，得到dp[i-2]+a[i]。两类方案取最大值。
+dp[i]表示下标0到i范围的最大合法和。若不选择a[i]，答案继承dp[i-1]。若选择a[i]，则不能选a[i-1]，可接在dp[i-2]后，得到dp[i-2]+a[i]。两类方案取最大值。原卷未限制和的大小。如果选中元素之和超过 int 上限，计算时应使用更宽的类型。例如 [2147483647, 0, 1] 可选首尾，正确和为 2147483648。
 
 A可能同时选相邻元素。B强制选最后元素，例如[5,9,0]只会得到5，遗漏应选9的方案。D只把a[i]当单个元素比较，遗漏与更早元素组合的可能，例如[5,0,5]应得到10。`,
     },
@@ -591,7 +591,7 @@ cout << q.front();
       explanation: `**答案：×**
 
 **解析：**
-队列是先进先出：依次入队 10、20、30 后，q.pop() 弹出的是**队头** 10，此时 q.front() 是 20。若想让 30 先出，得先把 10、20 都弹出。因此输出是 20 而不是 30。`,
+队列按先进先出的顺序处理元素。依次入队 10、20、30 后，q.pop() 弹出队头 10，q.front() 读取新的队头 20。因此实际输出为 20。`,
     },
     {
       id: 19,
@@ -637,21 +637,21 @@ vector<int> tree[100];
 bool visited[100];
 int dist[100];
 void search(int start) {
-queue<int> q;
-q.push(start);
-visited[start] = true;
-dist[start] = 0;
-while (!q.empty()) {
-    int u = q.front();
-    q.pop();
-    for (int v : tree[u]) {
-        if (!visited[v]) {
-            visited[v] = true;
-            dist[v] = dist[u] + 1;
-            q.push(v);
+    queue<int> q;
+    q.push(start);
+    visited[start] = true;
+    dist[start] = 0;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : tree[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
         }
     }
-}
 }
 \`\`\``,
       options: ['正确', '错误'],
@@ -730,7 +730,7 @@ int fib(int n) {
 
 fib(n-1)和fib(n-2)的递归调用会重复求解相同子问题。调用次数满足类似斐波那契的递推关系，随n指数增长，常用O(2^n)作为上界，紧确量级为Θ(φ^n)，其中φ=(1+sqrt(5))/2。
 
-同时存在的栈帧数量取决于最长调用链，约为n，因此辅助空间为O(n)。两个递归分支依次执行，不会令所有递归树结点同时占据栈空间。记忆化或迭代递推可将时间降为O(n)。`,
+对于非负 n，递推关系本身正确，但 32 位 int 无法表示 fib(47)。同时存在的栈帧数量取决于最长调用链，约为n，因此辅助空间为O(n)。两个递归分支依次执行，不会令所有递归树结点同时占据栈空间。记忆化或迭代递推可将时间降为O(n)。`,
     },
     {
       id: 26,
@@ -743,7 +743,7 @@ fib(n-1)和fib(n-2)的递归调用会重复求解相同子问题。调用次数�
 
 你需要最小化划分方案的偏差值。
 
-形式化地，你可以将 A 划分为若干非空连续子段 A₁, A₂, ..., Aₖ，使得 A = A₁ + A₂ + ... + Aₖ，这里的 + 代表数组的连接。对于 1 ≤ i ≤ k，设数组 Aᵢ = [a₁⁽ⁱ⁾, ..., aₘᵢ⁽ⁱ⁾] 包含 mᵢ 个整数。你需要最小化 Σᵢ₌₁ᵏ (Σⱼ₌₁ᵐⁱ aⱼ⁽ⁱ⁾)²。`,
+形式化地，你可以将 A 划分为若干非空连续子段 A₁, A₂, ..., Aₖ，使得 A = A₁ + A₂ + ... + Aₖ，这里的 + 代表数组的连接。对于 1 ≤ i ≤ k，设数组 Aᵢ = [a₁⁽ⁱ⁾, ..., aₘᵢ⁽ⁱ⁾] 包含 mᵢ 个整数。你需要最小化 $\\sum_{i=1}^k \\left(\\sum_{j=1}^{m_i} a_j^{(i)}\\right)^2$。`,
       inputFormat: `第一行，一个正整数 n，表示数组 A 的长度。
 
 第二行，n 个整数 a₁, a₂, ..., aₙ，表示数组 A。`,
@@ -760,7 +760,7 @@ fib(n-1)和fib(n-2)的递归调用会重复求解相同子问题。调用次数�
       tags: ['动态规划', '前缀和'],
       timeLimit: '1.0 s',
       memoryLimit: '512.0 MB',
-      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n\n    // TODO: 计算将数组划分为若干连续子段后的最小偏差值\n    long long answer = 0;\n\n    cout << answer << endl;\n    return 0;\n}",
+      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; ++i) {\n        cin >> a[i];\n    }\n\n    // 计算将数组划分为若干连续子段后的最小偏差值\n    long long answer = 0;\n\n    cout << answer << endl;\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <algorithm>\nusing namespace std;\nconst int N = 2005;\nconst long long oo = 1e18;\nint n;\nint a[N], pre[N];\nlong long f[N];\nint main() {\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        scanf(\"%d\", &a[i]);\n        pre[i] = pre[i - 1] + a[i];\n    }\n    for (int i = 1; i <= n; i++) {\n        f[i] = oo;\n        for (int j = 0; j < i; j++)\n            f[i] = min(f[i], f[j] + 1ll * (pre[i] - pre[j]) * (pre[i] - pre[j]));\n    }\n    printf(\"%lld\\n\", f[n]);\n    return 0;\n}\n",
       explanation: `**解题思路**
 
@@ -782,7 +782,7 @@ fib(n-1)和fib(n-2)的递归调用会重复求解相同子问题。调用次数�
 如果有同学拿到的连通块结点数明显小于另一位同学，那么这位同学会不太高兴。为了避免这种情况出现，老师想知道两个连通块结点数之差的绝对值最小是多少。`,
       inputFormat: `第一行，一个正整数 n，表示结点数量。
 
-接下来 n - 1 行，每行两个正整数 u, v，表示一条连接结点 u 和结点 v 的边。`,
+接下来 n - 1 行，每行两个正整数 u_i, v_i，表示一条连接结点 u_i 和结点 v_i 的边。`,
       outputFormat: `输出一行，一个整数，表示答案。`,
       samples: [
         { input: '4\n1 2\n2 3\n3 4', output: '0' },
@@ -796,7 +796,7 @@ fib(n-1)和fib(n-2)的递归调用会重复求解相同子问题。调用次数�
       tags: ['树与二叉树', 'DFS'],
       timeLimit: '1.0 s',
       memoryLimit: '512.0 MB',
-      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<vector<int>> graph(n + 1);\n    for (int i = 1; i < n; ++i) {\n        int u, v;\n        cin >> u >> v;\n        graph[u].push_back(v);\n        graph[v].push_back(u);\n    }\n\n    // TODO: 计算删除一条边后两个连通块结点数之差的最小值\n    int answer = 0;\n\n    cout << answer << endl;\n    return 0;\n}",
+      template: "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<vector<int>> graph(n + 1);\n    for (int i = 1; i < n; ++i) {\n        int u, v;\n        cin >> u >> v;\n        graph[u].push_back(v);\n        graph[v].push_back(u);\n    }\n\n    // 计算删除一条边后两个连通块结点数之差的最小值\n    int answer = 0;\n\n    cout << answer << endl;\n    return 0;\n}",
       referenceCode: "#include <cstdio>\n#include <algorithm>\nusing namespace std;\nconst int N = 2e4 + 5;\nconst int E = N << 1;\nint n;\nint h[N], to[E], nx[E], et;\nint ans;\nvoid ae(int u, int v) {\n    et++;\n    to[et] = v;\n    nx[et] = h[u];\n    h[u] = et;\n}\nint dfs(int u, int p = 0) {\n    int sz = 1;\n    for (int i = h[u]; i; i = nx[i])\n        if (to[i] != p)\n            sz += dfs(to[i], u);\n    ans = min(ans, abs(n - 2 * sz));\n    return sz;\n}\nint main() {\n    scanf(\"%d\", &n);\n    for (int i = 1; i < n; i++) {\n        int u, v;\n        scanf(\"%d%d\", &u, &v);\n        ae(u, v);\n        ae(v, u);\n    }\n    ans = n;\n    dfs(1);\n    printf(\"%d\\n\", ans);\n    return 0;\n}\n",
       explanation: `**解题思路**
 
