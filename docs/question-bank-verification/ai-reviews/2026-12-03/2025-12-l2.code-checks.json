@@ -1,0 +1,396 @@
+{
+  "executedAt": "2026-12-03T01:09:14.950Z",
+  "compiler": "g++ -std=c++17 -O2",
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "paperId": "2025-12-l2",
+  "codeChecks": [
+    {
+      "id": 26,
+      "passed": true,
+      "sampleCount": 1,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "input": "3\n5\n2\n10\n3\n2\n5",
+          "output": "7\n13\n2",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "7\n13\n2\n",
+          "passed": true
+        },
+        {
+          "name": "正整数下界，恰好触发一次",
+          "input": "1\n1\n1",
+          "output": "2",
+          "reason": "1 点基础能量加 1 点奖励。",
+          "kind": "boundary",
+          "actual": "2\n",
+          "passed": true
+        },
+        {
+          "name": "阈值前、阈值处与阈值后",
+          "input": "3\n8\n9\n9\n9\n10\n9",
+          "output": "8\n10\n11",
+          "reason": "第 9 公里是第一个触发点，三组奖励数依次为 0、1、1。",
+          "kind": "boundary",
+          "actual": "8\n10\n11\n",
+          "passed": true
+        },
+        {
+          "name": "间隔上界和多组重置",
+          "input": "2\n999\n1000\n1000\n1000",
+          "output": "999\n1001",
+          "reason": "第一组未到奖励点；第二组到达第 1000 公里，额外得 1 点。",
+          "kind": "boundary",
+          "actual": "999\n1001\n",
+          "passed": true
+        },
+        {
+          "name": "组数、里程和单组答案的上界",
+          "input": "100\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n1000\n1\n",
+          "output": "2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n",
+          "reason": "每组行走 1000 公里，1000 个奖励点，100 组分别输出 2000。",
+          "kind": "boundary",
+          "actual": "2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n2000\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "8893609019ab82ca3ca6a8e0b03ce37317e512be16a2d204e5eb4e3840e29d10",
+      "referenceSourcePage": 9
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "sampleCount": 1,
+      "boundaryCount": 4,
+      "tests": [
+        {
+          "input": "4\n4\n2",
+          "output": "4",
+          "name": "原样例 1",
+          "kind": "sample",
+          "actual": "4\n",
+          "passed": true
+        },
+        {
+          "name": "最小地图且无解",
+          "input": "1\n1\n1",
+          "output": "0",
+          "reason": "唯一格的左端为 √2，右端为 1。",
+          "kind": "boundary",
+          "actual": "0\n",
+          "passed": true
+        },
+        {
+          "name": "单格满足条件",
+          "input": "1\n1\n2",
+          "output": "1",
+          "reason": "唯一格的左端为 √2，右端为 2。",
+          "kind": "boundary",
+          "actual": "1\n",
+          "passed": true
+        },
+        {
+          "name": "勾股数组成等号",
+          "input": "4\n3\n4",
+          "output": "9",
+          "reason": "按右端非负且平方不等式逐行复算，第 1、2、3、4 行分别计入 2、2、2、3 格，(4,3) 恰好取等。",
+          "kind": "boundary",
+          "actual": "9\n",
+          "passed": true
+        },
+        {
+          "name": "三项输入均达到上界",
+          "input": "1000\n1000\n1000",
+          "output": "653045",
+          "reason": "独立使用整数预期值程序累加满足 s=1000+r−c≥0 且 r²+c²≤s² 的格数，预期为 653045。",
+          "kind": "boundary",
+          "actual": "653045\n",
+          "passed": true
+        }
+      ],
+      "codeSha256": "cede403d54e4808746d37bbd1c58f1b07cd72df5be66df9cbe81c2bda4cbe547",
+      "referenceSourcePage": 10
+    }
+  ],
+  "objectiveChecks": [
+    {
+      "id": 3,
+      "name": "下划线标识符与 printf 在块作用域合法",
+      "output": "6",
+      "actual": "6",
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "循环节索引",
+      "input": "1",
+      "output": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "循环节索引",
+      "input": "2",
+      "output": "2",
+      "actual": "2",
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "循环节索引",
+      "input": "3",
+      "output": "3",
+      "actual": "3",
+      "passed": true
+    },
+    {
+      "id": 4,
+      "name": "循环节索引",
+      "input": "4",
+      "output": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": 5,
+      "name": "%g 默认精度",
+      "output": "6.14159\n6.141592654\n",
+      "actual": "6.14159\n6.141592654\n",
+      "passed": true
+    },
+    {
+      "id": 6,
+      "name": "原题工号前四位",
+      "input": "7 6 5 8",
+      "output": "7",
+      "actual": "7",
+      "passed": true
+    },
+    {
+      "id": 7,
+      "name": "原卷代码段",
+      "output": "-1#1#",
+      "actual": "-1#1#",
+      "passed": true
+    },
+    {
+      "id": 8,
+      "name": "原卷代码段",
+      "output": "25",
+      "actual": "25",
+      "passed": true
+    },
+    {
+      "id": 9,
+      "name": "原卷代码段",
+      "output": "0",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "原卷代码段",
+      "output": "0123456789",
+      "actual": "0123456789",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "选项 A",
+      "output": "0123456789",
+      "actual": "0123456789",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "选项 B",
+      "output": "12345678910",
+      "actual": "12345678910",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "选项 C",
+      "output": "0123456789",
+      "actual": "0123456789",
+      "passed": true
+    },
+    {
+      "id": 10,
+      "name": "选项 D",
+      "output": "0123456789",
+      "actual": "0123456789",
+      "passed": true
+    },
+    {
+      "id": 11,
+      "name": "原卷代码段",
+      "output": "3#6#6",
+      "actual": "3#6#6",
+      "passed": true
+    },
+    {
+      "id": 12,
+      "name": "原卷代码段",
+      "output": "10",
+      "actual": "10",
+      "passed": true
+    },
+    {
+      "id": 13,
+      "name": "选项 B 保留原数并正确判定",
+      "input": "246 4",
+      "output": "请输入N，不等于0的正整数：请输入M：M必须大于1小于9：246 不是 4 的完整漂亮数",
+      "actual": "请输入N，不等于0的正整数：请输入M：M必须大于1小于9：246 不是 4 的完整漂亮数",
+      "passed": true
+    },
+    {
+      "id": 13,
+      "name": "原卷代码段",
+      "input": "246 4",
+      "output": "请输入N，不等于0的正整数：请输入M：M必须大于1小于9：0 是 4 的完整漂亮数",
+      "actual": "请输入N，不等于0的正整数：请输入M：M必须大于1小于9：0 是 4 的完整漂亮数",
+      "passed": true
+    },
+    {
+      "id": 14,
+      "name": "原卷代码段",
+      "input": "5",
+      "output": "    *\n   ***\n  *****\n *******\n*********\n",
+      "actual": "    *\n   ***\n  *****\n *******\n*********\n",
+      "passed": true
+    },
+    {
+      "id": 15,
+      "name": "单组原版",
+      "input": "1 2 3 4 5 6 7 8 9 10",
+      "output": "44",
+      "actual": "44",
+      "passed": true
+    },
+    {
+      "id": 15,
+      "name": "单组同义 if",
+      "input": "1 2 3 4 5 6 7 8 9 10",
+      "output": "44",
+      "actual": "44",
+      "passed": true
+    },
+    {
+      "id": 17,
+      "name": "原卷表达式",
+      "output": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": 19,
+      "name": "原卷代码段",
+      "input": "-2147483648",
+      "output": "0",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "id": 19,
+      "name": "原卷代码段",
+      "input": "0",
+      "output": "0",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "id": 19,
+      "name": "原卷代码段",
+      "input": "2147483647",
+      "output": "0",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "id": 20,
+      "name": "原卷代码段",
+      "output": "4 0",
+      "actual": "4 0",
+      "passed": true
+    },
+    {
+      "id": 21,
+      "name": "原卷表达式",
+      "output": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": 22,
+      "name": "原卷代码段",
+      "input": "123",
+      "output": "123 是 3 位数",
+      "actual": "123 是 3 位数",
+      "passed": true
+    },
+    {
+      "id": 22,
+      "name": "原卷代码段",
+      "input": "999999999",
+      "output": "999999999 是 9 位数",
+      "actual": "999999999 是 9 位数",
+      "passed": true
+    },
+    {
+      "id": 23,
+      "name": "原卷代码段",
+      "input": "4",
+      "output": "-2",
+      "actual": "-2",
+      "passed": true
+    },
+    {
+      "id": 23,
+      "name": "用复合减赋值替换",
+      "input": "4",
+      "output": "0",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "id": 24,
+      "name": "原卷代码段",
+      "output": "55",
+      "actual": "55",
+      "passed": true
+    },
+    {
+      "id": 25,
+      "name": "原卷代码段",
+      "output": "  1  2  3  4  5  6  7  8  9\n  2  4  6  8 10 12 14 16 18\n  3  6  9 12 15 18 21 24 27\n  4  8 12 16 20 24 28 32 36\n  5 10 15 20 25 30 35 40 45\n  6 12 18 24 30 36 42 48 54\n  7 14 21 28 35 42 49 56 63\n  8 16 24 32 40 48 56 64 72\n  9 18 27 36 45 54 63 72 81\n",
+      "actual": "  1  2  3  4  5  6  7  8  9\n  2  4  6  8 10 12 14 16 18\n  3  6  9 12 15 18 21 24 27\n  4  8 12 16 20 24 28 32 36\n  5 10 15 20 25 30 35 40 45\n  6 12 18 24 30 36 42 48 54\n  7 14 21 28 35 42 49 56 63\n  8 16 24 32 40 48 56 64 72\n  9 18 27 36 45 54 63 72 81\n",
+      "passed": true
+    },
+    {
+      "id": 25,
+      "name": "删去换行后输出",
+      "output": "  1  2  3  4  5  6  7  8  9  2  4  6  8 10 12 14 16 18  3  6  9 12 15 18 21 24 27  4  8 12 16 20 24 28 32 36  5 10 15 20 25 30 35 40 45  6 12 18 24 30 36 42 48 54  7 14 21 28 35 42 49 56 63  8 16 24 32 40 48 56 64 72  9 18 27 36 45 54 63 72 81",
+      "actual": "  1  2  3  4  5  6  7  8  9  2  4  6  8 10 12 14 16 18  3  6  9 12 15 18 21 24 27  4  8 12 16 20 24 28 32 36  5 10 15 20 25 30 35 40 45  6 12 18 24 30 36 42 48 54  7 14 21 28 35 42 49 56 63  8 16 24 32 40 48 56 64 72  9 18 27 36 45 54 63 72 81",
+      "passed": true
+    },
+    {
+      "id": 18,
+      "name": "原卷表达式，变量避免静态常量折叠",
+      "diagnostic": "division by zero",
+      "exitCode": null,
+      "passed": true
+    },
+    {
+      "id": 22,
+      "name": "32 位 int 的最小十位数反例",
+      "input": "1000000000",
+      "diagnostic": "signed integer overflow: 1000000000 * 10 cannot be represented in type 'int'",
+      "exitCode": null,
+      "passed": true
+    }
+  ],
+  "objectiveDiagnosticCompiler": "g++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined"
+}
