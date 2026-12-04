@@ -4,7 +4,7 @@
 //    - 所有可见文字计算字号 ≥ 14px（讲稿展开后同样检查）
 //    - axe color-contrast 无违规（手机阅读按 WCAG AA）
 //    - 每个带讲稿的 slide 恰有一个默认折叠的「老师讲解」<details>，且 slide 数与幻灯片模式一致
-// 2) InnovationLesson 页面：手机默认阅读模式 + 可切换并记忆；桌面幻灯片模式不变。
+// 2) InnovationLesson 页面：手机默认阅读模式 + 可切换并记忆；桌面验证幻灯片和案例对照表。
 // 用法：node scripts/with-preview.cjs scripts/check-esp32-read-mode.mjs（需先 npm run build）
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -149,6 +149,27 @@ async function checkLessonPage() {
   assert.doesNotMatch(await frameSrc(wide), /view=read/, '桌面应保持幻灯片模式');
   assert.equal(await wide.getByRole('button', { name: /切换到(阅读|幻灯片)模式/ }).count(), 0, '桌面不应出现模式切换按钮');
   assert.match(await wide.locator('iframe').first().getAttribute('style'), /scale\(/, '桌面应缩放 1280×720 舞台');
+
+  await wide.goto(`${base}/hardware/esp32/16.5`);
+  const next = wide.getByRole('button', { name: '下一页' });
+  await next.click();
+  await next.click();
+  const table = wide.frameLocator('iframe').locator('.slide.is-active[data-title="拆案例"] .tbl');
+  const layout = await table.evaluate((el) => {
+    const cells = Array.from(el.children, (cell) => cell.getBoundingClientRect());
+    const strip = el.closest('.slide').querySelector('.strip');
+    return {
+      display: getComputedStyle(el).display,
+      headers: new Set(cells.slice(0, 4).map((cell) => cell.left)).size,
+      rows: new Set(cells.map((cell) => cell.top)).size,
+      tableBottom: el.getBoundingClientRect().bottom,
+      stripTop: strip.getBoundingClientRect().top,
+    };
+  });
+  assert.equal(layout.display, 'grid', '第 16.5 课案例表应使用网格布局');
+  assert.equal(layout.headers, 4, '四个表头应分列');
+  assert.equal(layout.rows, 5, '案例表应有一行表头和四行案例');
+  assert.ok(layout.tableBottom < layout.stripTop, '案例表与底部提示条应留出间距');
   await desktop.close();
 
   // 其它课件目录不受影响
