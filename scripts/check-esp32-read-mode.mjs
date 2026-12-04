@@ -1,5 +1,5 @@
 // ESP32 科创课件「手机阅读模式」检查（Playwright，目标 127.0.0.1）。
-// 1) 遍历 public/courseware/innovation 下全部 deck 的 ?view=read，视口 375×812：
+// 1) 遍历全部 deck，检查投影模式下的表格、流程图，以及 375×812 阅读模式：
 //    - 页面无横向溢出（pre 内部滚动不算），也没有元素被裁出视口
 //    - 所有可见文字计算字号 ≥ 14px（讲稿展开后同样检查）
 //    - axe color-contrast 无违规（手机阅读按 WCAG AA）
@@ -61,10 +61,51 @@ const clippedProbe = () => {
 const failures = [];
 const note = (file, message) => failures.push(`${file}: ${message}`);
 
-async function checkDeck(context, file) {
-  const slidePage = await context.newPage();
+// 逐页检查共享组件，覆盖未激活的幻灯片。它们仍参与布局，仅设为透明。
+const projectionLayoutProbe = () => {
+  const issues = [];
+  const rect = (el) => el.getBoundingClientRect();
+  for (const layout of document.querySelectorAll('.slide .tbl, .slide .flow')) {
+    const slide = layout.closest('.slide');
+    const body = layout.closest('.pbody');
+    const strip = body?.querySelector('.strip');
+    const title = slide.dataset.title;
+    const box = rect(layout);
+    const children = Array.from(layout.children);
+    const style = getComputedStyle(layout);
+
+    if (layout.matches('.tbl')) {
+      const headers = children.filter((cell) => cell.matches('.th'));
+      const columnPositions = new Set(headers.map((cell) => rect(cell).left));
+      const rows = new Set(children.map((cell) => rect(cell).top));
+      if (style.display !== 'grid' || columnPositions.size !== headers.length || rows.size * headers.length !== children.length) {
+        issues.push(`「${title}」表格没有按表头分列`);
+      }
+    } else {
+      const cards = children.filter((cell) => cell.matches('.fl'));
+      const sameRow = new Set(cards.map((card) => rect(card).top)).size === 1;
+      const leftToRight = children.slice(1).every((child, index) => rect(child).left >= rect(children[index]).right);
+      if (style.display !== 'flex' || !sameRow || !leftToRight) {
+        issues.push(`「${title}」流程图的卡片和箭头未横向排列`);
+      }
+    }
+
+    if (box.bottom > rect(slide).bottom || (strip && box.bottom >= rect(strip).top)) {
+      issues.push(`「${title}」${layout.matches('.tbl') ? '表格' : '流程图'}压住底部提示条或超出幻灯片`);
+    }
+    if (children.some((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)) {
+      issues.push(`「${title}」${layout.matches('.tbl') ? '表格' : '流程图'}内容溢出`);
+    }
+  }
+  return issues;
+};
+
+async function checkDeck(context, projection, file) {
+  const slidePage = await projection.newPage();
   await slidePage.goto(deckUrl(file));
   const expected = await slidePage.evaluate((sel) => Array.from(document.querySelectorAll('.deck .slide')).map((s) => Boolean(s.querySelector(sel))), NOTES_SELECTOR);
+  const projectionIssues = await slidePage.evaluate(projectionLayoutProbe);
+  projectionIssues.forEach((issue) => note(file, issue));
   await slidePage.close();
 
   const page = await context.newPage();
@@ -76,6 +117,10 @@ async function checkDeck(context, file) {
     const se = document.scrollingElement;
     return { scrollWidth: se.scrollWidth, clientWidth: se.clientWidth, slides: document.querySelectorAll('.deck .slide').length, chrome: document.querySelectorAll('.progress-bar, .overview, .notes-overlay, .deck-footer').length, openDetails: document.querySelectorAll('details[open]').length };
   });
+  const flowsStacked = await page.locator('.flow').evaluateAll((flows) => flows.every((flow) =>
+    getComputedStyle(flow).flexDirection === 'column' &&
+    Array.from(flow.querySelectorAll('.fl-arr')).every((arrow) => arrow.textContent.trim() === '↓')));
+  if (!flowsStacked) note(file, '阅读模式的流程图应竖排，箭头应向下');
   if (layout.scrollWidth > layout.clientWidth + 1) note(file, `横向溢出 scrollWidth=${layout.scrollWidth} clientWidth=${layout.clientWidth}`);
   if (layout.slides !== expected.length) note(file, `slide 数 ${layout.slides} ≠ 幻灯片模式 ${expected.length}`);
   if (layout.chrome) note(file, `仍有 ${layout.chrome} 个投影 chrome 元素`);
@@ -183,10 +228,12 @@ async function checkLessonPage() {
 
 try {
   const context = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  for (const file of decks) await checkDeck(context, file);
+  const projection = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  for (const file of decks) await checkDeck(context, projection, file);
   await context.close();
+  await projection.close();
   const passed = decks.length - new Set(failures.map((f) => f.split(': ')[0])).size;
-  console.log(`ESP32 阅读模式：${passed}/${decks.length} 个 deck 通过`);
+  console.log(`ESP32 投影布局 / 阅读模式：${passed}/${decks.length} 个 deck 通过`);
   if (failures.length) {
     console.error(failures.join('\n'));
     process.exitCode = 1;

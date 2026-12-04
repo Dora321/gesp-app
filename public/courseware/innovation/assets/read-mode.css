@@ -156,9 +156,9 @@ html[data-view="read"] .cbx{font-size:16px;white-space:normal;padding:7px 12px}
 html[data-view="read"] .carr{font-size:20px;text-align:center;line-height:1.2}
 html[data-view="read"] .cres{font-size:16px}
 
-/* 流程（flow3）：三段竖排。theme 里没有 .fl 样式，这里给出阅读版 */
+/* 流程（flow3）：从横排三列改成纵向三段。 */
 html[data-view="read"] .flow{display:flex;flex-direction:column;gap:6px;min-width:0}
-html[data-view="read"] .fl{background:#fff;border:3px solid var(--ink,#141414);box-shadow:4px 4px 0 var(--ink,#141414);padding:12px 14px;min-width:0}
+html[data-view="read"] .fl{flex:none;background:#fff;border:3px solid var(--ink,#141414);box-shadow:4px 4px 0 var(--ink,#141414);padding:12px 14px;min-width:0}
 html[data-view="read"] .fl.g{box-shadow:4px 4px 0 var(--green,#1D9E75)}
 html[data-view="read"] .fl.a{box-shadow:4px 4px 0 var(--amber,#F5A623)}
 html[data-view="read"] .fl.c{box-shadow:4px 4px 0 var(--coral,#D85A30)}

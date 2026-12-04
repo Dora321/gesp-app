@@ -120,6 +120,19 @@
 .tbl>.td{background:var(--surface)}
 .tbl>.td.k{background:var(--cream-2);font-weight:800}
 
+/* 横向流程：三张卡片以箭头连接 */
+.flow{display:flex;align-items:stretch;gap:16px}
+.flow.grow{max-height:340px}
+.fl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:20px 22px;background:var(--surface);border:var(--bd) solid var(--ink);box-shadow:var(--shadow)}
+.fl.g{box-shadow:8px 8px 0 var(--green)}
+.fl.a{box-shadow:8px 8px 0 var(--amber)}
+.fl.c{box-shadow:8px 8px 0 var(--coral)}
+.fl-k{display:inline-block;background:var(--ink);color:var(--cream);font-size:16px;font-weight:800;padding:3px 12px}
+.fl-t{font-size:28px;font-weight:900;line-height:1.2;margin:12px 0 8px}
+.fl-b{font-size:21px;line-height:1.45;margin:0}
+.fl-arr{flex:none;align-self:center;font-size:38px;font-weight:900;line-height:1.4}
+
 /* 逐行翻译表 */
 .tr-row{display:grid;grid-template-columns:auto 42px 1fr;align-items:center;gap:16px;
   border-bottom:3px solid var(--ink);padding:8px 0}
