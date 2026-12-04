@@ -111,6 +111,15 @@
   width:86px;height:86px;display:flex;align-items:center;justify-content:center;
   box-shadow:7px 7px 0 var(--ink);margin:0 auto;transform:rotate(-6deg)}
 
+/* 对照表：各课件在内联样式中指定列宽 */
+.tbl{display:grid;gap:2px;background:var(--ink);border:var(--bd) solid var(--ink);box-shadow:var(--shadow)}
+.tbl.grow{flex:none}
+.tbl>.th,.tbl>.td{display:flex;align-items:center;min-width:0;padding:10px 18px;
+  font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+.tbl>.th{color:var(--cream);font-weight:900}
+.tbl>.td{background:var(--surface)}
+.tbl>.td.k{background:var(--cream-2);font-weight:800}
+
 /* 逐行翻译表 */
 .tr-row{display:grid;grid-template-columns:auto 42px 1fr;align-items:center;gap:16px;
   border-bottom:3px solid var(--ink);padding:8px 0}

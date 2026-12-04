@@ -167,7 +167,7 @@ html[data-view="read"] .fl-t{font-size:17px;font-weight:800;margin:8px 0 4px}
 html[data-view="read"] .fl-b{font-size:16px;line-height:1.6;margin:0}
 html[data-view="read"] .fl-arr{font-size:22px;font-weight:900;text-align:center;line-height:1.2}
 
-/* 表格（table）：runtime 已把单元格按行分组，每行折成「列头：内容」卡片。theme 里没有 .tbl 样式 */
+/* 表格：runtime 把单元格按行分组，每行折成「列头：内容」卡片。 */
 html[data-view="read"] .tbl{display:block!important;grid-template-columns:none!important;background:#fff;border:3px solid var(--ink,#141414);box-shadow:4px 4px 0 var(--ink,#141414)}
 html[data-view="read"] .tbl>.th{display:none}
 html[data-view="read"] .rd-row{display:block;padding:10px 14px 12px}
